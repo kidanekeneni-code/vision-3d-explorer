@@ -7,6 +7,8 @@ export interface MatchedVisionDevice {
   reason: string;
 }
 
+export type AngleKey = 'front' | 'side' | 'back';
+
 export interface GeminiPhotoIdentification {
   deviceType: string;
   likelyBrandModel: string;
@@ -16,10 +18,27 @@ export interface GeminiPhotoIdentification {
   matchedVisionDevices: MatchedVisionDevice[];
 }
 
+export interface GeminiMultiAngleIdentification extends GeminiPhotoIdentification {
+  anglesAgreeOn: string;
+  anglesDifferOn: string;
+  matchExplanation: string;
+  matchedParts: string[];
+}
+
 export type IdentifyPhotoOutcome =
   | {
       source: 'gemini';
       identification: GeminiPhotoIdentification;
+    }
+  | {
+      source: 'local';
+      fallbackReason: string;
+    };
+
+export type IdentifyMultiAngleOutcome =
+  | {
+      source: 'gemini';
+      identification: GeminiMultiAngleIdentification;
     }
   | {
       source: 'local';
@@ -45,8 +64,11 @@ export type AssistantQueryOutcome =
       fallbackReason: string;
     };
 
-async function encodeImageForGemini(file: File): Promise<{ base64: string; mimeType: string }> {
-  // Attempt canvas downscale (max 1280px) for fast, crisp mobile/desktop uploads
+async function encodeImageForGemini(
+  file: File,
+  maxDim = 1280
+): Promise<{ base64: string; mimeType: string }> {
+  // Attempt canvas downscale for fast, crisp mobile/desktop uploads
   try {
     const objectUrl = URL.createObjectURL(file);
     try {
@@ -57,7 +79,6 @@ async function encodeImageForGemini(file: File): Promise<{ base64: string; mimeT
         image.src = objectUrl;
       });
 
-      const maxDim = 1280;
       const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
       const targetW = Math.max(1, Math.round((img.naturalWidth || 640) * scale));
       const targetH = Math.max(1, Math.round((img.naturalHeight || 480) * scale));
@@ -68,7 +89,7 @@ async function encodeImageForGemini(file: File): Promise<{ base64: string; mimeT
       const ctx = canvas.getContext('2d');
       if (ctx) {
         ctx.drawImage(img, 0, 0, targetW, targetH);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
         const commaIdx = dataUrl.indexOf(',');
         if (commaIdx !== -1) {
           return {
@@ -100,7 +121,7 @@ async function encodeImageForGemini(file: File): Promise<{ base64: string; mimeT
 
 export async function identifyPhotoWithGemini(file: File): Promise<IdentifyPhotoOutcome> {
   try {
-    const { base64, mimeType } = await encodeImageForGemini(file);
+    const { base64, mimeType } = await encodeImageForGemini(file, 1280);
     if (!base64) {
       return {
         source: 'local',
@@ -135,6 +156,77 @@ export async function identifyPhotoWithGemini(file: File): Promise<IdentifyPhoto
     return {
       source: 'gemini',
       identification: data.identification,
+    };
+  } catch {
+    return {
+      source: 'local',
+      fallbackReason:
+        'Could not reach Gemini photo service right now. Showing local match instead.',
+    };
+  }
+}
+
+export async function identifyMultiAngleWithGemini(
+  photos: { angle: AngleKey; file: File }[]
+): Promise<IdentifyMultiAngleOutcome> {
+  try {
+    const encoded = await Promise.all(
+      photos.slice(0, 3).map(async ({ angle, file }) => {
+        const { base64, mimeType } = await encodeImageForGemini(file, 1024);
+        return { angle, imageBase64: base64, mimeType };
+      })
+    );
+
+    const validImages = encoded.filter((img) => Boolean(img.imageBase64));
+    if (validImages.length === 0) {
+      return {
+        source: 'local',
+        fallbackReason:
+          'Could not prepare multi-angle photos for Gemini — showing local match instead.',
+      };
+    }
+
+    const res = await fetch('/api/gemini/identify-photo', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ images: validImages }),
+    });
+
+    const data = (await res.json().catch(() => null)) as
+      | {
+          source?: string;
+          identification?: GeminiMultiAngleIdentification;
+          fallback?: boolean;
+          error?: string;
+        }
+      | null;
+
+    if (!res.ok || !data || data.fallback || data.source !== 'gemini' || !data.identification) {
+      return {
+        source: 'local',
+        fallbackReason:
+          data?.error ||
+          'Gemini multi-angle identification is currently unavailable. Showing local match instead.',
+      };
+    }
+
+    return {
+      source: 'gemini',
+      identification: {
+        ...data.identification,
+        anglesAgreeOn:
+          data.identification.anglesAgreeOn ||
+          'Captured angles show consistent overall proportions and casing details.',
+        anglesDifferOn:
+          data.identification.anglesDifferOn ||
+          'Each angle shows different faces, ports, or lighting.',
+        matchExplanation:
+          data.identification.matchExplanation ||
+          'Matched visible chassis proportions and hardware details to the closest Vision 3D model.',
+        matchedParts: Array.isArray(data.identification.matchedParts)
+          ? data.identification.matchedParts
+          : [],
+      },
     };
   } catch {
     return {

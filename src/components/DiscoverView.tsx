@@ -32,6 +32,7 @@ import {
   EXPLODED_ILLUSTRATIONS,
 } from '../data/visualAssets';
 import { StudioVisualImage } from './StudioVisualImage';
+import { MultiAngleSection } from './MultiAngleSection';
 
 interface DiscoverViewProps {
   savedDeviceIds: DeviceId[];
@@ -237,6 +238,7 @@ export function DiscoverView({
   const isMountedRef = useRef(true);
   const cameraRequestSeqRef = useRef(0);
   const identifySeqRef = useRef(0);
+  const multiCameraCloseRef = useRef<(() => void) | null>(null);
 
   const [panelMode, setPanelMode] = useState<'idle' | 'camera' | 'captured' | 'result'>('idle');
   const [isStartingCamera, setIsStartingCamera] = useState(false);
@@ -381,6 +383,7 @@ export function DiscoverView({
 
   const startCamera = useCallback(
     async (preferredFacing: 'environment' | 'user' = 'environment', specificDeviceId?: string) => {
+      multiCameraCloseRef.current?.();
       setCameraError(null);
 
       if (
@@ -511,6 +514,10 @@ export function DiscoverView({
     setIsStartingCamera(false);
     setPanelMode(uploadedPreviewUrl ? 'result' : 'idle');
   }, [stopCameraTracks, uploadedPreviewUrl]);
+
+  const registerMultiCameraClose = useCallback((closeFn: () => void) => {
+    multiCameraCloseRef.current = closeFn;
+  }, []);
 
   const handleSwitchCamera = useCallback(() => {
     if (videoDevices.length > 1) {
@@ -1123,6 +1130,13 @@ export function DiscoverView({
           )}
         </div>
       </section>
+
+      {/* Phase 5: Multi-Angle Capture (Front / Side / Back) + Honest Reconstruction Panel */}
+      <MultiAngleSection
+        onClaimCamera={closeCamera}
+        registerCloseCamera={registerMultiCameraClose}
+        onOpenExplorer={onOpenExplorer}
+      />
 
       {/* Featured Vision One Flagship Card (unchanged hardware specs + Nano Banana studio visual & exploded diagram) */}
       <DeviceSpecCard

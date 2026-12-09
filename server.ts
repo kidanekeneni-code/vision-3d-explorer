@@ -117,9 +117,9 @@ function classifyGeminiFailure(err: unknown): {
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: '10mb' }));
+  app.use(express.json({ limit: '20mb' }));
 
-  // Photo Identification via Gemini Vision (upload + camera capture)
+  // Photo Identification via Gemini Vision (single photo or multi-angle upload + camera capture)
   app.post('/api/gemini/identify-photo', async (req, res) => {
     const ai = getGeminiClient();
     if (!ai) {
@@ -131,38 +131,121 @@ async function startServer() {
       return;
     }
 
-    const body = req.body as { imageBase64?: unknown; mimeType?: unknown };
-    const rawMime = typeof body?.mimeType === 'string' ? body.mimeType.trim().toLowerCase() : '';
-    const mimeType = ALLOWED_MIME_TYPES.has(rawMime) ? rawMime : 'image/jpeg';
+    const body = req.body as {
+      imageBase64?: unknown;
+      mimeType?: unknown;
+      images?: unknown;
+    };
 
-    let imageBase64 = typeof body?.imageBase64 === 'string' ? body.imageBase64.trim() : '';
-    if (imageBase64.includes(',')) {
-      imageBase64 = imageBase64.slice(imageBase64.indexOf(',') + 1);
-    }
+    const normalizeBase64 = (raw: unknown): string => {
+      let s = typeof raw === 'string' ? raw.trim() : '';
+      if (s.includes(',')) {
+        s = s.slice(s.indexOf(',') + 1);
+      }
+      return s;
+    };
 
-    if (!imageBase64 || imageBase64.length > 9_500_000) {
-      res.status(400).json({
-        fallback: true,
-        reasonCode: 'invalid_input',
-        error: 'Invalid or oversized image payload.',
+    const normalizeMime = (raw: unknown): string => {
+      const m = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+      return ALLOWED_MIME_TYPES.has(m) ? m : 'image/jpeg';
+    };
+
+    const ALLOWED_ANGLES = new Set(['front', 'side', 'back']);
+    type NormalizedAngleImage = { angle: 'front' | 'side' | 'back'; mimeType: string; base64: string };
+
+    const isMultiAngle = Array.isArray(body?.images);
+    const angleImages: NormalizedAngleImage[] = [];
+
+    if (isMultiAngle) {
+      for (const item of (body.images as unknown[]).slice(0, 3)) {
+        if (!item || typeof item !== 'object') continue;
+        const obj = item as { angle?: unknown; imageBase64?: unknown; mimeType?: unknown };
+        const angle =
+          typeof obj.angle === 'string' && ALLOWED_ANGLES.has(obj.angle.toLowerCase())
+            ? (obj.angle.toLowerCase() as 'front' | 'side' | 'back')
+            : 'front';
+        const base64 = normalizeBase64(obj.imageBase64);
+        if (!base64 || base64.length > 6_500_000) continue;
+        angleImages.push({
+          angle,
+          mimeType: normalizeMime(obj.mimeType),
+          base64,
+        });
+      }
+
+      if (angleImages.length === 0) {
+        res.status(400).json({
+          fallback: true,
+          reasonCode: 'invalid_input',
+          error: 'Please provide at least one valid angle photo (up to 3 angles).',
+        });
+        return;
+      }
+    } else {
+      const imageBase64 = normalizeBase64(body?.imageBase64);
+      if (!imageBase64 || imageBase64.length > 9_500_000) {
+        res.status(400).json({
+          fallback: true,
+          reasonCode: 'invalid_input',
+          error: 'Invalid or oversized image payload.',
+        });
+        return;
+      }
+      angleImages.push({
+        angle: 'front',
+        mimeType: normalizeMime(body?.mimeType),
+        base64: imageBase64,
       });
-      return;
     }
 
     try {
-      const response = await generateWithRetry(() =>
-        ai.models.generateContent({
-          model: GEMINI_MODEL,
-          contents: {
-            parts: [
-              {
-                inlineData: {
-                  mimeType,
-                  data: imageBase64,
-                },
-              },
-              {
-                text: `Inspect this image for Vision's hardware explorer.
+      const parts: Array<
+        { inlineData: { mimeType: string; data: string } } | { text: string }
+      > = [];
+
+      if (isMultiAngle) {
+        const angleLabelMap: Record<'front' | 'side' | 'back', string> = {
+          front: 'Front view',
+          side: 'Side view',
+          back: 'Back view',
+        };
+        angleImages.forEach((img, idx) => {
+          parts.push({ text: `Photo ${idx + 1} (${angleLabelMap[img.angle]}):` });
+          parts.push({
+            inlineData: {
+              mimeType: img.mimeType,
+              data: img.base64,
+            },
+          });
+        });
+        parts.push({
+          text: `Inspect these ${angleImages.length} angle photos of the SAME object for Vision's hardware explorer.
+Available Vision 16-device 3D library:
+${DEVICE_CATALOG_TEXT}
+
+Available Vision hardware parts summary:
+${COMPONENT_CATALOG_TEXT}
+
+Instructions:
+1. Combine evidence across all provided angles to identify what type of device or object is shown (deviceType).
+2. State likelyBrandModel ONLY if clearly visible from markings, industrial design, or logos across the photos. If the brand or exact model cannot be determined reliably, say plainly "Not clearly visible from these photos" or similar honest phrasing. Never guess or fabricate a specific model.
+3. Rate overall confidence honestly as one of: "High", "Medium", "Low", "Uncertain", and explain why in confidenceReason.
+4. List 2 to 5 concrete visibleFeatures observed across the angles.
+5. In anglesAgreeOn, summarize clearly what consistent hardware clues the provided angles agree on (or if only 1 angle was supplied, describe what that angle shows and note only 1 angle was provided).
+6. In anglesDifferOn, summarize what differs across angles (different ports, rear camera array vs front display, thickness profile, lighting/framing differences, or whether the photos appear to show different objects or unclear views).
+7. Select 1 to 3 closest matching Vision devices (matchedVisionDevices) using ONLY valid deviceId values from the library above, explaining why the top match fits best.
+8. In matchExplanation, write a clear 1-2 sentence "How the match was made" note explaining which visible features matched the top Vision 3D device.
+9. In matchedParts, list 2 to 5 specific part names/features from the matched Vision device (e.g. "6.7-inch Front Display", "50MP Triple Camera Module", "Titanium Mid-Frame", "USB-C Charging Port") that aligned with what is visible in the photos.`,
+        });
+      } else {
+        parts.push({
+          inlineData: {
+            mimeType: angleImages[0].mimeType,
+            data: angleImages[0].base64,
+          },
+        });
+        parts.push({
+          text: `Inspect this image for Vision's hardware explorer.
 Available Vision 16-device 3D library:
 ${DEVICE_CATALOG_TEXT}
 
@@ -172,46 +255,94 @@ Instructions:
 3. Rate confidence honestly as one of: "High", "Medium", "Low", "Uncertain", and explain why in confidenceReason.
 4. List 2 to 4 concrete visibleFeatures actually observed in the photo.
 5. Select 1 to 3 closest matching Vision devices (matchedVisionDevices) using ONLY valid deviceId values from the library above, explaining why each is the closest architectural match for 3D exploration.`,
-              },
-            ],
-          },
+        });
+      }
+
+      const response = await generateWithRetry(() =>
+        ai.models.generateContent({
+          model: GEMINI_MODEL,
+          contents: { parts },
           config: {
             systemInstruction:
               'You are an honest hardware inspection assistant. Never guess or fabricate a specific brand/model when the image does not show it clearly. Always return strictly valid JSON matching the schema.',
             thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
             responseMimeType: 'application/json',
-            responseSchema: {
-              type: Type.OBJECT,
-              properties: {
-                deviceType: { type: Type.STRING },
-                likelyBrandModel: { type: Type.STRING },
-                confidence: { type: Type.STRING },
-                confidenceReason: { type: Type.STRING },
-                visibleFeatures: {
-                  type: Type.ARRAY,
-                  items: { type: Type.STRING },
-                },
-                matchedVisionDevices: {
-                  type: Type.ARRAY,
-                  items: {
-                    type: Type.OBJECT,
-                    properties: {
-                      deviceId: { type: Type.STRING },
-                      reason: { type: Type.STRING },
+            responseSchema: isMultiAngle
+              ? {
+                  type: Type.OBJECT,
+                  properties: {
+                    deviceType: { type: Type.STRING },
+                    likelyBrandModel: { type: Type.STRING },
+                    confidence: { type: Type.STRING },
+                    confidenceReason: { type: Type.STRING },
+                    visibleFeatures: {
+                      type: Type.ARRAY,
+                      items: { type: Type.STRING },
                     },
-                    required: ['deviceId', 'reason'],
+                    anglesAgreeOn: { type: Type.STRING },
+                    anglesDifferOn: { type: Type.STRING },
+                    matchExplanation: { type: Type.STRING },
+                    matchedParts: {
+                      type: Type.ARRAY,
+                      items: { type: Type.STRING },
+                    },
+                    matchedVisionDevices: {
+                      type: Type.ARRAY,
+                      items: {
+                        type: Type.OBJECT,
+                        properties: {
+                          deviceId: { type: Type.STRING },
+                          reason: { type: Type.STRING },
+                        },
+                        required: ['deviceId', 'reason'],
+                      },
+                    },
                   },
+                  required: [
+                    'deviceType',
+                    'likelyBrandModel',
+                    'confidence',
+                    'confidenceReason',
+                    'visibleFeatures',
+                    'anglesAgreeOn',
+                    'anglesDifferOn',
+                    'matchExplanation',
+                    'matchedParts',
+                    'matchedVisionDevices',
+                  ],
+                }
+              : {
+                  type: Type.OBJECT,
+                  properties: {
+                    deviceType: { type: Type.STRING },
+                    likelyBrandModel: { type: Type.STRING },
+                    confidence: { type: Type.STRING },
+                    confidenceReason: { type: Type.STRING },
+                    visibleFeatures: {
+                      type: Type.ARRAY,
+                      items: { type: Type.STRING },
+                    },
+                    matchedVisionDevices: {
+                      type: Type.ARRAY,
+                      items: {
+                        type: Type.OBJECT,
+                        properties: {
+                          deviceId: { type: Type.STRING },
+                          reason: { type: Type.STRING },
+                        },
+                        required: ['deviceId', 'reason'],
+                      },
+                    },
+                  },
+                  required: [
+                    'deviceType',
+                    'likelyBrandModel',
+                    'confidence',
+                    'confidenceReason',
+                    'visibleFeatures',
+                    'matchedVisionDevices',
+                  ],
                 },
-              },
-              required: [
-                'deviceType',
-                'likelyBrandModel',
-                'confidence',
-                'confidenceReason',
-                'visibleFeatures',
-                'matchedVisionDevices',
-              ],
-            },
           },
         })
       );
@@ -223,6 +354,10 @@ Instructions:
         confidence?: string;
         confidenceReason?: string;
         visibleFeatures?: string[];
+        anglesAgreeOn?: string;
+        anglesDifferOn?: string;
+        matchExplanation?: string;
+        matchedParts?: string[];
         matchedVisionDevices?: { deviceId: string; reason: string }[];
       };
 
@@ -250,17 +385,40 @@ Instructions:
         identification: {
           deviceType: String(parsed.deviceType || 'Hardware Device').slice(0, 140),
           likelyBrandModel: String(
-            parsed.likelyBrandModel || 'Not clearly visible from this photo'
+            parsed.likelyBrandModel ||
+              (isMultiAngle
+                ? 'Not clearly visible from these photos'
+                : 'Not clearly visible from this photo')
           ).slice(0, 180),
           confidence,
           confidenceReason: String(
             parsed.confidenceReason || 'Based on visible shape and surface features.'
-          ).slice(0, 320),
+          ).slice(0, 360),
           visibleFeatures: (parsed.visibleFeatures ?? [])
             .map((f) => String(f).trim())
             .filter(Boolean)
             .slice(0, 5),
           matchedVisionDevices: validMatches,
+          ...(isMultiAngle
+            ? {
+                anglesAgreeOn: String(
+                  parsed.anglesAgreeOn ||
+                    'Provided views show a consistent hardware enclosure and finish.'
+                ).slice(0, 420),
+                anglesDifferOn: String(
+                  parsed.anglesDifferOn ||
+                    'Each angle reveals different faces, ports, or lighting conditions.'
+                ).slice(0, 420),
+                matchExplanation: String(
+                  parsed.matchExplanation ||
+                    'Matched using form factor, surface layout, and visible ports across angles.'
+                ).slice(0, 420),
+                matchedParts: (parsed.matchedParts ?? [])
+                  .map((p) => String(p).trim())
+                  .filter(Boolean)
+                  .slice(0, 6),
+              }
+            : {}),
         },
       });
     } catch (err) {
