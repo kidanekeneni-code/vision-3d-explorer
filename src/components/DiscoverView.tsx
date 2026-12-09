@@ -23,6 +23,10 @@ import {
   PhoneModel,
   VISION_ONE_PHONE,
 } from '../data/hardwareData';
+import {
+  IdentifyPhotoOutcome,
+  identifyPhotoWithGemini,
+} from '../utils/geminiClient';
 
 interface DiscoverViewProps {
   savedDeviceIds: DeviceId[];
@@ -163,6 +167,7 @@ export function DiscoverView({
   const streamRef = useRef<MediaStream | null>(null);
   const isMountedRef = useRef(true);
   const cameraRequestSeqRef = useRef(0);
+  const identifySeqRef = useRef(0);
 
   const [panelMode, setPanelMode] = useState<'idle' | 'camera' | 'captured' | 'result'>('idle');
   const [isStartingCamera, setIsStartingCamera] = useState(false);
@@ -178,6 +183,8 @@ export function DiscoverView({
   const [uploadedPreviewUrl, setUploadedPreviewUrl] = useState<string | null>(null);
   const [uploadedFileName, setUploadedFileName] = useState<string>('');
   const [uploadedDimensions, setUploadedDimensions] = useState<string>('');
+  const [isIdentifying, setIsIdentifying] = useState(false);
+  const [identifyOutcome, setIdentifyOutcome] = useState<IdentifyPhotoOutcome | null>(null);
 
   const previewUrlsRef = useRef<{ captured: string | null; uploaded: string | null }>({
     captured: null,
@@ -210,12 +217,13 @@ export function DiscoverView({
     }
   }, []);
 
-  // Cleanup camera stream and object URLs whenever user leaves Discover
+  // Cleanup camera stream, pending requests, and object URLs whenever user leaves Discover
   useEffect(() => {
     isMountedRef.current = true;
     return () => {
       isMountedRef.current = false;
       cameraRequestSeqRef.current += 1;
+      identifySeqRef.current += 1;
       stopCameraTracks();
       if (previewUrlsRef.current.captured) {
         URL.revokeObjectURL(previewUrlsRef.current.captured);
@@ -234,7 +242,7 @@ export function DiscoverView({
     }
   }, [panelMode, activeCameraId, facingMode, isStartingCamera]);
 
-  // Unified local image identification handler used by both file upload and camera capture
+  // Unified image identification handler used by both file upload and camera capture
   const identifyImage = useCallback(
     (file: File, fromCamera = false, existingPreviewUrl?: string | null) => {
       setCameraError(null);
@@ -257,6 +265,16 @@ export function DiscoverView({
         }
       };
       img.src = url;
+
+      const reqSeq = ++identifySeqRef.current;
+      setIsIdentifying(true);
+      setIdentifyOutcome(null);
+
+      void identifyPhotoWithGemini(file).then((outcome) => {
+        if (!isMountedRef.current || identifySeqRef.current !== reqSeq) return;
+        setIdentifyOutcome(outcome);
+        setIsIdentifying(false);
+      });
     },
     [uploadedPreviewUrl]
   );
@@ -276,6 +294,9 @@ export function DiscoverView({
   };
 
   const clearUploadedPhoto = () => {
+    identifySeqRef.current += 1;
+    setIsIdentifying(false);
+    setIdentifyOutcome(null);
     if (uploadedPreviewUrl) {
       URL.revokeObjectURL(uploadedPreviewUrl);
     }
@@ -650,11 +671,11 @@ export function DiscoverView({
               <h2 className="font-display text-lg font-semibold text-white">
                 Identify from Photo
               </h2>
-              <span className="text-xs text-slate-400">Local Visual Match</span>
+              <span className="text-xs text-slate-400">Gemini Vision + Local Fallback</span>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Upload a photo or take one with your camera to preview it locally and launch its
-              closest hardware match in the 3D Explorer.
+              Upload a photo or take one with your camera to identify the hardware with Gemini and
+              open the closest matching 3D assembly in the Explorer.
             </p>
 
             <input
@@ -834,7 +855,34 @@ export function DiscoverView({
                   />
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-xs font-medium text-sky-400">Suggested Hardware Match</p>
+                      {isIdentifying ? (
+                        <p className="text-xs font-medium text-sky-400">
+                          Analyzing photo with Gemini...
+                        </p>
+                      ) : identifyOutcome?.source === 'gemini' ? (
+                        <div className="flex flex-wrap items-center gap-2 text-xs">
+                          <span className="font-medium text-sky-400">Identified by Gemini</span>
+                          <span aria-hidden="true" className="text-slate-600">
+                            ·
+                          </span>
+                          <span
+                            className={`font-medium ${
+                              identifyOutcome.identification.confidence === 'High'
+                                ? 'text-emerald-400'
+                                : identifyOutcome.identification.confidence === 'Medium'
+                                  ? 'text-sky-300'
+                                  : 'text-amber-300'
+                            }`}
+                          >
+                            Confidence: {identifyOutcome.identification.confidence}
+                          </span>
+                        </div>
+                      ) : (
+                        <p className="text-xs font-medium text-amber-300">
+                          Local match (Gemini unavailable)
+                        </p>
+                      )}
+
                       <button
                         type="button"
                         onClick={clearUploadedPhoto}
@@ -844,28 +892,114 @@ export function DiscoverView({
                         <X className="h-4 w-4" />
                       </button>
                     </div>
-                    <p className="font-display text-base font-semibold text-white">
-                      Vision One Flagship
-                    </p>
-                    <p className="text-xs text-slate-400 truncate">
-                      {uploadedFileName}
-                      {uploadedDimensions ? ` · ${uploadedDimensions}` : ''}
-                    </p>
-                    <p className="text-xs text-slate-300 leading-relaxed pt-1">
-                      Matched slate chassis profile: 6.7-inch LTPO OLED, 50MP triple camera array,
-                      and 5000 mAh battery architecture.
-                    </p>
+
+                    {isIdentifying ? (
+                      <>
+                        <p className="font-display text-base font-semibold text-white">
+                          Checking device features
+                        </p>
+                        <p className="text-xs text-slate-400 truncate">
+                          {uploadedFileName}
+                          {uploadedDimensions ? ` · ${uploadedDimensions}` : ''}
+                        </p>
+                        <p className="text-xs text-slate-300 leading-relaxed pt-1">
+                          Detecting device type, visible markings, and matching Vision 3D models.
+                        </p>
+                      </>
+                    ) : identifyOutcome?.source === 'gemini' ? (
+                      <>
+                        <p className="font-display text-base font-semibold text-white">
+                          {identifyOutcome.identification.deviceType}
+                        </p>
+                        <p className="text-xs text-slate-300">
+                          <span className="text-slate-400">Model: </span>
+                          {identifyOutcome.identification.likelyBrandModel}
+                        </p>
+                        <p className="text-xs text-slate-400 leading-relaxed">
+                          {identifyOutcome.identification.confidenceReason}
+                        </p>
+                        {identifyOutcome.identification.visibleFeatures.length > 0 && (
+                          <p className="text-xs text-slate-300 leading-relaxed pt-0.5">
+                            <span className="text-slate-400">Visible features: </span>
+                            {identifyOutcome.identification.visibleFeatures.join(' · ')}
+                          </p>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <p className="font-display text-base font-semibold text-white">
+                          Vision One Flagship
+                        </p>
+                        <p className="text-xs text-slate-400 truncate">
+                          {uploadedFileName}
+                          {uploadedDimensions ? ` · ${uploadedDimensions}` : ''}
+                        </p>
+                        {identifyOutcome?.source === 'local' && (
+                          <p className="text-xs text-amber-200/90 leading-relaxed pt-0.5">
+                            {identifyOutcome.fallbackReason}
+                          </p>
+                        )}
+                        <p className="text-xs text-slate-300 leading-relaxed pt-0.5">
+                          Matched slate chassis profile: 6.7-inch LTPO OLED, 50MP triple camera
+                          array, and 5000 mAh battery architecture.
+                        </p>
+                      </>
+                    )}
                   </div>
                 </div>
+
+                {/* Closest Vision 3D Matches when identified by Gemini */}
+                {!isIdentifying && identifyOutcome?.source === 'gemini' && (
+                  <div className="space-y-2 border-t border-white/8 pt-3">
+                    <p className="text-xs font-medium text-slate-400">
+                      Closest Vision 3D Matches
+                    </p>
+                    <div className="space-y-2">
+                      {identifyOutcome.identification.matchedVisionDevices.map((match) => {
+                        const dev = ALL_DEVICES.find((d) => d.id === match.deviceId);
+                        if (!dev) return null;
+                        return (
+                          <div
+                            key={match.deviceId}
+                            className="flex flex-col gap-2 rounded-lg border border-white/8 bg-[#11151C] p-3 sm:flex-row sm:items-center sm:justify-between"
+                          >
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs font-semibold text-white">
+                                {dev.name} ·{' '}
+                                <span className="font-normal text-slate-400">{dev.deviceType}</span>
+                              </p>
+                              <p className="mt-0.5 text-xs text-slate-400 leading-snug">
+                                {match.reason}
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                onOpenExplorer({ deviceId: dev.id, explode: 55 })
+                              }
+                              className="shrink-0 min-h-[36px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-sky-400 whitespace-nowrap"
+                            >
+                              <span>Open in 3D Explorer</span>
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => onOpenExplorer({ deviceId: 'vision-one', explode: 55 })}
-                    className="flex-1 min-h-[40px] inline-flex items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-sky-400 whitespace-nowrap"
-                  >
-                    <span>Open Vision One in 3D Explorer</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
+                  {(!identifyOutcome || identifyOutcome.source === 'local') && !isIdentifying && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenExplorer({ deviceId: 'vision-one', explode: 55 })}
+                      className="flex-1 min-h-[40px] inline-flex items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-sky-400 whitespace-nowrap"
+                    >
+                      <span>Open Vision One in 3D Explorer</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  )}
                   {capturedFromCamera ? (
                     <button
                       type="button"

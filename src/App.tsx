@@ -197,8 +197,12 @@ export default function App() {
         {activeTab === 'assistant' && (
           <AssistantView
             pendingQuestion={pendingQuestion}
+            activeDeviceId={activeDeviceId}
+            selectedComponentId={selectedComponentId}
+            explodePercent={explodePercent}
             onConsumePendingQuestion={() => setPendingQuestion(null)}
             onViewIn3D={(deviceId, partId) => openExplorer({ deviceId, partId })}
+            onRunExplorerAction={(action) => openExplorer(action)}
           />
         )}
 
