@@ -22,12 +22,12 @@ interface AssistantViewProps {
 }
 
 const QUICK_QUESTIONS = [
-  'How does the Vision One 5000 mAh battery work?',
-  'Tell me about the 50MP triple camera',
-  'How does Vision Book 14 cooling fan and CPU work?',
-  'What drivers and ANC are in Vision Sound Pro?',
-  'Explain the Vision Play One GPU and Hall-effect joysticks',
-  'How do layers explode across the four devices?',
+  'How do Vision Keys One hot-swap switches and stabilisers work?',
+  'Explain Vision Mouse One 26,000 DPI sensor and 4KHz dongle',
+  'Tell me about Vision Display 27 5K scaler board and 96W USB-C',
+  'How does Vision Power 20K deliver 140W GaN charging and Qi2?',
+  'Compare Vision Home One, Buds One, Drone One, and Air One',
+  'How do layers explode across all sixteen devices?',
 ];
 
 export function AssistantView({
@@ -39,8 +39,14 @@ export function AssistantView({
     {
       id: 'welcome',
       role: 'assistant',
-      text: 'Ask anything about Vision One (smartphone), Vision Book 14 (laptop), Vision Sound Pro (wireless headphones), or Vision Play One (games console & controller). Answers come directly from the built-in engineering knowledge base.',
-      relatedPartIds: ['battery', 'book-motherboard', 'sound-driver', 'play-motherboard'],
+      text: 'Ask anything about all 16 Vision devices: Vision One, Book 14, Sound Pro, Play One, Tab 11, Watch One, View 65, Cam One, Home One, Buds One, Drone One, Air One, Vision Keys One (Mechanical Keyboard), Vision Mouse One (Wireless Mouse), Vision Display 27 (5K Monitor), and Vision Power 20K (140W Power Bank).',
+      relatedPartIds: [
+        'battery',
+        'keys-switches',
+        'mouse-optical-sensor',
+        'mon-scaler-board',
+        'pwr-battery-cells',
+      ],
     },
   ]);
   const [input, setInput] = useState('');
@@ -88,7 +94,7 @@ export function AssistantView({
         <div className="flex items-center gap-2 text-xs text-slate-400">
           <span>Offline Hardware Knowledge Base</span>
           <span aria-hidden="true">·</span>
-          <span>All 4 Vision Devices</span>
+          <span>All 16 Vision Devices</span>
           <span aria-hidden="true">·</span>
           <span>Zero API Key Required</span>
         </div>
@@ -180,7 +186,7 @@ export function AssistantView({
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask about Vision One, Book 14, Sound Pro, or Play One..."
+            placeholder="Ask about Keys One, Mouse One, Display 27, Power 20K, or any Vision device..."
             className="flex-1 bg-transparent px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none"
           />
           <button

@@ -1,5 +1,6 @@
-import { ChangeEvent, useMemo, useRef, useState } from 'react';
+import { ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertCircle,
   ArrowRight,
   Bookmark,
   Camera,
@@ -7,7 +8,10 @@ import {
   ChevronDown,
   ChevronUp,
   Layers,
+  RefreshCw,
+  RotateCcw,
   Search,
+  SwitchCamera,
   Upload,
   X,
 } from 'lucide-react';
@@ -153,11 +157,33 @@ export function DiscoverView({
 }: DiscoverViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Photo Upload State
+  // Photo Upload & Camera State
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const isMountedRef = useRef(true);
+  const cameraRequestSeqRef = useRef(0);
+
+  const [panelMode, setPanelMode] = useState<'idle' | 'camera' | 'captured' | 'result'>('idle');
+  const [isStartingCamera, setIsStartingCamera] = useState(false);
+  const [cameraError, setCameraError] = useState<string | null>(null);
+  const [facingMode, setFacingMode] = useState<'environment' | 'user'>('environment');
+  const [videoDevices, setVideoDevices] = useState<MediaDeviceInfo[]>([]);
+  const [activeCameraId, setActiveCameraId] = useState<string | null>(null);
+
+  const [capturedPreviewUrl, setCapturedPreviewUrl] = useState<string | null>(null);
+  const [capturedFile, setCapturedFile] = useState<File | null>(null);
+  const [capturedFromCamera, setCapturedFromCamera] = useState(false);
+
   const [uploadedPreviewUrl, setUploadedPreviewUrl] = useState<string | null>(null);
   const [uploadedFileName, setUploadedFileName] = useState<string>('');
   const [uploadedDimensions, setUploadedDimensions] = useState<string>('');
+
+  const previewUrlsRef = useRef<{ captured: string | null; uploaded: string | null }>({
+    captured: null,
+    uploaded: null,
+  });
+  previewUrlsRef.current = { captured: capturedPreviewUrl, uploaded: uploadedPreviewUrl };
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -174,21 +200,79 @@ export function DiscoverView({
     });
   }, [searchQuery]);
 
+  const stopCameraTracks = useCallback(() => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+    }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+  }, []);
+
+  // Cleanup camera stream and object URLs whenever user leaves Discover
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      cameraRequestSeqRef.current += 1;
+      stopCameraTracks();
+      if (previewUrlsRef.current.captured) {
+        URL.revokeObjectURL(previewUrlsRef.current.captured);
+      }
+      if (previewUrlsRef.current.uploaded) {
+        URL.revokeObjectURL(previewUrlsRef.current.uploaded);
+      }
+    };
+  }, [stopCameraTracks]);
+
+  // Attach active MediaStream whenever live video element mounts or switches
+  useEffect(() => {
+    if (panelMode === 'camera' && videoRef.current && streamRef.current) {
+      videoRef.current.srcObject = streamRef.current;
+      videoRef.current.play().catch(() => {});
+    }
+  }, [panelMode, activeCameraId, facingMode, isStartingCamera]);
+
+  // Unified local image identification handler used by both file upload and camera capture
+  const identifyImage = useCallback(
+    (file: File, fromCamera = false, existingPreviewUrl?: string | null) => {
+      setCameraError(null);
+      if (uploadedPreviewUrl && uploadedPreviewUrl !== existingPreviewUrl) {
+        URL.revokeObjectURL(uploadedPreviewUrl);
+      }
+      const url = existingPreviewUrl || URL.createObjectURL(file);
+      setUploadedPreviewUrl(url);
+      setUploadedFileName(file.name);
+      setUploadedDimensions('');
+      setCapturedFromCamera(fromCamera);
+      setCapturedFile(null);
+      setCapturedPreviewUrl(null);
+      setPanelMode('result');
+
+      const img = new Image();
+      img.onload = () => {
+        if (isMountedRef.current) {
+          setUploadedDimensions(`${img.naturalWidth} × ${img.naturalHeight} px`);
+        }
+      };
+      img.src = url;
+    },
+    [uploadedPreviewUrl]
+  );
+
   const handlePhotoUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (uploadedPreviewUrl) {
-      URL.revokeObjectURL(uploadedPreviewUrl);
+    stopCameraTracks();
+    cameraRequestSeqRef.current += 1;
+    setIsStartingCamera(false);
+    if (capturedPreviewUrl) {
+      URL.revokeObjectURL(capturedPreviewUrl);
+      setCapturedPreviewUrl(null);
+      setCapturedFile(null);
     }
-    const url = URL.createObjectURL(file);
-    setUploadedPreviewUrl(url);
-    setUploadedFileName(file.name);
-
-    const img = new Image();
-    img.onload = () => {
-      setUploadedDimensions(`${img.naturalWidth} × ${img.naturalHeight} px`);
-    };
-    img.src = url;
+    identifyImage(file, false);
   };
 
   const clearUploadedPhoto = () => {
@@ -198,10 +282,238 @@ export function DiscoverView({
     setUploadedPreviewUrl(null);
     setUploadedFileName('');
     setUploadedDimensions('');
+    setCapturedFromCamera(false);
+    setPanelMode('idle');
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
   };
+
+  const startCamera = useCallback(
+    async (preferredFacing: 'environment' | 'user' = 'environment', specificDeviceId?: string) => {
+      setCameraError(null);
+
+      if (
+        typeof navigator === 'undefined' ||
+        !navigator.mediaDevices ||
+        typeof navigator.mediaDevices.getUserMedia !== 'function'
+      ) {
+        setCameraError(
+          'Camera access is not supported in this browser. You can upload a photo from your device instead.'
+        );
+        setIsStartingCamera(false);
+        setPanelMode(uploadedPreviewUrl ? 'result' : 'idle');
+        return;
+      }
+
+      const seq = ++cameraRequestSeqRef.current;
+      stopCameraTracks();
+      if (capturedPreviewUrl) {
+        URL.revokeObjectURL(capturedPreviewUrl);
+        setCapturedPreviewUrl(null);
+        setCapturedFile(null);
+      }
+      setIsStartingCamera(true);
+      setPanelMode('camera');
+
+      const requestStream = async () => {
+        const primaryConstraints: MediaStreamConstraints = {
+          video: specificDeviceId
+            ? {
+                deviceId: { exact: specificDeviceId },
+                width: { ideal: 1280 },
+                height: { ideal: 720 },
+              }
+            : {
+                facingMode: { ideal: preferredFacing },
+                width: { ideal: 1280 },
+                height: { ideal: 720 },
+              },
+          audio: false,
+        };
+
+        try {
+          return await navigator.mediaDevices.getUserMedia(primaryConstraints);
+        } catch (err) {
+          const name = err instanceof DOMException ? err.name : '';
+          if (
+            name === 'OverconstrainedError' ||
+            name === 'ConstraintNotSatisfiedError'
+          ) {
+            return await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          }
+          throw err;
+        }
+      };
+
+      try {
+        const stream = await requestStream();
+        if (!isMountedRef.current || cameraRequestSeqRef.current !== seq) {
+          stream.getTracks().forEach((track) => track.stop());
+          return;
+        }
+
+        streamRef.current = stream;
+        const videoTrack = stream.getVideoTracks()[0];
+        const settings = videoTrack?.getSettings?.();
+        if (settings?.deviceId) {
+          setActiveCameraId(settings.deviceId);
+        }
+        if (settings?.facingMode === 'user' || settings?.facingMode === 'environment') {
+          setFacingMode(settings.facingMode);
+        } else {
+          setFacingMode(preferredFacing);
+        }
+
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+          videoRef.current.play().catch(() => {});
+        }
+
+        if (typeof navigator.mediaDevices.enumerateDevices === 'function') {
+          try {
+            const devices = await navigator.mediaDevices.enumerateDevices();
+            if (isMountedRef.current && cameraRequestSeqRef.current === seq) {
+              setVideoDevices(devices.filter((d) => d.kind === 'videoinput'));
+            }
+          } catch {
+            // Non-fatal if enumerateDevices is blocked
+          }
+        }
+
+        setIsStartingCamera(false);
+      } catch (err) {
+        if (!isMountedRef.current || cameraRequestSeqRef.current !== seq) return;
+        stopCameraTracks();
+        setIsStartingCamera(false);
+        setPanelMode(uploadedPreviewUrl ? 'result' : 'idle');
+
+        const errName = err instanceof DOMException ? err.name : '';
+        if (
+          errName === 'NotAllowedError' ||
+          errName === 'PermissionDeniedError' ||
+          errName === 'SecurityError'
+        ) {
+          setCameraError(
+            'Camera access was denied. You can allow camera access in your browser settings, or upload a photo instead.'
+          );
+        } else if (errName === 'NotFoundError' || errName === 'DevicesNotFoundError') {
+          setCameraError(
+            'No camera was found on this device. You can upload a photo from your files instead.'
+          );
+        } else if (errName === 'NotReadableError' || errName === 'TrackStartError') {
+          setCameraError(
+            'The camera is busy in another app or tab. Close it or upload a photo instead.'
+          );
+        } else {
+          setCameraError(
+            'Unable to start the camera. You can upload a photo from your device instead.'
+          );
+        }
+      }
+    },
+    [capturedPreviewUrl, stopCameraTracks, uploadedPreviewUrl]
+  );
+
+  const closeCamera = useCallback(() => {
+    cameraRequestSeqRef.current += 1;
+    stopCameraTracks();
+    setIsStartingCamera(false);
+    setPanelMode(uploadedPreviewUrl ? 'result' : 'idle');
+  }, [stopCameraTracks, uploadedPreviewUrl]);
+
+  const handleSwitchCamera = useCallback(() => {
+    if (videoDevices.length > 1) {
+      const currentIdx = videoDevices.findIndex((d) => d.deviceId === activeCameraId);
+      const nextDevice = videoDevices[(currentIdx + 1) % videoDevices.length];
+      const nextFacing = facingMode === 'environment' ? 'user' : 'environment';
+      void startCamera(nextFacing, nextDevice.deviceId);
+      return;
+    }
+    const nextFacing = facingMode === 'environment' ? 'user' : 'environment';
+    void startCamera(nextFacing);
+  }, [activeCameraId, facingMode, startCamera, videoDevices]);
+
+  const handleCaptureFrame = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const width = video.videoWidth || 1280;
+    const height = video.videoHeight || 720;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      setCameraError(
+        'Could not capture a frame from the camera. You can upload a photo instead.'
+      );
+      closeCamera();
+      return;
+    }
+
+    ctx.drawImage(video, 0, 0, width, height);
+
+    const finalizeCapture = (blob: Blob | null) => {
+      stopCameraTracks();
+      setIsStartingCamera(false);
+      if (!blob) {
+        setCameraError(
+          'Could not process the captured image. Please try again or upload a photo instead.'
+        );
+        setPanelMode('idle');
+        return;
+      }
+
+      const file = new File([blob], `vision-camera-${Date.now()}.jpg`, {
+        type: 'image/jpeg',
+      });
+      if (capturedPreviewUrl) {
+        URL.revokeObjectURL(capturedPreviewUrl);
+      }
+      const previewUrl = URL.createObjectURL(file);
+      setCapturedFile(file);
+      setCapturedPreviewUrl(previewUrl);
+      setPanelMode('captured');
+    };
+
+    if (typeof canvas.toBlob === 'function') {
+      canvas.toBlob(finalizeCapture, 'image/jpeg', 0.92);
+    } else {
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+      const parts = dataUrl.split(',');
+      const bin = atob(parts[1] || '');
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      finalizeCapture(new Blob([bytes], { type: 'image/jpeg' }));
+    }
+  }, [capturedPreviewUrl, closeCamera, stopCameraTracks]);
+
+  const handleUseCapturedPhoto = useCallback(() => {
+    if (!capturedFile || !capturedPreviewUrl) return;
+    identifyImage(capturedFile, true, capturedPreviewUrl);
+  }, [capturedFile, capturedPreviewUrl, identifyImage]);
+
+  const handleRetakePhoto = useCallback(() => {
+    if (capturedPreviewUrl) {
+      URL.revokeObjectURL(capturedPreviewUrl);
+      setCapturedPreviewUrl(null);
+      setCapturedFile(null);
+    }
+    void startCamera(facingMode, activeCameraId ?? undefined);
+  }, [activeCameraId, capturedPreviewUrl, facingMode, startCamera]);
+
+  const cancelCapturedPhoto = useCallback(() => {
+    if (capturedPreviewUrl) {
+      URL.revokeObjectURL(capturedPreviewUrl);
+      setCapturedPreviewUrl(null);
+      setCapturedFile(null);
+    }
+    setPanelMode(uploadedPreviewUrl ? 'result' : 'idle');
+  }, [capturedPreviewUrl, uploadedPreviewUrl]);
 
   const extraDevices = ALL_DEVICES.filter((d) => d.id !== 'vision-one');
 
@@ -216,7 +528,7 @@ export function DiscoverView({
               <span aria-hidden="true">·</span>
               <span>Interactive Hardware Explorer</span>
               <span aria-hidden="true">·</span>
-              <span>4 Procedural 3D Devices</span>
+              <span>16 Procedural 3D Devices</span>
             </div>
 
             <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12] [text-wrap:balance]">
@@ -224,9 +536,9 @@ export function DiscoverView({
             </h1>
 
             <p className="max-w-2xl text-base leading-relaxed text-slate-300">
-              Rotate, explode, and X-ray the Vision One smartphone, Vision Book 14 laptop, Vision
-              Sound Pro wireless headphones, and Vision Play One console &amp; controller in
-              real-time 3D.
+              Rotate, explode, and X-ray smartphones, laptops, headphones, consoles, tablets,
+              smartwatches, 4K TVs, cameras, smart speakers, earbuds, drones, routers, mechanical
+              keyboards, wireless mice, 5K monitors, and GaN power banks in real-time 3D.
             </p>
 
             {/* Search Box */}
@@ -240,7 +552,7 @@ export function DiscoverView({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search components across all devices, e.g. 5000 mAh, Trackpad, Driver, GPU..."
+                placeholder="Search components across all 16 devices, e.g. Keycaps, PAW3395, Scaler, 21700..."
                 className="w-full rounded-xl border border-white/12 bg-[#090B0F] py-3 pl-10 pr-10 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
               />
               {searchQuery && (
@@ -331,7 +643,7 @@ export function DiscoverView({
           </div>
         </div>
 
-        {/* Photo Upload & Phone Suggestion Card */}
+        {/* Photo Upload & Live Camera Identification Card */}
         <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-white/10 bg-[#11151C] p-6 sm:p-8">
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-4">
@@ -341,8 +653,8 @@ export function DiscoverView({
               <span className="text-xs text-slate-400">Local Visual Match</span>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Upload any smartphone photo from your device to preview it locally and launch its
-              closest flagship architecture match in the 3D Explorer.
+              Upload a photo or take one with your camera to preview it locally and launch its
+              closest hardware match in the 3D Explorer.
             </p>
 
             <input
@@ -354,29 +666,170 @@ export function DiscoverView({
               id="phone-photo-upload"
             />
 
-            {!uploadedPreviewUrl ? (
-              <label
-                htmlFor="phone-photo-upload"
-                className="flex min-h-[210px] cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-white/20 bg-[#090B0F] p-6 text-center transition-colors hover:border-sky-400/60 hover:bg-[#0D1219]"
+            {cameraError && (
+              <div
+                role="alert"
+                className="flex items-start gap-2.5 rounded-xl border border-amber-400/35 bg-amber-500/10 p-3 text-xs leading-relaxed text-amber-200"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#151A23] text-sky-400">
-                  <Upload className="h-5 w-5" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                <p className="flex-1">{cameraError}</p>
+                <button
+                  type="button"
+                  onClick={() => setCameraError(null)}
+                  aria-label="Dismiss camera message"
+                  className="text-amber-200/80 hover:text-white"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+
+            {panelMode === 'camera' && (
+              <div className="space-y-3 rounded-xl border border-white/12 bg-[#090B0F] p-3">
+                <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-[#05070B]">
+                  <video
+                    ref={videoRef}
+                    playsInline
+                    muted
+                    autoPlay
+                    className={`h-full w-full object-cover ${
+                      facingMode === 'user' ? 'scale-x-[-1]' : ''
+                    }`}
+                  />
+                  {isStartingCamera && (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#090B0F]/90 p-4 text-center">
+                      <Camera className="h-6 w-6 text-sky-400" />
+                      <p className="mt-2 text-xs font-medium text-slate-200">
+                        Opening camera preview...
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-slate-400">
+                        Allow camera permission in your browser prompt if asked.
+                      </p>
+                    </div>
+                  )}
                 </div>
-                <div className="space-y-1">
-                  <p className="text-sm font-medium text-white">
-                    Choose a smartphone photo
-                  </p>
-                  <p className="text-xs text-slate-400">
-                    JPG, PNG, or WebP · Processed entirely in your browser
-                  </p>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCaptureFrame}
+                    disabled={isStartingCamera}
+                    className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-2.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-400 disabled:opacity-45 whitespace-nowrap"
+                  >
+                    <Camera className="h-4 w-4" />
+                    <span>Take Photo</span>
+                  </button>
+
+                  {videoDevices.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={handleSwitchCamera}
+                      disabled={isStartingCamera}
+                      className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/12 bg-[#11151C] px-3 py-2.5 text-xs font-medium text-slate-200 hover:border-white/25 hover:text-white disabled:opacity-45 whitespace-nowrap"
+                    >
+                      <SwitchCamera className="h-4 w-4 text-sky-400" />
+                      <span>Switch Camera</span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={closeCamera}
+                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/12 px-3 py-2.5 text-xs font-medium text-slate-300 hover:border-white/25 hover:text-white whitespace-nowrap"
+                  >
+                    <X className="h-4 w-4" />
+                    <span>Close Camera</span>
+                  </button>
                 </div>
-              </label>
-            ) : (
+              </div>
+            )}
+
+            {panelMode === 'captured' && capturedPreviewUrl && (
+              <div className="space-y-3 rounded-xl border border-white/12 bg-[#090B0F] p-3">
+                <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-white/10 bg-[#05070B]">
+                  <img
+                    src={capturedPreviewUrl}
+                    alt="Captured device photo preview"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleUseCapturedPhoto}
+                    className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-2.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-400 whitespace-nowrap"
+                  >
+                    <Check className="h-4 w-4" />
+                    <span>Identify This Photo</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleRetakePhoto}
+                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/12 bg-[#11151C] px-3.5 py-2.5 text-xs font-medium text-slate-200 hover:border-white/25 hover:text-white whitespace-nowrap"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    <span>Retake</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={cancelCapturedPhoto}
+                    aria-label="Discard captured photo"
+                    className="min-h-[44px] inline-flex items-center justify-center rounded-lg border border-white/12 px-3 py-2.5 text-xs font-medium text-slate-300 hover:border-white/25 hover:text-white whitespace-nowrap"
+                  >
+                    <span>Cancel</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {panelMode === 'idle' && (
+              <div className="space-y-3">
+                <div className="flex min-h-[195px] flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-white/20 bg-[#090B0F] p-6 text-center">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#151A23] text-sky-400">
+                    <Upload className="h-5 w-5" />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-sm font-medium text-white">
+                      Choose a photo or take one now
+                    </p>
+                    <p className="text-xs text-slate-400">
+                      JPG, PNG, or WebP · Processed entirely in your browser
+                    </p>
+                  </div>
+
+                  <div className="flex w-full flex-wrap items-center justify-center gap-2.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="min-h-[40px] inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#11151C] px-4 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/50 hover:text-white whitespace-nowrap"
+                    >
+                      <Upload className="h-3.5 w-3.5 text-sky-400" />
+                      <span>Browse files</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void startCamera('environment')}
+                      className="min-h-[40px] inline-flex items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-400 whitespace-nowrap"
+                    >
+                      <Camera className="h-3.5 w-3.5" />
+                      <span>Use Camera</span>
+                    </button>
+                  </div>
+                </div>
+
+                <p className="text-xs leading-relaxed text-slate-400">
+                  Camera privacy: Your camera opens only inside this browser to capture a photo for
+                  identification. Photos stay local on your device—just like uploads.
+                </p>
+              </div>
+            )}
+
+            {panelMode === 'result' && uploadedPreviewUrl && (
               <div className="space-y-4 rounded-xl border border-white/10 bg-[#090B0F] p-4">
                 <div className="flex items-start gap-4">
                   <img
                     src={uploadedPreviewUrl}
-                    alt="Uploaded smartphone preview"
+                    alt="Selected smartphone preview"
                     className="h-28 w-24 shrink-0 rounded-lg border border-white/10 object-cover bg-[#141820]"
                   />
                   <div className="min-w-0 flex-1 space-y-1.5">
@@ -385,7 +838,7 @@ export function DiscoverView({
                       <button
                         type="button"
                         onClick={clearUploadedPhoto}
-                        aria-label="Remove uploaded photo"
+                        aria-label="Remove photo"
                         className="text-slate-400 hover:text-white"
                       >
                         <X className="h-4 w-4" />
@@ -408,15 +861,34 @@ export function DiscoverView({
                   <button
                     type="button"
                     onClick={() => onOpenExplorer({ deviceId: 'vision-one', explode: 55 })}
-                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-2.5 text-xs font-semibold text-slate-950 hover:bg-sky-400 whitespace-nowrap"
+                    className="flex-1 min-h-[40px] inline-flex items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-sky-400 whitespace-nowrap"
                   >
                     <span>Open Vision One in 3D Explorer</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
+                  {capturedFromCamera ? (
+                    <button
+                      type="button"
+                      onClick={() => void startCamera(facingMode, activeCameraId ?? undefined)}
+                      className="min-h-[40px] inline-flex items-center gap-1.5 rounded-lg border border-white/12 px-3 py-2 text-xs font-medium text-slate-300 hover:border-white/25 hover:text-white whitespace-nowrap"
+                    >
+                      <RefreshCw className="h-3.5 w-3.5" />
+                      <span>Retake</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => void startCamera('environment')}
+                      className="min-h-[40px] inline-flex items-center gap-1.5 rounded-lg border border-white/12 px-3 py-2 text-xs font-medium text-slate-300 hover:border-white/25 hover:text-white whitespace-nowrap"
+                    >
+                      <Camera className="h-3.5 w-3.5" />
+                      <span>Use Camera</span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="rounded-lg border border-white/12 px-3 py-2.5 text-xs font-medium text-slate-300 hover:border-white/25 hover:text-white whitespace-nowrap"
+                    className="min-h-[40px] rounded-lg border border-white/12 px-3 py-2 text-xs font-medium text-slate-300 hover:border-white/25 hover:text-white whitespace-nowrap"
                   >
                     Replace
                   </button>
@@ -425,16 +897,25 @@ export function DiscoverView({
             )}
           </div>
 
-          {!uploadedPreviewUrl && (
-            <div className="mt-4 flex items-center justify-between gap-4 border-t border-white/8 pt-4 text-xs text-slate-400">
+          {panelMode === 'idle' && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/8 pt-4 text-xs text-slate-400">
               <span>No account or upload server required</span>
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="font-medium text-sky-400 hover:text-sky-300 whitespace-nowrap"
-              >
-                Browse files
-              </button>
+              <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => void startCamera('environment')}
+                  className="font-medium text-sky-400 hover:text-sky-300 whitespace-nowrap"
+                >
+                  Take a Photo
+                </button>
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="font-medium text-sky-400 hover:text-sky-300 whitespace-nowrap"
+                >
+                  Browse files
+                </button>
+              </div>
             </div>
           )}
         </div>
@@ -531,7 +1012,8 @@ export function DiscoverView({
             More Vision Devices
           </h2>
           <span className="text-xs text-slate-400">
-            Laptop, Wireless Headphones &amp; Games Console in full 3D
+            Laptop, Headphones, Console, Tablet, Watch, TV, Camera, Speaker, Earbuds, Drone, Router,
+            Keyboard, Mouse, Monitor &amp; Power Bank
           </span>
         </div>
 

@@ -4,11 +4,23 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import { DeviceId, LayerPartId } from '../data/hardwareData';
+import { buildProceduralBuds } from '../three/budsBuilder';
+import { buildProceduralCamera } from '../three/cameraBuilder';
 import { buildProceduralConsole } from '../three/consoleBuilder';
+import { buildProceduralDrone } from '../three/droneBuilder';
 import { buildProceduralHeadphones } from '../three/headphonesBuilder';
+import { buildProceduralKeyboard } from '../three/keyboardBuilder';
 import { buildProceduralLaptop, BuiltDevice } from '../three/laptopBuilder';
+import { buildProceduralMonitor } from '../three/monitorBuilder';
+import { buildProceduralMouse } from '../three/mouseBuilder';
 import { buildProceduralSmartphone } from '../three/phoneBuilder';
+import { buildProceduralPowerBank } from '../three/powerBankBuilder';
+import { buildProceduralRouter } from '../three/routerBuilder';
+import { buildProceduralSmartSpeaker } from '../three/speakerBuilder';
+import { buildProceduralTablet } from '../three/tabletBuilder';
 import { createContactShadowTexture } from '../three/textures';
+import { buildProceduralTv } from '../three/tvBuilder';
+import { buildProceduralWatch } from '../three/watchBuilder';
 
 interface SmartphoneCanvasProps {
   deviceId: DeviceId;
@@ -49,6 +61,90 @@ function getDeviceCameraSetup(deviceId: DeviceId): {
         floorY: -1.55,
         maxDist: 13.0,
       };
+    case 'vision-tab-11':
+      return {
+        pos: new THREE.Vector3(2.85, 1.05, 4.75),
+        target: new THREE.Vector3(0, 0, 0),
+        floorY: -1.65,
+        maxDist: 12.0,
+      };
+    case 'vision-watch-one':
+      return {
+        pos: new THREE.Vector3(2.35, 0.85, 4.05),
+        target: new THREE.Vector3(0, 0, 0),
+        floorY: -2.4,
+        maxDist: 10.5,
+      };
+    case 'vision-view-65':
+      return {
+        pos: new THREE.Vector3(3.35, 1.15, 6.4),
+        target: new THREE.Vector3(0.2, 0.05, 0),
+        floorY: -1.45,
+        maxDist: 16.0,
+      };
+    case 'vision-cam-one':
+      return {
+        pos: new THREE.Vector3(2.75, 1.05, 4.35),
+        target: new THREE.Vector3(0, 0.05, 0.1),
+        floorY: -1.45,
+        maxDist: 11.5,
+      };
+    case 'vision-home-one':
+      return {
+        pos: new THREE.Vector3(2.55, 1.05, 4.15),
+        target: new THREE.Vector3(0, 0.05, 0),
+        floorY: -1.65,
+        maxDist: 11.0,
+      };
+    case 'vision-buds-one':
+      return {
+        pos: new THREE.Vector3(2.25, 1.15, 3.85),
+        target: new THREE.Vector3(0, 0.05, 0),
+        floorY: -1.55,
+        maxDist: 10.5,
+      };
+    case 'vision-drone-one':
+      return {
+        pos: new THREE.Vector3(2.95, 1.65, 4.65),
+        target: new THREE.Vector3(0, 0.05, 0),
+        floorY: -1.45,
+        maxDist: 12.5,
+      };
+    case 'vision-air-one':
+      return {
+        pos: new THREE.Vector3(2.85, 1.5, 4.45),
+        target: new THREE.Vector3(0, 0.15, -0.05),
+        floorY: -1.35,
+        maxDist: 12.0,
+      };
+    case 'vision-keys-one':
+      return {
+        pos: new THREE.Vector3(2.75, 2.25, 3.85),
+        target: new THREE.Vector3(0, 0.05, 0.1),
+        floorY: -1.35,
+        maxDist: 12.0,
+      };
+    case 'vision-mouse-one':
+      return {
+        pos: new THREE.Vector3(-2.25, 1.45, -3.15),
+        target: new THREE.Vector3(0, 0.05, 0.05),
+        floorY: -1.35,
+        maxDist: 10.5,
+      };
+    case 'vision-display-27':
+      return {
+        pos: new THREE.Vector3(3.2, 1.15, 5.9),
+        target: new THREE.Vector3(0, 0.15, 0),
+        floorY: -1.65,
+        maxDist: 15.0,
+      };
+    case 'vision-power-20k':
+      return {
+        pos: new THREE.Vector3(2.65, 1.35, 3.95),
+        target: new THREE.Vector3(0, 0.08, 0),
+        floorY: -1.45,
+        maxDist: 11.0,
+      };
     case 'vision-one':
     default:
       return {
@@ -74,7 +170,35 @@ function isOuterShellPart(id: LayerPartId): boolean {
     id === 'sound-left-cushion' ||
     id === 'sound-right-cushion' ||
     id === 'play-console-body' ||
-    id === 'play-controller-body'
+    id === 'play-controller-body' ||
+    id === 'tab-display-panel' ||
+    id === 'tab-back-cover' ||
+    id === 'tab-frame' ||
+    id === 'watch-display' ||
+    id === 'watch-case' ||
+    id === 'watch-top-strap' ||
+    id === 'watch-bottom-strap' ||
+    id === 'view-display-panel' ||
+    id === 'view-back-cover' ||
+    id === 'cam-body-grip' ||
+    id === 'cam-display-screen' ||
+    id === 'cam-lens' ||
+    id === 'home-body' ||
+    id === 'home-touch-controls' ||
+    id === 'buds-left-earbud' ||
+    id === 'buds-right-earbud' ||
+    id === 'buds-charging-case' ||
+    id === 'drone-body' ||
+    id === 'air-body' ||
+    id === 'keys-case' ||
+    id === 'keys-keycaps' ||
+    id === 'keys-wrist-rest' ||
+    id === 'mouse-top-shell' ||
+    id === 'mouse-left-click' ||
+    id === 'mouse-right-click' ||
+    id === 'mon-display-panel' ||
+    id === 'mon-back-cover' ||
+    id === 'pwr-outer-case'
   );
 }
 
@@ -91,6 +215,42 @@ function buildDeviceAssembly(
   }
   if (deviceId === 'vision-play-one') {
     return buildProceduralConsole(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'vision-tab-11') {
+    return buildProceduralTablet(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'vision-watch-one') {
+    return buildProceduralWatch(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'vision-view-65') {
+    return buildProceduralTv(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'vision-cam-one') {
+    return buildProceduralCamera(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'vision-home-one') {
+    return buildProceduralSmartSpeaker(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'vision-buds-one') {
+    return buildProceduralBuds(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'vision-drone-one') {
+    return buildProceduralDrone(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'vision-air-one') {
+    return buildProceduralRouter(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'vision-keys-one') {
+    return buildProceduralKeyboard(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'vision-mouse-one') {
+    return buildProceduralMouse(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'vision-display-27') {
+    return buildProceduralMonitor(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'vision-power-20k') {
+    return buildProceduralPowerBank(maxAnisotropy, isSoftwareGl);
   }
 
   // Vision One smartphone (adapt existing phoneBuilder output without modifying phoneBuilder.ts)
@@ -224,6 +384,42 @@ export function SmartphoneCanvas({
         cameraAnimRef.current.pos.copy(setup.pos);
         cameraAnimRef.current.target.copy(setup.target);
       }
+    } else if (
+      partId === 'tab-rear-camera' ||
+      partId === 'tab-back-cover' ||
+      partId === 'watch-hr-sensor' ||
+      partId === 'watch-charging-contacts' ||
+      partId === 'view-back-cover' ||
+      partId === 'view-wall-mount' ||
+      partId === 'cam-display-screen' ||
+      partId === 'cam-viewfinder' ||
+      partId === 'home-power-cable' ||
+      partId === 'buds-battery' ||
+      partId === 'air-ethernet-ports' ||
+      partId === 'air-power-button' ||
+      partId === 'air-psu' ||
+      partId === 'keys-usbc-cable' ||
+      partId === 'keys-bluetooth' ||
+      partId === 'mon-back-cover' ||
+      partId === 'mon-ports' ||
+      partId === 'mon-controls' ||
+      partId === 'mon-vesa-mount' ||
+      partId === 'mon-stand'
+    ) {
+      cameraAnimRef.current.pos.set(-setup.pos.x * 0.85, setup.pos.y, -setup.pos.z);
+      cameraAnimRef.current.target.copy(setup.target);
+    } else if (partId === 'mouse-dongle') {
+      cameraAnimRef.current.pos.set(2.15, 1.35, 3.25);
+      cameraAnimRef.current.target.set(0, 0, 0.5);
+    } else if (partId === 'mouse-optical-sensor') {
+      cameraAnimRef.current.pos.set(-2.2, -1.35, -2.55);
+      cameraAnimRef.current.target.set(0, -0.3, 0);
+    } else if (partId === 'pwr-cable') {
+      cameraAnimRef.current.pos.set(-2.85, 1.25, 3.25);
+      cameraAnimRef.current.target.copy(setup.target);
+    } else if (partId === 'view-remote') {
+      cameraAnimRef.current.pos.set(4.1, 0.4, 3.1);
+      cameraAnimRef.current.target.set(2.55, -0.9, 0.85);
     } else {
       cameraAnimRef.current.pos.copy(setup.pos);
       cameraAnimRef.current.target.copy(setup.target);

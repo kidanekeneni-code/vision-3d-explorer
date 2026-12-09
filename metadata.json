@@ -1,6 +1,6 @@
 {
   "name": "Vision — Interactive Smartphone Explorer",
   "description": "Interactive 3D smartphone teardown, component library, and hardware knowledge explorer.",
-  "requestFramePermissions": [],
+  "requestFramePermissions": ["camera"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

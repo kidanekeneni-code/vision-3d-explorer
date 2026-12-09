@@ -1,18 +1,30 @@
 import { useState } from 'react';
 import {
+  BatteryCharging,
   Bookmark,
+  Camera,
   Check,
   ChevronDown,
   ChevronUp,
+  Ear,
   Eye,
   Gamepad2,
   Headphones,
+  Keyboard,
   Laptop,
   Layers,
   MessageSquare,
+  Monitor,
+  Mouse,
+  Plane,
   RotateCcw,
   RotateCw,
+  Router,
   Smartphone,
+  Speaker,
+  Tablet,
+  Tv,
+  Watch,
 } from 'lucide-react';
 import {
   ALL_DEVICES,
@@ -46,6 +58,30 @@ function getDeviceIcon(id: DeviceId) {
       return Headphones;
     case 'vision-play-one':
       return Gamepad2;
+    case 'vision-tab-11':
+      return Tablet;
+    case 'vision-watch-one':
+      return Watch;
+    case 'vision-view-65':
+      return Tv;
+    case 'vision-cam-one':
+      return Camera;
+    case 'vision-home-one':
+      return Speaker;
+    case 'vision-buds-one':
+      return Ear;
+    case 'vision-drone-one':
+      return Plane;
+    case 'vision-air-one':
+      return Router;
+    case 'vision-keys-one':
+      return Keyboard;
+    case 'vision-mouse-one':
+      return Mouse;
+    case 'vision-display-27':
+      return Monitor;
+    case 'vision-power-20k':
+      return BatteryCharging;
     case 'vision-one':
     default:
       return Smartphone;

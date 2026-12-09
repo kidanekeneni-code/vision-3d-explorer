@@ -6,19 +6,27 @@ import {
   Camera,
   Check,
   Cpu,
+  Ear,
   Gamepad2,
   HardDrive,
   Headphones,
+  Keyboard,
   Laptop,
   Layers,
   Monitor,
+  Mouse,
+  Plane,
   Plug,
   Radio,
+  Router,
   Search,
   Shield,
   Sliders,
   Smartphone,
   Speaker,
+  Tablet,
+  Tv,
+  Watch,
   X,
 } from 'lucide-react';
 import {
@@ -61,6 +69,30 @@ function getDeviceIcon(id: DeviceId) {
       return Headphones;
     case 'vision-play-one':
       return Gamepad2;
+    case 'vision-tab-11':
+      return Tablet;
+    case 'vision-watch-one':
+      return Watch;
+    case 'vision-view-65':
+      return Tv;
+    case 'vision-cam-one':
+      return Camera;
+    case 'vision-home-one':
+      return Speaker;
+    case 'vision-buds-one':
+      return Ear;
+    case 'vision-drone-one':
+      return Plane;
+    case 'vision-air-one':
+      return Router;
+    case 'vision-keys-one':
+      return Keyboard;
+    case 'vision-mouse-one':
+      return Mouse;
+    case 'vision-display-27':
+      return Monitor;
+    case 'vision-power-20k':
+      return BatteryCharging;
     case 'vision-one':
     default:
       return Smartphone;
@@ -74,14 +106,49 @@ function getComponentIcon(comp: HardwareComponent) {
   switch (comp.id) {
     case 'front-display':
     case 'book-display-panel':
+    case 'tab-display-panel':
+    case 'watch-display':
+    case 'view-display-panel':
+    case 'cam-display-screen':
+    case 'home-led-ring':
+    case 'air-led-indicators':
+    case 'keys-rgb-strip':
+    case 'mon-display-panel':
+    case 'pwr-led-display':
       return Monitor;
     case 'battery':
     case 'book-battery':
     case 'sound-battery':
     case 'play-psu':
+    case 'tab-battery':
+    case 'watch-battery':
+    case 'watch-charging-contacts':
+    case 'view-power-supply':
+    case 'cam-battery':
+    case 'home-psu':
+    case 'home-power-cable':
+    case 'buds-battery':
+    case 'buds-case-battery':
+    case 'drone-battery':
+    case 'air-psu':
+    case 'keys-battery':
+    case 'mouse-battery':
+    case 'mon-psu':
+    case 'pwr-battery-cells':
+    case 'pwr-wireless-coil':
+    case 'pwr-heat-shield':
       return BatteryCharging;
     case 'camera-module':
     case 'book-webcam':
+    case 'tab-front-camera':
+    case 'tab-rear-camera':
+    case 'cam-lens':
+    case 'cam-sensor':
+    case 'cam-flash':
+    case 'cam-viewfinder':
+    case 'drone-gimbal':
+    case 'drone-obstacle-sensors':
+    case 'mouse-optical-sensor':
       return Camera;
     case 'logic-board':
     case 'book-motherboard':
@@ -89,16 +156,45 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'sound-bluetooth':
     case 'play-motherboard':
     case 'play-cooling-fan':
+    case 'tab-motherboard':
+    case 'watch-motherboard':
+    case 'view-motherboard':
+    case 'view-wifi-bt':
+    case 'home-motherboard':
+    case 'home-wifi-bt':
+    case 'drone-flight-controller':
+    case 'air-motherboard':
+    case 'air-wifi-radio':
+    case 'keys-pcb':
+    case 'keys-bluetooth':
+    case 'mouse-pcb':
+    case 'mouse-dongle':
+    case 'mon-scaler-board':
+    case 'pwr-pcb':
       return Cpu;
     case 'speaker':
       return Speaker;
     case 'charging-port':
+    case 'tab-usbc-port':
+    case 'view-hdmi-usb':
+    case 'buds-usbc-port':
+    case 'air-ethernet-ports':
+    case 'keys-usbc-cable':
+    case 'mouse-usbc-port':
+    case 'mon-ports':
+    case 'pwr-usbc-port':
+    case 'pwr-usba-port':
+    case 'pwr-cable':
       return Plug;
     case 'buttons':
       return Sliders;
     case 'sim-tray':
       return Shield;
     case 'sensors':
+    case 'watch-hr-sensor':
+    case 'air-antenna-1':
+    case 'air-antenna-2':
+    case 'air-antenna-3':
       return Radio;
     default:
       return Layers;
@@ -170,7 +266,7 @@ export function LibraryView({
             Object Library
           </h1>
           <p className="text-sm text-slate-400">
-            Browse all 4 complete Vision devices and {HARDWARE_COMPONENTS.length} internal
+            Browse all {ALL_DEVICES.length} complete Vision devices and {HARDWARE_COMPONENTS.length} internal
             hardware components, inspect detail sheets, or jump straight into 3D.
           </p>
         </div>

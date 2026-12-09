@@ -1,11 +1,23 @@
 import {
   ArrowRight,
+  BatteryCharging,
   Bookmark,
+  Camera,
+  Ear,
   Gamepad2,
   Headphones,
+  Keyboard,
   Laptop,
+  Monitor,
+  Mouse,
+  Plane,
+  Router,
   Smartphone,
+  Speaker,
+  Tablet,
   Trash2,
+  Tv,
+  Watch,
 } from 'lucide-react';
 import {
   ALL_DEVICES,
@@ -34,6 +46,30 @@ function getDeviceIcon(id: DeviceId) {
       return Headphones;
     case 'vision-play-one':
       return Gamepad2;
+    case 'vision-tab-11':
+      return Tablet;
+    case 'vision-watch-one':
+      return Watch;
+    case 'vision-view-65':
+      return Tv;
+    case 'vision-cam-one':
+      return Camera;
+    case 'vision-home-one':
+      return Speaker;
+    case 'vision-buds-one':
+      return Ear;
+    case 'vision-drone-one':
+      return Plane;
+    case 'vision-air-one':
+      return Router;
+    case 'vision-keys-one':
+      return Keyboard;
+    case 'vision-mouse-one':
+      return Mouse;
+    case 'vision-display-27':
+      return Monitor;
+    case 'vision-power-20k':
+      return BatteryCharging;
     case 'vision-one':
     default:
       return Smartphone;
@@ -96,8 +132,8 @@ export function CollectionView({
               Your collection is empty
             </h2>
             <p className="mx-auto max-w-md text-sm text-slate-400">
-              Save any device (Vision One, Vision Book 14, Vision Sound Pro, Vision Play One) or
-              individual parts from the 3D Explorer and Object Library.
+              Save any of the 16 Vision devices or individual hardware components from the 3D
+              Explorer and Object Library.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
