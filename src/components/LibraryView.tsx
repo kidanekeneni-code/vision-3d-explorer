@@ -9,6 +9,7 @@ import {
   Check,
   Cpu,
   Ear,
+  Flame,
   Gamepad2,
   HardDrive,
   Headphones,
@@ -22,6 +23,7 @@ import {
   Plug,
   Radio,
   Router,
+  Scan,
   Search,
   Shield,
   Sliders,
@@ -29,7 +31,9 @@ import {
   Speaker,
   Tablet,
   Tv,
+  Utensils,
   Watch,
+  Wind,
   X,
 } from 'lucide-react';
 import {
@@ -107,6 +111,24 @@ function getDeviceIcon(id: DeviceId) {
       return Bike;
     case 'vision-lamp-one':
       return LampDesk;
+    case 'iphone-17-pro':
+    case 'galaxy-z-fold7':
+      return Smartphone;
+    case 'switch-2':
+      return Gamepad2;
+    case 'quest-3s':
+      return Scan;
+    case 'gopro-hero13':
+      return Camera;
+    case 'dyson-v15':
+    case 'dyson-supersonic':
+      return Wind;
+    case 'ninebot-max-g2':
+      return Bike;
+    case 'kitchenaid-artisan':
+      return Utensils;
+    case 'instant-pot-duo':
+      return Flame;
     case 'vision-one':
     default:
       return Smartphone;
@@ -131,6 +153,19 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'pwr-led-display':
     case 'car-touchscreen':
     case 'lamp-led-panel':
+    case 'ip17-display':
+    case 'fold7-main-display':
+    case 'fold7-cover-display':
+    case 'sw2-display':
+    case 'q3s-left-lens':
+    case 'q3s-right-lens':
+    case 'gp13-front-display':
+    case 'gp13-rear-touchscreen':
+    case 'v15-lcd':
+    case 'nb2-handlebar-display':
+    case 'nb2-front-light':
+    case 'nb2-rear-light':
+    case 'ipd-control-panel':
       return Monitor;
     case 'battery':
     case 'book-battery':
@@ -153,6 +188,19 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'car-battery-pack':
     case 'lamp-driver-board':
     case 'lamp-power-contacts':
+    case 'ip17-battery':
+    case 'fold7-battery':
+    case 'sw2-battery':
+    case 'q3s-battery':
+    case 'gp13-battery':
+    case 'v15-battery':
+    case 'v15-charging-dock':
+    case 'nb2-battery':
+    case 'ka-power-cord':
+    case 'sup-heating-element':
+    case 'sup-power-cord':
+    case 'ipd-heating-element':
+    case 'ipd-power-cord':
       return BatteryCharging;
     case 'camera-module':
     case 'phone-front-camera':
@@ -165,6 +213,14 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'drone-gimbal':
     case 'drone-obstacle-sensors':
     case 'mouse-optical-sensor':
+    case 'ip17-rear-camera':
+    case 'ip17-front-camera':
+    case 'fold7-rear-camera':
+    case 'fold7-front-camera':
+    case 'q3s-tracking-cameras':
+    case 'gp13-sensor':
+    case 'gp13-lens':
+    case 'v15-laser':
       return Camera;
     case 'logic-board':
     case 'book-motherboard':
@@ -195,11 +251,26 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'cycle-drivetrain':
     case 'lamp-color-chip':
     case 'lamp-wireless-module':
+    case 'ip17-a19-board':
+    case 'fold7-board':
+    case 'sw2-main-board':
+    case 'q3s-board':
+    case 'gp13-processor':
+    case 'v15-motor':
+    case 'nb2-motor':
+    case 'ka-motor-head':
+    case 'sup-v9-motor':
+    case 'sup-heat-board':
+    case 'ipd-pressure-sensor':
       return Cpu;
     case 'speaker':
     case 'home-tweeter':
     case 'home-woofer':
     case 'buds-drivers':
+    case 'ip17-speaker':
+    case 'fold7-speaker':
+    case 'sw2-speakers':
+    case 'q3s-speaker':
       return Speaker;
     case 'charging-port':
     case 'book-magsafe':
@@ -220,6 +291,11 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'pwr-usba-port':
     case 'pwr-cable':
     case 'car-charging-port':
+    case 'ip17-usbc-port':
+    case 'fold7-usbc-port':
+    case 'sw2-usbc-port':
+    case 'q3s-usbc-port':
+    case 'gp13-usbc-port':
       return Plug;
     case 'phone-s-pen':
     case 'watch-crown':
@@ -230,6 +306,7 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'sim-tray':
     case 'sound-carrying-case':
     case 'lamp-hue-bridge':
+    case 'ip17-sim-esim':
       return Shield;
     case 'watch-hr-sensor':
     case 'buds-hr-sensor':

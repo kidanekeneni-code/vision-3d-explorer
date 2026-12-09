@@ -24,7 +24,17 @@ export type DeviceId =
   | 'vision-power-20k'
   | 'vision-car-one'
   | 'vision-cycle-one'
-  | 'vision-lamp-one';
+  | 'vision-lamp-one'
+  | 'iphone-17-pro'
+  | 'galaxy-z-fold7'
+  | 'switch-2'
+  | 'quest-3s'
+  | 'gopro-hero13'
+  | 'dyson-v15'
+  | 'ninebot-max-g2'
+  | 'kitchenaid-artisan'
+  | 'dyson-supersonic'
+  | 'instant-pot-duo';
 
 export type ComponentCategory =
   | 'Display'
@@ -245,7 +255,117 @@ export type LayerPartId =
   | 'lamp-head'
   | 'lamp-bulb-glass'
   | 'lamp-power-contacts'
-  | 'lamp-hue-bridge';
+  | 'lamp-hue-bridge'
+  // Apple iPhone 17 Pro (iphone-17-pro — 10 clickable 3D parts)
+  | 'ip17-display'
+  | 'ip17-unibody'
+  | 'ip17-a19-board'
+  | 'ip17-battery'
+  | 'ip17-rear-camera'
+  | 'ip17-front-camera'
+  | 'ip17-speaker'
+  | 'ip17-usbc-port'
+  | 'ip17-action-button'
+  | 'ip17-sim-esim'
+  // Samsung Galaxy Z Fold7 (galaxy-z-fold7 — 10 clickable 3D parts)
+  | 'fold7-main-display'
+  | 'fold7-cover-display'
+  | 'fold7-hinge'
+  | 'fold7-board'
+  | 'fold7-battery'
+  | 'fold7-rear-camera'
+  | 'fold7-front-camera'
+  | 'fold7-speaker'
+  | 'fold7-usbc-port'
+  | 'fold7-frame'
+  // Nintendo Switch 2 (switch-2 — 10 clickable 3D parts)
+  | 'sw2-display'
+  | 'sw2-joycon-left'
+  | 'sw2-joycon-right'
+  | 'sw2-main-board'
+  | 'sw2-battery'
+  | 'sw2-dock'
+  | 'sw2-usbc-port'
+  | 'sw2-speakers'
+  | 'sw2-kickstand'
+  | 'sw2-game-card-slot'
+  // Meta Quest 3S (quest-3s — 10 clickable 3D parts)
+  | 'q3s-left-lens'
+  | 'q3s-right-lens'
+  | 'q3s-board'
+  | 'q3s-battery'
+  | 'q3s-controller-left'
+  | 'q3s-controller-right'
+  | 'q3s-head-strap'
+  | 'q3s-tracking-cameras'
+  | 'q3s-speaker'
+  | 'q3s-usbc-port'
+  // GoPro HERO13 Black (gopro-hero13 — 10 clickable 3D parts)
+  | 'gp13-sensor'
+  | 'gp13-lens'
+  | 'gp13-front-display'
+  | 'gp13-rear-touchscreen'
+  | 'gp13-battery'
+  | 'gp13-processor'
+  | 'gp13-sd-slot'
+  | 'gp13-usbc-port'
+  | 'gp13-mounting-fingers'
+  | 'gp13-waterproof-seal'
+  // Dyson V15 Detect (dyson-v15 — 10 clickable 3D parts)
+  | 'v15-motor'
+  | 'v15-laser'
+  | 'v15-lcd'
+  | 'v15-battery'
+  | 'v15-bin'
+  | 'v15-cleaner-head'
+  | 'v15-wand'
+  | 'v15-filter'
+  | 'v15-trigger'
+  | 'v15-charging-dock'
+  // Segway Ninebot Max G2 (ninebot-max-g2 — 10 clickable 3D parts)
+  | 'nb2-motor'
+  | 'nb2-battery'
+  | 'nb2-front-wheel'
+  | 'nb2-rear-wheel'
+  | 'nb2-handlebar-display'
+  | 'nb2-brake-lever'
+  | 'nb2-folding-mechanism'
+  | 'nb2-deck'
+  | 'nb2-front-light'
+  | 'nb2-rear-light'
+  // KitchenAid Artisan Stand Mixer 5KSM125 (kitchenaid-artisan — 10 clickable 3D parts)
+  | 'ka-motor-head'
+  | 'ka-bowl'
+  | 'ka-flat-beater'
+  | 'ka-dough-hook'
+  | 'ka-wire-whisk'
+  | 'ka-speed-lever'
+  | 'ka-hub-cover'
+  | 'ka-tilt-mechanism'
+  | 'ka-power-cord'
+  | 'ka-base'
+  // Dyson Supersonic hair dryer (dyson-supersonic — 10 clickable 3D parts)
+  | 'sup-v9-motor'
+  | 'sup-heating-element'
+  | 'sup-airflow-fan'
+  | 'sup-attachments'
+  | 'sup-heat-board'
+  | 'sup-power-cord'
+  | 'sup-filter'
+  | 'sup-temp-controls'
+  | 'sup-body'
+  | 'sup-cool-shot'
+  // Instant Pot Duo 5.7L (instant-pot-duo — 10 clickable 3D parts)
+  | 'ipd-inner-pot'
+  | 'ipd-lid'
+  | 'ipd-steam-valve'
+  | 'ipd-heating-element'
+  | 'ipd-control-panel'
+  | 'ipd-pressure-sensor'
+  | 'ipd-sealing-ring'
+  | 'ipd-condensation-collector'
+  | 'ipd-power-cord'
+  | 'ipd-outer-housing';
 
 export type HardwareComponentId = LayerPartId;
 
@@ -1080,6 +1200,406 @@ export const VISION_LAMP_ONE: PhoneModel = {
   ],
 };
 
+export const IPHONE_17_PRO: PhoneModel = {
+  id: 'iphone-17-pro',
+  name: 'Apple iPhone 17 Pro',
+  deviceType: 'Smartphone',
+  subtitle: '6.3" LTPO Super Retina XDR · Apple A19 Pro · 48MP Triple',
+  releaseYear: '2025',
+  verified: 'real',
+  source: 'Manufacturer specs',
+  summary:
+    'Apple iPhone 17 Pro features a 6.3-inch LTPO Super Retina XDR ProMotion 120Hz display, the Apple A19 Pro chip with 12GB RAM and 256GB base storage, triple 48MP rear cameras with 4x telephoto, an 18MP Center Stage front camera, titanium unibody, USB-C, and up to 33 hours video playback on iOS 26.',
+  highlights: [
+    { label: 'Display', value: '6.3-inch LTPO Super Retina XDR, ProMotion 120Hz' },
+    { label: 'Chip & Memory', value: 'Apple A19 Pro · 12GB RAM · 256GB base storage' },
+    { label: 'Rear Cameras', value: '48MP Fusion main, 48MP ultrawide, 48MP 4x telephoto' },
+    { label: 'Front Camera', value: '18MP Center Stage camera' },
+    { label: 'Battery Life', value: 'Up to 33 hours video playback' },
+    { label: 'Build & OS', value: 'Titanium unibody · USB-C · iOS 26' },
+  ],
+  fullSpecs: [
+    {
+      group: 'Display & Design',
+      items: [
+        { label: 'Display', value: '6.3-inch LTPO Super Retina XDR, ProMotion 120Hz' },
+        { label: 'Enclosure', value: 'Titanium unibody' },
+        { label: 'Operating System', value: 'iOS 26' },
+        { label: 'Dimensions & Weight', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+    {
+      group: 'Processor, Cameras & I/O',
+      items: [
+        { label: 'Chip & Memory', value: 'Apple A19 Pro · 12GB RAM · 256GB base storage' },
+        { label: 'Rear Cameras', value: '48MP Fusion main, 48MP ultrawide, 48MP 4x telephoto' },
+        { label: 'Front Camera', value: '18MP Center Stage camera' },
+        { label: 'Port & SIM', value: 'USB-C · eSIM only in the US, physical SIM tray in some regions' },
+      ],
+    },
+  ],
+};
+
+export const GALAXY_Z_FOLD7: PhoneModel = {
+  id: 'galaxy-z-fold7',
+  name: 'Samsung Galaxy Z Fold7',
+  deviceType: 'Foldable Phone',
+  subtitle: '8" Main AMOLED 120Hz · Snapdragon 8 Elite · 200MP Main',
+  releaseYear: '2025',
+  verified: 'real',
+  source: 'Manufacturer specs',
+  summary:
+    'Samsung Galaxy Z Fold7 unfolds an 8-inch Dynamic AMOLED 2X 120Hz main display alongside a 6.5-inch cover display, driven by Snapdragon 8 Elite with 12GB RAM, 256GB / 512GB storage, a 200MP triple rear camera system, 4400 mAh battery with 25W wired charging, and IP48 rating at 215g.',
+  highlights: [
+    { label: 'Main & Cover Screens', value: '8-inch Dynamic AMOLED 2X 120Hz · 6.5-inch cover' },
+    { label: 'Chip & Memory', value: 'Snapdragon 8 Elite · 12GB RAM · 256GB / 512GB' },
+    { label: 'Rear Cameras', value: '200MP main, 12MP ultrawide, 10MP 3x telephoto' },
+    { label: 'Battery & Charging', value: '4400 mAh · 25W wired charging' },
+    { label: 'Protection', value: 'IP48' },
+    { label: 'Weight', value: '215g' },
+  ],
+  fullSpecs: [
+    {
+      group: 'Displays & Chassis',
+      items: [
+        { label: 'Main Display', value: '8-inch Dynamic AMOLED 2X, 120Hz' },
+        { label: 'Cover Display', value: '6.5-inch cover display' },
+        { label: 'Weight & Rating', value: '215g · IP48' },
+        { label: 'Folded / Open Dimensions', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+    {
+      group: 'Performance, Camera & Power',
+      items: [
+        { label: 'Processor & Storage', value: 'Snapdragon 8 Elite · 12GB RAM · 256GB / 512GB' },
+        { label: 'Rear Cameras', value: '200MP main, 12MP ultrawide, 10MP 3x telephoto' },
+        { label: 'Front Camera', value: "Not listed — check the manufacturer's page" },
+        { label: 'Battery & Charging', value: '4400 mAh · 25W wired charging' },
+      ],
+    },
+  ],
+};
+
+export const NINTENDO_SWITCH_2: PhoneModel = {
+  id: 'switch-2',
+  name: 'Nintendo Switch 2',
+  deviceType: 'Games Console',
+  subtitle: '7.9" 1080p 120Hz HDR · Custom Nvidia · Magnetic Joy-Con 2',
+  releaseYear: '2025',
+  verified: 'real',
+  source: 'Manufacturer specs',
+  summary:
+    'Nintendo Switch 2 pairs a 7.9-inch 1080p 120Hz HDR LCD display and custom Nvidia processor with 256GB internal storage, a microSD Express slot, magnetic Joy-Con 2 controllers, USB-C, 2 to 6.5 hours of battery life, and 4K output when docked.',
+  highlights: [
+    { label: 'Display', value: '7.9-inch 1080p LCD, 120Hz with HDR' },
+    { label: 'Processor', value: 'Custom Nvidia processor' },
+    { label: 'Storage', value: '256GB internal · microSD Express slot' },
+    { label: 'TV Output', value: '4K output when docked' },
+    { label: 'Controllers', value: 'Magnetic Joy-Con 2 controllers' },
+    { label: 'Battery & Port', value: '2 to 6.5 hours battery life · USB-C' },
+  ],
+  fullSpecs: [
+    {
+      group: 'Display & Core Hardware',
+      items: [
+        { label: 'Handheld Screen', value: '7.9-inch 1080p LCD, 120Hz with HDR' },
+        { label: 'Processor', value: 'Custom Nvidia processor' },
+        { label: 'Storage', value: '256GB internal · microSD Express slot' },
+        { label: 'RAM Capacity', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+    {
+      group: 'Controllers, Dock & Power',
+      items: [
+        { label: 'Controllers', value: 'Magnetic Joy-Con 2 controllers' },
+        { label: 'Docked Output', value: '4K output when docked' },
+        { label: 'Battery Life', value: '2 to 6.5 hours · USB-C' },
+        { label: 'Weight & Dimensions', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+  ],
+};
+
+export const META_QUEST_3S: PhoneModel = {
+  id: 'quest-3s',
+  name: 'Meta Quest 3S',
+  deviceType: 'VR Headset',
+  subtitle: 'Snapdragon XR2 Gen 2 · 1832×1920 Per Eye · Touch Plus',
+  releaseYear: '2024',
+  verified: 'real',
+  source: 'Manufacturer specs',
+  summary:
+    'Meta Quest 3S is a standalone VR and mixed-reality headset powered by the Snapdragon XR2 Gen 2 chip with 1832x1920 per-eye LCD displays, 128GB or 256GB storage, Touch Plus controllers, and about 2.5 hours of battery life.',
+  highlights: [
+    { label: 'Chip', value: 'Snapdragon XR2 Gen 2' },
+    { label: 'Displays', value: '1832×1920 per eye LCD displays' },
+    { label: 'Storage', value: '128GB / 256GB storage' },
+    { label: 'Controllers', value: 'Touch Plus controllers' },
+    { label: 'Battery Life', value: 'About 2.5 hours battery life' },
+    { label: 'RAM & Weight', value: "Not listed — check the manufacturer's page" },
+  ],
+  fullSpecs: [
+    {
+      group: 'Optics & Compute',
+      items: [
+        { label: 'Chipset', value: 'Snapdragon XR2 Gen 2' },
+        { label: 'Per-Eye Resolution', value: '1832×1920 per eye LCD displays' },
+        { label: 'Storage Options', value: '128GB / 256GB storage' },
+        { label: 'Refresh Rate & Lens Spec', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+    {
+      group: 'Controls & Battery',
+      items: [
+        { label: 'Controllers', value: 'Touch Plus controllers' },
+        { label: 'Battery Life', value: 'About 2.5 hours' },
+        { label: 'Battery Capacity (mAh)', value: "Not listed — check the manufacturer's page" },
+        { label: 'Headset Weight', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+  ],
+};
+
+export const GOPRO_HERO13_BLACK: PhoneModel = {
+  id: 'gopro-hero13',
+  name: 'GoPro HERO13 Black',
+  deviceType: 'Action Camera',
+  subtitle: '27MP Sensor · 5.3K60 & 4K120 · Waterproof to 10m',
+  releaseYear: '2024',
+  verified: 'real',
+  source: 'Manufacturer specs',
+  summary:
+    'GoPro HERO13 Black shoots 27MP photos plus 5.3K60 and 4K120 10-bit colour video with HyperSmooth 6.0 stabilisation, HB-series lens mod support, a 1900 mAh Enduro battery, and waterproofing to 10 metres.',
+  highlights: [
+    { label: 'Sensor', value: '27MP sensor' },
+    { label: 'Video & Colour', value: '5.3K60 and 4K120 video · 10-bit colour' },
+    { label: 'Stabilisation', value: 'HyperSmooth 6.0 stabilisation' },
+    { label: 'Battery', value: '1900 mAh Enduro battery' },
+    { label: 'Waterproofing', value: 'Waterproof to 10 metres' },
+    { label: 'Lens System', value: 'HB-series lens mods support' },
+  ],
+  fullSpecs: [
+    {
+      group: 'Imaging & Stabilisation',
+      items: [
+        { label: 'Image Sensor', value: '27MP sensor' },
+        { label: 'Video Modes', value: '5.3K60 and 4K120 video' },
+        { label: 'Colour & Stabilisation', value: '10-bit colour · HyperSmooth 6.0 stabilisation' },
+        { label: 'Lens Mods', value: 'HB-series lens mods' },
+      ],
+    },
+    {
+      group: 'Power & Body',
+      items: [
+        { label: 'Battery', value: '1900 mAh Enduro battery' },
+        { label: 'Waterproof Depth', value: 'Waterproof to 10 metres' },
+        { label: 'Screen Sizes', value: "Not listed — check the manufacturer's page" },
+        { label: 'Dimensions & Weight', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+  ],
+};
+
+export const DYSON_V15_DETECT: PhoneModel = {
+  id: 'dyson-v15',
+  name: 'Dyson V15 Detect',
+  deviceType: 'Cordless Vacuum',
+  subtitle: '125,000 rpm Hyperdymium · 230 AW · Laser Dust Detection',
+  releaseYear: '2021',
+  verified: 'real',
+  source: 'Manufacturer specs',
+  summary:
+    'Dyson V15 Detect drives a Hyperdymium motor up to 125,000 rpm for up to 230 air watts of suction, pairing laser dust detection on the cleaner head with an LCD screen, a 0.77-litre bin, and up to 60 minutes of run time.',
+  highlights: [
+    { label: 'Motor', value: 'Hyperdymium motor up to 125,000 rpm' },
+    { label: 'Suction Power', value: 'Up to 230 air watts suction' },
+    { label: 'Dust Illumination', value: 'Laser dust detection' },
+    { label: 'Display', value: 'LCD screen' },
+    { label: 'Run Time', value: 'Up to 60 minutes run time' },
+    { label: 'Bin Capacity', value: '0.77-litre bin' },
+  ],
+  fullSpecs: [
+    {
+      group: 'Motor & Suction',
+      items: [
+        { label: 'Digital Motor', value: 'Hyperdymium motor up to 125,000 rpm' },
+        { label: 'Suction', value: 'Up to 230 air watts suction' },
+        { label: 'Bin Volume', value: '0.77-litre bin' },
+        { label: 'Filtration Rating', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+    {
+      group: 'Detection & Battery',
+      items: [
+        { label: 'Illumination', value: 'Laser dust detection' },
+        { label: 'Status Display', value: 'LCD screen' },
+        { label: 'Run Time', value: 'Up to 60 minutes run time' },
+        { label: 'Charge Time & Weight', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+  ],
+};
+
+export const NINEBOT_MAX_G2: PhoneModel = {
+  id: 'ninebot-max-g2',
+  name: 'Segway Ninebot Max G2',
+  deviceType: 'Electric Scooter',
+  subtitle: '1000W Peak Motor · 551Wh Battery · 10" Self-Healing Tyres',
+  releaseYear: '2023',
+  verified: 'real',
+  source: 'Manufacturer specs',
+  summary:
+    'Segway Ninebot Max G2 combines a 1000W peak-power motor and 551Wh battery for up to 35 km of range at a 25 km/h top speed, rolling on 10-inch self-healing tyres with IPX5 water resistance and Apple Find My support.',
+  highlights: [
+    { label: 'Motor', value: '1000W motor (peak power)' },
+    { label: 'Range & Speed', value: 'Up to 35 km range · 25 km/h top speed' },
+    { label: 'Battery', value: '551Wh battery' },
+    { label: 'Tyres', value: '10-inch self-healing tyres' },
+    { label: 'Water Resistance', value: 'IPX5 water resistance' },
+    { label: 'Tracking', value: 'Apple Find My support' },
+  ],
+  fullSpecs: [
+    {
+      group: 'Drivetrain & Battery',
+      items: [
+        { label: 'Motor Power', value: '1000W motor (peak power)' },
+        { label: 'Battery Energy', value: '551Wh battery' },
+        { label: 'Range & Top Speed', value: 'Up to 35 km range · 25 km/h top speed' },
+        { label: 'Charge Time', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+    {
+      group: 'Chassis, Tyres & Smart Features',
+      items: [
+        { label: 'Tyres', value: '10-inch self-healing tyres' },
+        { label: 'Water Resistance', value: 'IPX5 water resistance' },
+        { label: 'Location Support', value: 'Apple Find My support' },
+        { label: 'Scooter Weight & Max Load', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+  ],
+};
+
+export const KITCHENAID_ARTISAN: PhoneModel = {
+  id: 'kitchenaid-artisan',
+  name: 'KitchenAid Artisan Stand Mixer 5KSM125',
+  deviceType: 'Stand Mixer',
+  subtitle: '4.8L Stainless Bowl · 300W Motor · 10 Speeds · Tilt-Head',
+  releaseYear: '2020',
+  verified: 'real',
+  source: 'Manufacturer specs',
+  summary:
+    'KitchenAid Artisan Stand Mixer 5KSM125 uses a 300W motor, 10 speeds, a tilt-head mechanism, and 59-point planetary mixing action with a 4.8-litre stainless-steel bowl plus included flat beater, dough hook, and wire whisk.',
+  highlights: [
+    { label: 'Bowl Capacity', value: '4.8-litre stainless-steel bowl' },
+    { label: 'Motor & Speeds', value: '300W motor · 10 speeds' },
+    { label: 'Head Design', value: 'Tilt-head mechanism' },
+    { label: 'Mixing Action', value: '59-point planetary mixing action' },
+    { label: 'Included Tools', value: 'Flat beater, dough hook, and wire whisk' },
+    { label: 'Weight & Dimensions', value: "Not listed — check the manufacturer's page" },
+  ],
+  fullSpecs: [
+    {
+      group: 'Motor & Architecture',
+      items: [
+        { label: 'Motor', value: '300W motor · 10 speeds' },
+        { label: 'Head Mechanism', value: 'Tilt-head mechanism' },
+        { label: 'Mixing Motion', value: '59-point planetary mixing action' },
+        { label: 'Dimensions & Weight', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+    {
+      group: 'Bowl & Attachments',
+      items: [
+        { label: 'Bowl', value: '4.8-litre stainless-steel bowl' },
+        { label: 'Standard Attachments', value: 'Flat beater, dough hook and wire whisk' },
+        { label: 'Attachment Hub Spec', value: "Not listed — check the manufacturer's page" },
+        { label: 'Cord Length', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+  ],
+};
+
+export const DYSON_SUPERSONIC: PhoneModel = {
+  id: 'dyson-supersonic',
+  name: 'Dyson Supersonic hair dryer',
+  deviceType: 'Hair Dryer',
+  subtitle: 'V9 Digital Motor 110,000 rpm · 1600W · 5 Magnetic Attachments',
+  releaseYear: '2016',
+  verified: 'real',
+  source: 'Manufacturer specs',
+  summary:
+    'Dyson Supersonic hair dryer houses a V9 digital motor spinning up to 110,000 rpm inside the handle, paired with 1600W heating power, intelligent heat control, and 5 magnetic styling attachments.',
+  highlights: [
+    { label: 'Digital Motor', value: 'V9 digital motor up to 110,000 rpm' },
+    { label: 'Power', value: '1600W' },
+    { label: 'Thermal Regulation', value: 'Intelligent heat control' },
+    { label: 'Attachments', value: '5 magnetic styling attachments' },
+    { label: 'Airflow Volume', value: "Not listed — check the manufacturer's page" },
+    { label: 'Weight & Cord', value: "Not listed — check the manufacturer's page" },
+  ],
+  fullSpecs: [
+    {
+      group: 'Motor & Heating',
+      items: [
+        { label: 'Motor', value: 'V9 digital motor up to 110,000 rpm' },
+        { label: 'Power Rating', value: '1600W' },
+        { label: 'Temperature Sensing', value: 'Intelligent heat control' },
+        { label: 'Heat & Speed Steps', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+    {
+      group: 'Attachments & Ergonomics',
+      items: [
+        { label: 'Included Nozzles', value: '5 magnetic styling attachments' },
+        { label: 'Dimensions & Weight', value: "Not listed — check the manufacturer's page" },
+        { label: 'Cord Length', value: "Not listed — check the manufacturer's page" },
+        { label: 'Voltage', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+  ],
+};
+
+export const INSTANT_POT_DUO: PhoneModel = {
+  id: 'instant-pot-duo',
+  name: 'Instant Pot Duo 5.7L',
+  deviceType: 'Multi-Cooker',
+  subtitle: '1000W · 7-in-1 Multi-Cooker · 5.7L Stainless Inner Pot',
+  releaseYear: '2017',
+  verified: 'real',
+  source: 'Manufacturer specs',
+  summary:
+    'Instant Pot Duo 5.7L combines a 1000W heating base and 5.7-litre stainless-steel inner pot for 7-in-1 cooking functions: pressure cooker, slow cooker, rice cooker, steamer, saute, yoghurt maker, and warmer.',
+  highlights: [
+    { label: 'Power', value: '1000W' },
+    { label: 'Capacity', value: '5.7-litre stainless-steel inner pot' },
+    { label: 'Functions', value: '7-in-1 multi-cooker' },
+    { label: 'Cooking Modes', value: 'Pressure, slow, rice, steamer, saute, yoghurt, warmer' },
+    { label: 'Pressure Rating', value: "Not listed — check the manufacturer's page" },
+    { label: 'Dimensions & Weight', value: "Not listed — check the manufacturer's page" },
+  ],
+  fullSpecs: [
+    {
+      group: 'Cooking & Heating',
+      items: [
+        { label: 'Heating Power', value: '1000W' },
+        { label: 'Inner Pot', value: '5.7-litre stainless-steel inner pot' },
+        { label: '7-in-1 Functions', value: 'Pressure cooker, slow cooker, rice cooker, steamer, saute, yoghurt maker and warmer' },
+        { label: 'Operating Pressure', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+    {
+      group: 'Safety & Dimensions',
+      items: [
+        { label: 'Safety Systems', value: "Not listed — check the manufacturer's page" },
+        { label: 'Dimensions & Weight', value: "Not listed — check the manufacturer's page" },
+        { label: 'Cord Length', value: "Not listed — check the manufacturer's page" },
+        { label: 'Voltage', value: "Not listed — check the manufacturer's page" },
+      ],
+    },
+  ],
+};
+
 export const ALL_DEVICES: PhoneModel[] = [
   VISION_ONE_PHONE,
   VISION_BOOK_14,
@@ -1100,6 +1620,16 @@ export const ALL_DEVICES: PhoneModel[] = [
   VISION_CAR_ONE,
   VISION_CYCLE_ONE,
   VISION_LAMP_ONE,
+  IPHONE_17_PRO,
+  GALAXY_Z_FOLD7,
+  NINTENDO_SWITCH_2,
+  META_QUEST_3S,
+  GOPRO_HERO13_BLACK,
+  DYSON_V15_DETECT,
+  NINEBOT_MAX_G2,
+  KITCHENAID_ARTISAN,
+  DYSON_SUPERSONIC,
+  INSTANT_POT_DUO,
 ];
 
 export const HARDWARE_COMPONENTS: HardwareComponent[] = [
@@ -5172,6 +5702,2151 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
       'Adding the optional Hue Bridge offloads schedules and automations onto a plugged-in hub so lights keep running even when your phone leaves the house.',
     materials: "Not listed — check the manufacturer's page",
   },
+  // =========================================================================
+  // APPLE IPHONE 17 PRO (iphone-17-pro — 10 Clickable 3D Parts)
+  // =========================================================================
+  {
+    id: 'ip17-display',
+    deviceId: 'iphone-17-pro',
+    name: 'Display',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 0,
+    linked3DPartId: 'ip17-display',
+    shortRole: '6.3-inch LTPO Super Retina XDR display with ProMotion 120Hz',
+    functionDesc:
+      'Delivers touch input and iOS 26 visuals on a 6.3-inch LTPO Super Retina XDR display supporting ProMotion 120Hz adaptive refresh.',
+    specs: [
+      { label: 'Panel', value: '6.3-inch LTPO Super Retina XDR display' },
+      { label: 'Refresh Rate', value: 'ProMotion 120Hz' },
+      { label: 'Resolution & Brightness', value: "Not listed — check the manufacturer's page" },
+      { label: 'Cover Glass', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Apple iPhone 17 Pro pairs a 6.3-inch LTPO Super Retina XDR screen with ProMotion 120Hz.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ip17-unibody',
+    deviceId: 'iphone-17-pro',
+    name: 'Titanium Unibody',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'ip17-unibody',
+    shortRole: 'Titanium unibody structural enclosure',
+    functionDesc:
+      'Forms the outer chassis of the Apple iPhone 17 Pro, housing internal compute, battery, camera, and port modules.',
+    specs: [
+      { label: 'Chassis', value: 'Titanium unibody' },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Ingress Rating', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The structural outer shell of the Apple iPhone 17 Pro is built as a titanium unibody.',
+    materials: "Titanium unibody · Additional coatings: Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ip17-a19-board',
+    deviceId: 'iphone-17-pro',
+    name: 'A19 Pro Board',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'ip17-a19-board',
+    shortRole: 'Apple A19 Pro chip with 12GB RAM and 256GB base storage',
+    functionDesc:
+      'Houses the Apple A19 Pro processor, 12GB of unified RAM, and 256GB base storage running iOS 26.',
+    specs: [
+      { label: 'Chip', value: 'Apple A19 Pro' },
+      { label: 'RAM', value: '12GB RAM' },
+      { label: 'Base Storage', value: '256GB base storage' },
+      { label: 'Operating System', value: 'iOS 26' },
+    ],
+    funFact:
+      'Apple iPhone 17 Pro pairs the A19 Pro chip with 12GB RAM and 256GB base storage.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ip17-battery',
+    deviceId: 'iphone-17-pro',
+    name: 'Battery',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'ip17-battery',
+    shortRole: 'Internal battery rated for up to 33 hours video playback',
+    functionDesc:
+      'Supplies power across the Apple A19 Pro logic board, 120Hz LTPO display, and camera systems for up to 33 hours of video playback.',
+    specs: [
+      { label: 'Video Playback', value: 'Up to 33 hours video playback' },
+      { label: 'Capacity (mAh / Wh)', value: "Not listed — check the manufacturer's page" },
+      { label: 'Wired Charging Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Wireless Charging Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Apple rates the iPhone 17 Pro battery for up to 33 hours of video playback.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ip17-rear-camera',
+    deviceId: 'iphone-17-pro',
+    name: 'Rear Camera Module',
+    category: 'Camera',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'ip17-rear-camera',
+    shortRole: '48MP Fusion main, 48MP ultrawide, and 48MP 4x telephoto',
+    functionDesc:
+      'Triple 48MP rear camera array combining a 48MP Fusion main sensor, 48MP ultrawide, and 48MP 4x telephoto lens.',
+    specs: [
+      { label: 'Main Camera', value: '48MP Fusion main' },
+      { label: 'Ultrawide Camera', value: '48MP ultrawide' },
+      { label: 'Telephoto Camera', value: '48MP 4x telephoto' },
+      { label: 'Aperture / Video Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'All three rear lenses on the iPhone 17 Pro use 48MP sensors, including a 48MP 4x telephoto.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ip17-front-camera',
+    deviceId: 'iphone-17-pro',
+    name: 'Front Camera',
+    category: 'Camera',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'ip17-front-camera',
+    shortRole: '18MP Center Stage front camera',
+    functionDesc:
+      'Captures selfies and video calls through an 18MP Center Stage camera mounted along the top edge of the display assembly.',
+    specs: [
+      { label: 'Front Camera', value: '18MP Center Stage camera' },
+      { label: 'Aperture', value: "Not listed — check the manufacturer's page" },
+      { label: 'Video Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Sensor Size', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The front camera on iPhone 17 Pro upgrades to an 18MP Center Stage sensor.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ip17-speaker',
+    deviceId: 'iphone-17-pro',
+    name: 'Speaker',
+    category: 'Audio',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'ip17-speaker',
+    shortRole: 'Internal speaker acoustic assembly',
+    functionDesc:
+      'Projects audio playback and call sound through openings in the titanium unibody enclosure.',
+    specs: [
+      { label: 'Acoustic System', value: 'Internal speaker assembly' },
+      { label: 'Output Power', value: "Not listed — check the manufacturer's page" },
+      { label: 'Audio Formats', value: "Not listed — check the manufacturer's page" },
+      { label: 'Impedance', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Compact acoustic chambers inside the titanium unibody vent out beside the bottom USB-C port.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ip17-usbc-port',
+    deviceId: 'iphone-17-pro',
+    name: 'USB-C Port',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'ip17-usbc-port',
+    shortRole: 'Bottom USB-C charging and data connector',
+    functionDesc:
+      'Handles wired charging and data transfers over a standard USB-C port at the base of the titanium unibody.',
+    specs: [
+      { label: 'Connector', value: 'USB-C' },
+      { label: 'Transfer Speed', value: "Not listed — check the manufacturer's page" },
+      { label: 'Max Charging Wattage', value: "Not listed — check the manufacturer's page" },
+      { label: 'Video Output', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'iPhone 17 Pro uses USB-C at the bottom edge of the titanium unibody for power and data.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ip17-action-button',
+    deviceId: 'iphone-17-pro',
+    name: 'Action Button',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'ip17-action-button',
+    shortRole: 'Side tactile Action Button control',
+    functionDesc:
+      'Side hardware control switch on the titanium unibody linking directly to iOS 26 system shortcuts.',
+    specs: [
+      { label: 'Control Type', value: 'Side hardware Action Button' },
+      { label: 'Software Support', value: 'iOS 26' },
+      { label: 'Actuation Force', value: "Not listed — check the manufacturer's page" },
+      { label: 'Finish', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Mounted along the side rail of the titanium unibody, the Action Button maps to iOS 26 actions.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ip17-sim-esim',
+    deviceId: 'iphone-17-pro',
+    name: 'SIM Tray / eSIM',
+    category: 'Storage',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'ip17-sim-esim',
+    shortRole: 'eSIM only in the US, physical SIM tray in some regions',
+    functionDesc:
+      'Cellular subscriber hardware varies by market: eSIM only in the US, and a physical SIM tray in some regions.',
+    specs: [
+      { label: 'US Model', value: 'eSIM only in the US' },
+      { label: 'Other Regions', value: 'Physical SIM tray in some regions' },
+      { label: 'SIM Form Factor', value: "Not listed — check the manufacturer's page" },
+      { label: 'Dual SIM Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Depending on market, iPhone 17 Pro ships eSIM only in the US or with a physical SIM tray in some regions.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+
+  // =========================================================================
+  // SAMSUNG GALAXY Z FOLD7 (galaxy-z-fold7 — 10 Clickable 3D Parts)
+  // =========================================================================
+  {
+    id: 'fold7-main-display',
+    deviceId: 'galaxy-z-fold7',
+    name: 'Main Folding Display',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 0,
+    linked3DPartId: 'fold7-main-display',
+    shortRole: '8-inch main Dynamic AMOLED 2X display at 120Hz',
+    functionDesc:
+      'Unfolds to form an 8-inch Dynamic AMOLED 2X 120Hz tablet-scale canvas inside the Galaxy Z Fold7 chassis.',
+    specs: [
+      { label: 'Main Display', value: '8-inch Dynamic AMOLED 2X' },
+      { label: 'Refresh Rate', value: '120Hz' },
+      { label: 'Resolution', value: "Not listed — check the manufacturer's page" },
+      { label: 'Brightness', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Unfolded, the Galaxy Z Fold7 opens onto an 8-inch Dynamic AMOLED 2X 120Hz main display.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'fold7-cover-display',
+    deviceId: 'galaxy-z-fold7',
+    name: 'Cover Display',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'fold7-cover-display',
+    shortRole: '6.5-inch exterior cover display',
+    functionDesc:
+      'Provides one-handed smartphone usability on the outer face via a 6.5-inch cover display.',
+    specs: [
+      { label: 'Cover Display', value: '6.5-inch cover display' },
+      { label: 'Panel Type', value: "Not listed — check the manufacturer's page" },
+      { label: 'Resolution', value: "Not listed — check the manufacturer's page" },
+      { label: 'Cover Glass', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'When closed, users interact with the 6.5-inch exterior cover display on the Galaxy Z Fold7.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'fold7-hinge',
+    deviceId: 'galaxy-z-fold7',
+    name: 'Hinge',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'fold7-hinge',
+    shortRole: 'Precision folding spine uniting both halves under IP48 protection',
+    functionDesc:
+      'Articulates the left and right halves of the 215g IP48 foldable enclosure while routing internal flex ribbons across the fold.',
+    specs: [
+      { label: 'Device Weight', value: '215g (total phone)' },
+      { label: 'Ingress Rating', value: 'IP48' },
+      { label: 'Hinge Material', value: "Not listed — check the manufacturer's page" },
+      { label: 'Fold Cycle Rating', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Even with its full folding hinge and 8-inch display, the Galaxy Z Fold7 weighs 215g and carries an IP48 rating.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'fold7-board',
+    deviceId: 'galaxy-z-fold7',
+    name: 'Snapdragon 8 Elite Board',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'fold7-board',
+    shortRole: 'Snapdragon 8 Elite processor with 12GB RAM and 256GB / 512GB storage',
+    functionDesc:
+      'Houses the Snapdragon 8 Elite SoC, 12GB RAM, and 256GB / 512GB storage driving dual-display multitasking.',
+    specs: [
+      { label: 'Processor', value: 'Snapdragon 8 Elite' },
+      { label: 'RAM', value: '12GB RAM' },
+      { label: 'Storage', value: '256GB / 512GB' },
+      { label: 'Modem & Wi-Fi Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Galaxy Z Fold7 pairs Snapdragon 8 Elite with 12GB RAM and 256GB or 512GB storage options.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'fold7-battery',
+    deviceId: 'galaxy-z-fold7',
+    name: 'Battery 4400 mAh',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'fold7-battery',
+    shortRole: '4400 mAh battery with 25W wired charging',
+    functionDesc:
+      'Split dual-cell internal power pack rated at 4400 mAh supporting 25W wired charging.',
+    specs: [
+      { label: 'Capacity', value: '4400 mAh' },
+      { label: 'Wired Charging', value: '25W wired charging' },
+      { label: 'Wireless Charging', value: "Not listed — check the manufacturer's page" },
+      { label: 'Energy (Wh)', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Samsung equips the 215g Galaxy Z Fold7 with a 4400 mAh battery and 25W wired charging.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'fold7-rear-camera',
+    deviceId: 'galaxy-z-fold7',
+    name: 'Rear Camera Module',
+    category: 'Camera',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'fold7-rear-camera',
+    shortRole: '200MP main, 12MP ultrawide, and 10MP 3x telephoto array',
+    functionDesc:
+      'Vertical triple-camera island featuring a 200MP main camera, 12MP ultrawide lens, and 10MP 3x telephoto lens.',
+    specs: [
+      { label: 'Main Camera', value: '200MP main' },
+      { label: 'Ultrawide', value: '12MP ultrawide' },
+      { label: 'Telephoto', value: '10MP 3x telephoto' },
+      { label: 'Video & OIS Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The Galaxy Z Fold7 integrates a 200MP main camera alongside 12MP ultrawide and 10MP 3x telephoto sensors.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'fold7-front-camera',
+    deviceId: 'galaxy-z-fold7',
+    name: 'Front Camera',
+    category: 'Camera',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'fold7-front-camera',
+    shortRole: 'Front-facing selfie camera module',
+    functionDesc:
+      'Handles video calls and selfies on the foldable display layout.',
+    specs: [
+      { label: 'Resolution', value: "Not listed — check the manufacturer's page" },
+      { label: 'Aperture', value: "Not listed — check the manufacturer's page" },
+      { label: 'Video Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Placement', value: 'Display-integrated front module' },
+    ],
+    funFact:
+      'Users can frame selfies with the front camera or unfold and use the 200MP rear module with the cover display.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'fold7-speaker',
+    deviceId: 'galaxy-z-fold7',
+    name: 'Speaker',
+    category: 'Audio',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'fold7-speaker',
+    shortRole: 'Stereo speaker assembly integrated in the foldable halves',
+    functionDesc:
+      'Delivers audio output along the outer frame rails when folded or open.',
+    specs: [
+      { label: 'Speaker Output', value: "Not listed — check the manufacturer's page" },
+      { label: 'Placement', value: 'Frame acoustic grilles' },
+      { label: 'Codec Support', value: "Not listed — check the manufacturer's page" },
+      { label: 'Impedance', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Speaker cavities sit along opposing edges so audio stays clear across tablet and folded orientations.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'fold7-usbc-port',
+    deviceId: 'galaxy-z-fold7',
+    name: 'USB-C Port',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'fold7-usbc-port',
+    shortRole: 'USB-C port supporting 25W wired charging and data',
+    functionDesc:
+      'Connects external power up to 25W wired charging and wired accessories to the bottom edge of the frame.',
+    specs: [
+      { label: 'Charging Rate', value: '25W wired charging' },
+      { label: 'USB Version', value: "Not listed — check the manufacturer's page" },
+      { label: 'Ingress Rating', value: 'IP48 sealed chassis' },
+      { label: 'Video Output', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Wired 25W charging enters through the bottom-edge USB-C connector.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'fold7-frame',
+    deviceId: 'galaxy-z-fold7',
+    name: 'Frame',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'fold7-frame',
+    shortRole: 'IP48-rated structural frame contributing to 215g total weight',
+    functionDesc:
+      'Supports both display halves, the 200MP camera housing, and the 4400 mAh battery inside an IP48-rated 215g chassis.',
+    specs: [
+      { label: 'Weight', value: '215g' },
+      { label: 'Water & Dust Protection', value: 'IP48' },
+      { label: 'Frame Material', value: "Not listed — check the manufacturer's page" },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The Samsung Galaxy Z Fold7 achieves a 215g total weight alongside IP48 dust and water resistance.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+
+  // =========================================================================
+  // NINTENDO SWITCH 2 (switch-2 — 10 Clickable 3D Parts)
+  // =========================================================================
+  {
+    id: 'sw2-display',
+    deviceId: 'switch-2',
+    name: 'Display',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 0,
+    linked3DPartId: 'sw2-display',
+    shortRole: '7.9-inch 1080p LCD display at 120Hz with HDR',
+    functionDesc:
+      'Renders handheld gameplay on a 7.9-inch 1080p LCD screen supporting 120Hz refresh rates and HDR.',
+    specs: [
+      { label: 'Panel', value: '7.9-inch 1080p LCD' },
+      { label: 'Refresh Rate & HDR', value: '120Hz with HDR' },
+      { label: 'Brightness', value: "Not listed — check the manufacturer's page" },
+      { label: 'Cover Glass', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Nintendo Switch 2 steps up handheld play to a 7.9-inch 1080p LCD screen with 120Hz and HDR.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sw2-joycon-left',
+    deviceId: 'switch-2',
+    name: 'Joy-Con 2 Left',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'sw2-joycon-left',
+    shortRole: 'Magnetic left Joy-Con 2 controller',
+    functionDesc:
+      'Snaps magnetically onto the left edge of the Nintendo Switch 2 tablet or operates wirelessly for detached play.',
+    specs: [
+      { label: 'Attachment', value: 'Magnetic Joy-Con 2 connector' },
+      { label: 'Controller Battery', value: "Not listed — check the manufacturer's page" },
+      { label: 'Wireless Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Joy-Con 2 controllers attach magnetically to the sides of the Nintendo Switch 2.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sw2-joycon-right',
+    deviceId: 'switch-2',
+    name: 'Joy-Con 2 Right',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'sw2-joycon-right',
+    shortRole: 'Magnetic right Joy-Con 2 controller',
+    functionDesc:
+      'Snaps magnetically onto the right side of the console with thumbstick, face buttons, and trigger inputs.',
+    specs: [
+      { label: 'Attachment', value: 'Magnetic Joy-Con 2 connector' },
+      { label: 'Controller Battery', value: "Not listed — check the manufacturer's page" },
+      { label: 'Sensors', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Like the left unit, the right Joy-Con 2 latches magnetically onto the Switch 2 rail.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sw2-main-board',
+    deviceId: 'switch-2',
+    name: 'Main Board',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'sw2-main-board',
+    shortRole: 'Custom Nvidia processor with 256GB internal storage',
+    functionDesc:
+      'Main system PCB pairing a custom Nvidia processor with 256GB of internal storage to power 120Hz handheld and 4K docked gaming.',
+    specs: [
+      { label: 'Processor', value: 'Custom Nvidia processor' },
+      { label: 'Internal Storage', value: '256GB internal storage' },
+      { label: 'RAM Capacity', value: "Not listed — check the manufacturer's page" },
+      { label: 'Wi-Fi / Bluetooth', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Nintendo Switch 2 runs on a custom Nvidia processor paired with 256GB of internal storage.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sw2-battery',
+    deviceId: 'switch-2',
+    name: 'Battery',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'sw2-battery',
+    shortRole: 'Internal battery delivering 2 to 6.5 hours of battery life',
+    functionDesc:
+      'Powers untethered handheld sessions for 2 to 6.5 hours depending on game load before recharging over USB-C.',
+    specs: [
+      { label: 'Battery Life', value: '2 to 6.5 hours' },
+      { label: 'Capacity (mAh)', value: "Not listed — check the manufacturer's page" },
+      { label: 'Charge Time', value: "Not listed — check the manufacturer's page" },
+      { label: 'Voltage', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Handheld playtime on Nintendo Switch 2 is rated between 2 and 6.5 hours per charge.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sw2-dock',
+    deviceId: 'switch-2',
+    name: 'Dock',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 5,
+    isAccessory: true,
+    linked3DPartId: 'sw2-dock',
+    shortRole: 'Included dock enabling 4K output to a TV or monitor',
+    functionDesc:
+      'Holds the Nintendo Switch 2 upright while routing video for 4K output when docked.',
+    specs: [
+      { label: 'TV Output', value: '4K output when docked' },
+      { label: 'Status', value: 'Console dock' },
+      { label: 'Ports & Cooling', value: "Not listed — check the manufacturer's page" },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Dropping the Nintendo Switch 2 into its dock unlocks 4K output on supported televisions.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sw2-usbc-port',
+    deviceId: 'switch-2',
+    name: 'USB-C Port',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'sw2-usbc-port',
+    shortRole: 'USB-C charging, dock, and accessory port',
+    functionDesc:
+      'Handles charging power, dock video routing for 4K TV output, and USB-C accessories.',
+    specs: [
+      { label: 'Connector', value: 'USB-C' },
+      { label: 'Docked Video', value: 'Supports 4K output when docked' },
+      { label: 'Charging Wattage', value: "Not listed — check the manufacturer's page" },
+      { label: 'USB Data Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'USB-C handles power delivery and docked 4K display connections on the Nintendo Switch 2.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sw2-speakers',
+    deviceId: 'switch-2',
+    name: 'Speakers',
+    category: 'Audio',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'sw2-speakers',
+    shortRole: 'Built-in stereo handheld speaker pair',
+    functionDesc:
+      'Outputs game sound and voice cues directly from the lower front channels during handheld play.',
+    specs: [
+      { label: 'Configuration', value: 'Built-in stereo handheld speakers' },
+      { label: 'Output Power', value: "Not listed — check the manufacturer's page" },
+      { label: 'Audio Technologies', value: "Not listed — check the manufacturer's page" },
+      { label: 'Impedance', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Left and right speaker chambers flank the bottom bezel below the 7.9-inch screen.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sw2-kickstand',
+    deviceId: 'switch-2',
+    name: 'Kickstand',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'sw2-kickstand',
+    shortRole: 'Rear folding kickstand for tabletop play',
+    functionDesc:
+      'Folds out from the back housing to prop up the 7.9-inch 1080p display with the Joy-Con 2 controllers detached.',
+    specs: [
+      { label: 'Position', value: 'Rear housing' },
+      { label: 'Use Case', value: 'Tabletop viewing angle support' },
+      { label: 'Angle Range', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Detaching both magnetic Joy-Con 2 controllers turns the rear kickstand into a tabletop monitor stand.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sw2-game-card-slot',
+    deviceId: 'switch-2',
+    name: 'Game Card Slot',
+    category: 'Storage',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'sw2-game-card-slot',
+    shortRole: 'Game card reader paired with microSD Express expansion slot',
+    functionDesc:
+      'Reads physical game cards alongside a microSD Express slot that expands upon the 256GB internal storage.',
+    specs: [
+      { label: 'Card Expansion', value: 'microSD Express slot' },
+      { label: 'Internal Storage', value: '256GB internal storage' },
+      { label: 'Game Media', value: 'Physical game card slot' },
+      { label: 'Max Card Size', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Storage on Nintendo Switch 2 expands beyond 256GB internal memory via a microSD Express slot.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+
+  // =========================================================================
+  // META QUEST 3S (quest-3s — 10 Clickable 3D Parts)
+  // =========================================================================
+  {
+    id: 'q3s-left-lens',
+    deviceId: 'quest-3s',
+    name: 'Left Display Lens',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 0,
+    linked3DPartId: 'q3s-left-lens',
+    shortRole: 'Left optical lens over a 1832×1920 LCD display',
+    functionDesc:
+      'Focuses the left-eye 1832x1920 LCD display cleanly for stereoscopic virtual and mixed reality viewing.',
+    specs: [
+      { label: 'Per-Eye Display', value: '1832×1920 per eye LCD display' },
+      { label: 'Lens Type', value: "Not listed — check the manufacturer's page" },
+      { label: 'Refresh Rate', value: "Not listed — check the manufacturer's page" },
+      { label: 'Field of View', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Each eye behind the Meta Quest 3S optics views an 1832x1920 LCD display.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'q3s-right-lens',
+    deviceId: 'quest-3s',
+    name: 'Right Display Lens',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'q3s-right-lens',
+    shortRole: 'Right optical lens over a 1832×1920 LCD display',
+    functionDesc:
+      'Focuses the right-eye 1832x1920 LCD display to align stereoscopic depth with the left optical assembly.',
+    specs: [
+      { label: 'Per-Eye Display', value: '1832×1920 per eye LCD display' },
+      { label: 'Lens Type', value: "Not listed — check the manufacturer's page" },
+      { label: 'IPD Range', value: "Not listed — check the manufacturer's page" },
+      { label: 'Field of View', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Together the two LCD assemblies render 1832x1920 pixels per eye inside Meta Quest 3S.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'q3s-board',
+    deviceId: 'quest-3s',
+    name: 'Snapdragon XR2 Gen 2 Board',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'q3s-board',
+    shortRole: 'Snapdragon XR2 Gen 2 processor with 128GB / 256GB storage',
+    functionDesc:
+      'Standalone compute board running VR applications, controller tracking, and passthrough processing on Snapdragon XR2 Gen 2.',
+    specs: [
+      { label: 'Chip', value: 'Snapdragon XR2 Gen 2' },
+      { label: 'Storage Options', value: '128GB / 256GB' },
+      { label: 'RAM Capacity', value: "Not listed — check the manufacturer's page" },
+      { label: 'Wireless Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Meta Quest 3S runs standalone VR apps on the Snapdragon XR2 Gen 2 chip with 128GB or 256GB storage.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'q3s-battery',
+    deviceId: 'quest-3s',
+    name: 'Battery',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'q3s-battery',
+    shortRole: 'Internal headset battery rated for about 2.5 hours',
+    functionDesc:
+      'Powers the Snapdragon XR2 Gen 2 board, dual LCD displays, and tracking cameras for about 2.5 hours untethered.',
+    specs: [
+      { label: 'Battery Life', value: 'About 2.5 hours' },
+      { label: 'Capacity (mAh / Wh)', value: "Not listed — check the manufacturer's page" },
+      { label: 'Charge Time', value: "Not listed — check the manufacturer's page" },
+      { label: 'Chemistry', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Meta rates the Quest 3S headset battery at about 2.5 hours of standalone use per charge.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'q3s-controller-left',
+    deviceId: 'quest-3s',
+    name: 'Touch Plus Left Controller',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 4,
+    isAccessory: true,
+    linked3DPartId: 'q3s-controller-left',
+    shortRole: 'Left Touch Plus hand controller',
+    functionDesc:
+      'Tracks left-hand movement in 3D space with thumbstick, face buttons, and grip trigger inputs.',
+    specs: [
+      { label: 'Controller Model', value: 'Touch Plus controller' },
+      { label: 'Power Source', value: "Not listed — check the manufacturer's page" },
+      { label: 'Haptics Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Meta Quest 3S ships with ring-free Touch Plus controllers for left and right hands.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'q3s-controller-right',
+    deviceId: 'quest-3s',
+    name: 'Touch Plus Right Controller',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 5,
+    isAccessory: true,
+    linked3DPartId: 'q3s-controller-right',
+    shortRole: 'Right Touch Plus hand controller',
+    functionDesc:
+      'Tracks right-hand orientation and actions for spatial navigation and interactive VR gameplay.',
+    specs: [
+      { label: 'Controller Model', value: 'Touch Plus controller' },
+      { label: 'Power Source', value: "Not listed — check the manufacturer's page" },
+      { label: 'Haptics Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Touch Plus controllers track hand orientation directly via the headset sensors.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'q3s-head-strap',
+    deviceId: 'quest-3s',
+    name: 'Head Strap',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'q3s-head-strap',
+    shortRole: 'Adjustable wrap-around headset strap and front visor housing',
+    functionDesc:
+      'Secures the Meta Quest 3S visor comfortably over the eyes and distributes weight around the head.',
+    specs: [
+      { label: 'Fit System', value: 'Adjustable head strap' },
+      { label: 'Total Headset Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Strap Material', value: "Not listed — check the manufacturer's page" },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The soft wrap-around strap balances the standalone optics and battery visor during active play.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'q3s-tracking-cameras',
+    deviceId: 'quest-3s',
+    name: 'Front Tracking Cameras',
+    category: 'Camera',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'q3s-tracking-cameras',
+    shortRole: 'Front sensor clusters for inside-out tracking and passthrough',
+    functionDesc:
+      'Dual triangular front sensor arrays map room boundaries, hand positions, and external environment views.',
+    specs: [
+      { label: 'Sensor Layout', value: 'Front tracking camera clusters' },
+      { label: 'Resolution', value: "Not listed — check the manufacturer's page" },
+      { label: 'Frame Rate', value: "Not listed — check the manufacturer's page" },
+      { label: 'Depth Sensor Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Two triangular sensor pods on the front face track your headset and Touch Plus controllers without external base stations.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'q3s-speaker',
+    deviceId: 'quest-3s',
+    name: 'Speaker',
+    category: 'Audio',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'q3s-speaker',
+    shortRole: 'Integrated spatial audio side speakers in strap arms',
+    functionDesc:
+      'Projects spatial game sound toward the ears directly from the rigid side strap arms without blocking room awareness.',
+    specs: [
+      { label: 'Audio Output', value: 'Integrated strap-arm speakers' },
+      { label: 'Driver Size', value: "Not listed — check the manufacturer's page" },
+      { label: 'Frequency Response', value: "Not listed — check the manufacturer's page" },
+      { label: 'Headphone Jack', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Open-ear drivers in the strap arms deliver spatial audio without sealing your ears in bulky headphones.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'q3s-usbc-port',
+    deviceId: 'quest-3s',
+    name: 'USB-C Port',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'q3s-usbc-port',
+    shortRole: 'Side USB-C charging and wired data port',
+    functionDesc:
+      'Recharges the internal 2.5-hour headset battery and supports wired computer connections via USB-C.',
+    specs: [
+      { label: 'Connector', value: 'USB-C port' },
+      { label: 'Charging Wattage', value: "Not listed — check the manufacturer's page" },
+      { label: 'USB Data Rate', value: "Not listed — check the manufacturer's page" },
+      { label: 'Audio Over USB-C', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'A single side-mounted USB-C port handles both battery recharging and wired PC VR data links.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+
+  // =========================================================================
+  // GOPRO HERO13 BLACK (gopro-hero13 — 10 Clickable 3D Parts)
+  // =========================================================================
+  {
+    id: 'gp13-sensor',
+    deviceId: 'gopro-hero13',
+    name: 'Image Sensor 27MP',
+    category: 'Camera',
+    is3DLayer: true,
+    layerOrder: 0,
+    linked3DPartId: 'gp13-sensor',
+    shortRole: '27MP sensor capturing 5.3K60 and 4K120 10-bit video',
+    functionDesc:
+      'Records 27MP stills plus 5.3K60 and 4K120 video in 10-bit colour with HyperSmooth 6.0 stabilisation.',
+    specs: [
+      { label: 'Sensor', value: '27MP sensor' },
+      { label: 'Video Modes', value: '5.3K60 and 4K120 video' },
+      { label: 'Colour & Stabilisation', value: '10-bit colour · HyperSmooth 6.0 stabilisation' },
+      { label: 'Physical Sensor Size', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The 27MP sensor inside GoPro HERO13 Black captures 5.3K60 and 4K120 video in 10-bit colour.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'gp13-lens',
+    deviceId: 'gopro-hero13',
+    name: 'Lens',
+    category: 'Camera',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'gp13-lens',
+    shortRole: 'Removable lens assembly supporting HB-series lens mods',
+    functionDesc:
+      'Protects the optical path inside a rugged square bezel compatible with interchangeable HB-series lens mods.',
+    specs: [
+      { label: 'Lens Compatibility', value: 'HB-series lens mods' },
+      { label: 'Aperture', value: "Not listed — check the manufacturer's page" },
+      { label: 'Focal Length', value: "Not listed — check the manufacturer's page" },
+      { label: 'Coating', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'GoPro HERO13 Black accepts snap-on HB-series lens mods over its front lens mount.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'gp13-front-display',
+    deviceId: 'gopro-hero13',
+    name: 'Front Display',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'gp13-front-display',
+    shortRole: 'Compact front status and framing display next to the lens',
+    functionDesc:
+      'Shows live framing preview and recording status indicators while facing the camera subject.',
+    specs: [
+      { label: 'Location', value: 'Front face beside lens' },
+      { label: 'Diagonal Size', value: "Not listed — check the manufacturer's page" },
+      { label: 'Resolution', value: "Not listed — check the manufacturer's page" },
+      { label: 'Panel Type', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Mounted beside the main lens, the front screen lets vloggers and action riders check framing on the move.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'gp13-rear-touchscreen',
+    deviceId: 'gopro-hero13',
+    name: 'Rear Touchscreen',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'gp13-rear-touchscreen',
+    shortRole: 'Rear touchscreen for framing 5.3K60 / 4K120 shots and menus',
+    functionDesc:
+      'Full-rear touch monitor used to switch 5.3K60, 4K120, 10-bit colour, and HyperSmooth 6.0 settings and review clips.',
+    specs: [
+      { label: 'Controls', value: 'Touch interface for video modes and playback' },
+      { label: 'Diagonal Size', value: "Not listed — check the manufacturer's page" },
+      { label: 'Resolution', value: "Not listed — check the manufacturer's page" },
+      { label: 'Brightness', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The rear touchscreen provides quick taps to toggle 10-bit colour and HyperSmooth 6.0 stabilisation.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'gp13-battery',
+    deviceId: 'gopro-hero13',
+    name: 'Enduro Battery 1900 mAh',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'gp13-battery',
+    shortRole: 'Removable 1900 mAh Enduro battery pack',
+    functionDesc:
+      'Supplies power from a removable 1900 mAh Enduro battery pack slotted into the sealed camera compartment.',
+    specs: [
+      { label: 'Battery Capacity', value: '1900 mAh Enduro battery' },
+      { label: 'Voltage', value: "Not listed — check the manufacturer's page" },
+      { label: 'Run Time', value: "Not listed — check the manufacturer's page" },
+      { label: 'Charge Time', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'HERO13 Black uses a 1900 mAh Enduro battery tucked behind its side battery door.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'gp13-processor',
+    deviceId: 'gopro-hero13',
+    name: 'Processor Board',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'gp13-processor',
+    shortRole: 'Main image-processing PCB running HyperSmooth 6.0 and 10-bit encoding',
+    functionDesc:
+      'Processes 27MP sensor output, 5.3K60 and 4K120 video encoding, 10-bit colour pipelines, and HyperSmooth 6.0 stabilisation.',
+    specs: [
+      { label: 'Video Encoding', value: '5.3K60 and 4K120 in 10-bit colour' },
+      { label: 'Stabilisation Engine', value: 'HyperSmooth 6.0 stabilisation' },
+      { label: 'SoC Name', value: "Not listed — check the manufacturer's page" },
+      { label: 'Wi-Fi / Bluetooth', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Every frame of 5.3K60 10-bit video is stabilised in real time by HyperSmooth 6.0 on this board.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'gp13-sd-slot',
+    deviceId: 'gopro-hero13',
+    name: 'Memory Card Slot',
+    category: 'Storage',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'gp13-sd-slot',
+    shortRole: 'Internal removable storage card slot inside battery bay',
+    functionDesc:
+      'Stores captured 27MP stills and high-bitrate 5.3K60 / 4K120 video files inside the waterproof bay.',
+    specs: [
+      { label: 'Location', value: 'Sealed inside battery compartment' },
+      { label: 'Supported Card Types', value: "Not listed — check the manufacturer's page" },
+      { label: 'Max Capacity', value: "Not listed — check the manufacturer's page" },
+      { label: 'Internal Built-in Storage', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Sitting alongside the 1900 mAh Enduro battery, the memory card stays protected behind the 10-metre waterproof door.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'gp13-usbc-port',
+    deviceId: 'gopro-hero13',
+    name: 'USB-C Port',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'gp13-usbc-port',
+    shortRole: 'USB-C port behind waterproof side door',
+    functionDesc:
+      'Charges the 1900 mAh Enduro battery and offloads 5.3K60 / 4K120 footage over USB-C.',
+    specs: [
+      { label: 'Connector', value: 'USB-C port' },
+      { label: 'Data Transfer Speed', value: "Not listed — check the manufacturer's page" },
+      { label: 'Charging Input', value: "Not listed — check the manufacturer's page" },
+      { label: 'Door Sealing', value: 'Waterproof to 10 metres when closed' },
+    ],
+    funFact:
+      'The side USB-C connector sits right beside the Enduro battery inside the gasketed door.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'gp13-mounting-fingers',
+    deviceId: 'gopro-hero13',
+    name: 'Mounting Fingers',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'gp13-mounting-fingers',
+    shortRole: 'Built-in folding mounting fingers at the bottom base',
+    functionDesc:
+      'Fold flush into the camera base or flip down to attach helmets, handlebars, and grips without an outer cage.',
+    specs: [
+      { label: 'Mount Style', value: 'Integrated folding base fingers' },
+      { label: 'Alloy Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Torque Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Magnetic Accessory Support', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Flip-out bottom mounting fingers lock the camera onto action mounts while folding flat when not needed.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'gp13-waterproof-seal',
+    deviceId: 'gopro-hero13',
+    name: 'Waterproof Housing Seal',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'gp13-waterproof-seal',
+    shortRole: 'Rugged chassis rated waterproof to 10 metres without a case',
+    functionDesc:
+      'Encapsulates the processor, lens mount, and 1900 mAh battery door with perimeter gaskets waterproof down to 10 metres.',
+    specs: [
+      { label: 'Waterproofing', value: 'Waterproof to 10 metres' },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Body Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'GoPro HERO13 Black is built waterproof to 10 metres straight out of the box.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  // =========================================================================
+  // DYSON V15 DETECT (dyson-v15 — 10 Clickable 3D Parts)
+  // =========================================================================
+  {
+    id: 'v15-motor',
+    deviceId: 'dyson-v15',
+    name: 'Hyperdymium Motor',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 0,
+    linked3DPartId: 'v15-motor',
+    shortRole: 'Hyperdymium digital motor spinning up to 125,000 rpm for 230 AW suction',
+    functionDesc:
+      'Drives cyclonic vacuum airflow inside the Dyson V15 Detect at up to 125,000 rpm, generating up to 230 air watts of suction.',
+    specs: [
+      { label: 'Motor Speed', value: 'Hyperdymium motor up to 125,000 rpm' },
+      { label: 'Suction Power', value: 'Up to 230 air watts suction' },
+      { label: 'Run Time', value: 'Up to 60 minutes run time' },
+      { label: 'Weight & Dimensions', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Dyson V15 Detect spins its Hyperdymium motor up to 125,000 rpm to deliver up to 230 air watts of suction.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'v15-laser',
+    deviceId: 'dyson-v15',
+    name: 'Laser Dust Detection',
+    category: 'Camera',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'v15-laser',
+    shortRole: 'Floor-level laser illumination system highlighting hidden dust',
+    functionDesc:
+      'Projects laser light from the cleaner head side module across hard floors so fine dust particles stand out cleanly.',
+    specs: [
+      { label: 'Feature', value: 'Laser dust detection' },
+      { label: 'Wavelength & Class', value: "Not listed — check the manufacturer's page" },
+      { label: 'Mount Position', value: 'Cleaner head optical housing' },
+      { label: 'Lens Coating', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Laser dust detection mounted right inside the cleaner head reveals microscopic floor dust.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'v15-lcd',
+    deviceId: 'dyson-v15',
+    name: 'LCD Screen',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'v15-lcd',
+    shortRole: 'Rear LCD screen showing power mode and remaining run time',
+    functionDesc:
+      'Integrated rear circular LCD screen displaying live run-time countdown and performance status.',
+    specs: [
+      { label: 'Display Type', value: 'LCD screen' },
+      { label: 'Max Run Time Readout', value: 'Up to 60 minutes run time' },
+      { label: 'Resolution', value: "Not listed — check the manufacturer's page" },
+      { label: 'Screen Size', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The rear-facing LCD screen sits directly behind the cyclone assembly for instant power and runtime feedback.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'v15-battery',
+    deviceId: 'dyson-v15',
+    name: 'Battery',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'v15-battery',
+    shortRole: 'Click-in rechargeable battery offering up to 60 minutes run time',
+    functionDesc:
+      'Supplies cordless power at the base of the pistol grip for up to 60 minutes of cleaning run time.',
+    specs: [
+      { label: 'Run Time', value: 'Up to 60 minutes run time' },
+      { label: 'Capacity (mAh / Wh)', value: "Not listed — check the manufacturer's page" },
+      { label: 'Charge Time', value: "Not listed — check the manufacturer's page" },
+      { label: 'Voltage', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'A full charge powers the Dyson V15 Detect for up to 60 minutes of cordless cleaning.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'v15-bin',
+    deviceId: 'dyson-v15',
+    name: 'Dust Bin 0.77L',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'v15-bin',
+    shortRole: 'Clear 0.77-litre collection bin with cyclonic separation housing',
+    functionDesc:
+      'Collects separated dirt and debris inside a 0.77-litre transparent canister positioned directly ahead of the handle.',
+    specs: [
+      { label: 'Bin Volume', value: '0.77-litre bin' },
+      { label: 'Separation System', value: 'Multi-cyclone canister assembly' },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Emptying Mechanism Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The transparent Dyson V15 Detect bin holds up to 0.77 litres of dust and debris.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'v15-cleaner-head',
+    deviceId: 'dyson-v15',
+    name: 'Cleaner Head',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'v15-cleaner-head',
+    shortRole: 'Motorised floor cleaner head housing the laser dust detector',
+    functionDesc:
+      'Sweeps floor surfaces and funnels debris up through the wand while housing the integrated laser dust detection optics.',
+    specs: [
+      { label: 'Integrated Feature', value: 'Laser dust detection' },
+      { label: 'Suction Input', value: 'Up to 230 air watts suction' },
+      { label: 'Width', value: "Not listed — check the manufacturer's page" },
+      { label: 'Brush Bar Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Mounted at the base of the wand, the cleaner head couples floor agitation directly with laser dust detection.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'v15-wand',
+    deviceId: 'dyson-v15',
+    name: 'Wand',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'v15-wand',
+    shortRole: 'Quick-release extension tube linking cleaner head to dust bin',
+    functionDesc:
+      'Routes suction airflow up to 230 air watts and low-voltage power from the handle down to the cleaner head.',
+    specs: [
+      { label: 'Airflow Capacity', value: 'Up to 230 air watts suction path' },
+      { label: 'Length', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Quick-release latches allow the wand to detach cleanly for handheld vacuuming or docking.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'v15-filter',
+    deviceId: 'dyson-v15',
+    name: 'Filter',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'v15-filter',
+    shortRole: 'Rear washable exhaust filter unit wrapping the Hyperdymium motor',
+    functionDesc:
+      'Captures fine particles from exhaust air exiting the rear of the 125,000 rpm Hyperdymium motor chamber.',
+    specs: [
+      { label: 'Position', value: 'Rear motor exhaust housing' },
+      { label: 'Filtration Percentage', value: "Not listed — check the manufacturer's page" },
+      { label: 'Minimum Particle Size', value: "Not listed — check the manufacturer's page" },
+      { label: 'Replacement Interval', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Twisting off the rear filter sleeve exposes the outer exhaust path around the LCD screen.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'v15-trigger',
+    deviceId: 'dyson-v15',
+    name: 'Trigger',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'v15-trigger',
+    shortRole: 'Grip-mounted power trigger engaging suction on demand',
+    functionDesc:
+      'Fires the Hyperdymium motor when squeezed on the handle so battery energy is conserved between passes for up to 60 minutes run time.',
+    specs: [
+      { label: 'Control Action', value: 'On-demand pistol-grip power trigger' },
+      { label: 'Battery Conservation', value: 'Supports up to 60 minutes run time' },
+      { label: 'Switch Type', value: "Not listed — check the manufacturer's page" },
+      { label: 'Actuation Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Releasing the red grip trigger cuts motor draw immediately to help reach up to 60 minutes run time.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'v15-charging-dock',
+    deviceId: 'dyson-v15',
+    name: 'Charging Dock',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 9,
+    isAccessory: true,
+    linked3DPartId: 'v15-charging-dock',
+    shortRole: 'Wall-style storage and battery charging dock accessory',
+    functionDesc:
+      'Holds the Dyson V15 Detect upright between cleaning sessions while replenishing the removable battery pack.',
+    specs: [
+      { label: 'Role', value: 'Storage and battery charging dock' },
+      { label: 'Charge Time', value: "Not listed — check the manufacturer's page" },
+      { label: 'Input Voltage', value: "Not listed — check the manufacturer's page" },
+      { label: 'Cord Length', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Sliding the vacuum handle into its dock automatically mates the power contacts for the next clean.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+
+  // =========================================================================
+  // SEGWAY NINEBOT MAX G2 (ninebot-max-g2 — 10 Clickable 3D Parts)
+  // =========================================================================
+  {
+    id: 'nb2-motor',
+    deviceId: 'ninebot-max-g2',
+    name: 'Motor',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 0,
+    linked3DPartId: 'nb2-motor',
+    shortRole: 'Rear hub motor rated at 1000W peak power for 25 km/h top speed',
+    functionDesc:
+      'Direct-drive electric hub motor delivering 1000W peak power to propel the scooter up to a 25 km/h top speed.',
+    specs: [
+      { label: 'Peak Power', value: '1000W motor (peak power)' },
+      { label: 'Top Speed', value: '25 km/h' },
+      { label: 'Continuous Wattage', value: "Not listed — check the manufacturer's page" },
+      { label: 'Torque', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Segway Ninebot Max G2 packs a 1000W peak-power electric motor inside its rear wheel hub.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'nb2-battery',
+    deviceId: 'ninebot-max-g2',
+    name: 'Battery 551Wh',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'nb2-battery',
+    shortRole: '551Wh under-deck battery providing up to 35 km range',
+    functionDesc:
+      'High-capacity 551Wh battery module mounted inside the sealed lower deck for up to 35 km riding range.',
+    specs: [
+      { label: 'Capacity', value: '551Wh battery' },
+      { label: 'Maximum Range', value: 'Up to 35 km range' },
+      { label: 'Water Protection', value: 'IPX5 water resistance chassis' },
+      { label: 'Charge Time', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The 551Wh battery pack under the Ninebot Max G2 deck supports up to 35 km of range per charge.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'nb2-front-wheel',
+    deviceId: 'ninebot-max-g2',
+    name: 'Front Wheel',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'nb2-front-wheel',
+    shortRole: '10-inch self-healing front tyre and steering fork wheel',
+    functionDesc:
+      'Carries steering loads on a 10-inch self-healing tyre built to resist urban punctures.',
+    specs: [
+      { label: 'Tyre Type', value: '10-inch self-healing tyre' },
+      { label: 'Wheel Size', value: '10 inches' },
+      { label: 'Tyre Pressure', value: "Not listed — check the manufacturer's page" },
+      { label: 'Rim Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Ninebot Max G2 rolls on 10-inch self-healing tyres designed to help seal small punctures on the road.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'nb2-rear-wheel',
+    deviceId: 'ninebot-max-g2',
+    name: 'Rear Wheel',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'nb2-rear-wheel',
+    shortRole: '10-inch self-healing rear drive tyre housing the hub motor',
+    functionDesc:
+      'Transfers 1000W peak motor torque to the pavement through a 10-inch self-healing tyre.',
+    specs: [
+      { label: 'Tyre Type', value: '10-inch self-healing tyre' },
+      { label: 'Drive', value: '1000W motor (peak power) rear hub' },
+      { label: 'Max Top Speed', value: '25 km/h' },
+      { label: 'Suspension Travel', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Wrapping the rear drive hub in a 10-inch self-healing tyre keeps traction steady up to 25 km/h.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'nb2-handlebar-display',
+    deviceId: 'ninebot-max-g2',
+    name: 'Handlebar and Display',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'nb2-handlebar-display',
+    shortRole: 'Cockpit bar with digital speed readout and Apple Find My support',
+    functionDesc:
+      'Integrates steering grips, throttle control, speed display, and Apple Find My tracking hardware.',
+    specs: [
+      { label: 'Tracking Support', value: 'Apple Find My support' },
+      { label: 'Top Speed Displayed', value: 'Up to 25 km/h' },
+      { label: 'Handlebar Width', value: "Not listed — check the manufacturer's page" },
+      { label: 'Wireless Chip Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Segway Ninebot Max G2 includes Apple Find My support directly in its cockpit electronics.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'nb2-brake-lever',
+    deviceId: 'ninebot-max-g2',
+    name: 'Brake Lever',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'nb2-brake-lever',
+    shortRole: 'Left handlebar brake lever for controlled deceleration',
+    functionDesc:
+      'Actuates braking deceleration when riding up to 25 km/h.',
+    specs: [
+      { label: 'Position', value: 'Handlebar grip mount' },
+      { label: 'Brake Architecture', value: "Not listed — check the manufacturer's page" },
+      { label: 'Stopping Distance', value: "Not listed — check the manufacturer's page" },
+      { label: 'Regenerative Setting', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Ergonomic lever placement puts braking within easy finger reach while steering the tall stem.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'nb2-folding-mechanism',
+    deviceId: 'ninebot-max-g2',
+    name: 'Folding Mechanism',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'nb2-folding-mechanism',
+    shortRole: 'Stem hinge latch allowing the steering column to fold onto the deck',
+    functionDesc:
+      'Locks the tall steering stem upright while riding and unlatches to fold the scooter flat for storage or transit.',
+    specs: [
+      { label: 'Mechanism', value: 'Quick-latch stem hinge' },
+      { label: 'Folded Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Latch Material', value: "Not listed — check the manufacturer's page" },
+      { label: 'Max Rider Weight', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Unlocking the lower stem collar lets the entire handlebar assembly fold cleanly parallel to the deck.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'nb2-deck',
+    deviceId: 'ninebot-max-g2',
+    name: 'Deck',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'nb2-deck',
+    shortRole: 'IPX5 water-resistant chassis deck protecting the 551Wh battery',
+    functionDesc:
+      'Supports the rider stance while shielding the internal 551Wh battery under an IPX5 water resistance rating.',
+    specs: [
+      { label: 'Water Resistance', value: 'IPX5 water resistance' },
+      { label: 'Battery Compartment', value: 'Houses 551Wh battery' },
+      { label: 'Scooter Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Deck Length & Width', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The structural deck keeps the 551Wh battery sealed with IPX5 water resistance against wet roads.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'nb2-front-light',
+    deviceId: 'ninebot-max-g2',
+    name: 'Front Light',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'nb2-front-light',
+    shortRole: 'Stem-mounted front LED headlight for night visibility',
+    functionDesc:
+      'Illuminates the path ahead at low-light speeds up to 25 km/h.',
+    specs: [
+      { label: 'Mount Position', value: 'Upper front stem bezel' },
+      { label: 'Lumen / Watt Rating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Beam Distance', value: "Not listed — check the manufacturer's page" },
+      { label: 'Water Rating', value: 'IPX5 sealed scooter body' },
+    ],
+    funFact:
+      'Integrated high on the steering stem, the front headlight projects cleanly above the 10-inch wheel.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'nb2-rear-light',
+    deviceId: 'ninebot-max-g2',
+    name: 'Rear Light',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'nb2-rear-light',
+    shortRole: 'Rear fender taillight signalling position and braking',
+    functionDesc:
+      'Provides rear visibility over the rear fender during rides and slows.',
+    specs: [
+      { label: 'Mount Position', value: 'Rear fender tail' },
+      { label: 'LED Output', value: "Not listed — check the manufacturer's page" },
+      { label: 'Brake Flash Mode', value: "Not listed — check the manufacturer's page" },
+      { label: 'Water Rating', value: 'IPX5 sealed scooter body' },
+    ],
+    funFact:
+      'Sits tucked into the rear fender directly above the 1000W peak hub motor wheel.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+
+  // =========================================================================
+  // KITCHENAID ARTISAN STAND MIXER 5KSM125 (kitchenaid-artisan — 10 Clickable 3D Parts)
+  // =========================================================================
+  {
+    id: 'ka-motor-head',
+    deviceId: 'kitchenaid-artisan',
+    name: 'Motor Head',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 0,
+    linked3DPartId: 'ka-motor-head',
+    shortRole: '300W motor housing driving 59-point planetary mixing action',
+    functionDesc:
+      'Houses the 300W motor and planetary transmission providing 10 speeds and 59-point planetary mixing action.',
+    specs: [
+      { label: 'Motor Power', value: '300W motor' },
+      { label: 'Speeds', value: '10 speeds' },
+      { label: 'Mixing Motion', value: '59-point planetary mixing action' },
+      { label: 'Housing Weight', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The 300W motor head drives 59-point planetary mixing action across 10 selectable speeds.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ka-bowl',
+    deviceId: 'kitchenaid-artisan',
+    name: 'Stainless Bowl 4.8L',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'ka-bowl',
+    shortRole: '4.8-litre stainless-steel mixing bowl locking onto the base',
+    functionDesc:
+      'Holds up to 4.8 litres of dough, batter, or whipped cream directly beneath the planetary beater shaft.',
+    specs: [
+      { label: 'Capacity', value: '4.8-litre stainless-steel bowl' },
+      { label: 'Material', value: 'Stainless steel' },
+      { label: 'Dishwasher Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Flour / Dough Capacity', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'KitchenAid Artisan 5KSM125 includes a 4.8-litre stainless-steel bowl with an ergonomic handle.',
+    materials: 'Stainless steel',
+  },
+  {
+    id: 'ka-flat-beater',
+    deviceId: 'kitchenaid-artisan',
+    name: 'Flat Beater',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'ka-flat-beater',
+    shortRole: 'Included flat beater attachment for cakes, frostings, and batters',
+    functionDesc:
+      'Locks onto the planetary shaft inside the 4.8-litre bowl for thorough creaming and batter mixing across 59 touchpoints.',
+    specs: [
+      { label: 'Status', value: 'Included standard accessory' },
+      { label: 'Action', value: '59-point planetary mixing action' },
+      { label: 'Coating / Finish', value: "Not listed — check the manufacturer's page" },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The included flat beater sweeps 59 points around the 4.8-litre bowl per cycle.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ka-dough-hook',
+    deviceId: 'kitchenaid-artisan',
+    name: 'Dough Hook',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 3,
+    isAccessory: true,
+    linked3DPartId: 'ka-dough-hook',
+    shortRole: 'Included spiral/C-style dough hook for kneading yeast doughs',
+    functionDesc:
+      'Included attachment designed to knead bread and pizza dough inside the 4.8-litre stainless-steel bowl.',
+    specs: [
+      { label: 'Status', value: 'Included standard accessory' },
+      { label: 'Drive', value: '300W motor · 10 speeds' },
+      { label: 'Material / Coating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Max Dough Mass', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Included alongside the beater and whisk, the dough hook hooks directly onto the bayonet shaft.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ka-wire-whisk',
+    deviceId: 'kitchenaid-artisan',
+    name: 'Wire Whisk',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 4,
+    isAccessory: true,
+    linked3DPartId: 'ka-wire-whisk',
+    shortRole: 'Included multi-wire whisk for whipping cream and egg whites',
+    functionDesc:
+      'Multi-tine wire whisk included with the 5KSM125 to whip air rapidly at higher speeds up to level 10.',
+    specs: [
+      { label: 'Status', value: 'Included standard accessory' },
+      { label: 'Compatible Speeds', value: '10-speed drive range' },
+      { label: 'Wire Material', value: "Not listed — check the manufacturer's page" },
+      { label: 'Hub Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Spun through the 59-point planetary orbit at high speed, the wire whisk rapidly incorporates air.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ka-speed-lever',
+    deviceId: 'kitchenaid-artisan',
+    name: 'Speed Lever',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'ka-speed-lever',
+    shortRole: 'Side speed control lever offering 10 mechanical speeds',
+    functionDesc:
+      'Slides cleanly along the left side of the motor head to select any of 10 speeds for folding, mixing, kneading, or whipping.',
+    specs: [
+      { label: 'Speed Range', value: '10 speeds' },
+      { label: 'Mount Side', value: 'Side of Motor Head' },
+      { label: 'RPM Min / Max', value: "Not listed — check the manufacturer's page" },
+      { label: 'Lever Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'A single tactile lever selects from 10 calibrated speeds on the 300W Artisan motor.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ka-hub-cover',
+    deviceId: 'kitchenaid-artisan',
+    name: 'Hub Cover',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'ka-hub-cover',
+    shortRole: 'Front power hub cap covering the accessory drive port',
+    functionDesc:
+      'Seals the front nose drive hub when unattached and flips/removes to drive optional KitchenAid hub attachments.',
+    specs: [
+      { label: 'Location', value: 'Front nose of Motor Head' },
+      { label: 'Motor Drive', value: '300W motor' },
+      { label: 'Mounting Type', value: "Not listed — check the manufacturer's page" },
+      { label: 'Included Hub Attachments', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Behind the front hub cover sits a geared socket driven directly by the 300W internal motor.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ka-tilt-mechanism',
+    deviceId: 'kitchenaid-artisan',
+    name: 'Tilt-Head Mechanism',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'ka-tilt-mechanism',
+    shortRole: 'Tilt-head hinge and lock lever on the 5KSM125 neck',
+    functionDesc:
+      'Unlocks and tilts the entire 300W motor head backward to clear the 4.8-litre bowl for tool swaps and scraping.',
+    specs: [
+      { label: 'Design', value: 'Tilt-head mechanism (5KSM125)' },
+      { label: 'Lock Control', value: 'Neck tilt lock lever' },
+      { label: 'Tilt Angle', value: "Not listed — check the manufacturer's page" },
+      { label: 'Hinge Pin Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Model 5KSM125 is a tilt-head stand mixer, letting the upper motor head swing cleanly out of the bowl.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ka-power-cord',
+    deviceId: 'kitchenaid-artisan',
+    name: 'Power Cord',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'ka-power-cord',
+    shortRole: 'Rear AC mains power cord feeding the 300W motor',
+    functionDesc:
+      'Delivers mains power through the rear base collar to run the 300W drive motor.',
+    specs: [
+      { label: 'Motor Load', value: '300W motor' },
+      { label: 'Cord Length', value: "Not listed — check the manufacturer's page" },
+      { label: 'Voltage / Frequency', value: "Not listed — check the manufacturer's page" },
+      { label: 'Plug Type', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'A reinforced rear strain relief feeds mains power up through the pedestal to the 10-speed motor head.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ka-base',
+    deviceId: 'kitchenaid-artisan',
+    name: 'Base',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'ka-base',
+    shortRole: 'Weighted pedestal base anchoring the 4.8-litre bowl',
+    functionDesc:
+      'Anchors the tilt-head neck and twists to lock the 4.8-litre stainless-steel bowl securely beneath the beater.',
+    specs: [
+      { label: 'Bowl Mount', value: 'Twist-lock plate for 4.8L stainless-steel bowl' },
+      { label: 'Total Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Total Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Foot Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The heavy contoured base keeps the 300W mixer steady even when kneading dense bread dough.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+
+  // =========================================================================
+  // DYSON SUPERSONIC HAIR DRYER (dyson-supersonic — 10 Clickable 3D Parts)
+  // =========================================================================
+  {
+    id: 'sup-v9-motor',
+    deviceId: 'dyson-supersonic',
+    name: 'V9 Digital Motor',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 0,
+    linked3DPartId: 'sup-v9-motor',
+    shortRole: 'Dyson V9 digital motor spinning up to 110,000 rpm inside the handle',
+    functionDesc:
+      'Compact high-speed V9 digital motor placed inside the handle rather than the head to balance ergonomics.',
+    specs: [
+      { label: 'Motor', value: 'V9 digital motor up to 110,000 rpm' },
+      { label: 'Rated Power', value: '1600W total dryer rating' },
+      { label: 'Impeller Blade Count', value: "Not listed — check the manufacturer's page" },
+      { label: 'Motor Diameter', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Mounting the V9 digital motor (up to 110,000 rpm) in the handle balances the weight right in your grip.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sup-heating-element',
+    deviceId: 'dyson-supersonic',
+    name: 'Heating Element',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'sup-heating-element',
+    shortRole: '1600W annular heating coil wrapping the hollow barrel path',
+    functionDesc:
+      'Heats high-velocity airflow up to 1600W while regulated continuously by intelligent heat control.',
+    specs: [
+      { label: 'Power Rating', value: '1600W' },
+      { label: 'Thermal Regulation', value: 'Intelligent heat control' },
+      { label: 'Max Temperature', value: "Not listed — check the manufacturer's page" },
+      { label: 'Wire Alloy', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Rated at 1600W, the ring-shaped heating element sits inside the barrel nozzle ring under intelligent heat control.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sup-airflow-fan',
+    deviceId: 'dyson-supersonic',
+    name: 'Airflow Fan',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'sup-airflow-fan',
+    shortRole: 'High-speed impeller accelerating air up the handle channel',
+    functionDesc:
+      'Spun directly by the 110,000 rpm V9 digital motor to push pressurised air upward into the hollow ring head.',
+    specs: [
+      { label: 'Driven By', value: 'V9 digital motor up to 110,000 rpm' },
+      { label: 'Airflow Volume (l/s)', value: "Not listed — check the manufacturer's page" },
+      { label: 'Sound Pressure (dBA)', value: "Not listed — check the manufacturer's page" },
+      { label: 'Impeller Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Air enters through the handle base and accelerates upward past the 110,000 rpm V9 impeller toward the nozzle.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sup-attachments',
+    deviceId: 'dyson-supersonic',
+    name: 'Magnetic Attachments',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 3,
+    isAccessory: true,
+    linked3DPartId: 'sup-attachments',
+    shortRole: '5 magnetic styling attachments snapping onto the front nozzle',
+    functionDesc:
+      'Set of 5 magnetic styling attachments that click directly onto the front magnetic ring for targeted or diffused styling.',
+    specs: [
+      { label: 'Included Set', value: '5 magnetic styling attachments' },
+      { label: 'Mounting Mechanism', value: 'Magnetic front ring interface' },
+      { label: 'Individual Nozzle Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Five magnetic styling attachments rotate and snap cleanly onto the Supersonic front face.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sup-heat-board',
+    deviceId: 'dyson-supersonic',
+    name: 'Heat Control Board',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'sup-heat-board',
+    shortRole: 'Control PCB executing intelligent heat control for the 1600W element',
+    functionDesc:
+      'Reads temperature feedback and adjusts power to the 1600W heater to deliver intelligent heat control.',
+    specs: [
+      { label: 'Feature', value: 'Intelligent heat control' },
+      { label: 'Managed Load', value: '1600W heater + V9 digital motor' },
+      { label: 'Sampling Rate', value: "Not listed — check the manufacturer's page" },
+      { label: 'MCU Model', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Intelligent heat control regulates air temperature so styling heat stays controlled at 1600W.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sup-power-cord',
+    deviceId: 'dyson-supersonic',
+    name: 'Power Cord',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'sup-power-cord',
+    shortRole: 'Heavy-duty mains power cord feeding 1600W to handle and head',
+    functionDesc:
+      'Delivers 1600W electrical input through a swivel strain relief at the base of the handle.',
+    specs: [
+      { label: 'Power Delivery', value: '1600W' },
+      { label: 'Cord Length', value: "Not listed — check the manufacturer's page" },
+      { label: 'Plug Type', value: "Not listed — check the manufacturer's page" },
+      { label: 'Voltage', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The cord exits cleanly through the removable lower filter sleeve at the heel of the handle.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sup-filter',
+    deviceId: 'dyson-supersonic',
+    name: 'Filter',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'sup-filter',
+    shortRole: 'Perforated magnetic intake filter mesh at handle base',
+    functionDesc:
+      'Screens lint and hair away from the 110,000 rpm V9 digital motor intake and unclips for wiping.',
+    specs: [
+      { label: 'Location', value: 'Bottom handle air intake' },
+      { label: 'Protects', value: 'V9 digital motor (up to 110,000 rpm)' },
+      { label: 'Mesh Aperture', value: "Not listed — check the manufacturer's page" },
+      { label: 'Cleaning Interval', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Removing the bottom perforated filter sleeve keeps the V9 intake clear of dust and lint.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sup-temp-controls',
+    deviceId: 'dyson-supersonic',
+    name: 'Temperature Controls',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'sup-temp-controls',
+    shortRole: 'Rear circular head buttons for airflow speed and heat settings',
+    functionDesc:
+      'Recessed circular switches on the rear face of the hollow head adjusting airflow and heat levels.',
+    specs: [
+      { label: 'Placement', value: 'Rear cap of barrel head' },
+      { label: 'Number of Heat / Speed Settings', value: "Not listed — check the manufacturer's page" },
+      { label: 'LED Indicators', value: 'Integrated status dots' },
+      { label: 'Thermal Control', value: 'Intelligent heat control' },
+    ],
+    funFact:
+      'Airflow speed and heat buttons sit right behind the hollow air ring within thumb reach.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sup-body',
+    deviceId: 'dyson-supersonic',
+    name: 'Dryer Body',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'sup-body',
+    shortRole: 'Signature hollow barrel and cylindrical handle enclosure',
+    functionDesc:
+      'Houses the handle-mounted V9 digital motor, 1600W heating chamber, and open-center barrel geometry.',
+    specs: [
+      { label: 'Architecture', value: 'Hollow barrel head + motor-in-handle cylinder' },
+      { label: 'Total Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Shell Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The hollow ring-shaped head amplifies high-pressure air pumped up from the V9 motor inside the handle.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sup-cool-shot',
+    deviceId: 'dyson-supersonic',
+    name: 'Cool Shot Button',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'sup-cool-shot',
+    shortRole: 'Grip-neck button switching heat off instantly to set hair style',
+    functionDesc:
+      'Drops heater output rapidly while keeping the V9 airflow stream running to lock styles in place.',
+    specs: [
+      { label: 'Position', value: 'Upper front handle grip' },
+      { label: 'Function', value: 'Instant cool airflow switch' },
+      { label: 'Temperature Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Switch Type', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Sits directly below the barrel neck right where the index finger naturally rests.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+
+  // =========================================================================
+  // INSTANT POT DUO 5.7L (instant-pot-duo — 10 Clickable 3D Parts)
+  // =========================================================================
+  {
+    id: 'ipd-inner-pot',
+    deviceId: 'instant-pot-duo',
+    name: 'Stainless Inner Pot 5.7L',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 0,
+    linked3DPartId: 'ipd-inner-pot',
+    shortRole: 'Removable 5.7-litre stainless-steel inner cooking pot',
+    functionDesc:
+      'Conducts heat from the 1000W base element directly into food across all 7-in-1 cooking programs.',
+    specs: [
+      { label: 'Capacity', value: '5.7-litre stainless-steel inner pot' },
+      { label: 'Material', value: 'Stainless steel' },
+      { label: 'Wall Thickness / Ply', value: "Not listed — check the manufacturer's page" },
+      { label: 'Inner Dimensions', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Instant Pot Duo 5.7L cooks every meal inside a removable 5.7-litre stainless-steel inner pot.',
+    materials: 'Stainless steel',
+  },
+  {
+    id: 'ipd-lid',
+    deviceId: 'instant-pot-duo',
+    name: 'Lid',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'ipd-lid',
+    shortRole: 'Twist-lock lid housing steam release valve and sealing ring',
+    functionDesc:
+      'Locks onto the outer housing rim to contain pressure during pressure-cooker mode and release steam safely afterward.',
+    specs: [
+      { label: 'Functions', value: 'Seals for pressure cooking, slow cooking & steaming' },
+      { label: 'Operating PSI', value: "Not listed — check the manufacturer's page" },
+      { label: 'Lid Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Safety Mechanism Count', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Twisting the lid interlocks stainless tabs around the rim before pressure builds inside the 5.7L pot.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ipd-steam-valve',
+    deviceId: 'instant-pot-duo',
+    name: 'Steam Release Valve',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'ipd-steam-valve',
+    shortRole: 'Top lid valve toggling between sealing and steam venting',
+    functionDesc:
+      'Contains internal steam pressure during pressure cooking and opens to vent steam when cooking finishes.',
+    specs: [
+      { label: 'Location', value: 'Top of Lid' },
+      { label: 'Modes', value: 'Sealing & venting positions' },
+      { label: 'Release Rate', value: "Not listed — check the manufacturer's page" },
+      { label: 'Valve Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Sitting atop the lid, the steam release valve transitions the pot from pressurised cooking to safe opening.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ipd-heating-element',
+    deviceId: 'instant-pot-duo',
+    name: 'Heating Element',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'ipd-heating-element',
+    shortRole: '1000W circular base heater beneath the 5.7-litre inner pot',
+    functionDesc:
+      'Generates 1000W thermal output into the bottom plate for pressure cooking, sauteing, rice, steaming, slow cooking, yoghurt, and warming.',
+    specs: [
+      { label: 'Heating Power', value: '1000W' },
+      { label: 'Cooking Modes', value: '7-in-1 functions (pressure, slow, rice, steamer, saute, yoghurt, warmer)' },
+      { label: 'Element Material', value: "Not listed — check the manufacturer's page" },
+      { label: 'Max Temperature', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'A single 1000W bottom element drives everything from high-heat sauteing to gentle yoghurt incubation.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ipd-control-panel',
+    deviceId: 'instant-pot-duo',
+    name: 'Control Panel',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'ipd-control-panel',
+    shortRole: 'Front digital display and buttons for the 7-in-1 cooking programs',
+    functionDesc:
+      'Selects across the 7-in-1 functions (pressure cooker, slow cooker, rice cooker, steamer, saute, yoghurt maker, and warmer) with live timer readout.',
+    specs: [
+      { label: 'Programs', value: '7-in-1 functions' },
+      { label: 'Modes', value: 'Pressure, slow, rice, steamer, saute, yoghurt, warmer' },
+      { label: 'Display Type', value: 'LED digital timer readout' },
+      { label: 'Firmware Version', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'One front control face coordinates all 7 functions of the Instant Pot Duo 5.7L.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ipd-pressure-sensor',
+    deviceId: 'instant-pot-duo',
+    name: 'Pressure Sensor',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'ipd-pressure-sensor',
+    shortRole: 'Under-plate sensor assembly monitoring heat and internal pressure',
+    functionDesc:
+      'Detects pot base load and pressure buildup to cycle the 1000W heating element safely.',
+    specs: [
+      { label: 'Position', value: 'Center of 1000W heater plate' },
+      { label: 'Target PSI', value: "Not listed — check the manufacturer's page" },
+      { label: 'Sensor Type', value: "Not listed — check the manufacturer's page" },
+      { label: 'Thermal Cutoff Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Spring-loaded against the underside of the 5.7-litre stainless pot, this sensor keeps pressure and saute temperatures steady.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ipd-sealing-ring',
+    deviceId: 'instant-pot-duo',
+    name: 'Sealing Ring',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'ipd-sealing-ring',
+    shortRole: 'Flexible circular gasket inside the lid forming a pressure-tight seal',
+    functionDesc:
+      'Presses between the lid channel and 5.7-litre stainless inner pot lip to prevent steam leaks under pressure.',
+    specs: [
+      { label: 'Position', value: 'Underside channel of Lid' },
+      { label: 'Compatibility', value: '5.7-litre pot rim' },
+      { label: 'Material Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Diameter', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'As steam expands inside the 5.7-litre pot, the ring presses snugly against the steel rim to lock in pressure.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ipd-condensation-collector',
+    deviceId: 'instant-pot-duo',
+    name: 'Condensation Collector',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'ipd-condensation-collector',
+    shortRole: 'Rear clip-on reservoir catching condensed rim moisture',
+    functionDesc:
+      'Collects condensed water draining along the outer lid channel so countertops stay dry.',
+    specs: [
+      { label: 'Mount Position', value: 'Rear outer rim trough' },
+      { label: 'Capacity', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+      { label: 'Removal', value: 'Slide-off snap clip' },
+    ],
+    funFact:
+      'Tucked behind the back rim, the small removable cup catches runoff droplets when opening the lid.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ipd-power-cord',
+    deviceId: 'instant-pot-duo',
+    name: 'Power Cord',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'ipd-power-cord',
+    shortRole: 'Rear mains power cable supplying 1000W to the cooker base',
+    functionDesc:
+      'Supplies AC mains power into the base PCB and 1000W heating element.',
+    specs: [
+      { label: 'Power Rating', value: '1000W' },
+      { label: 'Cord Length', value: "Not listed — check the manufacturer's page" },
+      { label: 'Voltage / Frequency', value: "Not listed — check the manufacturer's page" },
+      { label: 'Plug Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Plugs into the lower rear socket to supply 1000W to the circular heater beneath the pot.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'ipd-outer-housing',
+    deviceId: 'instant-pot-duo',
+    name: 'Outer Housing',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'ipd-outer-housing',
+    shortRole: 'Brushed cylindrical exterior housing shielding the 5.7L cooking well',
+    functionDesc:
+      'Encloses the 1000W heater, pressure sensor, electronics, and removable 5.7-litre inner pot with side carry handles.',
+    specs: [
+      { label: 'Pot Supported', value: '5.7-litre stainless-steel inner pot' },
+      { label: 'Total Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Total Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Exterior Finish', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Dual side handles integrate lid-holder slots while insulating the 1000W cooking chamber inside.',
+    materials: "Not listed — check the manufacturer's page",
+  },
 ];
 
 export interface AssistantReply {
@@ -5710,9 +8385,99 @@ export function queryHardwareAssistant(query: string): AssistantReply {
     };
   }
 
+  // Apple iPhone 17 Pro queries
+  if (q.includes('iphone') || q.includes('a19') || q.includes('ios 26') || q.includes('esim') || q.includes('action button')) {
+    return {
+      answer:
+        'Apple iPhone 17 Pro features a 6.3-inch LTPO Super Retina XDR ProMotion 120Hz display, Apple A19 Pro with 12GB RAM and 256GB base storage, triple 48MP rear cameras (Fusion main, ultrawide, 4x telephoto), an 18MP Center Stage front camera, titanium unibody, USB-C, up to 33 hours video playback, and iOS 26 (eSIM only in the US, physical SIM tray in some regions).',
+      relatedPartIds: ['ip17-a19-board', 'ip17-rear-camera', 'ip17-display', 'ip17-sim-esim'],
+    };
+  }
+
+  // Samsung Galaxy Z Fold7 queries
+  if (q.includes('fold7') || q.includes('z fold') || q.includes('foldable') || q.includes('hinge') || q.includes('ip48')) {
+    return {
+      answer:
+        'Samsung Galaxy Z Fold7 unfolds an 8-inch Dynamic AMOLED 2X 120Hz main display and 6.5-inch cover display, driven by Snapdragon 8 Elite with 12GB RAM, 256GB / 512GB storage, 200MP main + 12MP ultrawide + 10MP 3x telephoto rear cameras, a 4400 mAh battery with 25W wired charging, IP48 rating, and 215g weight.',
+      relatedPartIds: ['fold7-main-display', 'fold7-cover-display', 'fold7-hinge', 'fold7-rear-camera'],
+    };
+  }
+
+  // Nintendo Switch 2 queries
+  if (q.includes('switch') || q.includes('joy-con') || q.includes('joycon') || q.includes('nintendo') || q.includes('microsd express') || q.includes('kickstand')) {
+    return {
+      answer:
+        'Nintendo Switch 2 has a 7.9-inch 1080p 120Hz HDR LCD display, a custom Nvidia processor, 256GB internal storage with a microSD Express slot, magnetic Joy-Con 2 controllers, 2 to 6.5 hours battery life, USB-C, and 4K output when docked.',
+      relatedPartIds: ['sw2-display', 'sw2-joycon-left', 'sw2-main-board', 'sw2-dock'],
+    };
+  }
+
+  // Meta Quest 3S queries
+  if (q.includes('quest') || q.includes('meta') || q.includes('vr') || q.includes('xr2') || q.includes('touch plus')) {
+    return {
+      answer:
+        'Meta Quest 3S runs on the Snapdragon XR2 Gen 2 chip with 1832x1920 per eye LCD displays, 128GB / 256GB storage, Touch Plus controllers, and about 2.5 hours battery life.',
+      relatedPartIds: ['q3s-board', 'q3s-left-lens', 'q3s-controller-left', 'q3s-tracking-cameras'],
+    };
+  }
+
+  // GoPro HERO13 Black queries
+  if (q.includes('gopro') || q.includes('hero13') || q.includes('hero 13') || q.includes('enduro') || q.includes('hypersmooth') || q.includes('action cam')) {
+    return {
+      answer:
+        'GoPro HERO13 Black uses a 27MP sensor recording 5.3K60 and 4K120 10-bit colour video with HyperSmooth 6.0 stabilisation, a 1900 mAh Enduro battery, HB-series lens mod support, and waterproofing to 10 metres.',
+      relatedPartIds: ['gp13-sensor', 'gp13-lens', 'gp13-battery', 'gp13-waterproof-seal'],
+    };
+  }
+
+  // Dyson V15 Detect queries
+  if (q.includes('v15') || q.includes('vacuum') || q.includes('hyperdymium') || q.includes('air watt') || q.includes('dust detection')) {
+    return {
+      answer:
+        'Dyson V15 Detect runs a Hyperdymium motor up to 125,000 rpm for up to 230 air watts of suction, pairing laser dust detection with an LCD screen, a 0.77-litre bin, and up to 60 minutes run time.',
+      relatedPartIds: ['v15-motor', 'v15-laser', 'v15-lcd', 'v15-bin'],
+    };
+  }
+
+  // Segway Ninebot Max G2 queries
+  if (q.includes('ninebot') || q.includes('segway') || q.includes('scooter') || q.includes('551wh') || q.includes('self-healing')) {
+    return {
+      answer:
+        'Segway Ninebot Max G2 pairs a 1000W peak-power motor and 551Wh battery for up to 35 km range and a 25 km/h top speed on 10-inch self-healing tyres, with IPX5 water resistance and Apple Find My support.',
+      relatedPartIds: ['nb2-motor', 'nb2-battery', 'nb2-front-wheel', 'nb2-handlebar-display'],
+    };
+  }
+
+  // KitchenAid Artisan Stand Mixer 5KSM125 queries
+  if (q.includes('kitchenaid') || q.includes('5ksm125') || q.includes('mixer') || q.includes('planetary') || q.includes('dough hook') || q.includes('whisk') || q.includes('tilt-head')) {
+    return {
+      answer:
+        'KitchenAid Artisan Stand Mixer 5KSM125 is a tilt-head mixer with a 300W motor, 10 speeds, 59-point planetary mixing action, a 4.8-litre stainless-steel bowl, and included flat beater, dough hook, and wire whisk.',
+      relatedPartIds: ['ka-motor-head', 'ka-bowl', 'ka-tilt-mechanism', 'ka-flat-beater'],
+    };
+  }
+
+  // Dyson Supersonic hair dryer queries
+  if (q.includes('supersonic') || q.includes('hair dryer') || q.includes('v9') || q.includes('1600w') || q.includes('cool shot')) {
+    return {
+      answer:
+        'Dyson Supersonic hair dryer pairs a V9 digital motor spinning up to 110,000 rpm with 1600W heating power, intelligent heat control, and 5 magnetic styling attachments.',
+      relatedPartIds: ['sup-v9-motor', 'sup-heating-element', 'sup-attachments', 'sup-heat-board'],
+    };
+  }
+
+  // Instant Pot Duo 5.7L queries
+  if (q.includes('instant pot') || q.includes('multi-cooker') || q.includes('pressure cook') || q.includes('5.7l') || q.includes('sealing ring') || q.includes('steam valve')) {
+    return {
+      answer:
+        'Instant Pot Duo 5.7L combines a 1000W heater and a 5.7-litre stainless-steel inner pot for 7-in-1 cooking: pressure cooker, slow cooker, rice cooker, steamer, saute, yoghurt maker, and warmer.',
+      relatedPartIds: ['ipd-inner-pot', 'ipd-heating-element', 'ipd-lid', 'ipd-control-panel'],
+    };
+  }
+
   return {
     answer:
-      'Vision lets you explore inside 19 real manufacturer-spec devices—from Samsung Galaxy S25 Ultra, Apple MacBook Air M4, Sony WH-1000XM5, and PlayStation 5 to LG OLED evo C5, Sony Alpha A7 IV, DJI Mini 4 Pro, Tesla Model 3, Trek Domane AL 2, and Philips Hue E27. Tap any 3D part or ask a question!',
-    relatedPartIds: ['logic-board', 'book-motherboard', 'view-motherboard', 'car-battery-pack'],
+      'Vision lets you explore inside 29 real manufacturer-spec devices—including iPhone 17 Pro, Galaxy Z Fold7, Nintendo Switch 2, Meta Quest 3S, GoPro HERO13 Black, Dyson V15 Detect, Ninebot Max G2, KitchenAid 5KSM125, Dyson Supersonic, Instant Pot Duo 5.7L, and 19 more. Tap any 3D part or ask a question!',
+    relatedPartIds: ['ip17-a19-board', 'fold7-hinge', 'sw2-display', 'v15-motor'],
   };
 }

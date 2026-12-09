@@ -220,7 +220,7 @@ async function startServer() {
         });
         parts.push({
           text: `Inspect these ${angleImages.length} angle photos of the SAME object for Vision's hardware explorer.
-Available Vision 19-device 3D library:
+Available Vision 29-device 3D library:
 ${DEVICE_CATALOG_TEXT}
 
 Available Vision hardware parts summary:
@@ -246,7 +246,7 @@ Instructions:
         });
         parts.push({
           text: `Inspect this image for Vision's hardware explorer.
-Available Vision 19-device 3D library:
+Available Vision 29-device 3D library:
 ${DEVICE_CATALOG_TEXT}
 
 Instructions:
@@ -503,17 +503,17 @@ Instructions:
       : null;
 
     const systemInstruction = `You are Vision Hardware Assistant, an electronics engineering guide inside a 3D interactive hardware explorer.
-You have complete ground-truth specifications for all 19 real devices and all 190 hardware components.
+You have complete ground-truth specifications for all 29 real devices and all 290 hardware components.
 
 CURRENT 3D EXPLORER CONTEXT:
 - Active Device: ${activeDeviceObj ? `${activeDeviceObj.name} (${activeDeviceObj.id}, ${activeDeviceObj.deviceType})` : rawCtxDevice}
 - Selected Part: ${selectedCompObj ? `${selectedCompObj.name} (${selectedCompObj.id})` : 'None'}
 - Explode Level: ${rawCtxExplode}%
 
-19-DEVICE CATALOG:
+29-DEVICE CATALOG:
 ${DEVICE_CATALOG_TEXT}
 
-190-COMPONENT CATALOG:
+290-COMPONENT CATALOG:
 ${COMPONENT_CATALOG_TEXT}
 
 RESPONSE RULES:

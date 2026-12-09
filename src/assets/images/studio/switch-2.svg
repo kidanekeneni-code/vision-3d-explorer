@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg-sw2" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#191e30"/>
+      <stop offset="50%" stop-color="#0d111a"/>
+      <stop offset="100%" stop-color="#06080c"/>
+    </radialGradient>
+    <radialGradient id="glow-sw2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-sw2)"/>
+  <ellipse cx="400" cy="450" rx="280" ry="45" fill="url(#glow-sw2)"/>
+  <ellipse cx="400" cy="455" rx="220" ry="16" fill="#000000" fill-opacity="0.68"/>
+  <g transform="translate(125,165)">
+    <!-- Left Joy-Con 2 -->
+    <path d="M 65 0 L 18 0 C 6 0 0 12 0 28 L 0 212 C 0 228 6 240 18 240 L 65 240 Z" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2"/>
+    <circle cx="32" cy="70" r="16" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <circle cx="32" cy="135" r="7" fill="#334155"/>
+    <circle cx="20" cy="147" r="7" fill="#334155"/>
+    <circle cx="44" cy="147" r="7" fill="#334155"/>
+    <circle cx="32" cy="159" r="7" fill="#334155"/>
+    <!-- Center 7.9-inch Console Body -->
+    <rect x="70" y="0" width="410" height="240" rx="10" fill="#181e29" stroke="#64748b" stroke-width="2"/>
+    <rect x="86" y="14" width="378" height="212" rx="8" fill="#0b1322" stroke="#8b5cf6" stroke-opacity="0.4"/>
+    <circle cx="275" cy="120" r="48" fill="none" stroke="#8b5cf6" stroke-opacity="0.45" stroke-width="2"/>
+    <rect x="242" y="114" width="66" height="12" rx="6" fill="#8b5cf6" fill-opacity="0.35"/>
+    <!-- Right Joy-Con 2 -->
+    <path d="M 485 0 L 532 0 C 544 0 550 12 550 28 L 550 212 C 550 228 544 240 532 240 L 485 240 Z" fill="#1e293b" stroke="#fb7185" stroke-opacity="0.7" stroke-width="2"/>
+    <circle cx="518" cy="70" r="7" fill="#334155"/>
+    <circle cx="506" cy="82" r="7" fill="#334155"/>
+    <circle cx="530" cy="82" r="7" fill="#334155"/>
+    <circle cx="518" cy="94" r="7" fill="#334155"/>
+    <circle cx="518" cy="145" r="16" fill="#0f172a" stroke="#fb7185" stroke-width="1.5"/>
+  </g>
+</svg>

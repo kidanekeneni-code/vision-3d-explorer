@@ -9,6 +9,7 @@ import {
   Check,
   Ear,
   Eye,
+  Flame,
   Gamepad2,
   Headphones,
   Keyboard,
@@ -29,7 +30,9 @@ import {
   SwitchCamera,
   Tablet,
   Tv,
+  Utensils,
   Watch,
+  Wind,
   X,
 } from 'lucide-react';
 import {
@@ -107,6 +110,24 @@ function getDeviceIcon(id: DeviceId) {
       return Bike;
     case 'vision-lamp-one':
       return LampDesk;
+    case 'iphone-17-pro':
+    case 'galaxy-z-fold7':
+      return Smartphone;
+    case 'switch-2':
+      return Gamepad2;
+    case 'quest-3s':
+      return Scan;
+    case 'gopro-hero13':
+      return Camera;
+    case 'dyson-v15':
+    case 'dyson-supersonic':
+      return Wind;
+    case 'ninebot-max-g2':
+      return Bike;
+    case 'kitchenaid-artisan':
+      return Utensils;
+    case 'instant-pot-duo':
+      return Flame;
     case 'vision-one':
     default:
       return Smartphone;

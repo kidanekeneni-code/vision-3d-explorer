@@ -4,6 +4,20 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import { DeviceId, LayerPartId } from '../data/hardwareData';
+import {
+  buildProceduralDysonSupersonic,
+  buildProceduralDysonV15,
+  buildProceduralInstantPotDuo,
+  buildProceduralKitchenAid,
+  buildProceduralNinebotMaxG2,
+} from '../three/batch3AppliancesBuilder';
+import {
+  buildProceduralGalaxyZFold7,
+  buildProceduralGoProHero13,
+  buildProceduralIPhone17Pro,
+  buildProceduralQuest3S,
+  buildProceduralSwitch2,
+} from '../three/batch3ElectronicsBuilder';
 import { buildProceduralBuds } from '../three/budsBuilder';
 import { buildProceduralCamera } from '../three/cameraBuilder';
 import { buildProceduralCar } from '../three/carBuilder';
@@ -170,6 +184,76 @@ function getDeviceCameraSetup(deviceId: DeviceId): {
         floorY: -1.25,
         maxDist: 11.0,
       };
+    case 'iphone-17-pro':
+      return {
+        pos: new THREE.Vector3(2.95, 0.75, 4.35),
+        target: new THREE.Vector3(0, 0, 0),
+        floorY: -2.25,
+        maxDist: 10.5,
+      };
+    case 'galaxy-z-fold7':
+      return {
+        pos: new THREE.Vector3(2.65, 0.9, 4.65),
+        target: new THREE.Vector3(0, 0, 0),
+        floorY: -2.05,
+        maxDist: 11.5,
+      };
+    case 'switch-2':
+      return {
+        pos: new THREE.Vector3(2.85, 1.05, 5.2),
+        target: new THREE.Vector3(0.25, -0.05, -0.15),
+        floorY: -1.55,
+        maxDist: 13.5,
+      };
+    case 'quest-3s':
+      return {
+        pos: new THREE.Vector3(2.75, 1.1, 4.55),
+        target: new THREE.Vector3(0, -0.1, 0),
+        floorY: -1.55,
+        maxDist: 12.0,
+      };
+    case 'gopro-hero13':
+      return {
+        pos: new THREE.Vector3(2.25, 0.85, 3.75),
+        target: new THREE.Vector3(0, 0, 0),
+        floorY: -1.45,
+        maxDist: 10.5,
+      };
+    case 'dyson-v15':
+      return {
+        pos: new THREE.Vector3(2.85, 0.95, 4.65),
+        target: new THREE.Vector3(0.05, 0, 0),
+        floorY: -1.45,
+        maxDist: 12.5,
+      };
+    case 'ninebot-max-g2':
+      return {
+        pos: new THREE.Vector3(2.95, 1.05, 4.85),
+        target: new THREE.Vector3(0, 0.05, 0),
+        floorY: -1.35,
+        maxDist: 13.0,
+      };
+    case 'kitchenaid-artisan':
+      return {
+        pos: new THREE.Vector3(2.75, 1.05, 4.35),
+        target: new THREE.Vector3(-0.15, 0.05, 0),
+        floorY: -1.35,
+        maxDist: 12.0,
+      };
+    case 'dyson-supersonic':
+      return {
+        pos: new THREE.Vector3(2.55, 0.9, 4.05),
+        target: new THREE.Vector3(0.2, 0.05, 0),
+        floorY: -1.65,
+        maxDist: 11.5,
+      };
+    case 'instant-pot-duo':
+      return {
+        pos: new THREE.Vector3(2.75, 1.05, 4.25),
+        target: new THREE.Vector3(0, 0.1, 0),
+        floorY: -1.35,
+        maxDist: 11.5,
+      };
     case 'vision-one':
     default:
       return {
@@ -224,7 +308,24 @@ function isOuterShellPart(id: LayerPartId): boolean {
     id === 'lamp-base' ||
     id === 'lamp-head' ||
     id === 'lamp-bulb-glass' ||
-    id === 'lamp-shade'
+    id === 'lamp-shade' ||
+    id === 'ip17-display' ||
+    id === 'ip17-unibody' ||
+    id === 'fold7-main-display' ||
+    id === 'fold7-cover-display' ||
+    id === 'fold7-frame' ||
+    id === 'sw2-display' ||
+    id === 'sw2-kickstand' ||
+    id === 'q3s-head-strap' ||
+    id === 'gp13-waterproof-seal' ||
+    id === 'v15-bin' ||
+    id === 'nb2-deck' ||
+    id === 'ka-motor-head' ||
+    id === 'ka-bowl' ||
+    id === 'ka-base' ||
+    id === 'sup-body' ||
+    id === 'ipd-outer-housing' ||
+    id === 'ipd-lid'
   );
 }
 
@@ -286,6 +387,36 @@ function buildDeviceAssembly(
   }
   if (deviceId === 'vision-lamp-one') {
     return buildProceduralLamp(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'iphone-17-pro') {
+    return buildProceduralIPhone17Pro(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'galaxy-z-fold7') {
+    return buildProceduralGalaxyZFold7(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'switch-2') {
+    return buildProceduralSwitch2(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'quest-3s') {
+    return buildProceduralQuest3S(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'gopro-hero13') {
+    return buildProceduralGoProHero13(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'dyson-v15') {
+    return buildProceduralDysonV15(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'ninebot-max-g2') {
+    return buildProceduralNinebotMaxG2(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'kitchenaid-artisan') {
+    return buildProceduralKitchenAid(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'dyson-supersonic') {
+    return buildProceduralDysonSupersonic(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'instant-pot-duo') {
+    return buildProceduralInstantPotDuo(maxAnisotropy, isSoftwareGl);
   }
 
   // Samsung Galaxy S25 Ultra smartphone (adapt existing phoneBuilder output without modifying phoneBuilder.ts)
@@ -460,10 +591,27 @@ export function SmartphoneCanvas({
       partId === 'mon-stand' ||
       partId === 'car-charging-port' ||
       partId === 'car-electric-motor' ||
-      partId === 'lamp-power-contacts'
+      partId === 'lamp-power-contacts' ||
+      partId === 'ip17-rear-camera' ||
+      partId === 'ip17-unibody' ||
+      partId === 'fold7-cover-display' ||
+      partId === 'fold7-rear-camera' ||
+      partId === 'sw2-kickstand' ||
+      partId === 'q3s-left-lens' ||
+      partId === 'q3s-right-lens' ||
+      partId === 'gp13-rear-touchscreen' ||
+      partId === 'v15-charging-dock' ||
+      partId === 'v15-lcd' ||
+      partId === 'sup-temp-controls' ||
+      partId === 'ipd-condensation-collector' ||
+      partId === 'ipd-power-cord' ||
+      partId === 'ka-power-cord'
     ) {
       cameraAnimRef.current.pos.set(-setup.pos.x * 0.85, setup.pos.y, -setup.pos.z);
       cameraAnimRef.current.target.copy(setup.target);
+    } else if (partId === 'sw2-dock') {
+      cameraAnimRef.current.pos.set(3.85, 1.1, 3.6);
+      cameraAnimRef.current.target.set(1.3, -0.2, -0.5);
     } else if (partId === 'mouse-dongle') {
       cameraAnimRef.current.pos.set(2.15, 1.35, 3.25);
       cameraAnimRef.current.target.set(0, 0, 0.5);

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg-v15" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#1e1933"/>
+      <stop offset="50%" stop-color="#0d111a"/>
+      <stop offset="100%" stop-color="#06080c"/>
+    </radialGradient>
+    <radialGradient id="glow-v15" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-v15)"/>
+  <ellipse cx="400" cy="485" rx="250" ry="38" fill="url(#glow-v15)"/>
+  <!-- Laser floor beam -->
+  <polygon points="210,468 65,490 215,492" fill="#22c55e" fill-opacity="0.45"/>
+  <!-- Diagonal Stick Vacuum Silhouette -->
+  <g transform="translate(220,105)">
+    <!-- Yellow Wand -->
+    <rect x="35" y="245" width="210" height="16" rx="5" transform="rotate(-48 140 250)" fill="#eab308" stroke="#fef08a" stroke-opacity="0.4"/>
+    <!-- Cleaner Head -->
+    <rect x="-15" y="345" width="110" height="32" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+    <circle cx="0" cy="361" r="6" fill="#22c55e"/>
+    <!-- Cyclone / Bin / Hyperdymium Body -->
+    <g transform="translate(205,25) rotate(-48 90 80)">
+      <rect x="20" y="30" width="115" height="84" rx="18" fill="#475569" fill-opacity="0.45" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="135" y="26" width="85" height="92" rx="24" fill="#6d28d9" stroke="#a78bfa" stroke-width="2"/>
+      <circle cx="220" cy="72" r="24" fill="#1d4ed8" stroke="#38bdf8" stroke-width="2"/>
+      <rect x="160" y="114" width="24" height="82" rx="10" fill="#1e293b" stroke="#475569"/>
+      <rect x="140" y="190" width="66" height="30" rx="8" fill="#0f172a" stroke="#64748b"/>
+      <rect x="152" y="128" width="10" height="22" rx="3" fill="#dc2626"/>
+    </g>
+  </g>
+</svg>

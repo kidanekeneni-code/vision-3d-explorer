@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg-q3s" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#1a2234"/>
+      <stop offset="50%" stop-color="#0d111a"/>
+      <stop offset="100%" stop-color="#06080c"/>
+    </radialGradient>
+    <radialGradient id="glow-q3s" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-q3s)"/>
+  <ellipse cx="400" cy="455" rx="250" ry="44" fill="url(#glow-q3s)"/>
+  <ellipse cx="400" cy="460" rx="185" ry="15" fill="#000000" fill-opacity="0.68"/>
+  <!-- Strap Loop Behind Visor -->
+  <path d="M 275 210 C 275 110 525 110 525 210" fill="none" stroke="#334155" stroke-width="26" stroke-linecap="round"/>
+  <!-- Front Visor -->
+  <g transform="translate(225,180)">
+    <rect x="0" y="0" width="350" height="175" rx="56" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="14" y="14" width="322" height="147" rx="44" fill="#cbd5e1"/>
+    <!-- Signature Quest 3S Triangle Sensor Pods -->
+    <polygon points="88,42 54,126 122,126" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+    <circle cx="88" cy="64" r="9" fill="#1e293b" stroke="#8b5cf6"/>
+    <circle cx="72" cy="108" r="9" fill="#1e293b" stroke="#38bdf8"/>
+    <circle cx="104" cy="108" r="9" fill="#1e293b" stroke="#38bdf8"/>
+    <polygon points="262,42 228,126 296,126" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+    <circle cx="262" cy="64" r="9" fill="#1e293b" stroke="#8b5cf6"/>
+    <circle cx="246" cy="108" r="9" fill="#1e293b" stroke="#38bdf8"/>
+    <circle cx="278" cy="108" r="9" fill="#1e293b" stroke="#38bdf8"/>
+  </g>
+  <!-- Touch Plus Controllers below -->
+  <g transform="translate(185,355)">
+    <rect x="0" y="0" width="54" height="90" rx="22" fill="#1e293b" stroke="#8b5cf6" stroke-opacity="0.6"/>
+    <circle cx="27" cy="26" r="14" fill="#0f172a" stroke="#64748b"/>
+    <rect x="376" y="0" width="54" height="90" rx="22" fill="#1e293b" stroke="#8b5cf6" stroke-opacity="0.6"/>
+    <circle cx="403" cy="26" r="14" fill="#0f172a" stroke="#64748b"/>
+  </g>
+</svg>

@@ -130,6 +130,66 @@ export const DEVICE_STUDIO_VISUALS: Record<DeviceId, DeviceStudioVisual> = {
     sourceKind: 'studio-vector',
     caption: '1100 Lumens · 16M Colours · Bluetooth & Zigbee',
   },
+  'iphone-17-pro': {
+    url: '/src/assets/images/studio/iphone-17-pro.svg',
+    alt: 'Apple iPhone 17 Pro smartphone studio product visual',
+    sourceKind: 'studio-vector',
+    caption: '6.3" LTPO Super Retina XDR · Apple A19 Pro · 48MP Triple',
+  },
+  'galaxy-z-fold7': {
+    url: '/src/assets/images/studio/galaxy-z-fold7.svg',
+    alt: 'Samsung Galaxy Z Fold7 foldable smartphone studio product visual',
+    sourceKind: 'studio-vector',
+    caption: '8" Main AMOLED 120Hz · Snapdragon 8 Elite · 200MP Main',
+  },
+  'switch-2': {
+    url: '/src/assets/images/studio/switch-2.svg',
+    alt: 'Nintendo Switch 2 games console studio product visual',
+    sourceKind: 'studio-vector',
+    caption: '7.9" 1080p 120Hz HDR · Custom Nvidia · Magnetic Joy-Con 2',
+  },
+  'quest-3s': {
+    url: '/src/assets/images/studio/quest-3s.svg',
+    alt: 'Meta Quest 3S VR headset and Touch Plus controllers studio visual',
+    sourceKind: 'studio-vector',
+    caption: 'Snapdragon XR2 Gen 2 · 1832×1920 Per Eye · Touch Plus',
+  },
+  'gopro-hero13': {
+    url: '/src/assets/images/studio/gopro-hero13.svg',
+    alt: 'GoPro HERO13 Black action camera studio product visual',
+    sourceKind: 'studio-vector',
+    caption: '27MP · 5.3K60 & 4K120 · Waterproof to 10m',
+  },
+  'dyson-v15': {
+    url: '/src/assets/images/studio/dyson-v15.svg',
+    alt: 'Dyson V15 Detect cordless vacuum studio product visual',
+    sourceKind: 'studio-vector',
+    caption: '125,000 rpm Hyperdymium · 230 AW · Laser Dust Detection',
+  },
+  'ninebot-max-g2': {
+    url: '/src/assets/images/studio/ninebot-max-g2.svg',
+    alt: 'Segway Ninebot Max G2 electric scooter studio product visual',
+    sourceKind: 'studio-vector',
+    caption: '1000W Peak · 551Wh · 10" Self-Healing Tyres',
+  },
+  'kitchenaid-artisan': {
+    url: '/src/assets/images/studio/kitchenaid-artisan.svg',
+    alt: 'KitchenAid Artisan Stand Mixer 5KSM125 studio product visual',
+    sourceKind: 'studio-vector',
+    caption: '4.8L Stainless Bowl · 300W · 10 Speeds · Tilt-Head',
+  },
+  'dyson-supersonic': {
+    url: '/src/assets/images/studio/dyson-supersonic.svg',
+    alt: 'Dyson Supersonic hair dryer studio product visual',
+    sourceKind: 'studio-vector',
+    caption: 'V9 Motor 110,000 rpm · 1600W · 5 Magnetic Attachments',
+  },
+  'instant-pot-duo': {
+    url: '/src/assets/images/studio/instant-pot-duo.svg',
+    alt: 'Instant Pot Duo 5.7L multi-cooker studio product visual',
+    sourceKind: 'studio-vector',
+    caption: '1000W · 7-in-1 Multi-Cooker · 5.7L Stainless Inner Pot',
+  },
 };
 
 export const EXPLODED_ILLUSTRATIONS: Partial<Record<DeviceId, ExplodedIllustration>> = {
