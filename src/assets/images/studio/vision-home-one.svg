@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg-vision-home-one" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#162235"/>
+      <stop offset="45%" stop-color="#0d121b"/>
+      <stop offset="100%" stop-color="#07090d"/>
+    </radialGradient>
+    <linearGradient id="floor-vision-home-one" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c1118" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#05070a"/>
+    </linearGradient>
+    <radialGradient id="glow-vision-home-one" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal-vision-home-one" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#556275"/>
+      <stop offset="35%" stop-color="#273142"/>
+      <stop offset="75%" stop-color="#1a202c"/>
+      <stop offset="100%" stop-color="#3b4759"/>
+    </linearGradient>
+    <linearGradient id="body-vision-home-one" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#252d3c"/>
+      <stop offset="50%" stop-color="#151a24"/>
+      <stop offset="100%" stop-color="#0f131b"/>
+    </linearGradient>
+    <linearGradient id="screen-vision-home-one" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c1c30"/>
+      <stop offset="55%" stop-color="#09111d"/>
+      <stop offset="100%" stop-color="#102b47"/>
+    </linearGradient>
+    <linearGradient id="rim-vision-home-one" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#e2e8f0" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-vision-home-one)"/>
+  <rect x="0" y="425" width="800" height="175" fill="url(#floor-vision-home-one)"/>
+  <ellipse cx="400" cy="445" rx="260" ry="52" fill="url(#glow-vision-home-one)"/>
+  <ellipse cx="400" cy="455" rx="190" ry="18" fill="#000000" fill-opacity="0.65"/>
+  
+    <g transform="translate(265,105)">
+      <rect x="55" y="30" width="160" height="295" rx="58" fill="url(#body-vision-home-one)" stroke="url(#rim-vision-home-one)" stroke-width="1.8"/>
+      <ellipse cx="135" cy="54" rx="74" ry="20" fill="#10151f" stroke="#38bdf8" stroke-width="2.2" stroke-opacity="0.85"/>
+      <ellipse cx="135" cy="54" rx="42" ry="10" fill="none" stroke="#7dd3fc" stroke-opacity="0.4"/>
+      <line x1="72" y1="115" x2="198" y2="115" stroke="#ffffff" stroke-opacity="0.07"/>
+      <line x1="72" y1="165" x2="198" y2="165" stroke="#ffffff" stroke-opacity="0.07"/>
+      <line x1="72" y1="215" x2="198" y2="215" stroke="#ffffff" stroke-opacity="0.07"/>
+      <line x1="72" y1="265" x2="198" y2="265" stroke="#ffffff" stroke-opacity="0.07"/>
+    </g>
+</svg>

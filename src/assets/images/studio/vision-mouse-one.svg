@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg-vision-mouse-one" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#162235"/>
+      <stop offset="45%" stop-color="#0d121b"/>
+      <stop offset="100%" stop-color="#07090d"/>
+    </radialGradient>
+    <linearGradient id="floor-vision-mouse-one" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c1118" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#05070a"/>
+    </linearGradient>
+    <radialGradient id="glow-vision-mouse-one" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal-vision-mouse-one" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#556275"/>
+      <stop offset="35%" stop-color="#273142"/>
+      <stop offset="75%" stop-color="#1a202c"/>
+      <stop offset="100%" stop-color="#3b4759"/>
+    </linearGradient>
+    <linearGradient id="body-vision-mouse-one" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#252d3c"/>
+      <stop offset="50%" stop-color="#151a24"/>
+      <stop offset="100%" stop-color="#0f131b"/>
+    </linearGradient>
+    <linearGradient id="screen-vision-mouse-one" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c1c30"/>
+      <stop offset="55%" stop-color="#09111d"/>
+      <stop offset="100%" stop-color="#102b47"/>
+    </linearGradient>
+    <linearGradient id="rim-vision-mouse-one" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#e2e8f0" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-vision-mouse-one)"/>
+  <rect x="0" y="425" width="800" height="175" fill="url(#floor-vision-mouse-one)"/>
+  <ellipse cx="400" cy="445" rx="260" ry="52" fill="url(#glow-vision-mouse-one)"/>
+  <ellipse cx="400" cy="455" rx="190" ry="18" fill="#000000" fill-opacity="0.65"/>
+  
+    <g transform="translate(245,105)">
+      <path d="M155,35 C95,35 55,95 55,195 C55,295 95,348 155,348 C215,348 255,295 255,195 C255,95 215,35 155,35 Z" fill="url(#body-vision-mouse-one)" stroke="url(#rim-vision-mouse-one)" stroke-width="2"/>
+      <line x1="155" y1="36" x2="155" y2="165" stroke="#090d14" stroke-width="3"/>
+      <path d="M58,162 Q155,172 252,162" fill="none" stroke="#090d14" stroke-width="2.5"/>
+      <rect x="143" y="68" width="24" height="52" rx="10" fill="#64748b" stroke="#38bdf8" stroke-opacity="0.7"/>
+      <rect x="48" y="165" width="8" height="36" rx="4" fill="#38bdf8" fill-opacity="0.75"/>
+      <rect x="48" y="210" width="8" height="36" rx="4" fill="#38bdf8" fill-opacity="0.75"/>
+    </g>
+</svg>

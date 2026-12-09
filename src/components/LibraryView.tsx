@@ -38,6 +38,11 @@ import {
   HardwareComponentId,
   PhoneModel,
 } from '../data/hardwareData';
+import {
+  DEVICE_STUDIO_VISUALS,
+  EXPLODED_ILLUSTRATIONS,
+} from '../data/visualAssets';
+import { StudioVisualImage } from './StudioVisualImage';
 
 interface LibraryViewProps {
   savedDeviceIds: DeviceId[];
@@ -366,20 +371,29 @@ export function LibraryView({
             {filteredDevices.map((dev) => {
               const Icon = getDeviceIcon(dev.id);
               const saved = savedDeviceIds.includes(dev.id);
+              const visual = DEVICE_STUDIO_VISUALS[dev.id];
               return (
                 <div
                   key={dev.id}
-                  className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#11151C] p-5 transition-colors hover:border-white/25"
+                  className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#11151C] p-5 transition-colors hover:border-white/25"
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#090B0F] text-sky-400">
-                        <Icon className="h-5 w-5" />
-                      </div>
+                    <StudioVisualImage
+                      src={visual.url}
+                      alt={visual.alt}
+                      aspectClass="aspect-[4/3]"
+                      FallbackIcon={Icon}
+                    />
+                    <div className="mt-3.5 flex items-center justify-between gap-2">
+                      <span className="text-[11px] text-slate-400">
+                        {visual.sourceKind === 'nano-banana-render'
+                          ? 'AI-generated visual'
+                          : 'Studio visual'}
+                      </span>
                       <button
                         type="button"
                         onClick={() => onToggleSaveDevice(dev.id)}
-                        className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                        className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                           saved
                             ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
                             : 'border-white/10 bg-[#090B0F] text-slate-400 hover:text-white'
@@ -389,7 +403,7 @@ export function LibraryView({
                         <span>{saved ? 'Saved' : 'Save'}</span>
                       </button>
                     </div>
-                    <p className="mt-3 text-xs text-slate-400">
+                    <p className="mt-2.5 text-xs text-slate-400">
                       {dev.deviceType} · {dev.releaseYear}
                     </p>
                     <h3 className="mt-1 font-display text-lg font-semibold text-white">
@@ -572,6 +586,42 @@ export function LibraryView({
                 <X className="h-4 w-4" />
               </button>
             </div>
+
+            {(() => {
+              const modalVisual = DEVICE_STUDIO_VISUALS[activeDeviceModal.id];
+              const modalExploded = EXPLODED_ILLUSTRATIONS[activeDeviceModal.id];
+              return (
+                <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <StudioVisualImage
+                      src={modalVisual.url}
+                      alt={modalVisual.alt}
+                      aspectClass="aspect-[4/3]"
+                      eager
+                    />
+                    <p className="text-[11px] text-slate-400">
+                      {modalVisual.sourceKind === 'nano-banana-render'
+                        ? 'AI-generated visual (Nano Banana)'
+                        : 'Studio product visual'}{' '}
+                      · {modalVisual.caption}
+                    </p>
+                  </div>
+                  {modalExploded && (
+                    <div className="space-y-1.5">
+                      <StudioVisualImage
+                        src={modalExploded.url}
+                        alt={modalExploded.alt}
+                        aspectClass="aspect-[4/3]"
+                        eager
+                      />
+                      <p className="text-[11px] text-sky-400">
+                        AI-generated exploded technical illustration (Nano Banana)
+                      </p>
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
 
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
               {activeDeviceModal.fullSpecs.map((group) => (

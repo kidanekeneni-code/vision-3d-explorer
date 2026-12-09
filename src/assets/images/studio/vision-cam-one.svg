@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg-vision-cam-one" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#162235"/>
+      <stop offset="45%" stop-color="#0d121b"/>
+      <stop offset="100%" stop-color="#07090d"/>
+    </radialGradient>
+    <linearGradient id="floor-vision-cam-one" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c1118" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#05070a"/>
+    </linearGradient>
+    <radialGradient id="glow-vision-cam-one" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal-vision-cam-one" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#556275"/>
+      <stop offset="35%" stop-color="#273142"/>
+      <stop offset="75%" stop-color="#1a202c"/>
+      <stop offset="100%" stop-color="#3b4759"/>
+    </linearGradient>
+    <linearGradient id="body-vision-cam-one" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#252d3c"/>
+      <stop offset="50%" stop-color="#151a24"/>
+      <stop offset="100%" stop-color="#0f131b"/>
+    </linearGradient>
+    <linearGradient id="screen-vision-cam-one" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c1c30"/>
+      <stop offset="55%" stop-color="#09111d"/>
+      <stop offset="100%" stop-color="#102b47"/>
+    </linearGradient>
+    <linearGradient id="rim-vision-cam-one" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#e2e8f0" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-vision-cam-one)"/>
+  <rect x="0" y="425" width="800" height="175" fill="url(#floor-vision-cam-one)"/>
+  <ellipse cx="400" cy="445" rx="260" ry="52" fill="url(#glow-vision-cam-one)"/>
+  <ellipse cx="400" cy="455" rx="190" ry="18" fill="#000000" fill-opacity="0.65"/>
+  
+    <g transform="translate(190,130)">
+      <rect x="45" y="68" width="325" height="210" rx="18" fill="url(#body-vision-cam-one)" stroke="url(#rim-vision-cam-one)" stroke-width="1.8"/>
+      <rect x="45" y="78" width="68" height="195" rx="14" fill="#12161f" stroke="#ffffff" stroke-opacity="0.08"/>
+      <path d="M165,68 L185,34 L260,34 L280,68 Z" fill="url(#metal-vision-cam-one)" stroke="url(#rim-vision-cam-one)" stroke-width="1.4"/>
+      <rect x="305" y="48" width="42" height="20" rx="4" fill="#475569"/>
+      <circle cx="80" cy="58" r="14" fill="#38bdf8" fill-opacity="0.7"/>
+      <!-- Prime lens barrel -->
+      <circle cx="230" cy="175" r="88" fill="url(#metal-vision-cam-one)" stroke="url(#rim-vision-cam-one)" stroke-width="2"/>
+      <circle cx="230" cy="175" r="68" fill="#0c1119" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+      <circle cx="230" cy="175" r="48" fill="#0a223b"/>
+      <circle cx="212" cy="156" r="16" fill="#7dd3fc" fill-opacity="0.3"/>
+    </g>
+</svg>

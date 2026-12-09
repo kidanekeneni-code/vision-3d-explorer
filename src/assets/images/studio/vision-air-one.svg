@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg-vision-air-one" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#162235"/>
+      <stop offset="45%" stop-color="#0d121b"/>
+      <stop offset="100%" stop-color="#07090d"/>
+    </radialGradient>
+    <linearGradient id="floor-vision-air-one" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c1118" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#05070a"/>
+    </linearGradient>
+    <radialGradient id="glow-vision-air-one" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal-vision-air-one" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#556275"/>
+      <stop offset="35%" stop-color="#273142"/>
+      <stop offset="75%" stop-color="#1a202c"/>
+      <stop offset="100%" stop-color="#3b4759"/>
+    </linearGradient>
+    <linearGradient id="body-vision-air-one" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#252d3c"/>
+      <stop offset="50%" stop-color="#151a24"/>
+      <stop offset="100%" stop-color="#0f131b"/>
+    </linearGradient>
+    <linearGradient id="screen-vision-air-one" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c1c30"/>
+      <stop offset="55%" stop-color="#09111d"/>
+      <stop offset="100%" stop-color="#102b47"/>
+    </linearGradient>
+    <linearGradient id="rim-vision-air-one" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#e2e8f0" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-vision-air-one)"/>
+  <rect x="0" y="425" width="800" height="175" fill="url(#floor-vision-air-one)"/>
+  <ellipse cx="400" cy="445" rx="260" ry="52" fill="url(#glow-vision-air-one)"/>
+  <ellipse cx="400" cy="455" rx="190" ry="18" fill="#000000" fill-opacity="0.65"/>
+  
+    <g transform="translate(160,95)">
+      <!-- Three external blades -->
+      <rect x="88" y="25" width="24" height="185" rx="8" fill="url(#body-vision-air-one)" stroke="url(#rim-vision-air-one)" stroke-width="1.5"/>
+      <rect x="228" y="12" width="24" height="198" rx="8" fill="url(#body-vision-air-one)" stroke="url(#rim-vision-air-one)" stroke-width="1.5"/>
+      <rect x="368" y="25" width="24" height="185" rx="8" fill="url(#body-vision-air-one)" stroke="url(#rim-vision-air-one)" stroke-width="1.5"/>
+      <rect x="238" y="32" width="4" height="110" rx="2" fill="#38bdf8"/>
+      <!-- Router slab -->
+      <rect x="50" y="195" width="380" height="105" rx="18" fill="url(#metal-vision-air-one)" stroke="url(#rim-vision-air-one)" stroke-width="1.8"/>
+      <rect x="95" y="238" width="290" height="12" rx="6" fill="#0b1018"/>
+      <rect x="125" y="241" width="35" height="6" rx="3" fill="#38bdf8"/>
+      <rect x="180" y="241" width="35" height="6" rx="3" fill="#34d399"/>
+      <rect x="235" y="241" width="35" height="6" rx="3" fill="#38bdf8"/>
+      <rect x="290" y="241" width="35" height="6" rx="3" fill="#38bdf8"/>
+    </g>
+</svg>

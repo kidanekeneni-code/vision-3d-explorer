@@ -27,6 +27,11 @@ import {
   IdentifyPhotoOutcome,
   identifyPhotoWithGemini,
 } from '../utils/geminiClient';
+import {
+  DEVICE_STUDIO_VISUALS,
+  EXPLODED_ILLUSTRATIONS,
+} from '../data/visualAssets';
+import { StudioVisualImage } from './StudioVisualImage';
 
 interface DiscoverViewProps {
   savedDeviceIds: DeviceId[];
@@ -44,60 +49,123 @@ function DeviceSpecCard({
   saved,
   onToggleSave,
   onOpenExplorer,
+  onOpenExploded,
   featuredLabel,
 }: {
   device: PhoneModel;
   saved: boolean;
   onToggleSave: () => void;
   onOpenExplorer: () => void;
+  onOpenExploded?: () => void;
   featuredLabel: string;
 }) {
   const [showFullSpecs, setShowFullSpecs] = useState(false);
+  const studioVisual = DEVICE_STUDIO_VISUALS[device.id];
+  const explodedIllustration = EXPLODED_ILLUSTRATIONS[device.id];
 
   return (
     <section className="rounded-2xl border border-white/10 bg-[#11151C] p-6 sm:p-8">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-        <div className="space-y-2 max-w-2xl">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
-            <span>{featuredLabel}</span>
-            <span aria-hidden="true">·</span>
-            <span>{device.deviceType}</span>
-            <span aria-hidden="true">·</span>
-            <span>{device.releaseYear}</span>
-            <span aria-hidden="true">·</span>
-            <span>{device.subtitle}</span>
-          </div>
-          <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
-            {device.name}
-          </h2>
-          <p className="text-sm sm:text-base leading-relaxed text-slate-300">
-            {device.summary}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-5 space-y-2">
+          <StudioVisualImage
+            src={studioVisual.url}
+            alt={studioVisual.alt}
+            aspectClass="aspect-[4/3]"
+            eager={device.id === 'vision-one'}
+          />
+          <p className="text-[11px] text-slate-400">
+            {studioVisual.sourceKind === 'nano-banana-render'
+              ? 'AI-generated visual (Nano Banana)'
+              : 'Dark-studio visual (Nano Banana palette)'}{' '}
+            · {studioVisual.caption}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={onToggleSave}
-            className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
-              saved
-                ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
-                : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-white/30'
-            }`}
-          >
-            {saved ? <Check className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
-            <span>{saved ? 'Saved to Collection' : `Save ${device.deviceType}`}</span>
-          </button>
-          <button
-            type="button"
-            onClick={onOpenExplorer}
-            className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400 whitespace-nowrap"
-          >
-            <span>Open in 3D Explorer</span>
-            <ArrowRight className="h-4 w-4" />
-          </button>
+        <div className="lg:col-span-7 flex flex-col justify-between gap-5">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+              <span>{featuredLabel}</span>
+              <span aria-hidden="true">·</span>
+              <span>{device.deviceType}</span>
+              <span aria-hidden="true">·</span>
+              <span>{device.releaseYear}</span>
+              <span aria-hidden="true">·</span>
+              <span>{device.subtitle}</span>
+            </div>
+            <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+              {device.name}
+            </h2>
+            <p className="text-sm sm:text-base leading-relaxed text-slate-300">
+              {device.summary}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={onToggleSave}
+              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
+                saved
+                  ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
+                  : 'border-white/15 bg-white/[0.03] text-slate-200 hover:border-white/30'
+              }`}
+            >
+              {saved ? <Check className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+              <span>{saved ? 'Saved to Collection' : `Save ${device.deviceType}`}</span>
+            </button>
+            <button
+              type="button"
+              onClick={onOpenExplorer}
+              className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400 whitespace-nowrap"
+            >
+              <span>Open in 3D Explorer</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </div>
+
+      {/* Exploded Technical Illustration when available */}
+      {explodedIllustration && (
+        <div className="mt-7 rounded-xl border border-white/10 bg-[#090B0F] p-4 sm:p-5">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-6">
+              <StudioVisualImage
+                src={explodedIllustration.url}
+                alt={explodedIllustration.alt}
+                aspectClass="aspect-video"
+              />
+            </div>
+            <div className="lg:col-span-6 space-y-3">
+              <div className="space-y-1">
+                <p className="text-xs font-medium text-sky-400">
+                  AI-generated illustration (Nano Banana) · Exploded Technical View
+                </p>
+                <h3 className="font-display text-lg font-semibold text-white">
+                  {explodedIllustration.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-slate-300">
+                  {explodedIllustration.caption}
+                </p>
+              </div>
+              <p className="font-mono-tech text-xs leading-relaxed text-slate-400">
+                <span className="text-slate-300">Illustrated layers: </span>
+                {explodedIllustration.labels.join(' · ')}
+              </p>
+              {onOpenExploded && (
+                <button
+                  type="button"
+                  onClick={onOpenExploded}
+                  className="inline-flex items-center gap-2 rounded-lg border border-sky-400/35 bg-sky-500/10 px-3.5 py-2 text-xs font-semibold text-sky-300 transition-colors hover:bg-sky-500/20 whitespace-nowrap"
+                >
+                  <Layers className="h-3.5 w-3.5" />
+                  <span>Open Exploded 3D Model</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Key Specs Grid */}
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -160,6 +228,7 @@ export function DiscoverView({
   onOpenLibraryComponent,
 }: DiscoverViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [galleryDeviceFilter, setGalleryDeviceFilter] = useState<'All' | DeviceId>('All');
 
   // Photo Upload & Camera State
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -1055,13 +1124,14 @@ export function DiscoverView({
         </div>
       </section>
 
-      {/* Featured Vision One Flagship Card (unchanged) */}
+      {/* Featured Vision One Flagship Card (unchanged hardware specs + Nano Banana studio visual & exploded diagram) */}
       <DeviceSpecCard
         device={VISION_ONE_PHONE}
         featuredLabel="Featured Reference Model"
         saved={savedDeviceIds.includes('vision-one')}
         onToggleSave={() => onToggleSaveDevice('vision-one')}
         onOpenExplorer={() => onOpenExplorer({ deviceId: 'vision-one', explode: 0 })}
+        onOpenExploded={() => onOpenExplorer({ deviceId: 'vision-one', explode: 75 })}
       />
 
       {/* 3 Highlight Cards */}
@@ -1139,6 +1209,128 @@ export function DiscoverView({
         </div>
       </section>
 
+      {/* Visual Gallery + Visual Pipeline Note */}
+      <section id="visual-gallery" className="space-y-5">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="text-xs font-medium text-sky-400">
+              AI-generated visuals (Nano Banana)
+            </p>
+            <h2 className="mt-1 font-display text-xl font-semibold text-white">
+              Visual Gallery
+            </h2>
+            <p className="mt-1 text-sm text-slate-400">
+              Dark-studio product visuals for all {ALL_DEVICES.length} Vision devices. Tap any
+              visual to launch its interactive procedural 3D model.
+            </p>
+          </div>
+          <span className="font-mono-tech text-xs text-slate-400 shrink-0">
+            {galleryDeviceFilter === 'All' ? `${ALL_DEVICES.length} devices` : '1 device selected'}
+          </span>
+        </div>
+
+        {/* Device Filter Buttons */}
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter Visual Gallery by device"
+        >
+          <button
+            type="button"
+            onClick={() => setGalleryDeviceFilter('All')}
+            className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+              galleryDeviceFilter === 'All'
+                ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
+                : 'border-white/10 bg-[#11151C] text-slate-300 hover:border-white/25 hover:text-white'
+            }`}
+          >
+            All ({ALL_DEVICES.length})
+          </button>
+          {ALL_DEVICES.map((dev) => {
+            const active = galleryDeviceFilter === dev.id;
+            return (
+              <button
+                key={dev.id}
+                type="button"
+                onClick={() => setGalleryDeviceFilter(dev.id)}
+                className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                  active
+                    ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
+                    : 'border-white/10 bg-[#11151C] text-slate-300 hover:border-white/25 hover:text-white'
+                }`}
+              >
+                {dev.name}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Gallery Grid */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {ALL_DEVICES.filter(
+            (dev) => galleryDeviceFilter === 'All' || dev.id === galleryDeviceFilter
+          ).map((dev) => {
+            const visual = DEVICE_STUDIO_VISUALS[dev.id];
+            const hasExploded = Boolean(EXPLODED_ILLUSTRATIONS[dev.id]);
+            return (
+              <button
+                key={dev.id}
+                type="button"
+                onClick={() => onOpenExplorer({ deviceId: dev.id, explode: 0 })}
+                className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#11151C] p-4 text-left transition-colors hover:border-sky-400/50"
+              >
+                <div className="space-y-3">
+                  <StudioVisualImage
+                    src={visual.url}
+                    alt={visual.alt}
+                    aspectClass="aspect-[4/3]"
+                  />
+                  <div>
+                    <p className="text-[11px] text-slate-400">
+                      {dev.deviceType}
+                      {hasExploded ? ' · + Exploded Diagram' : ''}
+                    </p>
+                    <h3 className="mt-0.5 font-display text-base font-semibold text-white group-hover:text-sky-300 transition-colors">
+                      {dev.name}
+                    </h3>
+                    <p className="mt-1 text-xs text-slate-400 line-clamp-1">{visual.caption}</p>
+                  </div>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-sky-400">
+                  <span>Open in 3D Explorer</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Plain-language Visual Pipeline Note */}
+        <div className="rounded-2xl border border-white/10 bg-[#11151C] p-5 sm:p-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div className="space-y-1.5 max-w-3xl">
+              <h3 className="font-display text-base font-semibold text-white">
+                Visual Pipeline
+              </h3>
+              <p className="text-sm leading-relaxed text-slate-300">
+                Nano Banana creates the studio product visuals, surface textures, and exploded
+                technical illustrations shown across Discover and Object Library. Every interactive
+                3D model in the 3D Explorer is built procedurally in Three.js code from real
+                geometry and materials—never from generated images—so you can rotate, zoom,
+                explode, and inspect every internal part freely.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onOpenExplorer({ deviceId: 'vision-one', explode: 65 })}
+              className="shrink-0 self-start rounded-xl border border-white/15 bg-[#090B0F] px-4 py-2 text-xs font-semibold text-sky-300 transition-colors hover:border-sky-400/50 whitespace-nowrap"
+            >
+              Try Procedural 3D Model
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* New Devices Lineup Cards with Full Spec Sheets */}
       <section className="space-y-6">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
@@ -1160,6 +1352,11 @@ export function DiscoverView({
               saved={savedDeviceIds.includes(device.id)}
               onToggleSave={() => onToggleSaveDevice(device.id)}
               onOpenExplorer={() => onOpenExplorer({ deviceId: device.id, explode: 0 })}
+              onOpenExploded={
+                EXPLODED_ILLUSTRATIONS[device.id]
+                  ? () => onOpenExplorer({ deviceId: device.id, explode: 75 })
+                  : undefined
+              }
             />
           ))}
         </div>
