@@ -23,7 +23,7 @@ export function buildProceduralHeadphones(
   };
 
   const btBoardTex = trackTex(
-    createGenericBoardTexture(maxAnisotropy, 'VISION DSP · BT 5.4', 'HYBRID ANC 48kHz', '#0d2129')
+    createGenericBoardTexture(maxAnisotropy, 'SONY WH-1000XM5', 'BT 5.2 · V1 + QN1 ANC', '#141129')
   );
 
   const { layerList, registerPart } = createPartRegistrar(
@@ -91,8 +91,8 @@ export function buildProceduralHeadphones(
     });
   });
 
-  // Helper for cup shell orientation
-  const makeCupShell = (side: -1 | 1, addMesh: (m: THREE.Mesh, edges?: boolean) => void) => {
+  // Helper for cup shell + attached cushion orientation
+  const makeCupAssembly = (side: -1 | 1, addMesh: (m: THREE.Mesh, edges?: boolean) => void) => {
     const shellGeo = trackGeo(new THREE.CylinderGeometry(0.62, 0.52, 0.34, 36));
     shellGeo.rotateZ(side * (Math.PI / 2));
     const shell = new THREE.Mesh(shellGeo, alumMat);
@@ -103,73 +103,68 @@ export function buildProceduralHeadphones(
     const trim = new THREE.Mesh(trimGeo, darkShellMat);
     trim.position.x = side * 0.14;
     addMesh(trim);
+
+    const padGeo = trackGeo(new THREE.TorusGeometry(0.46, 0.17, 20, 40));
+    padGeo.rotateY(Math.PI / 2);
+    const pad = new THREE.Mesh(padGeo, cushionMat);
+    pad.position.x = -side * 0.34;
+    addMesh(pad, true);
   };
 
-  // 2. Left Ear Cup
+  // 2. Left Earcup & Cushion
   registerPart('sound-left-cup', [-1.18, -0.38, 0], [-1.15, 0, 0], (_g, addMesh) => {
-    makeCupShell(-1, addMesh);
+    makeCupAssembly(-1, addMesh);
   });
 
-  // 3. Right Ear Cup
+  // 3. Right Earcup & Touch Panel
   registerPart('sound-right-cup', [1.18, -0.38, 0], [1.15, 0, 0], (_g, addMesh) => {
-    makeCupShell(1, addMesh);
+    makeCupAssembly(1, addMesh);
   });
 
-  // 4. Left Ear Cushion
-  registerPart('sound-left-cushion', [-0.84, -0.38, 0], [-0.28, -0.35, 0.52], (_g, addMesh) => {
-    const padGeo = trackGeo(new THREE.TorusGeometry(0.46, 0.17, 20, 40));
-    padGeo.rotateY(Math.PI / 2);
-    const pad = new THREE.Mesh(padGeo, cushionMat);
-    addMesh(pad, true);
+  // 4 & 5. Left & Right 30mm Audio Drivers
+  const magMat = trackMat(
+    new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.92, roughness: 0.2 })
+  );
+  const diaphragmMat = trackMat(
+    new THREE.MeshPhysicalMaterial({
+      color: 0x8b5cf6,
+      metalness: 0.65,
+      roughness: 0.25,
+      clearcoat: 0.6,
+    })
+  );
+
+  const buildSingleDriver = (side: -1 | 1, addMesh: (m: THREE.Mesh, edges?: boolean) => void) => {
+    const baffleGeo = trackGeo(new THREE.CylinderGeometry(0.48, 0.48, 0.04, 32));
+    baffleGeo.rotateZ(Math.PI / 2);
+    const baffle = new THREE.Mesh(baffleGeo, darkShellMat);
+    addMesh(baffle, true);
+
+    const magnetGeo = trackGeo(new THREE.CylinderGeometry(0.28, 0.28, 0.09, 28));
+    magnetGeo.rotateZ(Math.PI / 2);
+    const magnet = new THREE.Mesh(magnetGeo, magMat);
+    magnet.position.x = side * 0.04;
+    addMesh(magnet);
+
+    const coilGeo = trackGeo(new THREE.TorusGeometry(0.2, 0.025, 12, 28));
+    coilGeo.rotateY(Math.PI / 2);
+    const coil = new THREE.Mesh(coilGeo, copperMat);
+    coil.position.x = -side * 0.02;
+    addMesh(coil);
+
+    const coneGeo = trackGeo(new THREE.CylinderGeometry(0.32, 0.22, 0.04, 28));
+    coneGeo.rotateZ(side * (Math.PI / 2));
+    const cone = new THREE.Mesh(coneGeo, diaphragmMat);
+    cone.position.x = -side * 0.04;
+    addMesh(cone);
+  };
+
+  registerPart('sound-left-driver', [-0.99, -0.38, 0], [-0.55, 0, 0.35], (_g, addMesh) => {
+    buildSingleDriver(-1, addMesh);
   });
 
-  // 5. Right Ear Cushion
-  registerPart('sound-right-cushion', [0.84, -0.38, 0], [0.28, -0.35, 0.52], (_g, addMesh) => {
-    const padGeo = trackGeo(new THREE.TorusGeometry(0.46, 0.17, 20, 40));
-    padGeo.rotateY(Math.PI / 2);
-    const pad = new THREE.Mesh(padGeo, cushionMat);
-    addMesh(pad, true);
-  });
-
-  // 6. Audio Driver (40mm Planar-Dynamic Transducers inside both cups)
-  registerPart('sound-driver', [0, -0.38, 0], [0, 0, 0.3], (_g, addMesh) => {
-    const magMat = trackMat(
-      new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.92, roughness: 0.2 })
-    );
-    const diaphragmMat = trackMat(
-      new THREE.MeshPhysicalMaterial({
-        color: 0x38bdf8,
-        metalness: 0.65,
-        roughness: 0.25,
-        clearcoat: 0.6,
-      })
-    );
-
-    [-1, 1].forEach((side) => {
-      const baffleGeo = trackGeo(new THREE.CylinderGeometry(0.48, 0.48, 0.04, 32));
-      baffleGeo.rotateZ(Math.PI / 2);
-      const baffle = new THREE.Mesh(baffleGeo, darkShellMat);
-      baffle.position.x = side * 0.99;
-      addMesh(baffle, true);
-
-      const magnetGeo = trackGeo(new THREE.CylinderGeometry(0.28, 0.28, 0.09, 28));
-      magnetGeo.rotateZ(Math.PI / 2);
-      const magnet = new THREE.Mesh(magnetGeo, magMat);
-      magnet.position.x = side * 1.03;
-      addMesh(magnet);
-
-      const coilGeo = trackGeo(new THREE.TorusGeometry(0.2, 0.025, 12, 28));
-      coilGeo.rotateY(Math.PI / 2);
-      const coil = new THREE.Mesh(coilGeo, copperMat);
-      coil.position.x = side * 0.97;
-      addMesh(coil);
-
-      const coneGeo = trackGeo(new THREE.CylinderGeometry(0.32, 0.22, 0.04, 28));
-      coneGeo.rotateZ(side * (Math.PI / 2));
-      const cone = new THREE.Mesh(coneGeo, diaphragmMat);
-      cone.position.x = side * 0.95;
-      addMesh(cone);
-    });
+  registerPart('sound-right-driver', [0.99, -0.38, 0], [0.55, 0, 0.35], (_g, addMesh) => {
+    buildSingleDriver(1, addMesh);
   });
 
   // 7. Battery (850 mAh Li-Po inside left cup)
@@ -234,6 +229,23 @@ export function buildProceduralHeadphones(
     const usbShell = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.14, 0.07, 0.18)), alumMat);
     usbShell.position.set(-0.06, -0.16, 0.12);
     addMesh(usbShell, true);
+  });
+
+  // 10. Carrying Case (Included Accessory)
+  registerPart('sound-carrying-case', [0, -0.18, -1.65], [0, -0.22, -1.15], (_g, addMesh) => {
+    const fabricMat = trackMat(
+      new THREE.MeshStandardMaterial({ color: 0x1e222b, roughness: 0.85, metalness: 0.08 })
+    );
+    const caseGeo = trackGeo(new THREE.CylinderGeometry(1.18, 1.18, 0.48, 36));
+    caseGeo.rotateX(Math.PI / 2);
+    caseGeo.scale(1.0, 1.18, 1.0);
+    const shell = new THREE.Mesh(caseGeo, fabricMat);
+    addMesh(shell, true);
+
+    const zipRingGeo = trackGeo(new THREE.TorusGeometry(1.16, 0.032, 12, 42));
+    zipRingGeo.scale(1.0, 1.18, 1.0);
+    const zipRing = new THREE.Mesh(zipRingGeo, alumMat);
+    addMesh(zipRing);
   });
 
   return {

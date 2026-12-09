@@ -29,7 +29,7 @@ export function StudioVisualImage({
       {hasError ? (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#0F1520] to-[#090B0F] p-4 text-center text-slate-500">
           {FallbackIcon ? (
-            <FallbackIcon className="h-8 w-8 text-sky-400/70" />
+            <FallbackIcon className="h-8 w-8 text-violet-400/70" />
           ) : (
             <ImageOff className="h-7 w-7 text-slate-500" />
           )}

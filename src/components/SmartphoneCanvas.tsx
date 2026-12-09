@@ -183,7 +183,6 @@ function getDeviceCameraSetup(deviceId: DeviceId): {
 
 function isOuterShellPart(id: LayerPartId): boolean {
   return (
-    id === 'back-glass' ||
     id === 'frame' ||
     id === 'front-display' ||
     id === 'book-display-panel' ||
@@ -192,17 +191,14 @@ function isOuterShellPart(id: LayerPartId): boolean {
     id === 'sound-headband' ||
     id === 'sound-left-cup' ||
     id === 'sound-right-cup' ||
-    id === 'sound-left-cushion' ||
-    id === 'sound-right-cushion' ||
+    id === 'sound-carrying-case' ||
     id === 'play-console-body' ||
     id === 'play-controller-body' ||
     id === 'tab-display-panel' ||
-    id === 'tab-back-cover' ||
     id === 'tab-frame' ||
     id === 'watch-display' ||
     id === 'watch-case' ||
-    id === 'watch-top-strap' ||
-    id === 'watch-bottom-strap' ||
+    id === 'watch-strap' ||
     id === 'view-display-panel' ||
     id === 'view-back-cover' ||
     id === 'cam-body-grip' ||
@@ -314,7 +310,7 @@ function buildDeviceAssembly(
 const _camGoal = new THREE.Vector3();
 const _targetGoal = new THREE.Vector3();
 const _pointerNdc = new THREE.Vector2();
-const _emissiveHighlight = new THREE.Color(0x1b75a8);
+const _emissiveHighlight = new THREE.Color(0x6d28d9);
 
 export function SmartphoneCanvas({
   deviceId,
@@ -412,32 +408,37 @@ export function SmartphoneCanvas({
     const setup = getDeviceCameraSetup(currentDevice);
 
     if (currentDevice === 'vision-one') {
-      if (partId === 'back-glass' || partId === 'camera-module') {
+      if (partId === 'camera-module') {
         cameraAnimRef.current.pos.set(2.4, 0.9, -4.2);
-      } else if (partId === 'frame') {
+      } else if (partId === 'frame' || partId === 'sim-tray' || partId === 'phone-s-pen') {
         cameraAnimRef.current.pos.set(-3.6, 0.3, 2.8);
+      } else if (partId === 'charging-port') {
+        cameraAnimRef.current.pos.set(2.1, -1.5, 3.6);
       } else {
         cameraAnimRef.current.pos.set(2.9, 0.75, 4.1);
       }
       cameraAnimRef.current.target.set(0, 0, 0);
     } else if (currentDevice === 'vision-play-one') {
-      if (
-        partId === 'play-controller-body' ||
-        partId === 'play-joysticks' ||
-        partId === 'play-buttons' ||
-        partId === 'play-triggers'
-      ) {
+      if (partId === 'play-controller-body') {
         cameraAnimRef.current.pos.set(3.2, 1.5, 3.6);
         cameraAnimRef.current.target.set(1.5, -0.15, 0.5);
+      } else if (partId === 'play-hdmi-port') {
+        cameraAnimRef.current.pos.set(-2.5, 1.4, -4.5);
+        cameraAnimRef.current.target.copy(setup.target);
       } else {
         cameraAnimRef.current.pos.copy(setup.pos);
         cameraAnimRef.current.target.copy(setup.target);
       }
+    } else if (partId === 'book-magsafe') {
+      cameraAnimRef.current.pos.set(-3.8, 1.45, 2.9);
+      cameraAnimRef.current.target.copy(setup.target);
     } else if (
       partId === 'tab-rear-camera' ||
-      partId === 'tab-back-cover' ||
+      partId === 'tab-smart-connector' ||
+      partId === 'sound-carrying-case' ||
       partId === 'watch-hr-sensor' ||
       partId === 'watch-charging-contacts' ||
+      partId === 'watch-strap' ||
       partId === 'view-back-cover' ||
       partId === 'view-wall-mount' ||
       partId === 'cam-display-screen' ||
@@ -512,7 +513,7 @@ export function SmartphoneCanvas({
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.setClearColor(arModeRef.current ? 0x000000 : 0x0b0e14, arModeRef.current ? 0 : 1);
+    renderer.setClearColor(arModeRef.current ? 0x000000 : 0x090b0f, arModeRef.current ? 0 : 1);
 
     const initW = Math.max(container.clientWidth, 300);
     const initH = Math.max(container.clientHeight, 300);
@@ -523,8 +524,8 @@ export function SmartphoneCanvas({
     renderer.domElement.style.touchAction = 'none';
     container.appendChild(renderer.domElement);
 
-    const bgColor = new THREE.Color(0x0b0e14);
-    const bgFog = new THREE.FogExp2(0x0b0e14, 0.028);
+    const bgColor = new THREE.Color(0x090b0f);
+    const bgFog = new THREE.FogExp2(0x090b0f, 0.028);
     const scene = new THREE.Scene();
     scene.background = arModeRef.current ? null : bgColor;
     scene.fog = arModeRef.current ? null : bgFog;
@@ -548,7 +549,7 @@ export function SmartphoneCanvas({
     controls.target.copy(startSetup.target);
 
     // 3-Point Studio Lighting Rig + Softboxes
-    const hemiLight = new THREE.HemisphereLight(0xbcd7ff, 0x10141d, 0.65);
+    const hemiLight = new THREE.HemisphereLight(0xddd6fe, 0x10141d, 0.65);
     scene.add(hemiLight);
 
     const keyLight = new THREE.DirectionalLight(0xfff1e0, 2.2);
@@ -567,13 +568,13 @@ export function SmartphoneCanvas({
     }
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x7dd3fc, 1.35);
+    const rimLight = new THREE.DirectionalLight(0xa78bfa, 1.35);
     rimLight.position.set(-4.8, 3.2, -5.2);
     scene.add(rimLight);
 
     if (!isSoftwareGl) {
       RectAreaLightUniformsLib.init();
-      const softboxLeft = new THREE.RectAreaLight(0xe0f2fe, 2.2, 4, 6);
+      const softboxLeft = new THREE.RectAreaLight(0xede9fe, 2.2, 4, 6);
       softboxLeft.position.set(-4.2, 1.5, 2.8);
       softboxLeft.lookAt(0, 0, 0);
       scene.add(softboxLeft);
@@ -595,9 +596,9 @@ export function SmartphoneCanvas({
 
     const ringGeo = new THREE.RingGeometry(2.3, 2.34, 64);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
+      color: 0x8b5cf6,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.16,
       side: THREE.DoubleSide,
       depthWrite: false,
     });
@@ -617,7 +618,7 @@ export function SmartphoneCanvas({
       } else {
         scene.background = bgColor;
         scene.fog = bgFog;
-        renderer.setClearColor(0x0b0e14, 1);
+        renderer.setClearColor(0x090b0f, 1);
         shadowPlane.visible = true;
         stageRing.visible = true;
       }
@@ -684,15 +685,15 @@ export function SmartphoneCanvas({
           const lineMat = wf.material as THREE.LineBasicMaterial;
           if (isSelected) {
             wf.visible = true;
-            lineMat.color.setHex(0x38bdf8);
+            lineMat.color.setHex(0x8b5cf6);
             lineMat.opacity = 0.88;
           } else if (isXray) {
             wf.visible = true;
-            lineMat.color.setHex(0x7dd3fc);
+            lineMat.color.setHex(0xa78bfa);
             lineMat.opacity = 0.34;
           } else if (isHovered) {
             wf.visible = true;
-            lineMat.color.setHex(0xbae6fd);
+            lineMat.color.setHex(0xc4b5fd);
             lineMat.opacity = 0.42;
           } else {
             wf.visible = false;
@@ -981,12 +982,12 @@ export function SmartphoneCanvas({
   return (
     <div
       className={`relative w-full h-full overflow-hidden select-none ${
-        arMode ? 'bg-transparent' : 'bg-[#0B0E14]'
+        arMode ? 'bg-transparent' : 'bg-[#090B0F]'
       }`}
     >
       <div ref={containerRef} className="w-full h-full" />
       {contextLost && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0B0E14] p-6 text-center">
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#090B0F] p-6 text-center">
           <p className="text-base font-medium text-slate-200">
             3D Viewport paused due to graphics context reset
           </p>

@@ -150,7 +150,7 @@ export function buildProceduralSmartphone(
         const edgeGeo = trackGeo(new THREE.EdgesGeometry(mesh.geometry, 25));
         const edgeMat = trackMat(
           new THREE.LineBasicMaterial({
-            color: 0x38bdf8,
+            color: 0x8b5cf6,
             transparent: true,
             opacity: 0,
             depthWrite: false,
@@ -172,78 +172,9 @@ export function buildProceduralSmartphone(
   };
 
   // =========================================================================
-  // 0. BACK GLASS (rear-most layer)
+  // 0. TITANIUM FRAME & REAR GLASS ENCLOSURE
   // =========================================================================
-  registerLayer('back-glass', -0.105, -2.55, (_group, addMesh) => {
-    const backGlassMat = trackMat(
-      new THREE.MeshPhysicalMaterial({
-        color: 0x1e242e,
-        roughness: 0.42,
-        metalness: 0.12,
-        clearcoat: 0.85,
-        clearcoatRoughness: 0.15,
-      })
-    );
-    const backPlate = new THREE.Mesh(
-      trackGeo(createExtrudedPanel(PHONE_W - 0.04, PHONE_H - 0.04, CORNER_R - 0.02, 0.025, 0.01, 0.01)),
-      backGlassMat
-    );
-    addMesh(backPlate, true);
-
-    // Back graphic decal facing -Z (rear)
-    const decalMat = trackMat(
-      new THREE.MeshStandardMaterial({
-        map: backGlassTex,
-        roughness: 0.55,
-        metalness: 0.08,
-        polygonOffset: true,
-        polygonOffsetFactor: -1,
-        polygonOffsetUnits: -1,
-      })
-    );
-    const decalPlane = new THREE.Mesh(
-      trackGeo(new THREE.PlaneGeometry(PHONE_W - 0.1, PHONE_H - 0.1)),
-      decalMat
-    );
-    decalPlane.rotation.y = Math.PI;
-    decalPlane.position.z = -0.024;
-    addMesh(decalPlane);
-
-    // Camera plateau bezel ring (top-right in +X/+Y, which is top-left when viewing rear -Z)
-    const plateauMat = trackMat(
-      new THREE.MeshStandardMaterial({
-        color: 0x2a313d,
-        roughness: 0.25,
-        metalness: 0.78,
-      })
-    );
-    const plateau = new THREE.Mesh(
-      trackGeo(createExtrudedPanel(0.76, 0.82, 0.14, 0.032, 0.012, 0.012)),
-      plateauMat
-    );
-    plateau.position.set(0.42, 1.38, -0.028);
-    addMesh(plateau, true);
-
-    // Wireless charging copper induction coil on inner (+Z) face
-    const coilMat = trackMat(
-      new THREE.MeshStandardMaterial({
-        map: coilTex,
-        transparent: true,
-        roughness: 0.35,
-        metalness: 0.75,
-        polygonOffset: true,
-        polygonOffsetFactor: -1,
-      })
-    );
-    const coilDisc = new THREE.Mesh(trackGeo(new THREE.CircleGeometry(0.56, 48)), coilMat);
-    coilDisc.position.set(0, -0.05, 0.024);
-    addMesh(coilDisc);
-  });
-
-  // =========================================================================
-  // 1. TITANIUM FRAME (with USB-C port, buttons, SIM tray & midplate)
-  // =========================================================================
-  registerLayer('frame', 0.0, -1.7, (_group, addMesh) => {
+  registerLayer('frame', -0.02, -1.7, (_group, addMesh) => {
     const outerShape = createRoundedRectShape(PHONE_W, PHONE_H, CORNER_R);
     outerShape.holes.push(createRoundedRectPath(PHONE_W - 0.16, PHONE_H - 0.16, CORNER_R - 0.05));
 
@@ -269,6 +200,56 @@ export function buildProceduralSmartphone(
     const rails = new THREE.Mesh(railGeo, titaniumMat);
     addMesh(rails, true);
 
+    // Rear frosted Gorilla Armor 2 backplate unified onto frame shell
+    const backGlassMat = trackMat(
+      new THREE.MeshPhysicalMaterial({
+        color: 0x1e242e,
+        roughness: 0.42,
+        metalness: 0.12,
+        clearcoat: 0.85,
+        clearcoatRoughness: 0.15,
+      })
+    );
+    const backPlate = new THREE.Mesh(
+      trackGeo(createExtrudedPanel(PHONE_W - 0.04, PHONE_H - 0.04, CORNER_R - 0.02, 0.025, 0.01, 0.01)),
+      backGlassMat
+    );
+    backPlate.position.z = -0.088;
+    addMesh(backPlate, true);
+
+    const decalMat = trackMat(
+      new THREE.MeshStandardMaterial({
+        map: backGlassTex,
+        roughness: 0.55,
+        metalness: 0.08,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
+      })
+    );
+    const decalPlane = new THREE.Mesh(
+      trackGeo(new THREE.PlaneGeometry(PHONE_W - 0.1, PHONE_H - 0.1)),
+      decalMat
+    );
+    decalPlane.rotation.y = Math.PI;
+    decalPlane.position.z = -0.112;
+    addMesh(decalPlane);
+
+    // Wireless charging copper induction coil inside rear plate
+    const coilMat = trackMat(
+      new THREE.MeshStandardMaterial({
+        map: coilTex,
+        transparent: true,
+        roughness: 0.35,
+        metalness: 0.75,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+      })
+    );
+    const coilDisc = new THREE.Mesh(trackGeo(new THREE.CircleGeometry(0.56, 48)), coilMat);
+    coilDisc.position.set(0, -0.05, -0.064);
+    addMesh(coilDisc);
+
     // Internal CNC midplate spine
     const midplateMat = trackMat(
       new THREE.MeshStandardMaterial({
@@ -281,7 +262,7 @@ export function buildProceduralSmartphone(
       trackGeo(new THREE.BoxGeometry(PHONE_W - 0.14, PHONE_H - 0.18, 0.022)),
       midplateMat
     );
-    midplate.position.z = -0.02;
+    midplate.position.z = -0.015;
     addMesh(midplate);
 
     // Copper vapor-chamber thermal inlay on midplate
@@ -296,7 +277,7 @@ export function buildProceduralSmartphone(
       trackGeo(new THREE.BoxGeometry(1.12, 2.25, 0.012)),
       copperMat
     );
-    vaporChamber.position.set(-0.08, 0.15, -0.004);
+    vaporChamber.position.set(-0.08, 0.15, -0.002);
     addMesh(vaporChamber);
 
     // Antenna band polymer splits (6 segments)
@@ -321,7 +302,7 @@ export function buildProceduralSmartphone(
       addMesh(band);
     });
 
-    // Tactile Titanium Buttons (Power + Volume Rocker)
+    // Tactile Titanium Side Buttons (Power + Volume Rocker)
     const btnMat = trackMat(
       new THREE.MeshStandardMaterial({
         color: 0x6b7687,
@@ -340,23 +321,49 @@ export function buildProceduralSmartphone(
     const volDownBtn = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.038, 0.26, 0.062)), btnMat);
     volDownBtn.position.set(-PHONE_W / 2 - 0.016, 0.38, 0);
     addMesh(volDownBtn);
+  });
 
-    // SIM Tray on lower-left rail
-    const simTray = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.028, 0.38, 0.078)), btnMat);
-    simTray.position.set(-PHONE_W / 2 - 0.008, -0.82, 0);
-    addMesh(simTray);
-
-    // USB-C Charging Port assembly at bottom edge
-    const usbHousingMat = trackMat(
+  // =========================================================================
+  // 1. SIM TRAY (Nano-SIM Card Bay)
+  // =========================================================================
+  registerLayer('sim-tray', -0.01, -1.2, (_group, addMesh) => {
+    const trayMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: 0x11151b,
-        metalness: 0.65,
-        roughness: 0.4,
+        color: 0x7c8696,
+        metalness: 0.9,
+        roughness: 0.24,
       })
     );
-    const usbPort = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.32, 0.075, 0.095)), usbHousingMat);
-    usbPort.position.set(0, -PHONE_H / 2 + 0.015, 0);
-    addMesh(usbPort);
+    const sledMat = trackMat(
+      new THREE.MeshStandardMaterial({
+        color: 0x1e2430,
+        metalness: 0.4,
+        roughness: 0.5,
+      })
+    );
+    const cap = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.036, 0.38, 0.085)), trayMat);
+    cap.position.set(-PHONE_W / 2 - 0.01, -0.82, 0);
+    addMesh(cap, true);
+
+    const sled = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.32, 0.34, 0.028)), sledMat);
+    sled.position.set(-PHONE_W / 2 + 0.15, -0.82, 0);
+    addMesh(sled, true);
+  });
+
+  // =========================================================================
+  // 2. USB-C CHARGING PORT (Super Fast Charging 2.0)
+  // =========================================================================
+  registerLayer('charging-port', -0.01, -0.62, (_group, addMesh) => {
+    const usbHousingMat = trackMat(
+      new THREE.MeshStandardMaterial({
+        color: 0x475569,
+        metalness: 0.85,
+        roughness: 0.28,
+      })
+    );
+    const usbPort = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.34, 0.14, 0.098)), usbHousingMat);
+    usbPort.position.set(0, -PHONE_H / 2 + 0.04, 0);
+    addMesh(usbPort, true);
 
     const goldContactMat = trackMat(
       new THREE.MeshStandardMaterial({
@@ -365,9 +372,16 @@ export function buildProceduralSmartphone(
         roughness: 0.18,
       })
     );
-    const usbTongue = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.22, 0.03, 0.025)), goldContactMat);
-    usbTongue.position.set(0, -PHONE_H / 2 + 0.01, 0);
+    const usbTongue = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.22, 0.045, 0.028)), goldContactMat);
+    usbTongue.position.set(0, -PHONE_H / 2 + 0.018, 0);
     addMesh(usbTongue);
+
+    const flexMat = trackMat(
+      new THREE.MeshStandardMaterial({ color: 0xc27824, metalness: 0.65, roughness: 0.3 })
+    );
+    const daughterPcb = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.46, 0.12, 0.022)), flexMat);
+    daughterPcb.position.set(0, -PHONE_H / 2 + 0.16, 0);
+    addMesh(daughterPcb);
   });
 
   // =========================================================================
@@ -532,9 +546,49 @@ export function buildProceduralSmartphone(
   });
 
   // =========================================================================
-  // 4. CAMERA MODULE (50MP Triple-Lens Optical Array)
+  // 4. BUILT-IN S PEN (Precision Stylus)
   // =========================================================================
-  registerLayer('camera-module', -0.02, 0.85, (_group, addMesh) => {
+  registerLayer('phone-s-pen', -0.01, 0.48, (_group, addMesh) => {
+    const barrelMat = trackMat(
+      new THREE.MeshStandardMaterial({
+        color: 0x262c38,
+        metalness: 0.6,
+        roughness: 0.3,
+      })
+    );
+    const accentMat = trackMat(
+      new THREE.MeshStandardMaterial({
+        color: 0x8b5cf6,
+        metalness: 0.75,
+        roughness: 0.25,
+      })
+    );
+    const shaft = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.044, 0.042, 1.48, 20)),
+      barrelMat
+    );
+    shaft.position.set(-0.68, -0.78, 0);
+    addMesh(shaft, true);
+
+    const clickerCap = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.048, 0.048, 0.16, 20)),
+      accentMat
+    );
+    clickerCap.position.set(-0.68, -1.58, 0);
+    addMesh(clickerCap, true);
+
+    const nib = new THREE.Mesh(
+      trackGeo(new THREE.ConeGeometry(0.038, 0.18, 18)),
+      accentMat
+    );
+    nib.position.set(-0.68, 0.05, 0);
+    addMesh(nib);
+  });
+
+  // =========================================================================
+  // 5. REAR CAMERA MODULE (200MP Quad-Lens Optical Array)
+  // =========================================================================
+  registerLayer('camera-module', -0.03, 0.92, (_group, addMesh) => {
     const housingMat = trackMat(
       new THREE.MeshStandardMaterial({
         color: 0x1b2028,
@@ -543,10 +597,10 @@ export function buildProceduralSmartphone(
       })
     );
     const bracket = new THREE.Mesh(
-      trackGeo(createExtrudedPanel(0.68, 0.74, 0.1, 0.095, 0.01, 0.01)),
+      trackGeo(createExtrudedPanel(0.76, 0.96, 0.12, 0.095, 0.01, 0.01)),
       housingMat
     );
-    bracket.position.set(0.42, 1.38, 0);
+    bracket.position.set(0.42, 1.32, 0);
     addMesh(bracket, true);
 
     const barrelMat = trackMat(
@@ -576,9 +630,10 @@ export function buildProceduralSmartphone(
     );
 
     const lenses: [number, number, number][] = [
-      [0.27, 1.54, 0.125], // 50MP Main Wide
-      [0.27, 1.2, 0.11], // 48MP Ultrawide
-      [0.57, 1.38, 0.115], // 50MP 3.5x Telephoto
+      [0.25, 1.56, 0.125], // 200MP Main Wide
+      [0.25, 1.24, 0.11],  // 50MP Ultrawide
+      [0.25, 0.94, 0.115], // 50MP 5x Telephoto
+      [0.57, 1.24, 0.105], // 10MP 3x Telephoto
     ];
 
     lenses.forEach(([lx, ly, r]) => {
@@ -601,7 +656,6 @@ export function buildProceduralSmartphone(
       addMesh(optic);
     });
 
-    // Dual-tone LED Flash & dToF laser sensor
     const flashMat = trackMat(
       new THREE.MeshStandardMaterial({
         color: 0xfef3c7,
@@ -613,14 +667,8 @@ export function buildProceduralSmartphone(
     const flashGeo = trackGeo(new THREE.CylinderGeometry(0.052, 0.052, 0.05, 20));
     flashGeo.rotateX(Math.PI / 2);
     const flash = new THREE.Mesh(flashGeo, flashMat);
-    flash.position.set(0.57, 1.6, -0.045);
+    flash.position.set(0.57, 1.56, -0.045);
     addMesh(flash);
-
-    const tofGeo = trackGeo(new THREE.CylinderGeometry(0.042, 0.042, 0.05, 20));
-    tofGeo.rotateX(Math.PI / 2);
-    const tof = new THREE.Mesh(tofGeo, sensorBackMat);
-    tof.position.set(0.57, 1.15, -0.045);
-    addMesh(tof);
   });
 
   // =========================================================================
@@ -688,9 +736,37 @@ export function buildProceduralSmartphone(
   });
 
   // =========================================================================
-  // 6. FRONT DISPLAY (6.7-inch LTPO OLED Assembly)
+  // 8. FRONT CAMERA (12MP Punch-Hole Selfie Module)
   // =========================================================================
-  registerLayer('front-display', 0.105, 2.55, (_group, addMesh) => {
+  registerLayer('phone-front-camera', 0.095, 2.02, (_group, addMesh) => {
+    const modHousing = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.18, 0.18, 0.065)),
+      trackMat(new THREE.MeshStandardMaterial({ color: 0x1e242e, metalness: 0.6, roughness: 0.35 }))
+    );
+    modHousing.position.set(0, 1.82, 0);
+    addMesh(modHousing, true);
+
+    const selfieLensGeo = trackGeo(new THREE.CylinderGeometry(0.05, 0.05, 0.075, 24));
+    selfieLensGeo.rotateX(Math.PI / 2);
+    const selfieLens = new THREE.Mesh(
+      selfieLensGeo,
+      trackMat(
+        new THREE.MeshPhysicalMaterial({
+          color: 0x0f172a,
+          metalness: 0.45,
+          roughness: 0.08,
+          clearcoat: 1.0,
+        })
+      )
+    );
+    selfieLens.position.set(0, 1.82, 0.01);
+    addMesh(selfieLens);
+  });
+
+  // =========================================================================
+  // 9. FRONT DISPLAY (6.9-inch Dynamic AMOLED 2X + Gorilla Armor 2)
+  // =========================================================================
+  registerLayer('front-display', 0.11, 2.55, (_group, addMesh) => {
     const bezelMat = trackMat(
       new THREE.MeshStandardMaterial({
         color: 0x0b0e14,
@@ -704,7 +780,6 @@ export function buildProceduralSmartphone(
     );
     addMesh(displayChassis, true);
 
-    // Active LTPO OLED Emissive Panel
     const screenMat = trackMat(
       new THREE.MeshStandardMaterial({
         map: oledTex,
@@ -724,7 +799,6 @@ export function buildProceduralSmartphone(
     oledPlane.position.z = 0.024;
     addMesh(oledPlane);
 
-    // Copper thermal backing sheet on interior (-Z) of OLED
     const copperBackMat = trackMat(
       new THREE.MeshStandardMaterial({
         color: 0xa45e33,
@@ -740,21 +814,6 @@ export function buildProceduralSmartphone(
     backFoil.position.z = -0.024;
     addMesh(backFoil);
 
-    // Front punch-hole selfie camera
-    const selfieMat = trackMat(
-      new THREE.MeshStandardMaterial({
-        color: 0x05070a,
-        metalness: 0.9,
-        roughness: 0.1,
-      })
-    );
-    const selfieGeo = trackGeo(new THREE.CylinderGeometry(0.042, 0.042, 0.012, 24));
-    selfieGeo.rotateX(Math.PI / 2);
-    const selfie = new THREE.Mesh(selfieGeo, selfieMat);
-    selfie.position.set(0, 1.82, 0.024);
-    addMesh(selfie);
-
-    // Protective Ceramic Shield Glass Overlay
     const coverGlassMat = trackMat(
       new THREE.MeshPhysicalMaterial({
         color: 0xffffff,
@@ -777,12 +836,15 @@ export function buildProceduralSmartphone(
   });
 
   const layerList: LayerNode[] = [
-    layers['back-glass'],
     layers['frame'],
+    layers['sim-tray'],
+    layers['charging-port'],
     layers['battery'],
+    layers['phone-s-pen'],
     layers['logic-board'],
     layers['camera-module'],
     layers['speaker'],
+    layers['phone-front-camera'],
     layers['front-display'],
   ];
 

@@ -77,7 +77,7 @@ export function buildProceduralTablet(
 
   const screenTex = trackTex(createTabletScreenTexture(maxAnisotropy));
   const moboTex = trackTex(
-    createGenericBoardTexture(maxAnisotropy, 'VISION M1 TABLET', '8-CORE · 16GB LPDDR5X')
+    createGenericBoardTexture(maxAnisotropy, 'APPLE M3', '8-CORE CPU · 8GB UNIFIED', '#141129')
   );
   const batteryTex = trackTex(createLaptopBatteryTexture(maxAnisotropy));
 
@@ -175,8 +175,8 @@ export function buildProceduralTablet(
     addMesh(irSensor);
   });
 
-  // 3. Aluminium Frame
-  registerPart('tab-frame', [0, 0, 0], [0, 0, 0.42], (_g, addMesh) => {
+  // 3. Aluminium Enclosure (Frame + Rear Unibody Plate)
+  registerPart('tab-frame', [0, 0, 0], [0, 0, -0.55], (_g, addMesh) => {
     const outer = createRoundedRectShape(3.32, 2.32, 0.17);
     outer.holes.push(createRoundedRectPath(3.08, 2.08, 0.11));
     const frameGeo = trackGeo(
@@ -193,6 +193,19 @@ export function buildProceduralTablet(
     frameGeo.center();
     const frameMesh = new THREE.Mesh(frameGeo, aluminumMat);
     addMesh(frameMesh, true);
+
+    const backPlate = new THREE.Mesh(
+      trackGeo(createExtrudedRoundedBox(3.26, 2.26, 0.16, 0.035, 0.01)),
+      trackMat(
+        new THREE.MeshPhysicalMaterial({
+          color: 0x262c36,
+          metalness: 0.84,
+          roughness: 0.34,
+        })
+      )
+    );
+    backPlate.position.z = -0.095;
+    addMesh(backPlate, true);
   });
 
   // 4. Motherboard / Chip
@@ -248,7 +261,7 @@ export function buildProceduralTablet(
       [1.4, -0.72],
     ];
     const driverMat = trackMat(
-      new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.6, roughness: 0.35 })
+      new THREE.MeshStandardMaterial({ color: 0x8b5cf6, metalness: 0.6, roughness: 0.35 })
     );
 
     positions.forEach(([px, py]) => {
@@ -356,26 +369,23 @@ export function buildProceduralTablet(
     addMesh(lidar);
   });
 
-  // 10. Back Cover
-  registerPart('tab-back-cover', [0, 0, -0.11], [0, 0, -1.4], (_g, addMesh) => {
-    const backPlate = new THREE.Mesh(
-      trackGeo(createExtrudedRoundedBox(3.26, 2.26, 0.16, 0.035, 0.01)),
-      trackMat(
-        new THREE.MeshPhysicalMaterial({
-          color: 0x262c36,
-          metalness: 0.84,
-          roughness: 0.34,
-        })
-      )
+  // 10. Smart Connector (3-Pin Magnetic Keyboard Interface)
+  registerPart('tab-smart-connector', [0, -0.82, -0.125], [0, -0.38, -1.25], (_g, addMesh) => {
+    const strip = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.48, 0.08, 0.025)),
+      darkTrimMat
     );
-    addMesh(backPlate, true);
+    addMesh(strip, true);
 
-    const pogoBar = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.48, 0.06, 0.02)),
-      copperMat
-    );
-    pogoBar.position.set(0, -0.82, -0.025);
-    addMesh(pogoBar);
+    [-0.14, 0, 0.14].forEach((px) => {
+      const pin = new THREE.Mesh(
+        trackGeo(new THREE.CylinderGeometry(0.024, 0.024, 0.032, 16)),
+        copperMat
+      );
+      pin.rotation.x = Math.PI / 2;
+      pin.position.set(px, 0, -0.01);
+      addMesh(pin);
+    });
   });
 
   return {

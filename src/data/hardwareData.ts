@@ -1,8 +1,8 @@
 export type AppTab =
-  | 'discover'
+  | 'home'
   | 'explorer'
+  | 'discover'
   | 'library'
-  | 'assistant'
   | 'collection';
 
 export type DeviceId =
@@ -37,69 +37,71 @@ export type ComponentCategory =
   | 'Controls';
 
 export type LayerPartId =
-  // Vision One (unchanged)
-  | 'back-glass'
+  // Samsung Galaxy S25 Ultra (vision-one — 10 clickable 3D parts)
+  | 'front-display'
   | 'frame'
   | 'battery'
   | 'logic-board'
   | 'camera-module'
+  | 'phone-front-camera'
   | 'speaker'
-  | 'front-display'
-  // Vision Book 14 (unchanged)
+  | 'charging-port'
+  | 'phone-s-pen'
+  | 'sim-tray'
+  // Apple MacBook Air 13-inch (M4, 2025) (vision-book-14 — 10 clickable 3D parts)
   | 'book-display-panel'
-  | 'book-webcam'
-  | 'book-hinge'
+  | 'book-bottom-case'
   | 'book-keyboard'
   | 'book-trackpad'
   | 'book-motherboard'
-  | 'book-cooling-fan'
-  | 'book-ssd'
   | 'book-battery'
+  | 'book-ssd'
   | 'book-speakers'
-  | 'book-bottom-case'
-  // Vision Sound Pro (unchanged)
+  | 'book-webcam'
+  | 'book-magsafe'
+  // Sony WH-1000XM5 (vision-sound-pro — 10 clickable 3D parts)
+  | 'sound-left-driver'
+  | 'sound-right-driver'
+  | 'sound-microphone'
+  | 'sound-battery'
   | 'sound-headband'
   | 'sound-left-cup'
   | 'sound-right-cup'
-  | 'sound-left-cushion'
-  | 'sound-right-cushion'
-  | 'sound-driver'
-  | 'sound-battery'
   | 'sound-bluetooth'
-  | 'sound-microphone'
   | 'sound-usb-controls'
-  // Vision Play One (unchanged)
-  | 'play-console-body'
+  | 'sound-carrying-case'
+  // Sony PlayStation 5 (vision-play-one — 10 clickable 3D parts)
   | 'play-motherboard'
-  | 'play-cooling-fan'
   | 'play-ssd'
   | 'play-psu'
+  | 'play-cooling-fan'
   | 'play-disc-drive'
+  | 'play-usb-ports'
+  | 'play-hdmi-port'
   | 'play-controller-body'
-  | 'play-joysticks'
-  | 'play-buttons'
-  | 'play-triggers'
-  // Vision Tab 11 (new)
+  | 'play-console-body'
+  | 'play-heatsink'
+  // Apple iPad Air 11-inch (M3, 2025) (vision-tab-11 — 10 clickable 3D parts)
   | 'tab-display-panel'
-  | 'tab-front-camera'
-  | 'tab-rear-camera'
   | 'tab-frame'
-  | 'tab-battery'
   | 'tab-motherboard'
+  | 'tab-battery'
+  | 'tab-rear-camera'
+  | 'tab-front-camera'
   | 'tab-speakers'
   | 'tab-usbc-port'
   | 'tab-buttons'
-  | 'tab-back-cover'
-  // Vision Watch One (new)
+  | 'tab-smart-connector'
+  // Apple Watch Series 10 (vision-watch-one — 10 clickable 3D parts)
   | 'watch-display'
   | 'watch-case'
-  | 'watch-crown-button'
-  | 'watch-hr-sensor'
-  | 'watch-battery'
   | 'watch-motherboard'
-  | 'watch-top-strap'
-  | 'watch-bottom-strap'
+  | 'watch-battery'
+  | 'watch-crown'
+  | 'watch-side-button'
+  | 'watch-hr-sensor'
   | 'watch-speaker-mic'
+  | 'watch-strap'
   | 'watch-charging-contacts'
   // Vision View 65 (new)
   | 'view-display-panel'
@@ -245,12 +247,7 @@ export type LayerPartId =
   | 'lamp-usb-port'
   | 'lamp-dimmer';
 
-export type HardwareComponentId =
-  | LayerPartId
-  | 'charging-port'
-  | 'buttons'
-  | 'sim-tray'
-  | 'sensors';
+export type HardwareComponentId = LayerPartId;
 
 export interface ComponentSpec {
   label: string;
@@ -265,6 +262,7 @@ export interface HardwareComponent {
   is3DLayer: boolean;
   layerOrder?: number;
   linked3DPartId: LayerPartId;
+  isAccessory?: boolean;
   shortRole: string;
   functionDesc: string;
   specs: ComponentSpec[];
@@ -278,6 +276,8 @@ export interface PhoneModel {
   deviceType: string;
   subtitle: string;
   releaseYear: string;
+  verified: 'real' | 'concept';
+  source: string;
   summary: string;
   highlights: {
     label: string;
@@ -291,68 +291,60 @@ export interface PhoneModel {
 
 export const VISION_ONE_PHONE: PhoneModel = {
   id: 'vision-one',
-  name: 'Vision One',
+  name: 'Samsung Galaxy S25 Ultra',
   deviceType: 'Smartphone',
-  subtitle: 'Flagship Slate Architecture',
-  releaseYear: '2026',
+  subtitle: 'Flagship Smartphone · S Pen & Titanium Frame',
+  releaseYear: '2025',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'Engineered around a Grade 5 titanium unibody mid-frame, a stacked 8-core 3nm logic board, and a 5000 mAh high-density battery behind a 6.7-inch LTPO OLED panel.',
+    '6.9-inch Dynamic AMOLED 2X display, Snapdragon 8 Elite for Galaxy, 12GB RAM, 5000 mAh battery, quad rear camera system (200MP wide), titanium frame with Gorilla Armor 2, IP68, and built-in S Pen.',
   highlights: [
-    { label: 'Display', value: '6.7-inch LTPO OLED · 120Hz' },
-    { label: 'Battery', value: '5000 mAh · 65W Fast Charge' },
-    { label: 'Camera', value: '50MP Triple OIS Array' },
-    { label: 'Processor', value: '8-Core Vision X1 · 3nm' },
-    { label: 'Memory', value: '12GB LPDDR5X RAM' },
-    { label: 'Storage', value: '256GB UFS 4.0 NVMe' },
+    { label: 'Display', value: '6.9" Dynamic AMOLED 2X · 120Hz' },
+    { label: 'Processor', value: 'Snapdragon 8 Elite for Galaxy' },
+    { label: 'Memory & Storage', value: '12GB RAM · 256GB / 512GB / 1TB' },
+    { label: 'Battery', value: '5000 mAh · 45W Wired / 15W Wireless' },
+    { label: 'Rear Cameras', value: '200MP + 50MP + 50MP + 10MP' },
+    { label: 'Durability & OS', value: 'Titanium · IP68 · Android 15 (One UI 7)' },
   ],
   fullSpecs: [
     {
       group: 'Display',
       items: [
-        { label: 'Panel Type', value: '6.7-inch LTPO AMOLED' },
-        { label: 'Resolution', value: '3120 × 1440 px (512 ppi)' },
-        { label: 'Refresh Rate', value: '1–120Hz Adaptive' },
-        { label: 'Peak Brightness', value: '2,800 nits HDR' },
-        { label: 'Cover Glass', value: 'Micro-crystalline Ceramic Shield' },
+        { label: 'Screen', value: '6.9-inch Dynamic AMOLED 2X' },
+        { label: 'Resolution', value: '3120 × 1440' },
+        { label: 'Refresh Rate', value: '120Hz adaptive' },
+        { label: 'Peak Brightness', value: '2600 nits peak' },
+        { label: 'Cover Glass', value: 'Gorilla Armor 2' },
       ],
     },
     {
-      group: 'Silicon & Memory',
+      group: 'Performance & Storage',
       items: [
-        { label: 'System-on-Chip', value: 'Vision X1 8-Core (3nm)' },
-        { label: 'CPU Cluster', value: '1× 3.4 GHz Prime + 3× Perf + 4× Eff' },
-        { label: 'Memory', value: '12GB LPDDR5X (8533 MT/s)' },
-        { label: 'Storage', value: '256GB UFS 4.0' },
-        { label: 'Thermal', value: '3D Vapor Chamber + Graphite Sheet' },
+        { label: 'Processor', value: 'Snapdragon 8 Elite for Galaxy' },
+        { label: 'Memory', value: '12GB RAM' },
+        { label: 'Storage', value: '256GB / 512GB / 1TB' },
+        { label: 'Expandable Storage', value: 'No microSD' },
+        { label: 'Operating System', value: 'Android 15, One UI 7' },
       ],
     },
     {
-      group: 'Camera System',
+      group: 'Cameras',
       items: [
-        { label: 'Main Wide', value: '50MP · 1/1.28" · f/1.6 · Sensor-Shift OIS' },
-        { label: 'Ultrawide', value: '48MP · 120° FOV · f/2.0 · Macro Focus' },
-        { label: 'Telephoto', value: '50MP · 3.5× Optical · f/2.4 · OIS' },
-        { label: 'Front Selfie', value: '16MP · f/2.0 · Autofocus' },
-        { label: 'Depth Sensor', value: 'dToF Laser Rangefinder' },
+        { label: 'Wide (Main)', value: '200MP f/1.7 OIS' },
+        { label: 'Ultrawide', value: '50MP' },
+        { label: 'Telephoto 5x', value: '50MP 5x telephoto' },
+        { label: 'Telephoto 3x', value: '10MP 3x telephoto' },
+        { label: 'Front Camera', value: '12MP' },
       ],
     },
     {
-      group: 'Power & Connectivity',
+      group: 'Battery, Build & Dimensions',
       items: [
-        { label: 'Battery Capacity', value: '5000 mAh Silicon-Carbon Li-Ion' },
-        { label: 'Wired Charging', value: '65W USB-PD 3.1 (0–80% in 24 min)' },
-        { label: 'Wireless Charging', value: '30W Magnetic Induction Coil' },
-        { label: 'Port', value: 'USB-C 3.2 Gen 2 (10 Gbps + DisplayPort)' },
-        { label: 'Ingress Protection', value: 'IP68 (6m for 30 min)' },
-      ],
-    },
-    {
-      group: 'Chassis & Acoustics',
-      items: [
-        { label: 'Dimensions', value: '161.4 × 76.8 × 8.2 mm' },
-        { label: 'Weight', value: '204 g' },
-        { label: 'Frame Material', value: 'Grade 5 Brushed Titanium' },
-        { label: 'Audio', value: 'Dual Stereo Box Speakers + 3 Mics' },
+        { label: 'Battery', value: '5000 mAh' },
+        { label: 'Charging', value: '45W wired, 15W wireless' },
+        { label: 'Frame & Protection', value: 'Titanium frame · IP68 · S Pen included' },
+        { label: 'Dimensions & Weight', value: "Not listed — check the manufacturer's page" },
       ],
     },
   ],
@@ -360,47 +352,49 @@ export const VISION_ONE_PHONE: PhoneModel = {
 
 export const VISION_BOOK_14: PhoneModel = {
   id: 'vision-book-14',
-  name: 'Vision Book 14',
+  name: 'Apple MacBook Air 13-inch (M4, 2025)',
   deviceType: 'Laptop',
-  subtitle: 'CNC Aluminum Ultrabook Architecture',
-  releaseYear: '2026',
+  subtitle: 'Fanless Laptop · Apple M4 & Liquid Retina',
+  releaseYear: '2025',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'Built around a milled 6000-series aluminum unibody, 14.2-inch 3K OLED lid on a twin-torque clutch hinge, 12-core Vision M1 silicon, dual-heatpipe cooling fan, and 72 Wh battery.',
+    '13.6-inch Liquid Retina display, Apple M4 chip (10-core CPU, 10-core GPU, 16-core Neural Engine), 16GB unified memory, 256GB SSD (up to 2TB), 53.8Wh battery, MagSafe 3, 2x Thunderbolt 4 / USB-C ports, and macOS Sequoia.',
   highlights: [
-    { label: 'Display', value: '14.2-inch 3K OLED · 120Hz' },
-    { label: 'Processor', value: '12-Core Vision M1 · 3nm' },
-    { label: 'Memory', value: '24GB Unified LPDDR5X' },
-    { label: 'Storage', value: '1TB PCIe 4.0 NVMe SSD' },
-    { label: 'Battery', value: '72 Wh · 18 hr Playback' },
-    { label: 'Weight', value: '1.34 kg · 14.8 mm Thin' },
+    { label: 'Display', value: '13.6" Liquid Retina · 2560 × 1664' },
+    { label: 'Chip', value: 'Apple M4 · 10-Core CPU / 10-Core GPU' },
+    { label: 'Memory & Storage', value: '16GB Unified · 256GB SSD (to 2TB)' },
+    { label: 'Battery', value: '53.8Wh · Up to 18 hrs Video' },
+    { label: 'Ports & Charging', value: 'MagSafe 3 + 2× Thunderbolt 4 / USB-C' },
+    { label: 'Body', value: '1.24 kg · 11.3 mm Thick · Fanless' },
   ],
   fullSpecs: [
     {
-      group: 'Display & Webcam',
+      group: 'Display & Camera',
       items: [
-        { label: 'Panel', value: '14.2-inch Tandem OLED (2880 × 1800)' },
-        { label: 'Refresh & Color', value: '120Hz Adaptive · 100% DCI-P3' },
-        { label: 'Webcam', value: '1080p RGB + IR Depth · Hardware Shutter' },
-        { label: 'Hinge', value: 'Twin-Torque Anodized Clutch (135° Max)' },
+        { label: 'Display', value: '13.6-inch Liquid Retina (2560 × 1664)' },
+        { label: 'Brightness & Color', value: '500 nits · P3 colour' },
+        { label: 'Camera', value: '12MP Center Stage camera' },
+        { label: 'Audio', value: '4-speaker sound' },
       ],
     },
     {
-      group: 'Compute & Cooling',
+      group: 'Chip, Memory & Storage',
       items: [
-        { label: 'SoC', value: 'Vision M1 12-Core CPU / 16-Core GPU' },
-        { label: 'Memory', value: '24GB Unified LPDDR5X' },
-        { label: 'Storage', value: 'M.2 2280 1TB PCIe Gen 4 NVMe SSD' },
-        { label: 'Thermal', value: 'Dual Copper Heatpipes + 76-Blade Blower' },
+        { label: 'Chip', value: 'Apple M4 (10-core CPU, 10-core GPU, 16-core Neural Engine)' },
+        { label: 'Unified Memory', value: '16GB unified memory' },
+        { label: 'SSD Storage', value: '256GB SSD (configurable to 2TB)' },
+        { label: 'Cooling', value: 'Fanless passive cooling' },
       ],
     },
     {
-      group: 'Input, Audio & Power',
+      group: 'Power, Ports & Chassis',
       items: [
-        { label: 'Keyboard', value: 'Backlit Scissor-Switch (1.2 mm Travel)' },
-        { label: 'Trackpad', value: 'Haptic Glass Force-Sensing Surface' },
-        { label: 'Speakers', value: 'Quad-Driver Stereo Array (2 Woofers + 2 Tweeters)' },
-        { label: 'Battery', value: '72 Wh 4-Cell Li-Po · 100W USB-PD' },
-        { label: 'Chassis', value: 'CNC Recycled 6061 Aluminum Unibody' },
+        { label: 'Battery', value: '53.8Wh · Up to 18 hours video playback' },
+        { label: 'Charging & Ports', value: 'MagSafe 3 charging · 2× Thunderbolt 4 / USB-C ports' },
+        { label: 'Weight & Thickness', value: '1.24 kg · 11.3 mm thick' },
+        { label: 'Security & OS', value: 'Touch ID · macOS Sequoia' },
+        { label: 'Width & Depth', value: "Not listed — check the manufacturer's page" },
       ],
     },
   ],
@@ -408,37 +402,39 @@ export const VISION_BOOK_14: PhoneModel = {
 
 export const VISION_SOUND_PRO: PhoneModel = {
   id: 'vision-sound-pro',
-  name: 'Vision Sound Pro',
+  name: 'Sony WH-1000XM5',
   deviceType: 'Wireless Headphones',
-  subtitle: 'Spatial Acoustic Over-Ear Reference',
-  releaseYear: '2026',
+  subtitle: 'Over-Ear Noise-Cancelling Headphones',
+  releaseYear: '2022',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'Precision over-ear wireless headphones pairing CNC aluminum ear cups and 40mm planar-dynamic drivers with hybrid 48 dB active noise cancellation and a Bluetooth 5.4 lossless DSP.',
+    '30mm specially designed drivers, active noise cancelling with 2 processors and 8 microphones, LDAC high-resolution audio, Bluetooth 5.2 multipoint, up to 30 hours ANC battery life, USB-C charging, touch controls, and 250g weight.',
   highlights: [
-    { label: 'Drivers', value: '40mm Planar-Dynamic Custom' },
-    { label: 'ANC', value: 'Hybrid 6-Mic · -48 dB Depth' },
-    { label: 'Wireless', value: 'Bluetooth 5.4 + USB-C Lossless' },
-    { label: 'Battery', value: '850 mAh · 42 hr ANC Playback' },
-    { label: 'Materials', value: 'Anodized Aluminum + Spring Steel' },
-    { label: 'Weight', value: '295 g Balanced Fit' },
+    { label: 'Drivers', value: '30mm Specially Designed Drivers' },
+    { label: 'Noise Cancelling', value: '2 Processors · 8 Microphones' },
+    { label: 'Audio & Wireless', value: 'LDAC Hi-Res · Bluetooth 5.2 Multipoint' },
+    { label: 'Battery', value: 'Up to 30 hrs (ANC On)' },
+    { label: 'Quick Charge', value: '3-min Charge = 3 hrs Playback' },
+    { label: 'Weight & Controls', value: '250g · Touch Controls · USB-C' },
   ],
   fullSpecs: [
     {
-      group: 'Acoustics & Drivers',
+      group: 'Audio & Noise Cancelling',
       items: [
-        { label: 'Transducers', value: '40mm Beryllium-Coated Planar Drivers' },
-        { label: 'Frequency Response', value: '8 Hz – 40 kHz (Hi-Res)' },
-        { label: 'Microphones', value: '6× MEMS Beamforming + ANC Feedback' },
-        { label: 'Cushions', value: 'Viscoelastic Memory Foam + Acoustic Seal' },
+        { label: 'Drivers', value: '30mm specially designed drivers' },
+        { label: 'Noise Cancelling', value: '2 processors and 8 microphones' },
+        { label: 'High-Resolution Codec', value: 'LDAC high-resolution audio' },
+        { label: 'Frequency Response', value: "Not listed — check the manufacturer's page" },
       ],
     },
     {
-      group: 'Wireless & Power',
+      group: 'Battery, Wireless & Build',
       items: [
-        { label: 'Bluetooth SoC', value: 'Dual-Core BT 5.4 + 24-bit/96kHz DSP' },
-        { label: 'Battery', value: '850 mAh Li-Po (42 hrs ANC / 60 hrs Off)' },
-        { label: 'Fast Charge', value: '10 min USB-C = 5 hrs Listening' },
-        { label: 'Controls', value: 'Knurled Digital Crown + ANC Mode Button' },
+        { label: 'Wireless', value: 'Bluetooth 5.2 with multipoint' },
+        { label: 'Battery Life', value: 'Up to 30 hours with noise cancelling on' },
+        { label: 'Charging', value: 'USB-C charging · 3-minute charge gives 3 hours playback' },
+        { label: 'Weight & Controls', value: '250g · Touch controls' },
       ],
     },
   ],
@@ -446,39 +442,39 @@ export const VISION_SOUND_PRO: PhoneModel = {
 
 export const VISION_PLAY_ONE: PhoneModel = {
   id: 'vision-play-one',
-  name: 'Vision Play One',
+  name: 'Sony PlayStation 5',
   deviceType: 'Games Console',
-  subtitle: '4K/120Hz Living Room Console & Controller',
-  releaseYear: '2026',
+  subtitle: '4K / 120Hz Home Console & DualSense Controller',
+  releaseYear: '2020',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'A custom 12-TFLOP APU gaming console featuring a 120mm radial blower, modular 1TB NVMe bay, 350W GaN power supply, and ultra-HD disc drive paired with a Hall-effect wireless controller.',
+    'AMD Zen 2 8-core CPU up to 3.5GHz, RDNA 2 GPU at 10.28 TFLOPS, 16GB GDDR6 memory, 1TB SSD storage (825GB original model), 4K output up to 120Hz with ray tracing, and DualSense wireless controller.',
   highlights: [
-    { label: 'Graphics', value: '12 TFLOPS Custom RDNA GPU' },
-    { label: 'Memory', value: '16GB Unified GDDR6 (448 GB/s)' },
-    { label: 'Storage', value: '1TB PCIe 4.0 NVMe SSD' },
-    { label: 'Cooling', value: '120mm Dual-Intake Blower + Vapor' },
-    { label: 'Output', value: '4K @ 120Hz HDMI 2.1 VRR' },
-    { label: 'Controller', value: 'Hall-Effect Sticks + Adaptive Triggers' },
+    { label: 'CPU', value: 'AMD Zen 2 · 8-Core up to 3.5GHz' },
+    { label: 'GPU', value: 'RDNA 2 · 10.28 TFLOPS' },
+    { label: 'Memory', value: '16GB GDDR6' },
+    { label: 'Storage', value: '1TB SSD (825GB Original Model)' },
+    { label: 'Video Output', value: '4K up to 120Hz · Ray Tracing' },
+    { label: 'Controller', value: 'DualSense Wireless Controller' },
   ],
   fullSpecs: [
     {
-      group: 'Console Architecture',
+      group: 'Processor, Graphics & Memory',
       items: [
-        { label: 'APU', value: '8-Core 3.8 GHz CPU + 40-CU Ray-Tracing GPU' },
-        { label: 'Memory', value: '16GB GDDR6 Shared Pool' },
-        { label: 'SSD Storage', value: '1TB PCIe Gen 4.0 NVMe (5.5 GB/s)' },
-        { label: 'Optical Drive', value: '4K Ultra-HD Blu-ray Slot-Load' },
-        { label: 'Power Supply', value: '350W Internal High-Efficiency GaN PSU' },
-        { label: 'Cooling', value: '120mm Radial Fan + Liquid-Metal TIM' },
+        { label: 'CPU', value: 'AMD Zen 2 8-core CPU up to 3.5GHz' },
+        { label: 'GPU', value: 'RDNA 2 GPU 10.28 TFLOPS' },
+        { label: 'Memory', value: '16GB GDDR6' },
+        { label: 'Ray Tracing', value: 'Hardware ray tracing supported' },
       ],
     },
     {
-      group: 'Wireless Controller',
+      group: 'Storage, Output & Controller',
       items: [
-        { label: 'Thumbsticks', value: 'Zero-Drift Hall-Effect Magnetic Sensors' },
-        { label: 'Triggers', value: 'Motorized Adaptive Resistance L2/R2' },
-        { label: 'Buttons', value: 'Tactile Micro-Switch D-Pad & Action Face' },
-        { label: 'Haptics & Audio', value: 'Dual Voice-Coil Actuators + 3.5mm Jack' },
+        { label: 'SSD Storage', value: '1TB SSD storage (825GB in the original model)' },
+        { label: 'Video Output', value: '4K output up to 120Hz' },
+        { label: 'Controller', value: 'DualSense wireless controller' },
+        { label: 'Power Supply & Dimensions', value: "Not listed — check the manufacturer's page" },
       ],
     },
   ],
@@ -486,38 +482,39 @@ export const VISION_PLAY_ONE: PhoneModel = {
 
 export const VISION_TAB_11: PhoneModel = {
   id: 'vision-tab-11',
-  name: 'Vision Tab 11',
+  name: 'Apple iPad Air 11-inch (M3, 2025)',
   deviceType: 'Tablet',
-  subtitle: 'Ultra-Thin 5.3 mm Tandem OLED Slate',
-  releaseYear: '2026',
+  subtitle: '11-inch Liquid Retina Tablet · Apple M3',
+  releaseYear: '2025',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'A precision 11-inch aluminum slate tablet packing an 8,800 mAh dual-cell battery, 10-core Vision M1T silicon, quad stereo acoustic chambers, and a 120Hz Tandem OLED canvas.',
+    '11-inch Liquid Retina display (2360 × 1640, 500 nits), Apple M3 chip, 8GB unified memory, 128GB base storage, 12MP rear camera, 12MP landscape Center Stage front camera, Touch ID top button, USB-C, Apple Pencil Pro support, and 462g Wi-Fi model.',
   highlights: [
-    { label: 'Display', value: '11.0-inch Tandem OLED · 120Hz' },
-    { label: 'Processor', value: '10-Core Vision M1T · 3nm' },
-    { label: 'Battery', value: '8,800 mAh · 45W USB-PD' },
-    { label: 'Cameras', value: '12MP Landscape + 12MP Rear LiDAR' },
-    { label: 'Audio', value: 'Quad-Speaker Landscape Array' },
-    { label: 'Profile', value: '5.3 mm Aluminum Unibody · 445 g' },
+    { label: 'Display', value: '11" Liquid Retina · 2360 × 1640' },
+    { label: 'Chip & Memory', value: 'Apple M3 · 8GB Unified Memory' },
+    { label: 'Base Storage', value: '128GB Storage' },
+    { label: 'Cameras', value: '12MP Rear · 12MP Landscape Front' },
+    { label: 'Weight', value: '462g (Wi-Fi model)' },
+    { label: 'Support & OS', value: 'Apple Pencil Pro · Touch ID · iPadOS' },
   ],
   fullSpecs: [
     {
       group: 'Display & Cameras',
       items: [
-        { label: 'Panel', value: '11.0-inch Tandem OLED (2560 × 1600)' },
-        { label: 'Refresh & Touch', value: '10–120Hz Adaptive · 240Hz Stylus' },
-        { label: 'Front Camera', value: '12MP Ultrawide Landscape Center-Stage' },
-        { label: 'Rear Camera', value: '12MP f/1.8 + LiDAR Depth Scanner' },
+        { label: 'Display', value: '11-inch Liquid Retina (2360 × 1640, 500 nits)' },
+        { label: 'Rear Camera', value: '12MP rear camera' },
+        { label: 'Front Camera', value: '12MP Center Stage front camera in landscape' },
       ],
     },
     {
-      group: 'Silicon, Audio & Power',
+      group: 'Chip, Power & Body',
       items: [
-        { label: 'SoC & Memory', value: 'Vision M1T 10-Core · 16GB LPDDR5X' },
-        { label: 'Storage', value: '512GB UFS 4.0' },
-        { label: 'Battery', value: '8,800 mAh (33.8 Wh) Dual-Cell Li-Po' },
-        { label: 'Connectivity', value: 'USB-C 4 (40 Gbps) · Wi-Fi 7' },
-        { label: 'Audio & Controls', value: '4× Box Speakers · Touch ID Power Key' },
+        { label: 'Chip & Memory', value: 'Apple M3 chip · 8GB unified memory' },
+        { label: 'Storage', value: '128GB base storage' },
+        { label: 'Port & Auth', value: 'USB-C · Touch ID in top button' },
+        { label: 'Stylus, Weight & OS', value: 'Apple Pencil Pro support · 462g (Wi-Fi model) · iPadOS' },
+        { label: 'Battery Wh & Dimensions', value: "Not listed — check the manufacturer's page" },
       ],
     },
   ],
@@ -525,38 +522,39 @@ export const VISION_TAB_11: PhoneModel = {
 
 export const VISION_WATCH_ONE: PhoneModel = {
   id: 'vision-watch-one',
-  name: 'Vision Watch One',
+  name: 'Apple Watch Series 10',
   deviceType: 'Smartwatch',
-  subtitle: 'Grade 5 Titanium Biometric Wearable',
-  releaseYear: '2026',
+  subtitle: '42mm & 46mm Smartwatch · S10 SiP',
+  releaseYear: '2024',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'Micro-engineered inside a 45 mm Grade 5 titanium case with a curved sapphire LTPO AMOLED face, multi-wavelength optical heart-rate array, SiP dual-core chip, and quick-release straps.',
+    '42mm and 46mm case sizes, LTPO3 always-on OLED display up to 2000 nits, S10 SiP chip, 64GB storage, up to 18 hours battery with 80% fast charge in about 30 minutes, ECG, blood-oxygen and sleep tracking, 50m water resistance, and watchOS 11.',
   highlights: [
-    { label: 'Display', value: '1.92-inch Sapphire LTPO AMOLED' },
-    { label: 'Case', value: '45 mm Grade 5 Titanium · 100m WR' },
-    { label: 'Sensors', value: 'Optical HR + SpO2 + ECG + Temp' },
-    { label: 'Battery', value: '420 mAh · 72 hr Multi-Day Life' },
-    { label: 'Processor', value: 'Vision S1 Dual-Core SiP + UWB' },
-    { label: 'Controls', value: 'Haptic Digital Crown + Action Key' },
+    { label: 'Case Sizes', value: '42mm and 46mm' },
+    { label: 'Display', value: 'LTPO3 Always-On OLED · 2000 Nits' },
+    { label: 'Chip & Storage', value: 'S10 SiP Chip · 64GB Storage' },
+    { label: 'Battery', value: 'Up to 18 hrs · 80% in ~30 min' },
+    { label: 'Health Sensors', value: 'ECG · Blood-Oxygen · Sleep Tracking' },
+    { label: 'Durability & OS', value: '50m Water Resistant · watchOS 11' },
   ],
   fullSpecs: [
     {
-      group: 'Display & Chassis',
+      group: 'Display, Case & Chip',
       items: [
-        { label: 'Screen', value: '1.92-inch LTPO AMOLED (3,000 nits)' },
-        { label: 'Crystal', value: 'Curved Sapphire Lens' },
-        { label: 'Case', value: 'Grade 5 Titanium (45 × 39 × 10.6 mm)' },
-        { label: 'Straps', value: 'Quick-Release Top & Bottom Sport Bands' },
+        { label: 'Case Sizes', value: '42mm and 46mm' },
+        { label: 'Display', value: 'LTPO3 always-on OLED display up to 2000 nits' },
+        { label: 'Chip & Storage', value: 'S10 SiP chip · 64GB storage' },
+        { label: 'Operating System', value: 'watchOS 11' },
       ],
     },
     {
-      group: 'Biometrics & Power',
+      group: 'Battery, Health & Resistance',
       items: [
-        { label: 'Heart-Rate Array', value: '4× Photodiodes + Green/Red/IR LEDs' },
-        { label: 'SiP Board', value: 'Vision S1 Dual-Core · 64GB Storage' },
-        { label: 'Battery', value: '420 mAh Curved Silicon-Carbon Cell' },
-        { label: 'Charging', value: 'Rear Magnetic Contacts + Fast Induction' },
-        { label: 'Audio', value: 'Water-Ejecting Speaker + Wind-Shield Mic' },
+        { label: 'Battery & Fast Charge', value: 'Up to 18 hours · fast charge to 80% in ~30 min' },
+        { label: 'Health Tracking', value: 'ECG, blood-oxygen and sleep tracking' },
+        { label: 'Water Resistance', value: 'Water resistant to 50 metres' },
+        { label: 'Dimensions & Case Weight', value: "Not listed — check the manufacturer's page" },
       ],
     },
   ],
@@ -568,6 +566,8 @@ export const VISION_VIEW_65: PhoneModel = {
   deviceType: '65-inch Smart TV',
   subtitle: '4K 144Hz QD-OLED Cinema Display',
   releaseYear: '2026',
+  verified: 'concept',
+  source: 'Illustrative concept',
   summary:
     'A razor-thin 65-inch Quantum-Dot OLED panel featuring a Vision PQ1 AI image processor, 280W switching PSU, 60W 2.2-channel speaker bar, 4× HDMI 2.1 ports, VESA wall mount, and solar remote.',
   highlights: [
@@ -607,6 +607,8 @@ export const VISION_CAM_ONE: PhoneModel = {
   deviceType: 'Mirrorless Camera',
   subtitle: '45MP Full-Frame Stacked CMOS System',
   releaseYear: '2026',
+  verified: 'concept',
+  source: 'Illustrative concept',
   summary:
     'Built around a weather-sealed magnesium-alloy body, 45MP stabilized full-frame CMOS sensor, 50mm f/1.4 prime optics, 5.76M-dot OLED EVF, vari-angle LCD, and dual memory card slots.',
   highlights: [
@@ -646,6 +648,8 @@ export const VISION_HOME_ONE: PhoneModel = {
   deviceType: 'Smart Speaker',
   subtitle: '360° Spatial Audio & Neural Voice Hub',
   releaseYear: '2026',
+  verified: 'concept',
+  source: 'Illustrative concept',
   summary:
     'Wrapped in acoustically transparent knit mesh, Vision Home One pairs a 4-inch high-excursion woofer, dome tweeter, 6-mic far-field array, Wi-Fi 6E / Thread radio, and capacitive LED ring.',
   highlights: [
@@ -684,6 +688,8 @@ export const VISION_BUDS_ONE: PhoneModel = {
   deviceType: 'Wireless Earbuds',
   subtitle: 'Active Noise Cancelling TWS & Charging Case',
   releaseYear: '2026',
+  verified: 'concept',
+  source: 'Illustrative concept',
   summary:
     'True-wireless earbuds featuring custom 11mm dynamic drivers, dual-seal silicone ear tips, -46 dB hybrid ANC, per-earbud coin cells, and a 600 mAh USB-C pocket charging case.',
   highlights: [
@@ -722,6 +728,8 @@ export const VISION_DRONE_ONE: PhoneModel = {
   deviceType: 'Camera Drone',
   subtitle: '4K 60fps 3-Axis Gimbal Folding Quadcopter',
   releaseYear: '2026',
+  verified: 'concept',
+  source: 'Illustrative concept',
   summary:
     'Aerodynamic folding quadcopter combining four low-noise tri-blade rotors, a 3-axis stabilized 4K HDR camera gimbal, omnidirectional obstacle sensors, smart LiPo flight pack, and dual-IMU flight controller.',
   highlights: [
@@ -760,6 +768,8 @@ export const VISION_AIR_ONE: PhoneModel = {
   deviceType: 'Wi-Fi 7 Router',
   subtitle: 'Tri-Band 12 Gbps Multi-Gigabit Wireless Router',
   releaseYear: '2026',
+  verified: 'concept',
+  source: 'Illustrative concept',
   summary:
     'Engineered with three high-gain external dipole antennas, a quad-core 2.2 GHz network processor, tri-band Wi-Fi 7 RF front-end, 10GbE + 4× 2.5GbE LAN ports, and passive anodized heatsink spine.',
   highlights: [
@@ -798,6 +808,8 @@ export const VISION_KEYS_ONE: PhoneModel = {
   deviceType: 'Mechanical Keyboard',
   subtitle: '75% Gasket-Mount Wireless Tri-Mode Aluminum Deck',
   releaseYear: '2026',
+  verified: 'concept',
+  source: 'Illustrative concept',
   summary:
     'CNC-milled 6063 aluminum keyboard built with hot-swappable tactile switches, double-shot PBT keycaps, screw-in stabilisers, per-key RGB lightbar, magnetic wrist rest, and a 4,000 mAh wireless battery.',
   highlights: [
@@ -836,6 +848,8 @@ export const VISION_MOUSE_ONE: PhoneModel = {
   deviceType: 'Wireless Mouse',
   subtitle: '56g Ergonomic 26,000 DPI Low-Latency Wireless',
   releaseYear: '2026',
+  verified: 'concept',
+  source: 'Illustrative concept',
   summary:
     'Featherweight 56-gram magnesium-skeleton mouse housing optical left/right micro-switches, notched aluminum scroll wheel, 26,000 DPI tracking sensor, thumb side buttons, and a stowable 4KHz dongle.',
   highlights: [
@@ -874,6 +888,8 @@ export const VISION_DISPLAY_27: PhoneModel = {
   deviceType: '27-inch Monitor',
   subtitle: '5K Retina IPS Black 120Hz Studio Monitor',
   releaseYear: '2026',
+  verified: 'concept',
+  source: 'Illustrative concept',
   summary:
     'Reference-grade 27-inch 5K display combining an anti-reflective IPS Black panel, height-adjustable aluminum stand and base, scalar timing board, 180W PSU, stereo speakers, dual HDMI/DP inputs, and VESA 100×100 mount.',
   highlights: [
@@ -912,6 +928,8 @@ export const VISION_POWER_20K: PhoneModel = {
   deviceType: 'Power Bank',
   subtitle: '20,000 mAh 140W GaN Fast-Charge & Qi2 Pack',
   releaseYear: '2026',
+  verified: 'concept',
+  source: 'Illustrative concept',
   summary:
     'Airline-approved 20,000 mAh high-discharge power bank featuring four 21700 lithium cells, bidirectional 140W USB-C + USB-A ports, smart OLED wattage readout, 15W Qi2 coil, braided strap cable, and graphene heat shielding.',
   highlights: [
@@ -950,6 +968,8 @@ export const VISION_CAR_ONE: PhoneModel = {
   deviceType: 'Electric Car',
   subtitle: '800V Dual-Motor Performance EV Architecture',
   releaseYear: '2026',
+  verified: 'concept',
+  source: 'Illustrative concept',
   summary:
     'Sleek fastback electric coupe built around a structural 92 kWh LFP skateboard battery pack, rear permanent-magnet drive motor, panoramic acoustic glass cabin, adaptive matrix LED headlights, and 350 kW CCS2/NACS fast charging.',
   highlights: [
@@ -988,6 +1008,8 @@ export const VISION_CYCLE_ONE: PhoneModel = {
   deviceType: 'Bicycle',
   subtitle: 'Monocoque Carbon Endurance Road & Gravel Bike',
   releaseYear: '2026',
+  verified: 'concept',
+  source: 'Illustrative concept',
   summary:
     'Lightweight 7.8 kg carbon-frame endurance bicycle equipped with 45mm deep-section wheels, integrated drop handlebars, 12-speed drivetrain and rear derailleur, hydraulic disc brakes, ergonomic saddle, and USB-C integrated safety lights.',
   highlights: [
@@ -1026,6 +1048,8 @@ export const VISION_LAMP_ONE: PhoneModel = {
   deviceType: 'Desk Lamp',
   subtitle: 'CNC Articulated CRI 98 Task Lamp + USB-C Hub',
   releaseYear: '2026',
+  verified: 'concept',
+  source: 'Illustrative concept',
   summary:
     'Precision-balanced desktop task lamp pairing a weighted cast-iron base, dual-axis aluminum arm, friction hinge joint, glare-free anodized shade, CRI 98 tunable LED panel, stepless rotary dimmer, tactile switch, braided cord, and 20W USB-C charging port.',
   highlights: [
@@ -1082,238 +1106,221 @@ export const ALL_DEVICES: PhoneModel[] = [
 
 export const HARDWARE_COMPONENTS: HardwareComponent[] = [
   // =========================================================================
-  // VISION ONE (Existing Smartphone — Unchanged)
+  // SAMSUNG GALAXY S25 ULTRA (vision-one — 10 Clickable 3D Parts)
   // =========================================================================
-  {
-    id: 'back-glass',
-    deviceId: 'vision-one',
-    name: 'Back Glass',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 0,
-    linked3DPartId: 'back-glass',
-    shortRole: 'Protective rear shell and wireless power window',
-    functionDesc:
-      'Seals the rear chassis against dust and water while allowing RF signals and 30W magnetic wireless charging energy to pass through without eddy-current heat loss. Features an integrated copper induction coil and precision-milled camera bezel.',
-    specs: [
-      { label: 'Material', value: 'Ion-Exchanged Frosted Glass' },
-      { label: 'Thickness', value: '0.75 mm' },
-      { label: 'Wireless Coil', value: '30W Qi2 Copper Induction Ring' },
-      { label: 'Seal Rating', value: 'IP68 Perimeter Adhesive' },
-    ],
-    funFact:
-      'Unlike metal backs that block wireless charging and cellular waves, ion-exchanged glass is chemically tempered in molten potassium salt so surface compression reaches over 900 MPa.',
-    materials: 'Aluminosilicate glass, matte micro-etched finish, copper coil laminate',
-  },
-  {
-    id: 'frame',
-    deviceId: 'vision-one',
-    name: 'Frame',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 1,
-    linked3DPartId: 'frame',
-    shortRole: 'Grade 5 titanium structural spine and antenna array',
-    functionDesc:
-      'Provides torsional rigidity for all internal electronics and acts as the primary thermal heatsink. Polymer-filled antenna splits divide the titanium perimeter into tuned 5G, Wi-Fi 7, and UWB radiating segments.',
-    specs: [
-      { label: 'Alloy', value: 'Ti-6Al-4V Grade 5 Titanium' },
-      { label: 'Antenna Splits', value: '6 Laser-Molded RF Bands' },
-      { label: 'Midplate', value: 'CNC Vapor-Chamber Cavity' },
-      { label: 'Finish', value: 'Micro-Brushed PVD Obsidian' },
-    ],
-    funFact:
-      'CNC machining a single smartphone titanium rail takes over 45 minutes of 5-axis milling and uses solid-state diffusion bonding to fuse the titanium exterior to an internal aluminum thermal core.',
-    materials: 'Grade 5 Titanium rails, 6061 Aluminum midplate, glass-filled polymer',
-  },
-  {
-    id: 'battery',
-    deviceId: 'vision-one',
-    name: 'Battery',
-    category: 'Power',
-    is3DLayer: true,
-    layerOrder: 2,
-    linked3DPartId: 'battery',
-    shortRole: '5000 mAh high-density energy reservoir',
-    functionDesc:
-      'Delivers regulated DC power across all rails via an integrated Battery Management System (BMS) strip. Uses a silicon-carbon anode blend to pack 5000 mAh into an ultra-thin 4.1 mm pouch without swelling.',
-    specs: [
-      { label: 'Capacity', value: '5000 mAh / 19.35 Wh' },
-      { label: 'Nominal Voltage', value: '3.87 V' },
-      { label: 'Chemistry', value: 'Silicon-Carbon Lithium-Ion' },
-      { label: 'Charge Cycles', value: '1,200 cycles at >85% health' },
-    ],
-    funFact:
-      'Replacing traditional pure graphite anodes with 8% nano-silicon boosts energy density by nearly 15%, fitting 5000 mAh into a footprint that used to hold only 4300 mAh.',
-    materials: 'Aluminum-laminated pouch, silicon-carbon anode, copper/aluminum current collectors',
-  },
-  {
-    id: 'logic-board',
-    deviceId: 'vision-one',
-    name: 'Logic Board',
-    category: 'Board',
-    is3DLayer: true,
-    layerOrder: 3,
-    linked3DPartId: 'logic-board',
-    shortRole: '12-layer stacked PCB housing the 8-core SoC and memory',
-    functionDesc:
-      'The computational nerve center of Vision One. Connects the 8-core Vision X1 processor, 12GB LPDDR5X RAM, 256GB UFS 4.0 flash storage, power management ICs, and 5G RF front-end using microscopic buried vias.',
-    specs: [
-      { label: 'Processor', value: '8-Core Vision X1 (3nm)' },
-      { label: 'Memory', value: '12GB LPDDR5X (PoP Stacked)' },
-      { label: 'Storage', value: '256GB UFS 4.0 NAND' },
-      { label: 'PCB Architecture', value: '12-Layer Dual-Stacked HDI' },
-    ],
-    funFact:
-      'The 12GB RAM chip sits directly on top of the 8-core processor in a Package-on-Package (PoP) sandwich less than 1.2 mm tall, shortening data paths to reduce latency and power draw.',
-    materials: 'FR-4 high-Tg substrate, ENIG gold-plated traces, stamped nickel-silver EMI shields',
-  },
-  {
-    id: 'camera-module',
-    deviceId: 'vision-one',
-    name: 'Camera Module',
-    category: 'Camera',
-    is3DLayer: true,
-    layerOrder: 4,
-    linked3DPartId: 'camera-module',
-    shortRole: '50MP triple-lens stabilized optical imaging array',
-    functionDesc:
-      'Combines a 50MP sensor-shift OIS main camera, a 48MP ultrawide lens, and a 50MP 3.5× telephoto barrel inside a single rigid aluminum bracket, paired with a dToF laser depth sensor for rapid low-light focus.',
-    specs: [
-      { label: 'Main Sensor', value: '50MP · 1/1.28" · f/1.6 · OIS' },
-      { label: 'Ultrawide', value: '48MP · 120° · f/2.0' },
-      { label: 'Telephoto', value: '50MP · 3.5× Optical · f/2.4' },
-      { label: 'Actuators', value: 'Voice-Coil Motor + Sensor Shift' },
-    ],
-    funFact:
-      'The main camera suspension floats on microscopic magnetic coils that sample gyroscope motion over 5,000 times per second, counteracting hand shake in real time.',
-    materials: 'Sapphire crystal elements, multi-coated optical glass, anodized aluminum housing',
-  },
-  {
-    id: 'speaker',
-    deviceId: 'vision-one',
-    name: 'Speaker',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 5,
-    linked3DPartId: 'speaker',
-    shortRole: 'Acoustic resonance box and bass-enhancing transducer',
-    functionDesc:
-      'Converts digital audio signals into full-range sound using a micro-neodymium magnet, copper voice coil, and a sealed resonance chamber filled with acoustic foam microspheres that trick the driver into behaving like a larger enclosure.',
-    specs: [
-      { label: 'Driver Type', value: '11×15 mm Super-Linear Box' },
-      { label: 'Peak Output', value: '91 dB SPL @ 10 cm' },
-      { label: 'Waterproofing', value: 'ePTFE Hydrophobic Mesh' },
-      { label: 'Frequency Range', value: '180 Hz – 20 kHz' },
-    ],
-    funFact:
-      'Tiny porous zeolite beads inside the speaker chamber absorb air molecules under pressure, acoustically expanding the virtual air volume of the tiny box by up to 35% for deeper bass.',
-    materials: 'Neodymium magnet, copper voice coil, glass-fiber acoustic housing',
-  },
   {
     id: 'front-display',
     deviceId: 'vision-one',
     name: 'Front Display',
     category: 'Display',
     is3DLayer: true,
-    layerOrder: 6,
+    layerOrder: 0,
     linked3DPartId: 'front-display',
-    shortRole: '6.7-inch LTPO OLED touchscreen and optical fingerprint plane',
+    shortRole: '6.9-inch Dynamic AMOLED 2X 120Hz display with Gorilla Armor 2',
     functionDesc:
-      'Emits per-pixel light from an organic electroluminescent layer bonded to a flexible polyimide substrate, allowing ultra-slim 1.3 mm uniform bezels. Integrates a 240Hz capacitive touch matrix and under-display ultrasonic fingerprint reader.',
+      'Displays touch-interactive visuals on a 6.9-inch Dynamic AMOLED 2X panel with 3120 × 1440 resolution, 120Hz adaptive refresh rate, up to 2600 nits peak brightness, and Gorilla Armor 2 glass protection.',
     specs: [
-      { label: 'Size & Matrix', value: '6.7" LTPO OLED (3120 × 1440)' },
-      { label: 'Refresh Rate', value: '1Hz – 120Hz Dynamic' },
-      { label: 'Touch Sampling', value: '240Hz Capacitive Grid' },
-      { label: 'Brightness', value: '2,800 nits Peak HDR' },
+      { label: 'Panel', value: '6.9-inch Dynamic AMOLED 2X' },
+      { label: 'Resolution', value: '3120 × 1440' },
+      { label: 'Refresh Rate', value: '120Hz adaptive' },
+      { label: 'Peak Brightness & Glass', value: '2600 nits peak · Gorilla Armor 2' },
     ],
     funFact:
-      'Because each OLED subpixel generates its own light without a backlight, displaying pure black pixels cuts display power draw to near zero and enables a 1,000,000:1 contrast ratio.',
-    materials: 'Ceramic Shield glass, flexible polyimide OLED substrate, copper graphite backing',
+      'Samsung pairs Gorilla Armor 2 front glass with an adaptive 120Hz Dynamic AMOLED 2X panel rated up to 2600 nits peak brightness.',
+    materials: "Gorilla Armor 2 · Other layer materials: Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'frame',
+    deviceId: 'vision-one',
+    name: 'Titanium Frame',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'frame',
+    shortRole: 'Titanium exterior frame with IP68 dust and water protection',
+    functionDesc:
+      'Forms the rigid outer structural housing of the Samsung Galaxy S25 Ultra, uniting the front display and rear shell inside an IP68-rated titanium chassis.',
+    specs: [
+      { label: 'Frame Material', value: 'Titanium frame' },
+      { label: 'Ingress Protection', value: 'IP68' },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The Galaxy S25 Ultra combines a titanium frame with IP68 water and dust resistance.',
+    materials: "Titanium frame · Additional chassis materials: Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'battery',
+    deviceId: 'vision-one',
+    name: 'Battery 5000 mAh',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'battery',
+    shortRole: '5000 mAh rechargeable battery with 45W wired and 15W wireless charging',
+    functionDesc:
+      'Supplies power across the Galaxy S25 Ultra with a 5000 mAh cell supporting 45W wired charging and 15W wireless charging.',
+    specs: [
+      { label: 'Capacity', value: '5000 mAh' },
+      { label: 'Wired Charging', value: '45W wired' },
+      { label: 'Wireless Charging', value: '15W wireless' },
+      { label: 'Cell Chemistry', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The 5000 mAh battery accepts up to 45W over USB-C and up to 15W via wireless charging.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'logic-board',
+    deviceId: 'vision-one',
+    name: 'Main Board (Snapdragon 8 Elite)',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'logic-board',
+    shortRole: 'Snapdragon 8 Elite for Galaxy processor, 12GB RAM, and 256GB–1TB storage',
+    functionDesc:
+      'Houses the Snapdragon 8 Elite for Galaxy chipset paired with 12GB RAM and 256GB, 512GB, or 1TB internal storage running Android 15 with One UI 7 (no microSD slot).',
+    specs: [
+      { label: 'Processor', value: 'Snapdragon 8 Elite for Galaxy' },
+      { label: 'Memory', value: '12GB RAM' },
+      { label: 'Storage', value: '256GB / 512GB / 1TB (no microSD)' },
+      { label: 'Operating System', value: 'Android 15, One UI 7' },
+    ],
+    funFact:
+      'All Galaxy S25 Ultra configurations pair 12GB RAM with the Snapdragon 8 Elite for Galaxy chip.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'camera-module',
+    deviceId: 'vision-one',
+    name: 'Rear Camera Module',
+    category: 'Camera',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'camera-module',
+    shortRole: 'Quad rear camera array led by a 200MP wide f/1.7 OIS sensor',
+    functionDesc:
+      'Combines four rear imaging sensors: a 200MP wide camera (f/1.7 with OIS), a 50MP ultrawide camera, a 50MP 5x telephoto camera, and a 10MP 3x telephoto camera.',
+    specs: [
+      { label: 'Wide Camera', value: '200MP f/1.7 OIS' },
+      { label: 'Ultrawide', value: '50MP' },
+      { label: 'Telephoto 5x', value: '50MP 5x telephoto' },
+      { label: 'Telephoto 3x', value: '10MP 3x telephoto' },
+    ],
+    funFact:
+      'The rear camera module includes two dedicated optical telephoto lenses (3x and 5x) alongside the 200MP main sensor and 50MP ultrawide.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'phone-front-camera',
+    deviceId: 'vision-one',
+    name: 'Front Camera',
+    category: 'Camera',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'phone-front-camera',
+    shortRole: '12MP front-facing camera',
+    functionDesc:
+      'Positioned at the top of the front display to capture 12MP selfies and video calls.',
+    specs: [
+      { label: 'Resolution', value: '12MP' },
+      { label: 'Aperture', value: "Not listed — check the manufacturer's page" },
+      { label: 'Autofocus', value: "Not listed — check the manufacturer's page" },
+      { label: 'Video Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'A compact 12MP camera module sits behind the front display for portraits and video chat.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'speaker',
+    deviceId: 'vision-one',
+    name: 'Speaker',
+    category: 'Audio',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'speaker',
+    shortRole: 'Internal smartphone speaker assembly',
+    functionDesc:
+      'Produces audio output for calls, media, and alerts inside the sealed IP68 chassis.',
+    specs: [
+      { label: 'Driver Size', value: "Not listed — check the manufacturer's page" },
+      { label: 'Output Power', value: "Not listed — check the manufacturer's page" },
+      { label: 'Frequency Range', value: "Not listed — check the manufacturer's page" },
+      { label: 'Water Protection', value: 'IP68 device rating' },
+    ],
+    funFact:
+      'Smartphone speakers fit into sealed acoustic chambers alongside the USB-C port and frame.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'charging-port',
     deviceId: 'vision-one',
-    name: 'Charging Port',
+    name: 'USB-C Port',
     category: 'Power',
-    is3DLayer: false,
-    linked3DPartId: 'frame',
-    shortRole: 'USB-C 3.2 Gen 2 power delivery and high-speed data port',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'charging-port',
+    shortRole: 'Bottom USB-C connector supporting up to 45W wired charging',
     functionDesc:
-      'Mounted on a modular daughterboard at the base of the titanium frame so high-wear mechanical insertion never damages the main logic board. Supports 65W USB-PD charging, 10 Gbps transfers, and external 4K DisplayPort output.',
+      'Connects external chargers and data cables at the bottom edge of the titanium frame, supporting up to 45W wired charging.',
     specs: [
-      { label: 'Standard', value: 'USB-C 3.2 Gen 2 (24-Pin)' },
-      { label: 'Max Power', value: '65W PPS / USB-PD 3.1' },
-      { label: 'Data Rate', value: '10 Gbps + DP Alt Mode' },
-      { label: 'Protection', value: 'Liquid Detection + IP68 Gasket' },
+      { label: 'Connector', value: 'USB-C' },
+      { label: 'Wired Charging', value: '45W wired' },
+      { label: 'Data Speed', value: "Not listed — check the manufacturer's page" },
+      { label: 'Sealing', value: 'IP68 rated device' },
     ],
     funFact:
-      'The tiny plastic tongue inside the USB-C port houses 24 gold-plated spring contacts spaced just 0.5 mm apart, with moisture-sensing impedance logic that disables charging if water bridges two pins.',
-    materials: 'Stainless steel shell, gold-plated copper contacts, silicone perimeter O-ring',
+      'The bottom USB-C port delivers up to 45W wired charging to the 5000 mAh battery.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'buttons',
+    id: 'phone-s-pen',
     deviceId: 'vision-one',
-    name: 'Buttons',
-    category: 'Body',
-    is3DLayer: false,
-    linked3DPartId: 'frame',
-    shortRole: 'Tactile titanium power, volume, and action switches',
+    name: 'S Pen',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'phone-s-pen',
+    shortRole: 'Included stylus stored inside the lower chassis slot',
     functionDesc:
-      'Machined titanium keycaps press against waterproof silicone-sealed metal dome switches soldered onto an internal side-rail flex cable, delivering crisp 180-gram actuation feedback without compromising IP68 water resistance.',
+      'Stows cleanly inside a dedicated internal silo in the Galaxy S25 Ultra frame for writing, drawing, and navigation on the 6.9-inch Dynamic AMOLED 2X screen.',
     specs: [
-      { label: 'Controls', value: 'Power / Action + Volume Rocker' },
-      { label: 'Actuation Force', value: '180 gf ± 20 gf' },
-      { label: 'Lifecycle', value: '500,000+ Mechanical Presses' },
-      { label: 'Switch Type', value: 'Sealed Stainless Tactile Dome' },
+      { label: 'Included', value: 'S Pen included' },
+      { label: 'Storage', value: 'Integrated bottom chassis slot' },
+      { label: 'Tip Diameter', value: "Not listed — check the manufacturer's page" },
+      { label: 'Pressure Levels', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Each external titanium button floats inside a microscopic sleeve with a hidden C-clip retention pin, keeping the button rattle-free while sealing the frame cutout against 6 meters of water pressure.',
-    materials: 'Grade 5 Titanium keycaps, stainless dome switches, polyimide flex ribbon',
+      'Unlike tablets that attach a stylus externally, the Galaxy S25 Ultra stores its included S Pen directly inside the phone frame.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'sim-tray',
     deviceId: 'vision-one',
     name: 'SIM Tray',
     category: 'Body',
-    is3DLayer: false,
-    linked3DPartId: 'frame',
-    shortRole: 'Water-sealed carrier card sled for cellular identity',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'sim-tray',
+    shortRole: 'Removable carrier SIM card sled with no microSD expansion',
     functionDesc:
-      'Slides into a precision spring-loaded reader on the logic board edge along the lower left titanium rail. Supports dual Nano-SIM cards alongside an embedded eSIM chip soldered directly onto the board.',
+      'Holds carrier SIM card(s) inside the frame edge; Samsung Galaxy S25 Ultra does not include a microSD card slot.',
     specs: [
-      { label: 'Format', value: 'Dual Nano-SIM + Integrated eSIM' },
-      { label: 'Ejection', value: '0.8 mm Lever-Pin Mechanism' },
-      { label: 'Seal', value: 'Compression Silicone Ring' },
-      { label: 'Connectivity', value: '5G Sub-6 + mmWave Profiles' },
+      { label: 'microSD Expansion', value: 'No microSD' },
+      { label: 'SIM Configuration', value: "Not listed — check the manufacturer's page" },
+      { label: 'Ingress Seal', value: 'IP68 rated chassis' },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'The angled pinhole inside the SIM slot pushes a tiny L-shaped stainless steel lever rather than touching the tray directly, preventing users from poking internal components with the ejector pin.',
-    materials: 'Anodized aluminum sled, titanium exterior cap, fluorosilicone O-ring',
-  },
-  {
-    id: 'sensors',
-    deviceId: 'vision-one',
-    name: 'Sensors',
-    category: 'Board',
-    is3DLayer: false,
-    linked3DPartId: 'logic-board',
-    shortRole: 'MEMS motion, orientation, light, and environmental array',
-    functionDesc:
-      'Distributed across the logic board and upper display bezel: a 6-axis MEMS gyroscope/accelerometer tracks motion, a 3-axis magnetometer acts as a compass, a barometer gauges altitude, and an ambient light sensor auto-tunes OLED brightness and color.',
-    specs: [
-      { label: 'Inertial IMU', value: '6-Axis MEMS Gyro + Accel' },
-      { label: 'Environmental', value: 'Barometer (±0.1 m) + Temp' },
-      { label: 'Optical', value: 'RGB Ambient Light + IR Proximity' },
-      { label: 'Biometric', value: 'Ultrasonic Under-Display Reader' },
-    ],
-    funFact:
-      'Inside the 2×2 mm MEMS gyroscope chip, microscopic silicon tuning forks vibrate at 20,000 Hz; when you tilt your phone, Coriolis forces bend the silicon forks by nanometers to measure angular rotation.',
-    materials: 'Monocrystalline silicon MEMS dies, ceramic package, IR-transparent filter',
+      'Storage options are fixed at 256GB, 512GB, or 1TB because there is no microSD expansion inside the SIM tray.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION BOOK 14 (Unchanged)
+  // APPLE MACBOOK AIR 13-INCH (M4, 2025) (vision-book-14 — 10 Clickable 3D Parts)
   // =========================================================================
   {
     id: 'book-display-panel',
@@ -1323,60 +1330,39 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     is3DLayer: true,
     layerOrder: 0,
     linked3DPartId: 'book-display-panel',
-    shortRole: '14.2-inch 3K Tandem OLED lid assembly',
+    shortRole: '13.6-inch Liquid Retina display (2560 × 1664, 500 nits, P3 colour)',
     functionDesc:
-      'Houses a 2880 × 1800 Tandem OLED panel inside a CNC-milled anodized aluminum lid shell with anti-reflective low-iron cover glass and micro-thin 3.5 mm side bezels.',
+      'Housed inside the hinged aluminium lid, providing a 13.6-inch Liquid Retina display at 2560 × 1664 resolution, 500 nits brightness, and wide P3 colour.',
     specs: [
-      { label: 'Resolution', value: '2880 × 1800 (240 ppi)' },
-      { label: 'Refresh Rate', value: '24–120Hz Adaptive' },
-      { label: 'Color Gamut', value: '100% DCI-P3 · Delta-E < 1' },
-      { label: 'Luminance', value: '1,000 nits HDR Peak' },
+      { label: 'Display', value: '13.6-inch Liquid Retina' },
+      { label: 'Resolution', value: '2560 × 1664' },
+      { label: 'Brightness', value: '500 nits' },
+      { label: 'Color', value: 'P3 colour' },
     ],
     funFact:
-      'Tandem OLED stacks two emissive organic layers in series, doubling peak brightness and extending panel lifespan by 3× compared with single-stack laptop OLEDs.',
-    materials: 'Anodized 6061 aluminum lid, anti-reflective glass, tandem OLED matrix',
+      'The 13.6-inch Liquid Retina panel renders 2560 × 1664 pixels with wide P3 colour support.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'book-webcam',
+    id: 'book-bottom-case',
     deviceId: 'vision-book-14',
-    name: 'Webcam',
-    category: 'Camera',
-    is3DLayer: true,
-    layerOrder: 1,
-    linked3DPartId: 'book-webcam',
-    shortRole: '1080p RGB + IR biometric camera bar and mic array',
-    functionDesc:
-      'Integrates an ultra-thin 4-element glass lens, an infrared dot illuminator for instant face unlock, and dual far-field studio microphones inside the top display bezel.',
-    specs: [
-      { label: 'Sensor', value: '1080p 60fps Back-Illuminated' },
-      { label: 'Biometrics', value: '940 nm IR Depth Camera' },
-      { label: 'Privacy', value: 'Hardware Lens Cutoff Switch' },
-      { label: 'Audio Pickup', value: 'Dual Beamforming MEMS Mics' },
-    ],
-    funFact:
-      'Fitting a full 1080p lens stack into a lid less than 3.6 mm thick requires aspheric molded glass elements sliced flat on top and bottom.',
-    materials: 'Molded optical glass, sapphire cover strip, braided eDP flex',
-  },
-  {
-    id: 'book-hinge',
-    deviceId: 'vision-book-14',
-    name: 'Hinge',
+    name: 'Aluminium Enclosure',
     category: 'Body',
     is3DLayer: true,
-    layerOrder: 2,
-    linked3DPartId: 'book-hinge',
-    shortRole: 'Twin-torque anodized friction clutch mechanism',
+    layerOrder: 1,
+    linked3DPartId: 'book-bottom-case',
+    shortRole: 'Fanless 11.3 mm thin enclosure bringing total weight to 1.24 kg',
     functionDesc:
-      'Calibrated so the lid opens smoothly with one finger without lifting the base, while holding the 14.2-inch display rock steady against desk vibrations and touch.',
+      'Forms the sleek 11.3 mm thin laptop body with an integrated display hinge and passive fanless thermal architecture keeping total system weight at 1.24 kg.',
     specs: [
-      { label: 'Opening Angle', value: '0° – 135° Smooth Travel' },
-      { label: 'Torque Curve', value: 'Dual-Cam Progressive Clutch' },
-      { label: 'Cycle Rating', value: '50,000+ Open/Close Cycles' },
-      { label: 'Routing', value: 'Hollow eDP + Antenna Conduit' },
+      { label: 'Thickness', value: '11.3 mm thick' },
+      { label: 'Total Weight', value: '1.24 kg' },
+      { label: 'Thermal Design', value: 'Fanless passive cooling' },
+      { label: 'Width & Depth', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Inside the hinge barrel, stamped spring-steel washers alternate with sintered bronze spacers bathed in high-viscosity damping grease to keep torque identical for years.',
-    materials: 'Hardened stainless steel shafts, sintered bronze washers, aluminum shroud',
+      'Because there are no cooling fans inside, the entire 11.3 mm enclosure operates silently.',
+    materials: 'Aluminium enclosure',
   },
   {
     id: 'book-keyboard',
@@ -1384,20 +1370,20 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Keyboard',
     category: 'Controls',
     is3DLayer: true,
-    layerOrder: 3,
+    layerOrder: 2,
     linked3DPartId: 'book-keyboard',
-    shortRole: 'Backlit scissor-switch QWERTY typing deck',
+    shortRole: 'Full keyboard with integrated Touch ID sensor',
     functionDesc:
-      'Uses precision glass-reinforced scissor stabilizers beneath matte PBT-coated keycaps with 1.2 mm travel and individual white micro-LED edge guides for uniform key legend illumination.',
+      'Provides full-size laptop typing keys along with a built-in Touch ID key for authentication and unlocking macOS Sequoia.',
     specs: [
-      { label: 'Mechanism', value: 'Dual-Arm Scissor Switch' },
-      { label: 'Key Travel', value: '1.2 mm · 62 gf Actuation' },
-      { label: 'Backlight', value: 'Multi-Zone Adaptive White LED' },
-      { label: 'Layout', value: '79-Key Full-Pitch ANSI' },
+      { label: 'Biometrics', value: 'Touch ID included' },
+      { label: 'Operating System', value: 'macOS Sequoia' },
+      { label: 'Key Travel', value: "Not listed — check the manufacturer's page" },
+      { label: 'Backlight Type', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'An ultra-thin black Mylar light-blocker sheet sits beneath every keycap rim so the LED light illuminates only the laser-etched characters without spilling around the edges.',
-    materials: 'PBT-coated polycarbonate keycaps, stainless scissor springs, aluminum deck',
+      'Touch ID sits directly in the upper-right key of the MacBook Air keyboard.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'book-trackpad',
@@ -1405,62 +1391,62 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Trackpad',
     category: 'Controls',
     is3DLayer: true,
-    layerOrder: 4,
+    layerOrder: 3,
     linked3DPartId: 'book-trackpad',
-    shortRole: 'Large haptic glass precision force-sensing surface',
+    shortRole: 'Multi-touch laptop cursor and gesture surface',
     functionDesc:
-      'Replaces mechanical diving-board hinges with four corner strain-gauge force sensors and a linear resonant actuator underneath, producing uniform crisp click feedback anywhere on the glass.',
+      'Provides cursor navigation and multi-touch gesture control in the lower palmrest deck.',
     specs: [
-      { label: 'Surface', value: '132 × 84 mm Etched Glass' },
-      { label: 'Sensing', value: '4-Corner Strain Gauge + Capacitive' },
-      { label: 'Haptics', value: 'Linear Resonant Actuator (<1 ms)' },
-      { label: 'Gestures', value: '5-Finger Multi-Touch @ 240Hz' },
+      { label: 'Operating System', value: 'macOS Sequoia' },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Surface Coating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Actuator Specs', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Because the trackpad never physically pivots downward, it can simulate a tactile click even at the very top edge near the spacebar where mechanical trackpads feel stiff.',
-    materials: 'Chemically strengthened matte glass, copper piezo coil, aluminum bracket',
+      'Sits centered beneath the keyboard directly above the segmented battery bays.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'book-motherboard',
     deviceId: 'vision-book-14',
-    name: 'Motherboard / CPU',
+    name: 'Logic Board (Apple M4)',
     category: 'Board',
     is3DLayer: true,
-    layerOrder: 5,
+    layerOrder: 4,
     linked3DPartId: 'book-motherboard',
-    shortRole: '10-layer mainboard with 12-core Vision M1 SoC and 24GB RAM',
+    shortRole: 'Apple M4 chip (10-core CPU, 10-core GPU, 16-core Neural Engine) & 16GB unified memory',
     functionDesc:
-      'Integrates the 3nm 12-core Vision M1 processor, 24GB unified LPDDR5X memory packages mounted right beside the silicon die, multi-phase VRM power delivery, and Thunderbolt/USB-C controllers.',
+      'Compact fanless mainboard integrating the Apple M4 chip with a 10-core CPU, 10-core GPU, 16-core Neural Engine, 16GB unified memory, and 2× Thunderbolt 4 / USB-C ports.',
     specs: [
-      { label: 'Processor', value: 'Vision M1 12-Core CPU / 16-Core GPU' },
-      { label: 'Memory', value: '24GB Unified LPDDR5X (256-bit)' },
-      { label: 'Ports', value: '3× USB4 / Thunderbolt + Audio Jack' },
-      { label: 'Wireless', value: 'Wi-Fi 7 (320 MHz) + Bluetooth 5.4' },
+      { label: 'Chip', value: 'Apple M4 chip' },
+      { label: 'Compute Cores', value: '10-core CPU · 10-core GPU · 16-core Neural Engine' },
+      { label: 'Unified Memory', value: '16GB unified memory' },
+      { label: 'External Ports', value: '2× Thunderbolt 4 / USB-C ports' },
     ],
     funFact:
-      'Placing the 24GB RAM packages millimeters away from the Vision M1 silicon on the same interposer substrate delivers over 270 GB/s memory bandwidth at a fraction of desktop power.',
-    materials: '10-layer black matte PCB, gold ENIG pads, copper power planes',
+      'Apple M4 combines CPU, GPU, Neural Engine, and 16GB unified memory inside a single fanless logic board.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'book-cooling-fan',
+    id: 'book-battery',
     deviceId: 'vision-book-14',
-    name: 'Cooling Fan',
-    category: 'Board',
+    name: 'Battery 53.8Wh',
+    category: 'Power',
     is3DLayer: true,
-    layerOrder: 6,
-    linked3DPartId: 'book-cooling-fan',
-    shortRole: 'Dual-heatpipe vapor sink and 76-blade radial blower',
+    layerOrder: 5,
+    linked3DPartId: 'book-battery',
+    shortRole: '53.8Wh internal battery rated for up to 18 hours video playback',
     functionDesc:
-      'Draws waste heat from the Vision M1 processor through dual sintered-copper heatpipes into a dense array of 0.15 mm aluminum exhaust fins, swept silently by a fluid-dynamic bearing blower turbine.',
+      'Fills the lower palmrest interior with a 53.8Wh battery delivering up to 18 hours of video playback.',
     specs: [
-      { label: 'Impeller', value: '76-Blade Liquid-Crystal Polymer' },
-      { label: 'Bearing', value: 'Fluid-Dynamic Silent Bearing' },
-      { label: 'Thermal Design', value: '45W Sustained Dissipation' },
-      { label: 'Noise Floor', value: '< 24 dBA Under Typical Load' },
+      { label: 'Capacity', value: '53.8Wh' },
+      { label: 'Video Playback', value: 'Up to 18 hours' },
+      { label: 'Cell Chemistry', value: "Not listed — check the manufacturer's page" },
+      { label: 'Voltage', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Staggering the fan blades at slightly irregular spacing breaks up single-frequency whine, turning an audible tone into a soft, barely perceptible whisper.',
-    materials: 'Sintered copper heatpipes, aluminum fin stack, LCP turbine blades',
+      'A 53.8Wh battery paired with the M4 chip powers up to 18 hours of video playback.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'book-ssd',
@@ -1468,41 +1454,20 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'SSD Storage',
     category: 'Storage',
     is3DLayer: true,
-    layerOrder: 7,
+    layerOrder: 6,
     linked3DPartId: 'book-ssd',
-    shortRole: '1TB M.2 2280 PCIe 4.0 NVMe solid-state drive',
+    shortRole: '256GB solid-state storage (configurable up to 2TB)',
     functionDesc:
-      'Socketed high-speed NVMe flash blade delivering 7,200 MB/s sequential reads via 4 lanes of PCIe 4.0, topped with a thin graphene thermal spreader for sustained file transfers.',
+      'Stores macOS Sequoia, apps, and user data on solid-state flash starting at 256GB (configurable up to 2TB).',
     specs: [
-      { label: 'Capacity', value: '1TB TLC NAND Flash' },
-      { label: 'Form Factor', value: 'M.2 2280 Socketed Blade' },
-      { label: 'Interface', value: 'PCIe Gen 4.0 ×4 NVMe 2.0' },
-      { label: 'Peak Speed', value: '7,200 MB/s Read · 6,400 MB/s Write' },
+      { label: 'Base Storage', value: '256GB SSD' },
+      { label: 'Configurable Up To', value: '2TB SSD' },
+      { label: 'Sequential Speed', value: "Not listed — check the manufacturer's page" },
+      { label: 'Interface Spec', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Because the SSD uses a standard M.2 slot rather than soldered flash chips, you can upgrade capacity or recover data effortlessly with a single screw.',
-    materials: '8-layer miniature PCB, gold M-key edge pins, graphene thermal pad',
-  },
-  {
-    id: 'book-battery',
-    deviceId: 'vision-book-14',
-    name: 'Battery',
-    category: 'Power',
-    is3DLayer: true,
-    layerOrder: 8,
-    linked3DPartId: 'book-battery',
-    shortRole: '72 Wh 4-cell segmented lithium-polymer power pack',
-    functionDesc:
-      'Fills the forward palmrest bay with four independently monitored high-density pouch cells wired in series-parallel, delivering up to 18 hours of mobile runtime and 100W fast charging.',
-    specs: [
-      { label: 'Energy Capacity', value: '72 Wh (4,680 mAh @ 15.4 V)' },
-      { label: 'Configuration', value: '4-Cell Segmented Pouch Array' },
-      { label: 'Fast Charge', value: '50% in 28 min via 100W USB-PD' },
-      { label: 'Lifecycle', value: '1,000 Full Cycles @ >80%' },
-    ],
-    funFact:
-      'Segmenting the 72 Wh pack into four separate pouches lets engineers sculpt around the haptic trackpad recess while minimizing mechanical stress as the chassis flexes.',
-    materials: 'Aluminum-polymer pouches, BMS protection PCB, braided power harness',
+      'Base storage starts at 256GB SSD and is configurable up to 2TB from the factory.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'book-speakers',
@@ -1510,171 +1475,129 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Speakers',
     category: 'Audio',
     is3DLayer: true,
-    layerOrder: 9,
+    layerOrder: 7,
     linked3DPartId: 'book-speakers',
-    shortRole: 'Force-canceling quad-driver stereo speaker chambers',
+    shortRole: '4-speaker sound system integrated inside the thin chassis',
     functionDesc:
-      'Mounts opposing back-to-back woofers inside sealed side chambers flanking the keyboard so bass vibrations cancel out instead of rattling the aluminum palmrest or keyboard deck.',
+      'Delivers 4-speaker sound output across the MacBook Air chassis.',
     specs: [
-      { label: 'Drivers', value: '2× Force-Canceling Woofers + 2× Tweeters' },
-      { label: 'Amplifier', value: '4× Smart Current-Sense Class-D' },
-      { label: 'Frequency Range', value: '95 Hz – 20 kHz' },
-      { label: 'Spatial Support', value: 'Binaural Head-Related Stereo' },
+      { label: 'Configuration', value: '4-speaker sound' },
+      { label: 'Driver Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Frequency Range', value: "Not listed — check the manufacturer's page" },
+      { label: 'Amplifier Wattage', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Facing two low-frequency drivers in opposite directions inside a single chamber doubles bass air displacement while cutting chassis vibration by over 80%.',
-    materials: 'Glass-reinforced polymer enclosures, neodymium magnets, silicone grommets',
+      'Four integrated speakers produce audio inside a laptop just 11.3 mm thick.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'book-bottom-case',
+    id: 'book-webcam',
     deviceId: 'vision-book-14',
-    name: 'Bottom Case',
-    category: 'Body',
+    name: 'FaceTime Camera',
+    category: 'Camera',
     is3DLayer: true,
-    layerOrder: 10,
-    linked3DPartId: 'book-bottom-case',
-    shortRole: 'CNC unibody lower plate with intake vents and feet',
+    layerOrder: 8,
+    linked3DPartId: 'book-webcam',
+    shortRole: '12MP Center Stage camera mounted in the top display bezel',
     functionDesc:
-      'Completes the rigid structural box section of Vision Book 14, guiding cool intake air across the bottom thermal vents toward the blower fan while isolating desk vibrations on four silicone feet.',
+      'Captures 12MP video with Center Stage framing directly from the top bezel of the 13.6-inch Liquid Retina lid.',
     specs: [
-      { label: 'Material', value: 'CNC 6061 Recycled Aluminum' },
-      { label: 'Fasteners', value: '8× Captive Torx T5 Screws' },
-      { label: 'Ventilation', value: 'Laser-Slotted Rear Intake Channels' },
-      { label: 'Thickness', value: '1.1 mm Structural Wall' },
+      { label: 'Camera', value: '12MP Center Stage camera' },
+      { label: 'Aperture', value: "Not listed — check the manufacturer's page" },
+      { label: 'Field of View', value: "Not listed — check the manufacturer's page" },
+      { label: 'Mount Location', value: 'Top display bezel' },
     ],
     funFact:
-      'Internal machined ribs milled directly into the aluminum bottom plate let the laptop stay razor thin without bending when picked up by one corner.',
-    materials: 'Anodized 6061 aluminum, molded silicone feet, stainless screw bosses',
+      'Upgraded to a 12MP Center Stage camera to keep speakers centered in frame during video calls.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'book-magsafe',
+    deviceId: 'vision-book-14',
+    name: 'MagSafe 3 Port',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'book-magsafe',
+    shortRole: 'Magnetic MagSafe 3 power connector on the left chassis side',
+    functionDesc:
+      'Provides dedicated MagSafe 3 charging alongside the two Thunderbolt 4 / USB-C ports.',
+    specs: [
+      { label: 'Power Port', value: 'MagSafe 3 charging' },
+      { label: 'Other Ports', value: '2× Thunderbolt 4 / USB-C ports' },
+      { label: 'Included Adapter Wattage', value: "Not listed — check the manufacturer's page" },
+      { label: 'Cable Length', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Having a dedicated MagSafe 3 charging port leaves both Thunderbolt 4 / USB-C ports free while charging.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION SOUND PRO (Unchanged)
+  // SONY WH-1000XM5 (vision-sound-pro — 10 Clickable 3D Parts)
   // =========================================================================
   {
-    id: 'sound-headband',
+    id: 'sound-left-driver',
     deviceId: 'vision-sound-pro',
-    name: 'Headband',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 0,
-    linked3DPartId: 'sound-headband',
-    shortRole: 'Spring-steel structural arch with breathable knit cushion',
-    functionDesc:
-      'Distributes clamping pressure evenly across the crown via a braided acoustic mesh canopy suspended beneath twin stainless spring-steel telescoping stems that carry internal audio wiring.',
-    specs: [
-      { label: 'Core Material', value: '301 Stainless Spring Steel' },
-      { label: 'Clamping Force', value: '3.8 N Balanced Ergonomic' },
-      { label: 'Adjustment', value: 'Stepless 42 mm Telescopic Arm' },
-      { label: 'Canopy', value: 'Tensioned Breathable Knit Mesh' },
-    ],
-    funFact:
-      'Hollow stainless steel yokes conceal the left-to-right crossover cable completely inside the pivot hinge so no exposed ribbon wires snag when adjusting headband height.',
-    materials: 'Stainless spring steel, woven acoustic knit, anodized aluminum yokes',
-  },
-  {
-    id: 'sound-left-cup',
-    deviceId: 'vision-sound-pro',
-    name: 'Left Ear Cup',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 1,
-    linked3DPartId: 'sound-left-cup',
-    shortRole: 'CNC anodized aluminum left acoustic enclosure',
-    functionDesc:
-      'Forms a damped, resonance-free rear chamber for the left 40mm planar-dynamic driver and houses the 850 mAh Li-Po battery pack and dual-beamforming voice microphones.',
-    specs: [
-      { label: 'Enclosure', value: 'Spun & CNC Anodized Aluminum' },
-      { label: 'Damping', value: 'Internal Felt Acoustic Baffle' },
-      { label: 'Pivot Range', value: '110° Swivel · 15° Tilt Yoke' },
-      { label: 'Venting', value: 'Micro-Tuned Bass Reflex Port' },
-    ],
-    funFact:
-      'Machined aluminum ear cups block external mid-to-high frequency noise passively before the active noise cancellation microphones even engage.',
-    materials: 'Bead-blasted 6063 aluminum, acoustic damping felt, stainless swivel',
-  },
-  {
-    id: 'sound-right-cup',
-    deviceId: 'vision-sound-pro',
-    name: 'Right Ear Cup',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 2,
-    linked3DPartId: 'sound-right-cup',
-    shortRole: 'CNC anodized aluminum right acoustic enclosure',
-    functionDesc:
-      'Mirrors the left acoustic volume while integrating the main Bluetooth 5.4 DSP logic board, digital crown control housing, and lossless USB-C audio interface.',
-    specs: [
-      { label: 'Enclosure', value: 'Spun & CNC Anodized Aluminum' },
-      { label: 'RF Window', value: 'Hidden Polymer Antenna Ring' },
-      { label: 'Pivot Range', value: '110° Swivel · 15° Tilt Yoke' },
-      { label: 'Shielding', value: 'Conductive Copper Inner Coat' },
-    ],
-    funFact:
-      'Because solid aluminum blocks Bluetooth 2.4 GHz radio waves, a microscopic ring beneath the outer trim acts as an invisible slot antenna radiating cleanly in 360°.',
-    materials: 'Bead-blasted 6063 aluminum, RF-transparent polymer rim',
-  },
-  {
-    id: 'sound-left-cushion',
-    deviceId: 'vision-sound-pro',
-    name: 'Left Ear Cushion',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 3,
-    linked3DPartId: 'sound-left-cushion',
-    shortRole: 'Magnetic viscoelastic memory-foam left acoustic seal',
-    functionDesc:
-      'Snaps onto the left baffle via hidden neodymium magnets and seals cleanly around the ear and glasses temples to preserve sub-bass linearity and passive noise isolation.',
-    specs: [
-      { label: 'Core', value: 'Slow-Rebound Viscoelastic Foam' },
-      { label: 'Wrap', value: 'Perforated Acoustic Fabric / Leatherette' },
-      { label: 'Attachment', value: '8-Point Magnetic Snap Ring' },
-      { label: 'Inner Cavity', value: '62 × 44 × 24 mm Ergonomic' },
-    ],
-    funFact:
-      'The interior fabric scrim is woven with controlled airflow resistance so it tunes upper-treble reflections just like an acoustic studio diffuser.',
-    materials: 'Memory foam, breathable acoustic mesh, neodymium snap ring',
-  },
-  {
-    id: 'sound-right-cushion',
-    deviceId: 'vision-sound-pro',
-    name: 'Right Ear Cushion',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 4,
-    linked3DPartId: 'sound-right-cushion',
-    shortRole: 'Magnetic viscoelastic memory-foam right acoustic seal',
-    functionDesc:
-      'Provides an identical acoustic chamber seal for the right ear and includes an embedded capacitive proximity mesh that auto-pauses audio within 0.2 seconds when lifted.',
-    specs: [
-      { label: 'Core', value: 'Slow-Rebound Viscoelastic Foam' },
-      { label: 'Wrap', value: 'Perforated Acoustic Fabric / Leatherette' },
-      { label: 'Attachment', value: '8-Point Magnetic Snap Ring' },
-      { label: 'Wear Detect', value: 'Capacitive + Optical Sensor Window' },
-    ],
-    funFact:
-      'Magnetic ear cushions can be popped off in one second for cleaning or replacement without glue, clips, or tools.',
-    materials: 'Memory foam, breathable acoustic mesh, neodymium snap ring',
-  },
-  {
-    id: 'sound-driver',
-    deviceId: 'vision-sound-pro',
-    name: 'Audio Driver',
+    name: 'Left Driver 30mm',
     category: 'Audio',
     is3DLayer: true,
-    layerOrder: 5,
-    linked3DPartId: 'sound-driver',
-    shortRole: 'Dual 40mm beryllium-coated planar-dynamic transducers',
+    layerOrder: 0,
+    linked3DPartId: 'sound-left-driver',
+    shortRole: '30mm specially designed left speaker driver with LDAC support',
     functionDesc:
-      'Drives air with ultra-low harmonic distortion across 8 Hz to 40 kHz using lightweight beryllium-coated diaphragms suspended inside high-flux N52 neodymium ring magnets and OFC copper voice coils.',
+      'Specially designed 30mm left acoustic transducer delivering audio including LDAC high-resolution wireless playback.',
     specs: [
-      { label: 'Diameter', value: '40 mm Dynamic-Planar Hybrid' },
-      { label: 'Magnet', value: 'N52 High-Flux Neodymium Ring' },
-      { label: 'Impedance', value: '32 Ω · 104 dB/mW Sensitivity' },
-      { label: 'Distortion', value: '< 0.1% THD @ 1 kHz / 100 dB' },
+      { label: 'Driver Size', value: '30mm specially designed driver' },
+      { label: 'High-Res Audio', value: 'LDAC high-resolution audio' },
+      { label: 'Impedance', value: "Not listed — check the manufacturer's page" },
+      { label: 'Frequency Response', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Angling both 40mm drivers 12° backward inside the cups aligns sound waves with the natural shape of the outer ear, creating a wider frontal soundstage.',
-    materials: 'Beryllium-vaporized film, oxygen-free copper coil, N52 neodymium',
+      'Sony engineered a custom 30mm driver unit specifically for the WH-1000XM5 acoustic design.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sound-right-driver',
+    deviceId: 'vision-sound-pro',
+    name: 'Right Driver 30mm',
+    category: 'Audio',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'sound-right-driver',
+    shortRole: '30mm specially designed right speaker driver with LDAC support',
+    functionDesc:
+      'Specially designed 30mm right acoustic transducer matched to the left channel for balanced LDAC high-resolution listening.',
+    specs: [
+      { label: 'Driver Size', value: '30mm specially designed driver' },
+      { label: 'High-Res Audio', value: 'LDAC high-resolution audio' },
+      { label: 'Sensitivity', value: "Not listed — check the manufacturer's page" },
+      { label: 'Frequency Response', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Matched 30mm left and right drivers deliver stereo separation and LDAC high-resolution audio.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sound-microphone',
+    deviceId: 'vision-sound-pro',
+    name: 'Noise-Cancelling Microphones',
+    category: 'Audio',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'sound-microphone',
+    shortRole: '8 microphones paired with 2 processors for active noise cancelling',
+    functionDesc:
+      'Captures ambient sound across 8 microphones fed into 2 dedicated noise-cancelling processors to suppress external noise.',
+    specs: [
+      { label: 'Microphones', value: '8 microphones' },
+      { label: 'Processing', value: '2 noise-cancelling processors' },
+      { label: 'Pickup Pattern', value: "Not listed — check the manufacturer's page" },
+      { label: 'ANC Attenuation dB', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Eight microphones and two processors work together inside the WH-1000XM5 for active noise cancelling.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'sound-battery',
@@ -1682,150 +1605,172 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Battery',
     category: 'Power',
     is3DLayer: true,
-    layerOrder: 6,
+    layerOrder: 3,
     linked3DPartId: 'sound-battery',
-    shortRole: '850 mAh Li-Po cell powering 42 hours of ANC listening',
+    shortRole: 'Up to 30 hours ANC battery life · 3-minute charge for 3 hours',
     functionDesc:
-      'Tucks cleanly into the left ear cup to counterbalance the Bluetooth PCB on the right, supplying regulated power for 42 hours with Active Noise Cancellation enabled or 60 hours in passive wireless mode.',
+      'Powers up to 30 hours of wireless playback with noise cancelling enabled, with fast USB-C charging where a 3-minute charge provides 3 hours of playback.',
     specs: [
-      { label: 'Capacity', value: '850 mAh / 3.23 Wh @ 3.8 V' },
-      { label: 'ANC Runtime', value: '42 Hours Continuous Playback' },
-      { label: 'Quick Charge', value: '10 min Charge = 5 hrs Audio' },
-      { label: 'Safety', value: 'Dual NTC Thermal Protection' },
+      { label: 'ANC Battery Life', value: 'Up to 30 hours with noise cancelling on' },
+      { label: 'Quick Charge', value: '3-minute charge gives 3 hours playback' },
+      { label: 'Capacity (mAh)', value: "Not listed — check the manufacturer's page" },
+      { label: 'Full Charge Time', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Balancing the battery in the left cup against the electronics board in the right cup keeps left-right weight within 2 grams so the headphones never tilt on your head.',
-    materials: 'Lithium-polymer pouch, aluminum laminate, NTC thermistor strip',
+      'Just a 3-minute quick charge over USB-C restores up to 3 hours of listening time.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sound-headband',
+    deviceId: 'vision-sound-pro',
+    name: 'Headband',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'sound-headband',
+    shortRole: 'Stepless over-ear arch keeping total headphone weight at 250g',
+    functionDesc:
+      'Connects left and right earcups across the head while keeping the complete headphones lightweight at 250g.',
+    specs: [
+      { label: 'Total Headphone Weight', value: '250g' },
+      { label: 'Clamping Force', value: "Not listed — check the manufacturer's page" },
+      { label: 'Slider Travel', value: "Not listed — check the manufacturer's page" },
+      { label: 'Materials', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'At 250g overall weight, the WH-1000XM5 is engineered for extended over-ear wear.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sound-left-cup',
+    deviceId: 'vision-sound-pro',
+    name: 'Left Earcup Touch Panel',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'sound-left-cup',
+    shortRole: 'Left acoustic earcup housing and touch control surface',
+    functionDesc:
+      'Houses the left 30mm driver, ear cushion seal, and touch control surface.',
+    specs: [
+      { label: 'Controls', value: 'Touch controls' },
+      { label: 'Internal Driver', value: '30mm specially designed driver' },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Materials', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Built-in touch controls allow playback and call gestures directly on the outer earcup.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sound-right-cup',
+    deviceId: 'vision-sound-pro',
+    name: 'Right Earcup',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'sound-right-cup',
+    shortRole: 'Right acoustic earcup housing with touch control surface',
+    functionDesc:
+      'Encloses the right 30mm driver, memory cushion seal, Bluetooth electronics, USB-C port, and touch controls.',
+    specs: [
+      { label: 'Controls', value: 'Touch controls' },
+      { label: 'Charging Port', value: 'USB-C charging' },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Materials', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Both earcups seal softly around the ears to aid the 8-microphone noise-cancelling system.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'sound-bluetooth',
     deviceId: 'vision-sound-pro',
-    name: 'Bluetooth Module',
+    name: 'Bluetooth Board',
     category: 'Board',
     is3DLayer: true,
     layerOrder: 7,
     linked3DPartId: 'sound-bluetooth',
-    shortRole: 'Dual-core Bluetooth 5.4 + dedicated ANC DSP board',
+    shortRole: 'Bluetooth 5.2 multipoint radio and dual-processor ANC board',
     functionDesc:
-      'Processes 6 simultaneous microphone streams at 48,000 samples per second to cancel ambient engine roar and office chatter while decoding lossless and LDAC/AAC wireless streams.',
+      'Handles Bluetooth 5.2 wireless connections with multipoint pairing, LDAC high-resolution decoding, and the 2 processors driving active noise cancellation.',
     specs: [
-      { label: 'Radio', value: 'Bluetooth 5.4 + Multipoint' },
-      { label: 'DSP Engine', value: 'Dedicated 32-bit Adaptive ANC Core' },
-      { label: 'Codecs', value: 'AAC, SBC, LDAC, LC3 LE Audio' },
-      { label: 'Latency', value: '< 38 ms Ultra-Low Mode' },
+      { label: 'Bluetooth', value: 'Bluetooth 5.2 with multipoint' },
+      { label: 'ANC Processors', value: '2 processors' },
+      { label: 'Codec', value: 'LDAC high-resolution audio' },
+      { label: 'Wireless Range', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'The ANC chip measures ambient noise inside and outside the ear cup 48,000 times per second, inverting the sound wave in under 20 microseconds.',
-    materials: '8-layer rigid-flex PCB, gold RF shield, ceramic Bluetooth antenna',
-  },
-  {
-    id: 'sound-microphone',
-    deviceId: 'vision-sound-pro',
-    name: 'Microphone',
-    category: 'Audio',
-    is3DLayer: true,
-    layerOrder: 8,
-    linked3DPartId: 'sound-microphone',
-    shortRole: '6-mic hybrid ANC and wind-filtered voice array',
-    functionDesc:
-      'Pairs four outward-facing feedforward & voice-beamforming MEMS capsules behind stainless wind screens with two inward feedback microphones mounted right in front of each driver.',
-    specs: [
-      { label: 'Array Count', value: '6× Digital MEMS Capsules' },
-      { label: 'SNR', value: '69 dB High-Sensitivity Pickup' },
-      { label: 'ANC Depth', value: 'Up to -48 dB Broadband Reduction' },
-      { label: 'Wind Mesh', value: 'Acoustic Stainless Micro-Screen' },
-    ],
-    funFact:
-      'When wind hits one outer mic, the DSP instantly cross-fades to the sheltered opposite capsule and internal feedback mic so your voice stays clear outdoors.',
-    materials: 'Silicon MEMS acoustic dies, stainless steel mesh grilles, silicone gaskets',
+      'Multipoint Bluetooth 5.2 lets the WH-1000XM5 stay connected to two devices at once.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'sound-usb-controls',
     deviceId: 'vision-sound-pro',
-    name: 'USB-C Port / Controls',
+    name: 'USB-C Port',
     category: 'Controls',
     is3DLayer: true,
-    layerOrder: 9,
+    layerOrder: 8,
     linked3DPartId: 'sound-usb-controls',
-    shortRole: 'Digital volume crown, ANC button, and 24-bit USB-C port',
+    shortRole: 'USB-C charging connector supporting fast top-ups',
     functionDesc:
-      'Mounts an optical-encoder aluminum volume crown and tactile ANC/Transparency toggle along the right cup rim beside a recessed USB-C port supporting both fast charging and wired 24-bit/96kHz DAC audio.',
+      'Recharges the internal headphone battery over USB-C, delivering 3 hours of playback from a 3-minute charge.',
     specs: [
-      { label: 'Volume Wheel', value: 'Optical Encoder Anodized Crown' },
-      { label: 'Mode Switch', value: 'Tactile Dome (ANC / Ambient)' },
-      { label: 'USB-C Audio', value: '24-bit / 96 kHz Lossless DAC' },
-      { label: 'Charging Input', value: '5V–9V USB-PD Fast Charge' },
+      { label: 'Connector', value: 'USB-C charging' },
+      { label: 'Fast Charge', value: '3-minute charge gives 3 hours playback' },
+      { label: 'Input Wattage', value: "Not listed — check the manufacturer's page" },
+      { label: 'Cable Specs', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'An optical encoder reads laser pulses off tiny etched stripes inside the crown shaft—meaning zero mechanical potentiometer wear or crackle over decades of turns.',
-    materials: 'Machined aluminum crown, stainless USB-C shell, optical encoder IC',
+      'A quick 3-minute USB-C plug-in provides 3 hours of playback when short on time.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'sound-carrying-case',
+    deviceId: 'vision-sound-pro',
+    name: 'Carrying Case (Accessory)',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'sound-carrying-case',
+    isAccessory: true,
+    shortRole: 'Included protective travel accessory — not an internal hardware part',
+    functionDesc:
+      'Included accessory (not an internal hardware part of the headphones): protects the Sony WH-1000XM5 during travel and storage.',
+    specs: [
+      { label: 'Part Type', value: 'Accessory (not an internal hardware part)' },
+      { label: 'Case Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Note: The Carrying Case is an external travel accessory included with the headphones rather than an internal electronics component.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION PLAY ONE (Unchanged)
+  // SONY PLAYSTATION 5 (vision-play-one — 10 Clickable 3D Parts)
   // =========================================================================
-  {
-    id: 'play-console-body',
-    deviceId: 'vision-play-one',
-    name: 'Console Body',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 0,
-    linked3DPartId: 'play-console-body',
-    shortRole: 'Sculpted dual-tone outer chassis and intake shroud',
-    functionDesc:
-      'Channels cool air across sculpted front/top louvers into the internal radial blower while encasing the motherboard, PSU, and disc bay in a damped matte-obsidian and brushed-titanium shell.',
-    specs: [
-      { label: 'Dimensions', value: '318 × 236 × 78 mm' },
-      { label: 'Finish', value: 'Matte Polycarbonate + Brushed Trim' },
-      { label: 'Airflow Path', value: 'Dual Front Intake -> Rear Exhaust' },
-      { label: 'Orientation', value: 'Horizontal or Vertical Stand' },
-    ],
-    funFact:
-      'Tool-free magnetic side panels let owners vacuum dust traps or access the M.2 NVMe expansion slot in under 30 seconds.',
-    materials: 'Glass-filled matte ABS/PC, anodized aluminum trim strip, steel inner cage',
-  },
   {
     id: 'play-motherboard',
     deviceId: 'vision-play-one',
-    name: 'Motherboard / GPU',
+    name: 'Main Board (CPU/GPU)',
     category: 'Board',
     is3DLayer: true,
-    layerOrder: 1,
+    layerOrder: 0,
     linked3DPartId: 'play-motherboard',
-    shortRole: 'Custom 12-TFLOP 8-core APU and 16GB GDDR6 board',
+    shortRole: 'AMD Zen 2 8-core CPU (up to 3.5GHz), RDNA 2 GPU (10.28 TFLOPS) & 16GB GDDR6',
     functionDesc:
-      'Combines an 8-core gaming CPU and 40-CU ray-tracing GPU onto a single monolithic silicon die surrounded by 8 GDDR6 memory modules, 10-phase VRMs, and rear HDMI 2.1 4K/120Hz output.',
+      'Houses the custom APU combining an AMD Zen 2 8-core CPU running up to 3.5GHz and a ray-tracing RDNA 2 GPU delivering 10.28 TFLOPS alongside 16GB GDDR6 unified memory.',
     specs: [
-      { label: 'Compute APU', value: '8-Core 3.8 GHz + 12 TFLOPS GPU' },
-      { label: 'Memory Pool', value: '16GB Unified GDDR6 (448 GB/s)' },
-      { label: 'Display Out', value: 'HDMI 2.1 (4K @ 120Hz · VRR · HDR)' },
-      { label: 'TIM Interface', value: 'Gallium Liquid-Metal Thermal Compound' },
+      { label: 'CPU', value: 'AMD Zen 2 8-core up to 3.5GHz' },
+      { label: 'GPU', value: 'RDNA 2 10.28 TFLOPS · Ray tracing' },
+      { label: 'Memory', value: '16GB GDDR6' },
+      { label: 'Video Capability', value: '4K output up to 120Hz' },
     ],
     funFact:
-      'Using liquid-metal gallium alloy instead of traditional paste drops peak APU silicon temperatures by over 10°C, allowing whisper-quiet fan speeds in intense scenes.',
-    materials: '12-layer high-power PCB, GDDR6 BGA chips, solid polymer VRM capacitors',
-  },
-  {
-    id: 'play-cooling-fan',
-    deviceId: 'vision-play-one',
-    name: 'Cooling Fan',
-    category: 'Board',
-    is3DLayer: true,
-    layerOrder: 2,
-    linked3DPartId: 'play-cooling-fan',
-    shortRole: '120mm dual-intake radial blower and copper heatsink stack',
-    functionDesc:
-      'Pulls fresh air from both top and bottom console faces through a swept 120mm impeller, pushing high-static-pressure airflow across a massive copper vapor-chamber fin array and PSU.',
-    specs: [
-      { label: 'Diameter', value: '120 × 38 mm Dual-Intake Blower' },
-      { label: 'Heatsink', value: 'Copper Vapor Base + 42 Aluminum Fins' },
-      { label: 'Thermal Capacity', value: '240W Continuous Heat Removal' },
-      { label: 'Control', value: 'Closed-Loop PWM Silicon Temp Curve' },
-    ],
-    funFact:
-      'Drawing air simultaneously from both faces of the impeller eliminates high-pitched turbulence even when pushing massive airflow through tight console vents.',
-    materials: 'Fiberglass-reinforced impeller, copper vapor plate, stamped aluminum fins',
+      'The PS5 pairs hardware ray tracing with 4K output up to 120Hz on supported displays.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'play-ssd',
@@ -1833,20 +1778,20 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'SSD Storage',
     category: 'Storage',
     is3DLayer: true,
-    layerOrder: 3,
+    layerOrder: 1,
     linked3DPartId: 'play-ssd',
-    shortRole: '1TB PCIe 4.0 NVMe asset-streaming drive with heatsink',
+    shortRole: '1TB solid-state storage (825GB in original model)',
     functionDesc:
-      'Delivers 5.5 GB/s raw throughput and hardware decompression directly to the GPU memory pool, cutting game boot times to seconds and eliminating loading corridors.',
+      'Provides high-speed solid-state game and system storage with 1TB capacity (825GB in the original launch model).',
     specs: [
-      { label: 'Capacity', value: '1TB High-Endurance TLC NAND' },
-      { label: 'Bus', value: 'PCIe Gen 4.0 ×4 NVMe' },
-      { label: 'Bandwidth', value: '5.5 GB/s Raw · 9 GB/s Compressed' },
-      { label: 'Thermal', value: 'Extruded Ribbed Aluminum Heatsink' },
+      { label: 'Capacity', value: '1TB SSD storage (825GB in original model)' },
+      { label: 'Bandwidth', value: "Not listed — check the manufacturer's page" },
+      { label: 'Controller Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Thermal Pad', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Dedicated hardware decompression silicon on the console motherboard decodes compressed game textures on the fly, freeing up the main CPU cores completely.',
-    materials: 'Extruded aluminum finned heatsink, M.2 NVMe PCB, thermal elastomer pad',
+      'Current PS5 models ship with 1TB SSD storage, updated from 825GB in the original release.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'play-psu',
@@ -1854,20 +1799,41 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Power Supply',
     category: 'Power',
     is3DLayer: true,
-    layerOrder: 4,
+    layerOrder: 2,
     linked3DPartId: 'play-psu',
-    shortRole: '350W internal high-efficiency GaN AC/DC power unit',
+    shortRole: 'Internal AC-to-DC power supply unit inside the console base',
     functionDesc:
-      'Converts 100–240V mains AC into ultra-clean 12V DC power rails inside the base of the console using Gallium Nitride switching transistors, eliminating bulky external power bricks.',
+      'Converts mains wall power into regulated DC power inside the console housing so no external power brick is required.',
     specs: [
-      { label: 'Output Rating', value: '350W Continuous · 12V / 29A' },
-      { label: 'Efficiency', value: '93% Peak (80 Plus Platinum Class)' },
-      { label: 'Input Range', value: 'Universal 100–240V AC 50/60Hz' },
-      { label: 'Switching', value: 'GaN FET High-Frequency Topology' },
+      { label: 'Wattage Rating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Input Voltage', value: "Not listed — check the manufacturer's page" },
+      { label: 'Efficiency Rating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Placement', value: 'Internal console power supply' },
     ],
     funFact:
-      'Gallium Nitride transistors switch 4× faster than conventional silicon MOSFETs, shrinking the heavy copper transformer inside the console by nearly 40%.',
-    materials: 'Flame-retardant casing, copper toroidal coils, GaN power semiconductors',
+      'Placing the power supply inside the lower console cavity keeps only a simple power cord on the exterior.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'play-cooling-fan',
+    deviceId: 'vision-play-one',
+    name: 'Cooling Fan',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'play-cooling-fan',
+    shortRole: 'Internal cooling fan drawing air across console components',
+    functionDesc:
+      'Circulates cooling air over the internal heatsink, main board, and power supply during sustained 4K/120Hz gaming.',
+    specs: [
+      { label: 'Fan Diameter', value: "Not listed — check the manufacturer's page" },
+      { label: 'Noise Floor', value: "Not listed — check the manufacturer's page" },
+      { label: 'Airflow CFM', value: "Not listed — check the manufacturer's page" },
+      { label: 'Role', value: 'Active console cooling fan' },
+    ],
+    funFact:
+      'Dual-sided intake vents feed cool air through the central blower into the heatsink fins.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'play-disc-drive',
@@ -1875,192 +1841,192 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Disc Drive',
     category: 'Storage',
     is3DLayer: true,
-    layerOrder: 5,
+    layerOrder: 4,
     linked3DPartId: 'play-disc-drive',
-    shortRole: 'Modular 4K Ultra-HD Blu-ray slot-loading optical drive',
+    shortRole: 'Optical disc drive bay for physical game discs and media',
     functionDesc:
-      'Reads triple-layer 100GB optical game discs and 4K UHD movies via dual-wavelength blue/red lasers on damped anti-vibration rubber mounts.',
+      'Reads physical game and movie discs inside the console shell.',
     specs: [
-      { label: 'Media', value: '4K UHD Blu-ray (Up to 100GB)' },
-      { label: 'Mechanism', value: 'Motorized Slot-Load Roller Feed' },
-      { label: 'Laser Diode', value: '405 nm Blue + 650 nm Red Dual' },
-      { label: 'Mounting', value: '4-Point Silicone Isolation Grommets' },
+      { label: 'Supported Discs', value: "Not listed — check the manufacturer's page" },
+      { label: 'Read Speed', value: "Not listed — check the manufacturer's page" },
+      { label: 'Mechanism', value: 'Slot-loading optical drive bay' },
+      { label: 'Interface', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Soft silicone isolation mounts suspend the optical drive cage inside the chassis so a disc spinning at 5,000 RPM transmits almost zero hum into your TV stand.',
-    materials: 'Brushed aluminum faceplate, galvanized steel sled, optical pickup carriage',
+      'Sits isolated along the lower chassis edge beside the main cooling path.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'play-usb-ports',
+    deviceId: 'vision-play-one',
+    name: 'USB Ports',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'play-usb-ports',
+    shortRole: 'USB ports for DualSense charging and external accessories',
+    functionDesc:
+      'Provides USB connectivity for pairing and charging the DualSense wireless controller as well as connecting storage or accessories.',
+    specs: [
+      { label: 'USB Standard', value: "Not listed — check the manufacturer's page" },
+      { label: 'Data Rate', value: "Not listed — check the manufacturer's page" },
+      { label: 'Controller Pairing', value: 'Supports DualSense wireless controller' },
+      { label: 'Power Delivery', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Used to pair and recharge the DualSense wireless controller and attach accessories.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'play-hdmi-port',
+    deviceId: 'vision-play-one',
+    name: 'HDMI Port',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'play-hdmi-port',
+    shortRole: 'Rear HDMI video output supporting 4K up to 120Hz',
+    functionDesc:
+      'Outputs high-bandwidth video and audio from the RDNA 2 GPU to a TV or monitor at up to 4K resolution and 120Hz.',
+    specs: [
+      { label: 'Video Output', value: '4K output up to 120Hz' },
+      { label: 'Graphics Support', value: 'Ray tracing · RDNA 2 GPU' },
+      { label: 'HDMI Version', value: "Not listed — check the manufacturer's page" },
+      { label: 'Audio Format Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Carries up to 4K 120Hz frames straight from the console motherboard to your display.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'play-controller-body',
     deviceId: 'vision-play-one',
-    name: 'Controller Body',
-    category: 'Controls',
-    is3DLayer: true,
-    layerOrder: 6,
-    linked3DPartId: 'play-controller-body',
-    shortRole: 'Ergonomic wireless shell with dual voice-coil haptics',
-    functionDesc:
-      'Houses twin voice-coil haptic actuators in each palm grip, a 1500 mAh USB-C rechargeable battery, and a 6-axis gyro IMU inside a micro-textured matte ergonomic shell.',
-    specs: [
-      { label: 'Connectivity', value: 'Low-Latency 2.4 GHz + Bluetooth 5.3' },
-      { label: 'Haptics', value: 'Dual Wideband Voice-Coil Motors' },
-      { label: 'Battery', value: '1,500 mAh Li-Ion (14 hr Playtime)' },
-      { label: 'Weight', value: '278 g Balanced Grip' },
-    ],
-    funFact:
-      'Instead of off-balance spinning rumble weights, wideband voice coils vibrate like precision speakers to let you feel differences between gravel, ice, and rain.',
-    materials: 'Micro-textured polycarbonate grips, internal ABS frame, status light diffuser',
-  },
-  {
-    id: 'play-joysticks',
-    deviceId: 'vision-play-one',
-    name: 'Joysticks',
+    name: 'DualSense Controller',
     category: 'Controls',
     is3DLayer: true,
     layerOrder: 7,
-    linked3DPartId: 'play-joysticks',
-    shortRole: 'Zero-drift Hall-effect magnetic dual thumbsticks',
+    linked3DPartId: 'play-controller-body',
+    shortRole: 'Included DualSense wireless controller with thumbsticks, D-pad & triggers',
     functionDesc:
-      'Detects 360° thumb movement using contactless magnetic Hall-effect sensors instead of rubbing carbon wiper pads, eliminating stick drift permanently.',
+      'Wireless PlayStation 5 gamepad featuring twin analog sticks, face buttons, directional pad, shoulder bumpers, triggers, and touchpad.',
     specs: [
-      { label: 'Sensing', value: 'Contactless 3D Hall-Effect Magnetic' },
-      { label: 'Resolution', value: '12-bit (4,096 Steps per Axis)' },
-      { label: 'Deadzone', value: '< 1.5% Factory Calibrated' },
-      { label: 'Click Switch', value: 'Integrated L3/R3 Tactile Dome' },
+      { label: 'Included Controller', value: 'DualSense wireless controller' },
+      { label: 'Battery Capacity', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Wireless Protocol', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Because the magnet inside a Hall-effect thumbstick never touches the sensor chip, the stick can endure millions of rotations without ever developing electrical wear or drift.',
-    materials: 'Anodized aluminum stems, TPE concave thumb caps, neodymium magnet rings',
+      'Every PlayStation 5 pairs with the included DualSense wireless controller out of the box.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'play-buttons',
+    id: 'play-console-body',
     deviceId: 'vision-play-one',
-    name: 'Buttons',
-    category: 'Controls',
+    name: 'Outer Shell',
+    category: 'Body',
     is3DLayer: true,
     layerOrder: 8,
-    linked3DPartId: 'play-buttons',
-    shortRole: 'Micro-switch D-pad and four tactile face action switches',
+    linked3DPartId: 'play-console-body',
+    shortRole: 'Sculpted outer PS5 plates enclosing the core hardware',
     functionDesc:
-      'Pairs a pivoting 8-way concave D-pad with four crisp low-travel face switches rated for 5 million actuations and a dedicated center Home/Share bar.',
+      'Protects internal components and shapes intake and exhaust airflow channels around the cooling fan and heatsink.',
     specs: [
-      { label: 'Face Switches', value: '4× Optical/Mechanical Micro-Switches' },
-      { label: 'D-Pad', value: 'Precision Pivoting 8-Way Cross' },
-      { label: 'Actuation', value: '0.6 mm Travel · 65 gf Crisp Click' },
-      { label: 'Durability', value: '5,000,000+ Press Rating' },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Finish', value: "Not listed — check the manufacturer's page" },
+      { label: 'Design', value: 'Detachable outer shell panels' },
     ],
     funFact:
-      'Double-shot molded legends ensure the action symbols run all the way through the plastic keycap so they can never rub off after thousands of hours of play.',
-    materials: 'Double-shot ABS keycaps, gold-contact dome switches, silicone rebound pad',
+      'Outer panels channel cooling air cleanly past the internal heatsink and main board.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'play-triggers',
+    id: 'play-heatsink',
     deviceId: 'vision-play-one',
-    name: 'Triggers',
-    category: 'Controls',
+    name: 'Internal Heatsink',
+    category: 'Board',
     is3DLayer: true,
     layerOrder: 9,
-    linked3DPartId: 'play-triggers',
-    shortRole: 'Motorized adaptive resistance L2/R2 triggers & bumpers',
+    linked3DPartId: 'play-heatsink',
+    shortRole: 'Finned thermal assembly dissipating heat from CPU and GPU',
     functionDesc:
-      'Uses miniature worm-gear servo motors inside the controller shoulders to dynamically vary trigger resistance, simulating bowstring tension, brake lockup, or crisp weapon stops.',
+      'Draws heat away from the AMD Zen 2 8-core CPU and RDNA 2 10.28 TFLOPS GPU into airflow driven by the cooling fan.',
     specs: [
-      { label: 'Analog Triggers', value: 'Hall-Effect L2 / R2 with Servo Force' },
-      { label: 'Bumpers', value: 'Micro-Switch L1 / R1 Shoulder Blades' },
-      { label: 'Force Range', value: 'Up to 12 N Dynamic Resistance' },
-      { label: 'Response Time', value: '< 4 ms Motor Engagement' },
+      { label: 'Thermal Load Source', value: 'AMD Zen 2 CPU + 10.28 TFLOPS RDNA 2 GPU' },
+      { label: 'Surface Area / Mass', value: "Not listed — check the manufacturer's page" },
+      { label: 'Heatpipe Count', value: "Not listed — check the manufacturer's page" },
+      { label: 'Materials', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'A tiny spiral gear train locks against an internal cam inside each trigger, letting games create a hard physical wall halfway down the pull.',
-    materials: 'Nylon-reinforced triggers, brass worm gear, stainless return springs',
+      'A dense fin array inside the PS5 spreads heat across a large surface for the cooling fan.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION TAB 11 (Tablet — 10 Clickable 3D Parts)
+  // APPLE IPAD AIR 11-INCH (M3, 2025) (vision-tab-11 — 10 Clickable 3D Parts)
   // =========================================================================
   {
     id: 'tab-display-panel',
     deviceId: 'vision-tab-11',
-    name: 'Display Panel',
+    name: 'Display',
     category: 'Display',
     is3DLayer: true,
     layerOrder: 0,
     linked3DPartId: 'tab-display-panel',
-    shortRole: '11.0-inch 120Hz Tandem OLED touch and stylus canvas',
+    shortRole: '11-inch Liquid Retina display (2360 × 1640, 500 nits) with Apple Pencil Pro support',
     functionDesc:
-      'Laminates dual-layer OLED emissive pixels directly to an anti-reflective low-iron glass sheet with an integrated 240Hz pressure/tilt digitizer for zero-parallax pen input.',
+      'Front glass touchscreen delivering an 11-inch Liquid Retina canvas at 2360 × 1640 resolution and 500 nits brightness with Apple Pencil Pro support.',
     specs: [
-      { label: 'Size & Panel', value: '11.0" Tandem OLED (2560 × 1600)' },
-      { label: 'Refresh Rate', value: '10–120Hz LTPO Adaptive' },
-      { label: 'Luminance', value: '1,600 nits HDR Peak' },
-      { label: 'Stylus Rate', value: '240Hz Low-Latency Digitizer' },
+      { label: 'Display', value: '11-inch Liquid Retina' },
+      { label: 'Resolution', value: '2360 × 1640' },
+      { label: 'Brightness', value: '500 nits' },
+      { label: 'Stylus Support', value: 'Apple Pencil Pro support' },
     ],
     funFact:
-      'Direct optical bonding removes the microscopic air gap between glass and OLED, cutting internal reflections by 75% so strokes appear right at the pen tip.',
-    materials: 'Aluminosilicate cover glass, tandem OLED foil, copper graphite backing',
-  },
-  {
-    id: 'tab-front-camera',
-    deviceId: 'vision-tab-11',
-    name: 'Front Camera',
-    category: 'Camera',
-    is3DLayer: true,
-    layerOrder: 1,
-    linked3DPartId: 'tab-front-camera',
-    shortRole: 'Landscape 12MP ultrawide Center-Stage camera bar',
-    functionDesc:
-      'Positioned along the long landscape top bezel alongside dual ambient light sensors and an IR face-unlock illuminator for natural eye-level video calls.',
-    specs: [
-      { label: 'Sensor', value: '12MP Ultrawide 122° FOV' },
-      { label: 'Aperture', value: 'f/2.2 5-Element Lens' },
-      { label: 'Biometrics', value: 'Structured-Light IR Face Unlock' },
-      { label: 'Orientation', value: 'Landscape Top Bezel Mount' },
-    ],
-    funFact:
-      'Moving the front camera from the short edge to the long horizontal edge ensures your eyes point straight at the lens when docked to a keyboard.',
-    materials: 'Aspheric glass optics, IR filter, aluminum bezel bracket',
-  },
-  {
-    id: 'tab-rear-camera',
-    deviceId: 'vision-tab-11',
-    name: 'Rear Camera',
-    category: 'Camera',
-    is3DLayer: true,
-    layerOrder: 2,
-    linked3DPartId: 'tab-rear-camera',
-    shortRole: '12MP wide lens and LiDAR 3D room scanner',
-    functionDesc:
-      'Combines a 12MP f/1.8 autofocus camera with a direct time-of-flight LiDAR laser scanner for instant AR depth mapping and 4K ProRes video capture.',
-    specs: [
-      { label: 'Main Sensor', value: '12MP · f/1.8 · Dual-Pixel AF' },
-      { label: 'Depth Sensor', value: '5m LiDAR Time-of-Flight Grid' },
-      { label: 'Flash', value: 'Adaptive True-Tone Quad LED' },
-      { label: 'Housing', value: 'CNC Sapphire-Capped Island' },
-    ],
-    funFact:
-      'The tablet’s LiDAR scanner fires invisible nanosecond laser pulses across hundreds of points simultaneously to map room geometry in real time.',
-    materials: 'Anodized aluminum camera ring, sapphire lens window, silicon emitter',
+      'The 11-inch Liquid Retina display supports Apple Pencil Pro for sketching and notes on iPadOS.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'tab-frame',
     deviceId: 'vision-tab-11',
-    name: 'Aluminium Frame',
+    name: 'Aluminium Enclosure',
     category: 'Body',
     is3DLayer: true,
-    layerOrder: 3,
+    layerOrder: 1,
     linked3DPartId: 'tab-frame',
-    shortRole: '5.3 mm CNC-milled recycled aluminum perimeter rail',
+    shortRole: 'Aluminium unibody enclosure weighing 462g (Wi-Fi model)',
     functionDesc:
-      'Carries internal structural stiffness across the wide 11-inch span while integrating magnetic pogo alignment strips along the side rail for wireless stylus docking.',
+      'Encases the battery, Apple M3 logic board, speakers, and display inside an aluminium slate weighing 462g on the Wi-Fi model.',
     specs: [
-      { label: 'Alloy', value: '100% Recycled 6061 Aluminum' },
-      { label: 'Thickness', value: '5.3 mm Ultra-Slim Profile' },
-      { label: 'Stylus Dock', value: 'Qi Inductive Side Rail Strip' },
-      { label: 'Antennas', value: '4× Flush Polymer RF Splits' },
+      { label: 'Weight', value: '462g (Wi-Fi model)' },
+      { label: 'Operating System', value: 'iPadOS' },
+      { label: 'Thickness', value: "Not listed — check the manufacturer's page" },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Milling the tablet frame from a single aluminum billet leaves integrated cross-ribs inside that resist bending despite the ultra-thin 5.3 mm silhouette.',
-    materials: 'Bead-blasted 6061 aluminum, glass-filled polymer antenna inserts',
+      'The Wi-Fi model weighs 462g while housing an 11-inch Liquid Retina display and Apple M3 silicon.',
+    materials: 'Aluminium enclosure',
+  },
+  {
+    id: 'tab-motherboard',
+    deviceId: 'vision-tab-11',
+    name: 'Logic Board (Apple M3)',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'tab-motherboard',
+    shortRole: 'Apple M3 chip, 8GB unified memory, and 128GB base storage',
+    functionDesc:
+      'Powers iPadOS via the Apple M3 chip paired with 8GB unified memory and 128GB base storage.',
+    specs: [
+      { label: 'Chip', value: 'Apple M3 chip' },
+      { label: 'Memory', value: '8GB unified memory' },
+      { label: 'Base Storage', value: '128GB base storage' },
+      { label: 'Operating System', value: 'iPadOS' },
+    ],
+    funFact:
+      'Apple M3 and 8GB unified memory run desktop-class apps inside a thin, fanless tablet chassis.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'tab-battery',
@@ -2068,41 +2034,62 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Battery',
     category: 'Power',
     is3DLayer: true,
-    layerOrder: 4,
+    layerOrder: 3,
     linked3DPartId: 'tab-battery',
-    shortRole: '8,800 mAh dual-cell high-capacity lithium-polymer pack',
+    shortRole: 'Dual-cell internal rechargeable battery powering iPad Air',
     functionDesc:
-      'Spans the majority of the chassis interior as two wide, ultra-thin 2.7 mm laminated cells wired in parallel for up to 12 hours of creative sketching and media playback.',
+      'Fills the wide flat chassis interior flanking the central Apple M3 logic board to provide portable power.',
     specs: [
-      { label: 'Capacity', value: '8,800 mAh / 33.8 Wh @ 3.84 V' },
-      { label: 'Layout', value: 'Dual-Cell 2.7 mm Thin Pouch' },
-      { label: 'Fast Charge', value: '45W USB-PD 3.1' },
-      { label: 'Health', value: '1,000 Cycles @ >80% Capacity' },
+      { label: 'Watt-Hours', value: "Not listed — check the manufacturer's page" },
+      { label: 'Charging Port', value: 'USB-C' },
+      { label: 'Charge Speed (W)', value: "Not listed — check the manufacturer's page" },
+      { label: 'Battery Life Spec', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Splitting the battery into two flat slabs leaves a central spine channel down the middle for the logic board, keeping weight evenly balanced in either hand.',
-    materials: 'Aluminum pouch laminate, silicon-blended graphite anode, BMS strip',
+      'Flat dual battery pouches take up most of the tablet interior to maximize capacity inside a thin body.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'tab-motherboard',
+    id: 'tab-rear-camera',
     deviceId: 'vision-tab-11',
-    name: 'Motherboard / Chip',
-    category: 'Board',
+    name: 'Rear Camera 12MP',
+    category: 'Camera',
     is3DLayer: true,
-    layerOrder: 5,
-    linked3DPartId: 'tab-motherboard',
-    shortRole: 'Vision M1T 10-core SoC and 16GB unified memory board',
+    layerOrder: 4,
+    linked3DPartId: 'tab-rear-camera',
+    shortRole: '12MP rear camera embedded in the upper enclosure corner',
     functionDesc:
-      'Sits along the central chassis spine beneath a graphite thermal spreader, uniting the 3nm 10-core Vision M1T processor, 16GB LPDDR5X RAM, 512GB UFS 4.0 storage, and Wi-Fi 7 modem.',
+      'Captures photos, document scans, and rear video from the 12MP rear camera module.',
     specs: [
-      { label: 'Processor', value: 'Vision M1T 10-Core (3nm)' },
-      { label: 'Memory', value: '16GB LPDDR5X Unified' },
-      { label: 'Storage', value: '512GB UFS 4.0 Flash' },
-      { label: 'Wireless', value: 'Wi-Fi 7 + Bluetooth 5.4' },
+      { label: 'Resolution', value: '12MP rear camera' },
+      { label: 'Aperture', value: "Not listed — check the manufacturer's page" },
+      { label: 'Stabilization', value: "Not listed — check the manufacturer's page" },
+      { label: 'Video Frame Rate', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'By bonding the motherboard directly to the aluminum rear cover with a graphite sheet, the entire tablet back acts as a silent passive heatsink with zero fans.',
-    materials: '10-layer HDI PCB, stamped EMI shields, pyrolytic graphite thermal film',
+      'Paired with a landscape 12MP front camera so both sides of the iPad Air capture 12MP imagery.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'tab-front-camera',
+    deviceId: 'vision-tab-11',
+    name: 'Front Camera 12MP',
+    category: 'Camera',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'tab-front-camera',
+    shortRole: '12MP Center Stage front camera positioned in landscape orientation',
+    functionDesc:
+      'Mounted along the long landscape top bezel so the 12MP Center Stage camera faces you naturally during landscape video calls.',
+    specs: [
+      { label: 'Camera', value: '12MP Center Stage front camera' },
+      { label: 'Orientation', value: 'Landscape long bezel' },
+      { label: 'Field of View', value: "Not listed — check the manufacturer's page" },
+      { label: 'Aperture', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Placing the 12MP Center Stage camera along the landscape edge centers your eye line when using a keyboard stand.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'tab-speakers',
@@ -2112,18 +2099,18 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     is3DLayer: true,
     layerOrder: 6,
     linked3DPartId: 'tab-speakers',
-    shortRole: 'Quad corner acoustic chambers with dynamic orientation stereo',
+    shortRole: 'Internal acoustic speaker chambers along the enclosure edges',
     functionDesc:
-      'Places four micro-linear box speakers in the four corners of the tablet, dynamically routing high frequencies to whichever two speakers sit on top as you rotate the screen.',
+      'Produces stereo audio output through acoustic openings milled along the sides of the aluminium enclosure.',
     specs: [
-      { label: 'Configuration', value: '4× Sealed Corner Box Drivers' },
-      { label: 'Channels', value: 'Auto-Rotating Stereo Left/Right' },
-      { label: 'Amplification', value: '4× Smart Class-D Amps' },
-      { label: 'Frequency', value: '140 Hz – 20 kHz' },
+      { label: 'Driver Count', value: "Not listed — check the manufacturer's page" },
+      { label: 'Output Power', value: "Not listed — check the manufacturer's page" },
+      { label: 'Frequency Range', value: "Not listed — check the manufacturer's page" },
+      { label: 'Placement', value: 'Side enclosure acoustic chambers' },
     ],
     funFact:
-      'Orientation sensors tell the audio DSP whenever you flip the tablet from portrait to landscape, smoothly cross-fading stereo channels in 50 milliseconds.',
-    materials: 'Glass-fiber chambers, neodymium magnets, copper voice coils',
+      'Speaker modules sit cleanly at the tablet edges around the dual-cell battery.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'tab-usbc-port',
@@ -2133,148 +2120,127 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     is3DLayer: true,
     layerOrder: 7,
     linked3DPartId: 'tab-usbc-port',
-    shortRole: 'USB4 / Thunderbolt 40 Gbps data, display, and 45W port',
+    shortRole: 'Side USB-C port for charging, storage, and accessories',
     functionDesc:
-      'Modular side-edge USB-C 4 receptacle supporting 40 Gbps external SSD transfers, single-cable 6K external monitor output, and 45W power delivery.',
+      'Connects power adapters, external displays, and USB-C accessories along the edge of the aluminium enclosure.',
     specs: [
-      { label: 'Protocol', value: 'USB4 / Thunderbolt (40 Gbps)' },
-      { label: 'Video Out', value: 'Up to 6K @ 60Hz DisplayPort' },
-      { label: 'Power In', value: '45W USB-PD Fast Charging' },
-      { label: 'Assembly', value: 'Replaceable Daughterboard Flex' },
+      { label: 'Connector', value: 'USB-C' },
+      { label: 'Bandwidth Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Charging Wattage', value: "Not listed — check the manufacturer's page" },
+      { label: 'Form', value: 'Side-edge USB-C receptacle' },
     ],
     funFact:
-      'Building the USB-C port on a tiny independent flex module lets technicians replace a worn port in minutes without touching the main logic board.',
-    materials: 'Stainless steel shell, gold-plated 24-pin contacts, polyimide flex',
+      'Uses a standard USB-C port for universal charging and accessory connectivity.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'tab-buttons',
     deviceId: 'vision-tab-11',
-    name: 'Buttons',
+    name: 'Touch ID Button',
     category: 'Controls',
     is3DLayer: true,
     layerOrder: 8,
     linked3DPartId: 'tab-buttons',
-    shortRole: 'Capacitive Touch ID top key and anodized volume rocker',
+    shortRole: 'Touch ID biometric sensor built into the top button',
     functionDesc:
-      'Integrates a sapphire-capped capacitive fingerprint sensor into the top power button alongside tactile aluminum volume keys that automatically swap +/- orientation when rotated.',
+      'Combines power/wake control with a Touch ID fingerprint sensor directly in the top button for fast sign-in and purchases.',
     specs: [
-      { label: 'Power Key', value: 'Integrated Sapphire Touch ID' },
-      { label: 'Volume', value: 'Dynamic Orientation Rocker' },
-      { label: 'Switches', value: 'Tactile Metal Dome Array' },
-      { label: 'Rating', value: '300,000+ Actuations' },
+      { label: 'Biometrics', value: 'Touch ID in top button' },
+      { label: 'Operating System', value: 'iPadOS' },
+      { label: 'Sensor Resolution', value: "Not listed — check the manufacturer's page" },
+      { label: 'Surface Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Smart volume logic automatically maps whichever button sits higher or further right to Volume Up so pressing up always increases sound regardless of grip.',
-    materials: 'Anodized aluminum, sapphire Touch ID lens, stainless steel domes',
+      'Touch ID sits right in the top hardware button rather than taking up screen space.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'tab-back-cover',
+    id: 'tab-smart-connector',
     deviceId: 'vision-tab-11',
-    name: 'Back Cover',
-    category: 'Body',
+    name: 'Smart Connector',
+    category: 'Controls',
     is3DLayer: true,
     layerOrder: 9,
-    linked3DPartId: 'tab-back-cover',
-    shortRole: 'Bead-blasted aluminum rear shell with keyboard pogo pins',
+    linked3DPartId: 'tab-smart-connector',
+    shortRole: 'Three-contact magnetic rear accessory connector',
     functionDesc:
-      'Seals the rear face with anodized aluminum, incorporating a three-pin magnetic smart-connector interface near the lower edge for instant keyboard folio power and data.',
+      'Provides a flush three-pin contact interface on the rear aluminium enclosure for compatible magnetic keyboard accessories.',
     specs: [
-      { label: 'Material', value: 'Anodized 6061 Aluminum Sheet' },
-      { label: 'Accessory Link', value: '3-Pin Magnetic Smart Connector' },
-      { label: 'Finish', value: 'Micro-Bead Matte Obsidian' },
-      { label: 'Heat Transfer', value: 'Bonded Internal Graphite Pad' },
+      { label: 'Interface', value: '3-contact rear Smart Connector' },
+      { label: 'Power Output', value: "Not listed — check the manufacturer's page" },
+      { label: 'Pin Pitch', value: "Not listed — check the manufacturer's page" },
+      { label: 'Stylus Compatibility', value: 'Apple Pencil Pro support' },
     ],
     funFact:
-      'A ring of tiny alternating-polarity magnets hidden behind the aluminum rear cover snaps folio cases into millimeter-accurate alignment with zero latches.',
-    materials: 'Anodized aluminum, neodymium magnet array, gold pogo contacts',
+      'Three tiny flush contacts on the back pass power and data instantly without Bluetooth pairing.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION WATCH ONE (Smartwatch — 10 Clickable 3D Parts)
+  // APPLE WATCH SERIES 10 (vision-watch-one — 10 Clickable 3D Parts)
   // =========================================================================
   {
     id: 'watch-display',
     deviceId: 'vision-watch-one',
-    name: 'Display / Touchscreen',
+    name: 'Display',
     category: 'Display',
     is3DLayer: true,
     layerOrder: 0,
     linked3DPartId: 'watch-display',
-    shortRole: '1.92-inch 3,000-nit sapphire LTPO AMOLED dial',
+    shortRole: 'LTPO3 always-on OLED display up to 2000 nits',
     functionDesc:
-      'Combines an ultra-bright 3,000-nit flexible AMOLED matrix with a curved synthetic sapphire crystal lens and 1Hz Always-On refresh mode for instant glanceable legibility in sunlight.',
+      'Front touchscreen face built with an LTPO3 always-on OLED panel reaching up to 2000 nits brightness for glanceable watchOS 11 dials and notifications.',
     specs: [
-      { label: 'Panel', value: '1.92" LTPO AMOLED (466 × 486)' },
-      { label: 'Refresh Rate', value: '1Hz Always-On to 60Hz' },
-      { label: 'Brightness', value: '3,000 nits Outdoor Peak' },
-      { label: 'Crystal', value: '2.5D Synthetic Sapphire Glass' },
+      { label: 'Panel', value: 'LTPO3 always-on OLED display' },
+      { label: 'Brightness', value: 'Up to 2000 nits' },
+      { label: 'Resolution', value: "Not listed — check the manufacturer's page" },
+      { label: 'Crystal Glass', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Dropping the display refresh rate to 1Hz while showing the Always-On watchface cuts screen power draw by over 80% compared to a standard 60Hz panel.',
-    materials: 'Synthetic sapphire crystal, flexible polyimide AMOLED, oleophobic coat',
+      'LTPO3 always-on OLED lets watchOS 11 show information continuously at up to 2000 nits.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'watch-case',
     deviceId: 'vision-watch-one',
-    name: 'Watch Case',
+    name: 'Aluminium/Titanium Case',
     category: 'Body',
     is3DLayer: true,
     layerOrder: 1,
     linked3DPartId: 'watch-case',
-    shortRole: '45 mm Grade 5 titanium 100m water-resistant housing',
+    shortRole: '42mm and 46mm case housing rated water resistant to 50 metres',
     functionDesc:
-      'Forged and CNC-finished from aerospace titanium with integrated lug recesses, raised bezel lip protection around the sapphire lens, and internal Viton seals rated to 100 meters.',
+      'Forms the outer wristwatch enclosure available in 42mm and 46mm case sizes with water resistance rated to 50 metres.',
     specs: [
-      { label: 'Dimensions', value: '45 × 39 × 10.6 mm' },
-      { label: 'Alloy', value: 'Grade 5 Brushed Titanium' },
-      { label: 'Water Rating', value: '10 ATM / 100m Dive Certified' },
-      { label: 'Sealing', value: 'Dual-Lip Viton Elastomer Gaskets' },
+      { label: 'Case Sizes', value: '42mm and 46mm' },
+      { label: 'Water Resistance', value: 'Water resistant to 50 metres' },
+      { label: 'Case Depth', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Raising the titanium case rim just 0.3 mm around the edge of the sapphire crystal protects the glass from side impacts against door frames or rock walls.',
-    materials: 'Ti-6Al-4V titanium, Viton fluorocarbon O-rings, ceramic rear bezel',
+      'Series 10 comes in 42mm and 46mm sizes and is water resistant down to 50 metres.',
+    materials: 'Aluminium or Titanium case',
   },
   {
-    id: 'watch-crown-button',
+    id: 'watch-motherboard',
     deviceId: 'vision-watch-one',
-    name: 'Crown / Button',
-    category: 'Controls',
-    is3DLayer: true,
-    layerOrder: 2,
-    linked3DPartId: 'watch-crown-button',
-    shortRole: 'Optical-encoder Digital Crown and programmable side button',
-    functionDesc:
-      'Pairs a knurled titanium rotary Digital Crown—reading turns optically with zero mechanical wear while doubling as an ECG electrode—with a tactile side action button.',
-    specs: [
-      { label: 'Crown Sensor', value: 'Optical Encoder + Push Dome' },
-      { label: 'Biometric', value: 'Titanium ECG Contact Electrode' },
-      { label: 'Haptic Sync', value: 'Detent Clicks via Taptic Motor' },
-      { label: 'Side Button', value: 'Flush Tactile Action Switch' },
-    ],
-    funFact:
-      'When you scroll the Digital Crown, the watch fires microscopic haptic taps synced to each pixel tick—giving a smooth mechanical dial sensation with no physical gears.',
-    materials: 'CNC Grade 5 titanium, conductive PVD coating, optical sensor IC',
-  },
-  {
-    id: 'watch-hr-sensor',
-    deviceId: 'vision-watch-one',
-    name: 'Heart-Rate Sensor',
+    name: 'S10 Chip Board',
     category: 'Board',
     is3DLayer: true,
-    layerOrder: 3,
-    linked3DPartId: 'watch-hr-sensor',
-    shortRole: 'Sapphire-domed multi-wavelength optical biometric pod',
+    layerOrder: 2,
+    linked3DPartId: 'watch-motherboard',
+    shortRole: 'S10 SiP chip and 64GB internal storage running watchOS 11',
     functionDesc:
-      'Shines green, red, and infrared LEDs into capillaries beneath the wrist while four recessed photodiodes measure blood-volume pulses, blood oxygen saturation, and skin temperature.',
+      'Compact System-in-Package mainboard integrating the S10 SiP processor and 64GB of internal storage powering watchOS 11.',
     specs: [
-      { label: 'LEDs', value: 'Green (525nm) + Red (660nm) + IR (940nm)' },
-      { label: 'Receivers', value: '4× High-Speed Silicon Photodiodes' },
-      { label: 'Window', value: 'Fresnel-Lens Sapphire Dome' },
-      { label: 'Additional', value: 'Skin Temperature NTC + ECG Pad' },
+      { label: 'Chip', value: 'S10 SiP chip' },
+      { label: 'Storage', value: '64GB storage' },
+      { label: 'Operating System', value: 'watchOS 11' },
+      { label: 'Memory / Wireless Spec', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Blood absorbs green light strongly during each heartbeat pulse; sampling green LED reflections hundreds of times per second isolates heart rate even while sprinting.',
-    materials: 'Zirconia ceramic pod, curved sapphire window, optical LEDs & photodiodes',
+      'Every Apple Watch Series 10 pairs the S10 SiP chip with 64GB of onboard storage.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'watch-battery',
@@ -2282,125 +2248,146 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Battery',
     category: 'Power',
     is3DLayer: true,
-    layerOrder: 4,
+    layerOrder: 3,
     linked3DPartId: 'watch-battery',
-    shortRole: '420 mAh curved silicon-carbon 72-hour lithium-ion cell',
+    shortRole: 'Up to 18 hours battery · fast charge to 80% in about 30 minutes',
     functionDesc:
-      'Molded to fit snugly beneath the SiP logic board inside the 45 mm titanium cavity, delivering up to 72 hours of mixed GPS, biometric tracking, and Always-On display use.',
+      'Compact internal cell inside the watch case delivering up to 18 hours of battery life and fast charging to 80% in about 30 minutes.',
     specs: [
-      { label: 'Capacity', value: '420 mAh / 1.62 Wh @ 3.85 V' },
-      { label: 'Runtime', value: '72 Hours Typical · 18 hrs GPS' },
-      { label: 'Fast Charge', value: '0–80% in 35 Minutes' },
-      { label: 'Protection', value: 'Over-Temp & Over-Current BMS' },
+      { label: 'Battery Life', value: 'Up to 18 hours battery' },
+      { label: 'Fast Charge', value: 'Fast charge to 80% in about 30 minutes' },
+      { label: 'Capacity (mAh / Wh)', value: "Not listed — check the manufacturer's page" },
+      { label: 'Cycle Rating', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'In a smartwatch, the battery occupies nearly 35% of the entire internal volume—every tenth of a millimeter saved on display glass adds hours of wrist time.',
-    materials: 'Aluminum-laminated pouch, silicon-carbon anode, gold flex tab',
+      'Fast charging brings the battery to 80% in roughly 30 minutes for quick top-ups.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'watch-motherboard',
+    id: 'watch-crown',
     deviceId: 'vision-watch-one',
-    name: 'Motherboard / Chip',
-    category: 'Board',
+    name: 'Digital Crown',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'watch-crown',
+    shortRole: 'Rotary dial for scrolling watchOS 11 and ECG readings',
+    functionDesc:
+      'Side rotary dial providing precise scrolling, app switching, and ECG finger contact measurements.',
+    specs: [
+      { label: 'Operating System', value: 'watchOS 11' },
+      { label: 'Health Feature', value: 'ECG measurement support' },
+      { label: 'Water Rating', value: 'Water resistant to 50 metres' },
+      { label: 'Encoder Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Resting a finger on the Digital Crown completes the electrical circuit needed for ECG tracking.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'watch-side-button',
+    deviceId: 'vision-watch-one',
+    name: 'Side Button',
+    category: 'Controls',
     is3DLayer: true,
     layerOrder: 5,
-    linked3DPartId: 'watch-motherboard',
-    shortRole: 'Resin-encapsulated Vision S1 SiP dual-core processor board',
+    linked3DPartId: 'watch-side-button',
+    shortRole: 'Flush side hardware key below the Digital Crown',
     functionDesc:
-      'Packs a dual-core 64-bit CPU, neural sensor hub, 64GB flash storage, dual-frequency L1/L5 GPS, UWB radio, and linear haptic actuator onto a tiny potted System-in-Package module.',
+      'Tactile hardware button seated along the side of the 42mm/46mm case for quick access to watchOS 11 controls.',
     specs: [
-      { label: 'Processor', value: 'Vision S1 Dual-Core SiP' },
-      { label: 'Storage', value: '64GB Embedded NAND' },
-      { label: 'Navigation', value: 'Dual-Band L1+L5 GNSS + Barometer' },
-      { label: 'Wireless', value: 'Wi-Fi · BT 5.4 · Ultra-Wideband' },
+      { label: 'Operating System', value: 'watchOS 11' },
+      { label: 'Water Rating', value: 'Water resistant to 50 metres' },
+      { label: 'Actuation Force', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'The entire watch motherboard is sealed in black epoxy resin (System-in-Package), shielding hundreds of microscopic components from shock and sweat condensation.',
-    materials: 'Epoxy-potted SiP module, gold B2B micro-connectors, tungsten haptic mass',
+      'Sealed directly into the watch case to keep water out down to 50 metres.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'watch-top-strap',
+    id: 'watch-hr-sensor',
     deviceId: 'vision-watch-one',
-    name: 'Top Strap',
-    category: 'Body',
+    name: 'Heart Sensor',
+    category: 'Board',
     is3DLayer: true,
     layerOrder: 6,
-    linked3DPartId: 'watch-top-strap',
-    shortRole: 'Quick-release upper fluoroelastomer band with titanium buckle',
+    linked3DPartId: 'watch-hr-sensor',
+    shortRole: 'Wrist-facing biometric sensor supporting ECG, blood-oxygen, and sleep tracking',
     functionDesc:
-      'Locks cleanly into the upper titanium case lug using a spring-loaded quick-release slide latch and secures the tail with a brushed Grade 5 titanium tang buckle.',
+      'Rests against the back of the wrist inside the rear sensor dome to track heart rate, ECG, blood-oxygen, and sleep patterns.',
     specs: [
-      { label: 'Material', value: 'Compression-Molded Fluoroelastomer' },
-      { label: 'Latch', value: '22 mm Quick-Release Slide Lug' },
-      { label: 'Hardware', value: 'Grade 5 Titanium Tang Buckle' },
-      { label: 'Resistance', value: 'UV, Saltwater & Sweat Proof' },
+      { label: 'Health Capabilities', value: 'ECG, blood-oxygen and sleep tracking' },
+      { label: 'Water Rating', value: 'Water resistant to 50 metres' },
+      { label: 'LED Wavelengths', value: "Not listed — check the manufacturer's page" },
+      { label: 'Crystal Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Fluoroelastomer is denser and smoother than ordinary silicone, resisting skin oils, sunscreen, and saltwater without turning sticky over years of workouts.',
-    materials: 'High-density fluoroelastomer, Grade 5 titanium buckle & lug bar',
-  },
-  {
-    id: 'watch-bottom-strap',
-    deviceId: 'vision-watch-one',
-    name: 'Bottom Strap',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 7,
-    linked3DPartId: 'watch-bottom-strap',
-    shortRole: 'Perforated lower sizing strap with micro-ribbed interior',
-    functionDesc:
-      'Slides into the lower lug channel and features subtle interior ventilation channels that let sweat evaporate while keeping the optical heart-rate dome snug against the wrist.',
-    specs: [
-      { label: 'Material', value: 'Compression-Molded Fluoroelastomer' },
-      { label: 'Sizing', value: '130–210 mm Wrist Fit (12 Holes)' },
-      { label: 'Latch', value: '22 mm Quick-Release Slide Lug' },
-      { label: 'Interior', value: 'Micro-Vented Airflow Channels' },
-    ],
-    funFact:
-      'Consistent slight strap tension is essential for wrist sensors—the ribbed underside grips lightly without cutting off circulation during movement.',
-    materials: 'High-density fluoroelastomer, stainless quick-release slide pin',
+      'Continuous wrist sensing powers ECG, blood-oxygen, and sleep tracking inside watchOS 11.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'watch-speaker-mic',
     deviceId: 'vision-watch-one',
-    name: 'Speaker / Microphone',
+    name: 'Speaker',
     category: 'Audio',
     is3DLayer: true,
-    layerOrder: 8,
+    layerOrder: 7,
     linked3DPartId: 'watch-speaker-mic',
-    shortRole: 'Water-ejecting micro speaker and dual acoustic mic vents',
+    shortRole: 'Built-in watch speaker sealed for 50m water resistance',
     functionDesc:
-      'Projects voice calls, workout alerts, and an emergency siren through dual side-rail slots while playing low-frequency tones after swimming to vibrate water droplets out of the chamber.',
+      'Produces audio alerts, calls, and media playback from the left edge of the watch case while remaining water resistant to 50 metres.',
     specs: [
-      { label: 'Driver', value: 'Miniature Waterproof Acoustic Box' },
-      { label: 'Water Eject', value: '165 Hz Acoustic Drain Pulse' },
-      { label: 'Microphone', value: 'Wind-Baffled Side MEMS Capsule' },
-      { label: 'Membrane', value: '100m Rated ePTFE Pressure Vent' },
+      { label: 'Water Resistance', value: 'Water resistant to 50 metres' },
+      { label: 'Driver Size', value: "Not listed — check the manufacturer's page" },
+      { label: 'Output Decibels', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Because a waterproof seal traps water inside the speaker grille after a swim, firing a calibrated 165 Hz tone uses acoustic air pulses to physically spit water out.',
-    materials: 'ePTFE waterproof membrane, neodymium micro-driver, titanium grille',
+      'Engineered to stay sealed down to 50 metres underwater while projecting clear audio on the wrist.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'watch-strap',
+    deviceId: 'vision-watch-one',
+    name: 'Strap',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'watch-strap',
+    shortRole: 'Interchangeable top and bottom wrist strap sized for 42mm / 46mm cases',
+    functionDesc:
+      'Slides into the top and bottom case lugs to hold the sensors comfortably against the wrist during workouts and sleep tracking.',
+    specs: [
+      { label: 'Case Compatibility', value: '42mm and 46mm cases' },
+      { label: 'Health Role', value: 'Supports ECG & sleep tracking fit' },
+      { label: 'Wrist Sizing Range', value: "Not listed — check the manufacturer's page" },
+      { label: 'Band Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Keeping the watch held snugly against the skin improves continuous sleep and blood-oxygen readings.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'watch-charging-contacts',
     deviceId: 'vision-watch-one',
-    name: 'Charging Contacts',
+    name: 'Wireless Charging Back',
     category: 'Power',
     is3DLayer: true,
     layerOrder: 9,
     linked3DPartId: 'watch-charging-contacts',
-    shortRole: 'Rear magnetic induction coil and stainless charging ring',
+    shortRole: 'Rear wireless charging interface supporting 80% charge in ~30 min',
     functionDesc:
-      'Surrounds the optical heart-rate pod on the caseback with a fine-pitch copper wireless charging coil and corrosion-resistant contact ring for snap-on magnetic fast charging.',
+      'Integrated into the rear caseback around the heart sensor to accept fast wireless charging up to 80% in about 30 minutes.',
     specs: [
-      { label: 'Power Input', value: '7.5W Magnetic Fast Induction' },
-      { label: 'Contacts', value: 'Stainless PVD Diagnostic + Charge Ring' },
-      { label: 'Alignment', value: 'Self-Centering Polarized Magnet' },
-      { label: 'Thermal Control', value: 'Real-Time Backcase Temp Feedback' },
+      { label: 'Fast Charge', value: 'Fast charge to 80% in about 30 minutes' },
+      { label: 'Runtime Target', value: 'Up to 18 hours battery' },
+      { label: 'Coil Wattage', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Ferrite shielding directly behind the watch’s charging coil prevents magnetic fields from heating up the battery pouch only 1 millimeter deeper inside.',
-    materials: 'Wound copper coil, ferrite shield sheet, 316L stainless ring',
+      'Sealed wireless charging on the caseback avoids open charging pins that could corrode in 50m water.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
@@ -5461,57 +5448,51 @@ export function queryHardwareAssistant(query: string): AssistantReply {
     };
   }
 
-  // Tablet / Vision Tab 11 queries
+  // Tablet / Apple iPad Air 11-inch (M3, 2025) queries
   if (
     q.includes('tab') ||
+    q.includes('ipad') ||
     q.includes('tablet') ||
-    q.includes('m1t') ||
-    q.includes('8,800') ||
-    q.includes('8800') ||
-    q.includes('stylus')
+    q.includes('m3') ||
+    q.includes('pencil pro') ||
+    q.includes('smart connector')
   ) {
-    if (q.includes('display') || q.includes('screen') || q.includes('stylus')) {
+    if (q.includes('display') || q.includes('screen') || q.includes('camera')) {
       return {
         answer:
-          'Vision Tab 11 features an 11.0-inch 120Hz Tandem OLED panel bonded directly to low-iron glass with a 240Hz stylus digitizer—removing any air gap so pen strokes appear right at the tip.',
-        relatedPartIds: ['tab-display-panel', 'tab-front-camera'],
-      };
-    }
-    if (q.includes('battery') || q.includes('usb') || q.includes('chip') || q.includes('speaker')) {
-      return {
-        answer:
-          'Inside the 5.3 mm aluminum chassis of Vision Tab 11 sit two ultra-thin 2.7 mm battery pouches totaling 8,800 mAh, a passively cooled 10-core Vision M1T motherboard, four corner auto-rotating stereo speakers, and a modular 40 Gbps USB4 port.',
-        relatedPartIds: ['tab-battery', 'tab-motherboard', 'tab-speakers', 'tab-usbc-port'],
+          'Apple iPad Air 11-inch (M3, 2025) features an 11-inch Liquid Retina display (2360 × 1640, 500 nits) with Apple Pencil Pro support, a 12MP rear camera, and a 12MP Center Stage front camera in landscape.',
+        relatedPartIds: ['tab-display-panel', 'tab-front-camera', 'tab-rear-camera'],
       };
     }
     return {
       answer:
-        'Vision Tab 11 is a 5.3 mm aluminum tablet built around an 11.0-inch 120Hz Tandem OLED display, 10-core Vision M1T chip, 8,800 mAh dual-cell battery, 12MP landscape front & rear LiDAR cameras, quad corner speakers, USB4 port, and Touch ID power button.',
-      relatedPartIds: ['tab-display-panel', 'tab-motherboard', 'tab-battery', 'tab-frame'],
+        'Apple iPad Air 11-inch (M3, 2025) combines the Apple M3 chip, 8GB unified memory, 128GB base storage, Touch ID in the top button, USB-C, Smart Connector, 12MP front & rear cameras, and iPadOS at 462g (Wi-Fi model).',
+      relatedPartIds: ['tab-display-panel', 'tab-motherboard', 'tab-buttons', 'tab-frame'],
     };
   }
 
-  // Smartwatch / Vision Watch One queries
+  // Smartwatch / Apple Watch Series 10 queries
   if (
     q.includes('watch') ||
     q.includes('smartwatch') ||
+    q.includes('series 10') ||
+    q.includes('s10') ||
     q.includes('heart') ||
     q.includes('crown') ||
     q.includes('strap') ||
-    q.includes('wrist') ||
-    q.includes('420 mah')
+    q.includes('wrist')
   ) {
     if (q.includes('heart') || q.includes('sensor') || q.includes('ecg') || q.includes('charge')) {
       return {
         answer:
-          'Vision Watch One uses a sapphire-domed optical biometric pod with green, red, and infrared LEDs plus four photodiodes to track heart rate, blood oxygen, and skin temperature, surrounded by a stainless rear charging contact ring.',
-        relatedPartIds: ['watch-hr-sensor', 'watch-charging-contacts', 'watch-crown-button'],
+          'Apple Watch Series 10 supports ECG, blood-oxygen and sleep tracking via its wrist-facing Heart Sensor, with a Wireless Charging Back that fast charges to 80% in about 30 minutes.',
+        relatedPartIds: ['watch-hr-sensor', 'watch-charging-contacts', 'watch-crown'],
       };
     }
     return {
       answer:
-        'Vision Watch One packs a 1.92-inch 3,000-nit sapphire LTPO AMOLED screen, Grade 5 titanium 100m case, optical Digital Crown, Vision S1 SiP chipboard, 420 mAh battery, water-ejecting speaker, heart-rate sensor pod, charging contacts, and quick-release straps.',
-      relatedPartIds: ['watch-display', 'watch-case', 'watch-hr-sensor', 'watch-motherboard'],
+        'Apple Watch Series 10 comes in 42mm and 46mm sizes with an LTPO3 always-on OLED display (up to 2000 nits), S10 SiP chip, 64GB storage, up to 18 hours battery, 50m water resistance, and watchOS 11.',
+      relatedPartIds: ['watch-display', 'watch-case', 'watch-motherboard', 'watch-hr-sensor'],
     };
   }
 
@@ -5528,13 +5509,13 @@ export function queryHardwareAssistant(query: string): AssistantReply {
     if (q.includes('hdmi') || q.includes('port') || q.includes('wifi') || q.includes('remote')) {
       return {
         answer:
-          'Vision View 65 routes four 48 Gbps HDMI 2.1 ports and three USB ports sideways for flush wall mounting, pairs a Wi-Fi 7 + Bluetooth 5.3 streaming module in the lower bezel, and includes an aluminum Bluetooth remote with a rear indoor solar strip.',
+          'Vision View 65 (illustrative concept) routes four HDMI 2.1 ports and three USB ports sideways alongside a Wi-Fi 7 + Bluetooth module and solar remote.',
         relatedPartIds: ['view-hdmi-usb', 'view-wifi-bt', 'view-remote'],
       };
     }
     return {
       answer:
-        'Vision View 65 combines a 65-inch 4K 144Hz QD-OLED glass panel, Vision PQ1 neural processor board, 280W planar power supply, 60W 2.2-channel speaker bar, 4× HDMI 2.1 hub, Wi-Fi 7 module, VESA 300×300 wall mount, pedestal feet, and solar remote.',
+        'Vision View 65 (illustrative concept) showcases a 65-inch TV assembly with display panel, processor board, power supply, speakers, HDMI/USB ports, stand/feet, wall mount, and remote.',
       relatedPartIds: ['view-display-panel', 'view-motherboard', 'view-speakers', 'view-wall-mount'],
     };
   }
@@ -5556,165 +5537,165 @@ export function queryHardwareAssistant(query: string): AssistantReply {
     if (q.includes('sensor') || q.includes('lens') || q.includes('ibis')) {
       return {
         answer:
-          'Vision Cam One pairs a 50mm f/1.4 multi-coated prime lens with a 45MP full-frame stacked CMOS sensor floating on a 5-axis 8-stop magnetic IBIS suspension inside a magnesium-alloy chassis.',
+          'Vision Cam One (illustrative concept) pairs a 50mm prime lens assembly with a stabilized image sensor inside a camera grip body.',
         relatedPartIds: ['cam-lens', 'cam-sensor', 'cam-body-grip'],
       };
     }
     return {
       answer:
-        'Vision Cam One is a 45MP full-frame mirrorless camera featuring a 50mm f/1.4 lens, 5-axis stabilized CMOS sensor, magnesium grip body, two-stage shutter button, P/A/S/M mode dial, 5.76M-dot OLED viewfinder, pop-up flash, vari-angle display, 2,280 mAh battery, and dual CFexpress/SD slots.',
+        'Vision Cam One is an illustrative mirrorless camera concept with 10 inspectable parts including lens, sensor, shutter button, display screen, battery, memory slot, flash, viewfinder, grip, and mode dial.',
       relatedPartIds: ['cam-lens', 'cam-sensor', 'cam-viewfinder', 'cam-mode-dial'],
     };
   }
 
-  // Laptop / Vision Book 14 queries
+  // Laptop / Apple MacBook Air 13-inch (M4, 2025) queries
   if (
+    q.includes('macbook') ||
     q.includes('book') ||
     q.includes('laptop') ||
     q.includes('trackpad') ||
-    q.includes('hinge') ||
-    q.includes('webcam') ||
-    q.includes('vision m1') ||
-    q.includes('bottom case') ||
-    q.includes('72 wh')
+    q.includes('magsafe') ||
+    q.includes('m4') ||
+    q.includes('53.8')
   ) {
-    if (q.includes('trackpad')) {
+    if (q.includes('chip') || q.includes('m4') || q.includes('memory') || q.includes('ssd') || q.includes('fan')) {
       return {
         answer:
-          'Vision Book 14 pairs a backlit 1.2 mm scissor-switch keyboard with a 132 × 84 mm etched-glass haptic trackpad. Four corner strain-gauge sensors and a linear resonant actuator underneath provide uniform click feedback anywhere across the glass surface.',
-        relatedPartIds: ['book-keyboard', 'book-trackpad'],
-      };
-    }
-    if (q.includes('cool') || q.includes('fan') || q.includes('heat') || q.includes('cpu') || q.includes('motherboard')) {
-      return {
-        answer:
-          'The Vision Book 14 Motherboard carries a 3nm 12-core Vision M1 processor with 24GB unified LPDDR5X RAM right next to the die. Dual sintered-copper heatpipes channel up to 45W of heat into a 76-blade fluid-dynamic blower fan that stays below 24 dBA under typical load.',
-        relatedPartIds: ['book-motherboard', 'book-cooling-fan', 'book-ssd'],
-      };
-    }
-    if (q.includes('ssd') || q.includes('storage')) {
-      return {
-        answer:
-          'Vision Book 14 uses a socketed M.2 2280 1TB PCIe Gen 4.0 NVMe SSD reaching up to 7,200 MB/s read speeds, topped with a thin graphene heat spreader for easy future upgrades.',
-        relatedPartIds: ['book-ssd', 'book-motherboard'],
+          'Apple MacBook Air 13-inch (M4, 2025) is fanless and powered by the Apple M4 chip (10-core CPU, 10-core GPU, 16-core Neural Engine) with 16GB unified memory and a 256GB SSD (configurable to 2TB).',
+        relatedPartIds: ['book-motherboard', 'book-ssd', 'book-bottom-case'],
       };
     }
     return {
       answer:
-        'Vision Book 14 is an aluminum-unibody laptop built around a 14.2-inch 3K 120Hz Tandem OLED display, 12-core Vision M1 SoC with 24GB unified RAM, socketed 1TB PCIe 4.0 SSD, dual-heatpipe blower fan, force-canceling quad speakers, and a 72 Wh 4-cell battery.',
-      relatedPartIds: ['book-display-panel', 'book-motherboard', 'book-battery', 'book-cooling-fan'],
+        'Apple MacBook Air 13-inch (M4, 2025) features a 13.6-inch Liquid Retina display (2560 × 1664, 500 nits, P3), 53.8Wh battery (up to 18h video), MagSafe 3, 2× Thunderbolt 4 / USB-C ports, 12MP Center Stage camera, 4-speaker sound, Touch ID, and macOS Sequoia at 1.24 kg and 11.3 mm thin.',
+      relatedPartIds: ['book-display-panel', 'book-motherboard', 'book-battery', 'book-magsafe'],
     };
   }
 
-  // Headphones / Vision Sound Pro queries
+  // Headphones / Sony WH-1000XM5 queries
   if (
+    q.includes('sony') ||
+    q.includes('wh-1000xm5') ||
+    q.includes('xm5') ||
     q.includes('sound') ||
     q.includes('headphone') ||
-    q.includes('cushion') ||
     q.includes('headband') ||
     q.includes('driver') ||
-    q.includes('anc')
+    q.includes('anc') ||
+    q.includes('carrying case')
   ) {
     return {
       answer:
-        'Vision Sound Pro combines a stainless spring-steel headband, CNC aluminum ear cups, magnetic memory-foam cushions, 40mm planar-dynamic drivers, 6 ANC microphones, an 850 mAh battery, Bluetooth 5.4 DSP, and 24-bit USB-C audio.',
-      relatedPartIds: ['sound-headband', 'sound-driver', 'sound-bluetooth', 'sound-usb-controls'],
+        'Sony WH-1000XM5 (250g) uses 30mm specially designed drivers, 2 processors and 8 noise-cancelling microphones, LDAC high-resolution audio, Bluetooth 5.2 with multipoint, touch controls, USB-C charging, and up to 30h ANC battery (3 min = 3h playback). Includes an external Carrying Case accessory.',
+      relatedPartIds: ['sound-left-driver', 'sound-microphone', 'sound-bluetooth', 'sound-battery'],
     };
   }
 
-  // Console / Vision Play One queries
+  // Console / Sony PlayStation 5 queries
   if (
+    q.includes('playstation') ||
+    q.includes('ps5') ||
     q.includes('play') ||
     q.includes('console') ||
+    q.includes('dualsense') ||
     q.includes('controller') ||
-    q.includes('joystick') ||
-    q.includes('trigger') ||
     q.includes('disc') ||
-    q.includes('gpu')
+    q.includes('gpu') ||
+    q.includes('heatsink')
   ) {
     return {
       answer:
-        'Vision Play One is a 4K/120Hz gaming console with a custom 12-TFLOP APU motherboard, 120mm dual-intake cooling fan, 1TB PCIe 4.0 SSD, internal 350W GaN power supply, and 4K disc drive—paired with a Hall-effect joystick & adaptive trigger wireless controller.',
-      relatedPartIds: ['play-console-body', 'play-motherboard', 'play-controller-body', 'play-joysticks'],
+        'Sony PlayStation 5 combines an AMD Zen 2 8-core CPU (up to 3.5GHz), RDNA 2 GPU (10.28 TFLOPS), 16GB GDDR6 memory, 1TB SSD storage (825GB original model), 4K output up to 120Hz with ray tracing, internal cooling fan & heatsink, disc drive, HDMI/USB ports, and the DualSense wireless controller.',
+      relatedPartIds: ['play-motherboard', 'play-ssd', 'play-controller-body', 'play-heatsink'],
     };
   }
 
-  // Vision One & cross-device queries
+  // Smartphone / Samsung Galaxy S25 Ultra queries
+  if (
+    q.includes('galaxy') ||
+    q.includes('s25') ||
+    q.includes('samsung') ||
+    q.includes('snapdragon') ||
+    q.includes('s pen') ||
+    q.includes('200mp') ||
+    q.includes('phone') ||
+    q.includes('smartphone')
+  ) {
+    return {
+      answer:
+        'Samsung Galaxy S25 Ultra pairs a 6.9-inch Dynamic AMOLED 2X display (3120 × 1440, 120Hz, 2600 nits, Gorilla Armor 2) with Snapdragon 8 Elite for Galaxy, 12GB RAM, 256GB/512GB/1TB storage (no microSD), 5000 mAh battery (45W wired / 15W wireless), 200MP+50MP+50MP+10MP rear + 12MP front cameras, titanium frame, IP68, S Pen, and Android 15 (One UI 7).',
+      relatedPartIds: ['front-display', 'logic-board', 'camera-module', 'phone-s-pen'],
+    };
+  }
+
+  // Cross-device battery queries
   if (q.includes('battery') || q.includes('mah') || q.includes('power') || q.includes('life')) {
     return {
       answer:
-        'Across all 16 Vision devices you can inspect batteries from the 5000 mAh Silicon-Carbon cell in Vision One to the 4,000 mAh cell in Keys One, 500 mAh in Mouse One, 20,000 mAh (4× 21700) pack in Vision Power 20K, and internal PSUs in Display 27, Home One, and Air One.',
-      relatedPartIds: ['battery', 'keys-battery', 'mouse-battery', 'pwr-battery-cells'],
+        'Compare batteries across the real devices: Samsung Galaxy S25 Ultra (5000 mAh, 45W wired / 15W wireless), MacBook Air M4 (53.8Wh, up to 18h), Sony WH-1000XM5 (up to 30h ANC), and Apple Watch Series 10 (up to 18h, 80% in ~30 min), plus concept devices like Vision Power 20K.',
+      relatedPartIds: ['battery', 'book-battery', 'sound-battery', 'watch-battery'],
     };
   }
 
-  if (q.includes('camera') || q.includes('lens') || q.includes('50mp') || q.includes('photo') || q.includes('zoom')) {
+  if (q.includes('camera') || q.includes('lens') || q.includes('photo') || q.includes('zoom')) {
     return {
       answer:
-        'Vision One uses a 50MP triple-optic array with OIS. You can also explore the 45MP full-frame Vision Cam One mirrorless camera or the 3-axis 4K HDR stabilized gimbal camera on Vision Drone One.',
-      relatedPartIds: ['camera-module', 'cam-lens', 'drone-gimbal'],
+        'Samsung Galaxy S25 Ultra packs 200MP wide f/1.7 OIS, 50MP ultrawide, 50MP 5x telephoto, 10MP 3x telephoto, and a 12MP front camera. Apple iPad Air M3 includes 12MP rear and 12MP landscape Center Stage front cameras, and MacBook Air M4 features a 12MP Center Stage webcam.',
+      relatedPartIds: ['camera-module', 'phone-front-camera', 'tab-rear-camera', 'book-webcam'],
     };
   }
 
   if (q.includes('logic') || q.includes('board') || q.includes('chip') || q.includes('ram') || q.includes('soc') || q.includes('processor')) {
     return {
       answer:
-        'Every Vision device contains a purpose-built PCB: from Vision One’s 12-layer stacked HDI Logic Board to Keys One’s QMK/VIA matrix PCB, Mouse One’s 0.8mm 4KHz board, Display 27’s 5K scaler board, and Power 20K’s 140W GaN buck-boost controller.',
-      relatedPartIds: ['logic-board', 'keys-pcb', 'mouse-pcb', 'mon-scaler-board', 'pwr-pcb'],
+        'Inspect real processor boards including Snapdragon 8 Elite for Galaxy (S25 Ultra), Apple M4 (MacBook Air 13"), Apple M3 (iPad Air 11"), AMD Zen 2 + RDNA 2 (PlayStation 5), S10 SiP (Apple Watch Series 10), and Sony WH-1000XM5 dual ANC processors.',
+      relatedPartIds: ['logic-board', 'book-motherboard', 'tab-motherboard', 'play-motherboard'],
     };
   }
 
   if (q.includes('display') || q.includes('screen') || q.includes('oled') || q.includes('refresh')) {
     return {
       answer:
-        'Vision spans OLED and reference LCD panels: Vision One, Book 14, Tab 11, Watch One, View 65 4K QD-OLED, Cam One vari-angle LCD, Display 27 5K IPS Black 120Hz, and smart LED telemetry displays on Keys One, Home One, Air One, and Power 20K.',
-      relatedPartIds: ['front-display', 'view-display-panel', 'mon-display-panel', 'pwr-led-display'],
+        'Explore real displays: Samsung Galaxy S25 Ultra (6.9" Dynamic AMOLED 2X, 120Hz, 2600 nits), MacBook Air M4 (13.6" Liquid Retina, 500 nits), iPad Air M3 (11" Liquid Retina, 500 nits), and Apple Watch Series 10 (LTPO3 always-on OLED, 2000 nits).',
+      relatedPartIds: ['front-display', 'book-display-panel', 'tab-display-panel', 'watch-display'],
     };
   }
 
   if (q.includes('frame') || q.includes('titanium') || q.includes('water') || q.includes('ip68')) {
     return {
       answer:
-        'The Vision One Frame is CNC-milled from Grade 5 titanium (Ti-6Al-4V) bonded to an internal aluminum thermal midplate and vapor chamber, with six laser-molded polymer antenna splits and IP68 perimeter sealing.',
-      relatedPartIds: ['frame', 'buttons', 'sim-tray'],
-    };
-  }
-
-  if (q.includes('back') || q.includes('glass') || q.includes('wireless') || q.includes('coil')) {
-    return {
-      answer:
-        'Explore Qi/Qi2 wireless power transfer through Vision One’s ion-exchanged Back Glass copper coil and Vision Power 20K’s 15W magnetic Qi2 Litz-wire induction coil.',
-      relatedPartIds: ['back-glass', 'pwr-wireless-coil'],
+        'Samsung Galaxy S25 Ultra uses a Titanium frame with Gorilla Armor 2 and IP68 rating, MacBook Air M4 and iPad Air M3 use fanless aluminium enclosures, and Apple Watch Series 10 features a 42mm/46mm Aluminium/Titanium case rated to 50 metres.',
+      relatedPartIds: ['frame', 'book-bottom-case', 'tab-frame', 'watch-case'],
     };
   }
 
   if (q.includes('speaker')) {
     return {
       answer:
-        'Inspect acoustics across Vision One, Book 14, Tab 11, Watch One, View 65, Vision Display 27’s 2× 10W stereo bars, Sound Pro planar drivers, Home One’s 4" woofer + tweeter, and Buds One’s 11mm drivers.',
-      relatedPartIds: ['speaker', 'mon-speakers', 'home-woofer', 'buds-left-driver'],
+        'Inspect speakers and audio drivers across Samsung Galaxy S25 Ultra, MacBook Air M4 (4-speaker sound), Sony WH-1000XM5 (30mm specially designed drivers), iPad Air M3, Apple Watch Series 10, and concept audio hardware like Vision Home One.',
+      relatedPartIds: ['speaker', 'book-speakers', 'sound-left-driver', 'watch-speaker-mic'],
     };
   }
 
   if (q.includes('charg') || q.includes('usb') || q.includes('port')) {
     return {
       answer:
-        'Explore USB-C and I/O ports across Vision One, Tab 11, Buds One, Keys One, Mouse One, Display 27 (HDMI 2.1 / DP 2.1 / 96W USB-C), and Power 20K (140W USB-C + 22.5W USB-A).',
-      relatedPartIds: ['charging-port', 'keys-usbc-cable', 'mon-ports', 'pwr-usbc-port'],
+        'Explore ports and charging hardware: USB-C on Galaxy S25 Ultra (45W wired / 15W wireless), MagSafe 3 + 2× Thunderbolt 4 / USB-C on MacBook Air M4, USB-C charging on Sony WH-1000XM5, HDMI/USB on PlayStation 5, and wireless charging on Apple Watch Series 10.',
+      relatedPartIds: ['charging-port', 'book-magsafe', 'sound-usb-controls', 'play-hdmi-port'],
     };
   }
 
   if (q.includes('explode') || q.includes('order') || q.includes('teardown') || q.includes('layer')) {
     return {
       answer:
-        'All sixteen devices in Vision explode smoothly from 0% to 100% along clear engineering axes—including vertical switch/gasket/keycap stacks on Keys One, top-shell/switch/sensor layers on Mouse One, panel/scaler/stand separation on Display 27, and 21700-cell/PCB/coil expansion on Power 20K.',
-      relatedPartIds: ['keys-keycaps', 'mouse-top-shell', 'mon-display-panel', 'pwr-battery-cells'],
+        'Every device in Vision explodes smoothly from 0% to 100% along clear axes—separating displays, enclosures, motherboards, batteries, cameras, and ports into 10 clickable parts per real device.',
+      relatedPartIds: ['front-display', 'book-motherboard', 'play-heatsink', 'watch-display'],
     };
   }
 
   return {
     answer:
-      'Vision now features 19 interactive 3D assemblies—16 electronics devices (Vision One, Book 14, Sound Pro, Play One, Tab 11, Watch One, View 65, Cam One, Home One, Buds One, Drone One, Air One, Keys One, Mouse One, Display 27, Power 20K) plus 3 expanded mechanical & lighting assemblies (Vision Car One, Vision Cycle One, and Vision Lamp One). Ask about any device or part!',
-    relatedPartIds: ['logic-board', 'car-battery-pack', 'cycle-frame', 'lamp-led-panel', 'pwr-battery-cells'],
+      'Vision includes 6 real manufacturer-spec devices—Samsung Galaxy S25 Ultra, Apple MacBook Air 13-inch (M4, 2025), Sony WH-1000XM5, Sony PlayStation 5, Apple iPad Air 11-inch (M3, 2025), and Apple Watch Series 10—plus 13 illustrative concept assemblies. Tap any 3D part or ask a question!',
+    relatedPartIds: ['logic-board', 'book-motherboard', 'play-motherboard', 'watch-motherboard'],
   };
 }

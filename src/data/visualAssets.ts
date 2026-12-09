@@ -18,39 +18,39 @@ export interface ExplodedIllustration {
 export const DEVICE_STUDIO_VISUALS: Record<DeviceId, DeviceStudioVisual> = {
   'vision-one': {
     url: '/src/assets/images/nano_vision_one_studio_1796824568006.jpg',
-    alt: 'Vision One flagship smartphone dark-studio product visual',
+    alt: 'Samsung Galaxy S25 Ultra studio product visual',
     sourceKind: 'nano-banana-render',
-    caption: 'Grade 5 Titanium · 50MP Triple Camera',
+    caption: '6.9" Dynamic AMOLED 2X · Snapdragon 8 Elite',
   },
   'vision-book-14': {
     url: '/src/assets/images/nano_vision_book_14_studio_1796824579627.jpg',
-    alt: 'Vision Book 14 laptop dark-studio product visual',
+    alt: 'Apple MacBook Air 13-inch (M4, 2025) studio product visual',
     sourceKind: 'nano-banana-render',
-    caption: '14.2" 3K OLED · CNC Aluminum Unibody',
+    caption: '13.6" Liquid Retina · Apple M4 · Fanless',
   },
   'vision-sound-pro': {
     url: '/src/assets/images/nano_vision_sound_pro_studio_1796824567933.jpg',
-    alt: 'Vision Sound Pro wireless headphones dark-studio product visual',
+    alt: 'Sony WH-1000XM5 wireless headphones studio product visual',
     sourceKind: 'nano-banana-render',
-    caption: '40mm Planar Drivers · Brushed Steel Yoke',
+    caption: '30mm Drivers · 8 Microphones · 30h ANC',
   },
   'vision-play-one': {
     url: '/src/assets/images/studio/vision-play-one.svg',
-    alt: 'Vision Play One console and wireless controller dark-studio product visual',
+    alt: 'Sony PlayStation 5 console and DualSense controller studio visual',
     sourceKind: 'studio-vector',
-    caption: '12-TFLOP Console + Wireless Controller',
+    caption: '825GB Custom SSD · 4K 120Hz · DualSense',
   },
   'vision-tab-11': {
     url: '/src/assets/images/studio/vision-tab-11.svg',
-    alt: 'Vision Tab 11 pro tablet dark-studio product visual',
+    alt: 'Apple iPad Air 11-inch (M3, 2025) studio product visual',
     sourceKind: 'studio-vector',
-    caption: '11" Pro OLED Slate · Aluminum Chassis',
+    caption: '11" Liquid Retina · Apple M3 Chip',
   },
   'vision-watch-one': {
     url: '/src/assets/images/studio/vision-watch-one.svg',
-    alt: 'Vision Watch One smartwatch dark-studio product visual',
+    alt: 'Apple Watch Series 10 studio product visual',
     sourceKind: 'studio-vector',
-    caption: '45mm Titanium Case · Sapphire Glass',
+    caption: 'Wide-Angle OLED · S10 SiP · 50m Water Resistance',
   },
   'vision-view-65': {
     url: '/src/assets/images/studio/vision-view-65.svg',
@@ -135,18 +135,18 @@ export const DEVICE_STUDIO_VISUALS: Record<DeviceId, DeviceStudioVisual> = {
 export const EXPLODED_ILLUSTRATIONS: Partial<Record<DeviceId, ExplodedIllustration>> = {
   'vision-one': {
     url: '/src/assets/images/nano_vision_one_exploded_1796824568829.jpg',
-    title: 'Vision One Exploded Assembly Diagram',
-    alt: 'Exploded technical illustration of Vision One smartphone showing separated internal layers',
+    title: 'Samsung Galaxy S25 Ultra Exploded Assembly',
+    alt: 'Exploded diagram of Samsung Galaxy S25 Ultra smartphone showing separated layers',
     caption:
-      'AI-generated technical illustration showing the 7-layer back-to-front smartphone stack.',
+      'Exploded view separating the display, quad rear cameras, Snapdragon 8 Elite board, 5000 mAh battery, S Pen, and titanium frame.',
     labels: [
-      'Back Glass & Qi Coil',
-      'Titanium Mid-Frame',
+      'Titanium Frame',
+      'SIM Tray & USB-C',
       '5000 mAh Battery',
-      '12-Layer Logic Board',
-      '50MP Triple Camera',
-      'Stereo Speaker',
-      '6.7" LTPO OLED',
+      'Built-in S Pen',
+      'Snapdragon 8 Elite Board',
+      '200MP Quad Camera',
+      '6.9" Dynamic AMOLED 2X',
     ],
   },
   'vision-drone-one': {
@@ -154,7 +154,7 @@ export const EXPLODED_ILLUSTRATIONS: Partial<Record<DeviceId, ExplodedIllustrati
     title: 'Vision Drone One Exploded Assembly Diagram',
     alt: 'Exploded technical illustration of Vision Drone One showing propellers, gimbal, flight controller, and battery',
     caption:
-      'AI-generated technical illustration separating the propulsion, flight controller, gimbal, and power stack.',
+      'Concept exploded illustration separating propulsion, flight controller, gimbal, and power stack.',
     labels: [
       '4× Folding Propellers',
       'Carbon Fuselage Shell',
@@ -166,17 +166,17 @@ export const EXPLODED_ILLUSTRATIONS: Partial<Record<DeviceId, ExplodedIllustrati
   },
   'vision-tab-11': {
     url: '/src/assets/images/nano_vision_tab_11_exploded_1796824572248.jpg',
-    title: 'Vision Tab 11 Exploded Assembly Diagram',
-    alt: 'Exploded technical illustration of Vision Tab 11 tablet showing display, unibody, battery, speakers, and board',
+    title: 'Apple iPad Air 11-inch (M3, 2025) Exploded Assembly',
+    alt: 'Exploded diagram of Apple iPad Air 11-inch (M3, 2025) showing display, aluminium enclosure, battery, speakers, and M3 board',
     caption:
-      'AI-generated technical illustration isolating the OLED glass, unibody frame, quad speakers, and logic board.',
+      'Exploded view isolating the Liquid Retina display, aluminium enclosure, landscape stereo speakers, Smart Connector, and Apple M3 board.',
     labels: [
-      '11" Pro OLED Display',
-      'Aluminum Unibody Frame',
-      'Dual-Cell Battery',
-      'Vision M-Series Board',
-      'Quad Stereo Speakers',
-      'Rear Camera & Cover',
+      '11" Liquid Retina Display',
+      'Aluminium Enclosure',
+      '28.93 Wh Battery',
+      'Apple M3 Logic Board',
+      'Landscape Stereo Speakers',
+      'Smart Connector & Cameras',
     ],
   },
 };

@@ -484,7 +484,7 @@ export function MultiAngleSection({
       <div className="lg:col-span-8 rounded-2xl border border-white/10 bg-[#11151C] p-6 sm:p-8 space-y-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-sky-400 font-medium">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-violet-400 font-medium">
               <span>Multi-Angle Identification</span>
               <span aria-hidden="true" className="text-slate-600">
                 ·
@@ -507,13 +507,13 @@ export function MultiAngleSection({
         {/* Plain-word Capture Guidance */}
         <div className="rounded-xl border border-white/8 bg-[#090B0F] p-4 space-y-2">
           <div className="flex items-center gap-2 text-xs font-semibold text-white">
-            <Sun className="h-4 w-4 text-sky-400" />
+            <Sun className="h-4 w-4 text-violet-400" />
             <span>Capture Guidance</span>
           </div>
           <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 text-xs text-slate-300">
             {CAPTURE_GUIDANCE.map((tip) => (
               <li key={tip} className="flex items-start gap-2">
-                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-sky-400" />
+                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-violet-400" />
                 <span>{tip}</span>
               </li>
             ))}
@@ -541,9 +541,9 @@ export function MultiAngleSection({
 
         {/* Live Multi-Angle Camera Preview */}
         {cameraAngle && (
-          <div className="space-y-3 rounded-xl border border-sky-400/35 bg-[#090B0F] p-4">
+          <div className="space-y-3 rounded-xl border border-violet-400/35 bg-[#090B0F] p-4">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold text-sky-300">
+              <p className="text-xs font-semibold text-violet-300">
                 Capturing {activeAngleLabel} Angle
               </p>
               <span className="text-[11px] text-slate-400">
@@ -563,7 +563,7 @@ export function MultiAngleSection({
               />
               {isStartingCamera && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#090B0F]/90 p-4 text-center">
-                  <Camera className="h-6 w-6 text-sky-400" />
+                  <Camera className="h-6 w-6 text-violet-400" />
                   <p className="mt-2 text-xs font-medium text-slate-200">
                     Opening camera for {activeAngleLabel} angle...
                   </p>
@@ -579,7 +579,7 @@ export function MultiAngleSection({
                 type="button"
                 onClick={handleCaptureAngleFrame}
                 disabled={isStartingCamera}
-                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-2.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-400 disabled:opacity-45 whitespace-nowrap"
+                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg bg-violet-500 text-white transition-colors hover:bg-violet-400 disabled:opacity-45 whitespace-nowrap"
               >
                 <Camera className="h-4 w-4" />
                 <span>Take {activeAngleLabel} Photo</span>
@@ -592,7 +592,7 @@ export function MultiAngleSection({
                   disabled={isStartingCamera}
                   className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/12 bg-[#11151C] px-3 py-2.5 text-xs font-medium text-slate-200 hover:border-white/25 hover:text-white disabled:opacity-45 whitespace-nowrap"
                 >
-                  <SwitchCamera className="h-4 w-4 text-sky-400" />
+                  <SwitchCamera className="h-4 w-4 text-violet-400" />
                   <span>Switch Camera</span>
                 </button>
               )}
@@ -611,8 +611,8 @@ export function MultiAngleSection({
 
         {/* Pending Captured Angle Review */}
         {!cameraAngle && pendingCapture && (
-          <div className="space-y-3 rounded-xl border border-sky-400/35 bg-[#090B0F] p-4">
-            <p className="text-xs font-semibold text-sky-300">
+          <div className="space-y-3 rounded-xl border border-violet-400/35 bg-[#090B0F] p-4">
+            <p className="text-xs font-semibold text-violet-300">
               Review {activeAngleLabel} Photo
             </p>
             <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-white/10 bg-[#05070B]">
@@ -626,7 +626,7 @@ export function MultiAngleSection({
               <button
                 type="button"
                 onClick={confirmPendingCapture}
-                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-2.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-400 whitespace-nowrap"
+                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg bg-violet-500 text-white transition-colors hover:bg-violet-400 whitespace-nowrap"
               >
                 <Check className="h-4 w-4" />
                 <span>Use for {activeAngleLabel} Angle</span>
@@ -716,9 +716,9 @@ export function MultiAngleSection({
                     <button
                       type="button"
                       onClick={() => void startCameraForAngle(meta.key, facingMode)}
-                      className="flex-1 min-h-[36px] inline-flex items-center justify-center gap-1 rounded-lg border border-white/12 bg-[#11151C] px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-400/50 hover:text-white whitespace-nowrap"
+                      className="flex-1 min-h-[36px] inline-flex items-center justify-center gap-1 rounded-lg border border-white/12 bg-[#11151C] px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-violet-400/50 hover:text-white whitespace-nowrap"
                     >
-                      <RefreshCw className="h-3 w-3 text-sky-400" />
+                      <RefreshCw className="h-3 w-3 text-violet-400" />
                       <span>Retake</span>
                     </button>
                     <button
@@ -744,15 +744,15 @@ export function MultiAngleSection({
                     <button
                       type="button"
                       onClick={() => fileInputRefs.current[meta.key]?.click()}
-                      className="flex-1 min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-[#11151C] px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/50 hover:text-white whitespace-nowrap"
+                      className="flex-1 min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-[#11151C] px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-violet-400/50 hover:text-white whitespace-nowrap"
                     >
-                      <Upload className="h-3.5 w-3.5 text-sky-400" />
+                      <Upload className="h-3.5 w-3.5 text-violet-400" />
                       <span>Upload</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => void startCameraForAngle(meta.key, 'environment')}
-                      className="flex-1 min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-sky-500/15 border border-sky-400/35 px-3 py-2 text-xs font-semibold text-sky-300 transition-colors hover:bg-sky-500/25 whitespace-nowrap"
+                      className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-violet-500/15 border border-violet-400/35 px-3 py-2 text-xs font-semibold text-violet-300 transition-colors hover:bg-violet-500/25 whitespace-nowrap"
                     >
                       <Camera className="h-3.5 w-3.5" />
                       <span>Use Camera</span>
@@ -788,7 +788,7 @@ export function MultiAngleSection({
               type="button"
               onClick={handleIdentifyAllAngles}
               disabled={collectedPhotos.length === 0 || isIdentifyingAll}
-              className="min-h-[42px] inline-flex items-center justify-center gap-2 rounded-xl bg-sky-500 px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400 disabled:opacity-40 whitespace-nowrap"
+              className="min-h-[42px] inline-flex items-center justify-center gap-2 rounded-xl bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-400 disabled:opacity-40 whitespace-nowrap"
             >
               <Layers className="h-4 w-4" />
               <span>
@@ -802,8 +802,8 @@ export function MultiAngleSection({
 
         {/* Loading or Combined Multi-Angle Result */}
         {isIdentifyingAll && (
-          <div className="rounded-xl border border-sky-400/30 bg-[#090B0F] p-5 space-y-2">
-            <p className="text-xs font-medium text-sky-400">
+          <div className="rounded-xl border border-violet-400/30 bg-[#090B0F] p-5 space-y-2">
+            <p className="text-xs font-medium text-violet-400">
               Analyzing {collectedPhotos.length} angle photo
               {collectedPhotos.length > 1 ? 's' : ''} together with Gemini...
             </p>
@@ -824,7 +824,7 @@ export function MultiAngleSection({
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/8 pb-4">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="font-medium text-sky-400">
+                      <span className="font-medium text-violet-400">
                         Combined Multi-Angle Result ({collectedPhotos.length} view
                         {collectedPhotos.length > 1 ? 's' : ''})
                       </span>
@@ -836,7 +836,7 @@ export function MultiAngleSection({
                           multiOutcome.identification.confidence === 'High'
                             ? 'text-emerald-400'
                             : multiOutcome.identification.confidence === 'Medium'
-                              ? 'text-sky-300'
+                              ? 'text-violet-300'
                               : 'text-amber-300'
                         }`}
                       >
@@ -881,7 +881,7 @@ export function MultiAngleSection({
                     {multiOutcome.identification.matchExplanation}
                   </p>
                   {multiOutcome.identification.matchedParts.length > 0 && (
-                    <p className="font-mono-tech text-xs text-sky-300">
+                    <p className="font-mono-tech text-xs text-violet-300">
                       <span className="text-slate-400 font-sans">Matched parts &amp; features: </span>
                       {multiOutcome.identification.matchedParts.join(' · ')}
                     </p>
@@ -915,7 +915,7 @@ export function MultiAngleSection({
                           <button
                             type="button"
                             onClick={() => onOpenExplorer({ deviceId: dev.id, explode: 55 })}
-                            className="shrink-0 min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-sky-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-sky-400 whitespace-nowrap"
+                            className="shrink-0 min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-violet-500 px-4 py-2.5 text-xs font-semibold text-white hover:bg-violet-400 whitespace-nowrap"
                           >
                             <span>Open in 3D Explorer</span>
                             <ArrowRight className="h-3.5 w-3.5" />
@@ -972,7 +972,7 @@ export function MultiAngleSection({
                     Because Gemini was unavailable, Vision defaulted to its reference flagship
                     hardware profile so you can still inspect a full procedural assembly locally.
                   </p>
-                  <p className="font-mono-tech text-xs text-sky-300">
+                  <p className="font-mono-tech text-xs text-violet-300">
                     <span className="text-slate-400 font-sans">Reference parts: </span>
                     Front Display · Frame &amp; Chassis · Camera Module · Back Glass
                   </p>
@@ -990,7 +990,7 @@ export function MultiAngleSection({
                   <button
                     type="button"
                     onClick={() => onOpenExplorer({ deviceId: 'vision-one', explode: 55 })}
-                    className="shrink-0 min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-sky-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-sky-400 whitespace-nowrap"
+                    className="shrink-0 min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-violet-500 px-4 py-2.5 text-xs font-semibold text-white hover:bg-violet-400 whitespace-nowrap"
                   >
                     <span>Open in 3D Explorer</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -1018,11 +1018,11 @@ export function MultiAngleSection({
         </div>
 
         <div className="rounded-xl border border-white/10 bg-[#090B0F] p-4 space-y-1.5">
-          <p className="text-xs font-semibold text-sky-400">What Vision Does Today</p>
+          <p className="text-xs font-semibold text-violet-400">What Vision Does Today</p>
           <p className="text-xs leading-relaxed text-slate-300">
             Multi-angle Gemini identification examines your Front, Side, and Back photos together
             and matches them to a prepared procedural Three.js 3D hardware model from Vision&apos;s
-            16-device catalog.
+            19-device catalog.
           </p>
         </div>
 

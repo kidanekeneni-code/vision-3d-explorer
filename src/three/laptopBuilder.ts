@@ -66,7 +66,7 @@ export function createPartRegistrar(
         const edgeGeo = trackGeo(new THREE.EdgesGeometry(mesh.geometry, 25));
         const edgeMat = trackMat(
           new THREE.LineBasicMaterial({
-            color: 0x38bdf8,
+            color: 0x8b5cf6,
             transparent: true,
             opacity: 0,
             depthWrite: false,
@@ -114,7 +114,7 @@ export function buildProceduralLaptop(
   const keyboardTex = trackTex(createKeyboardTexture(maxAnisotropy));
   const batteryTex = trackTex(createLaptopBatteryTexture(maxAnisotropy));
   const moboTex = trackTex(
-    createGenericBoardTexture(maxAnisotropy, 'VISION M1 MAINBOARD', '12-CORE · 24GB LPDDR5X')
+    createGenericBoardTexture(maxAnisotropy, 'APPLE M4 · FANLESS', '10-CORE CPU · 16GB UNIFIED')
   );
 
   const { layerList, registerPart } = createPartRegistrar(
@@ -146,7 +146,7 @@ export function buildProceduralLaptop(
   const hingeY = baseY + 0.08;
   const hingeZ = -1.08;
 
-  // 1. Bottom Case
+  // 1. Aluminium Enclosure (Bottom Case + Integrated Hinge)
   registerPart('book-bottom-case', [0, baseY - 0.05, 0], [0, -1.25, 0], (_g, addMesh) => {
     const basePlate = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(3.36, 0.1, 2.28)), alumMat);
     addMesh(basePlate, true);
@@ -166,10 +166,11 @@ export function buildProceduralLaptop(
       addMesh(foot);
     });
 
-    // Rear intake vent slot strip
-    const vent = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(2.1, 0.02, 0.12)), darkMetalMat);
-    vent.position.set(0, -0.052, -0.95);
-    addMesh(vent);
+    const hingeGeo = trackGeo(new THREE.CylinderGeometry(0.06, 0.06, 2.25, 24));
+    hingeGeo.rotateZ(Math.PI / 2);
+    const hingeBar = new THREE.Mesh(hingeGeo, darkMetalMat);
+    hingeBar.position.set(0, 0.13, hingeZ);
+    addMesh(hingeBar);
   });
 
   // 2. Battery (72 Wh 4-Cell)
@@ -239,38 +240,30 @@ export function buildProceduralLaptop(
     addMesh(pins);
   });
 
-  // 5. Cooling Fan & Heatpipes
-  registerPart('book-cooling-fan', [-0.45, baseY + 0.07, -0.68], [-0.35, 0.52, -0.35], (_g, addMesh) => {
-    const copperMat = trackMat(
-      new THREE.MeshStandardMaterial({ color: 0xc2713e, metalness: 0.88, roughness: 0.24 })
-    );
-    // Copper cold plate + dual heatpipes
-    const coldPlate = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.42, 0.024, 0.42)), copperMat);
-    coldPlate.position.set(0.25, -0.01, 0.16);
-    addMesh(coldPlate);
-
-    const pipe1 = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.95, 0.022, 0.055)), copperMat);
-    pipe1.position.set(-0.18, 0.005, 0.08);
-    addMesh(pipe1);
-
-    const pipe2 = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.95, 0.022, 0.055)), copperMat);
-    pipe2.position.set(-0.18, 0.005, 0.2);
-    addMesh(pipe2);
-
-    // Radial blower housing & impeller
-    const shroud = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.32, 0.32, 0.055, 32)),
-      darkMetalMat
-    );
-    shroud.position.set(-0.52, 0.005, 0);
-    addMesh(shroud, true);
-
-    const hub = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.11, 0.11, 0.062, 24)),
+  // 5. MagSafe 3 Port
+  registerPart('book-magsafe', [-1.62, baseY + 0.02, -0.58], [-0.88, 0.25, -0.15], (_g, addMesh) => {
+    const housing = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.18, 0.075, 0.34)),
       alumMat
     );
-    hub.position.set(-0.52, 0.008, 0);
-    addMesh(hub);
+    addMesh(housing, true);
+
+    const recess = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.06, 0.045, 0.26)),
+      darkMetalMat
+    );
+    recess.position.x = -0.075;
+    addMesh(recess);
+
+    const goldMat = trackMat(
+      new THREE.MeshStandardMaterial({ color: 0xe2b84c, metalness: 0.95, roughness: 0.18 })
+    );
+    [-0.08, -0.04, 0, 0.04, 0.08].forEach((pz) => {
+      const pin = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.012, 0.012, 0.04, 12)), goldMat);
+      pin.rotation.z = Math.PI / 2;
+      pin.position.set(-0.07, 0, pz);
+      addMesh(pin);
+    });
   });
 
   // 6. Speakers (Quad Array)
@@ -321,13 +314,6 @@ export function buildProceduralLaptop(
     addMesh(keybed, true);
   });
 
-  // 9. Hinge
-  registerPart('book-hinge', [0, hingeY, hingeZ], [0, 0.45, -0.45], (_g, addMesh) => {
-    const hingeGeo = trackGeo(new THREE.CylinderGeometry(0.065, 0.065, 2.25, 24));
-    hingeGeo.rotateZ(Math.PI / 2);
-    const hingeBar = new THREE.Mesh(hingeGeo, darkMetalMat);
-    addMesh(hingeBar, true);
-  });
 
   // 10. Display Panel (tilted at realistic open laptop angle)
   const lidCenterY = hingeY + 1.12 * Math.cos(lidTiltX);

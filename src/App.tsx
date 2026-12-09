@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AssistantView } from './components/AssistantView';
 import { CollectionView } from './components/CollectionView';
 import { DiscoverView } from './components/DiscoverView';
 import { ExplorerView } from './components/ExplorerView';
+import { HomeView } from './components/HomeView';
 import { LibraryView } from './components/LibraryView';
 import { TopNav } from './components/TopNav';
 import {
@@ -15,7 +15,7 @@ import {
 import { loadCollection, saveCollection, SavedCollection } from './utils/storage';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<AppTab>('discover');
+  const [activeTab, setActiveTab] = useState<AppTab>('home');
   const [activeDeviceId, setActiveDeviceId] = useState<DeviceId>('vision-one');
   const [explodePercent, setExplodePercent] = useState<number>(0);
   const [selectedComponentId, setSelectedComponentId] =
@@ -28,7 +28,6 @@ export default function App() {
   const [libraryDetailId, setLibraryDetailId] = useState<HardwareComponentId | null>(
     null
   );
-  const [pendingQuestion, setPendingQuestion] = useState<string | null>(null);
 
   const [collection, setCollection] = useState<SavedCollection>(() => loadCollection());
 
@@ -108,7 +107,6 @@ export default function App() {
             setExplodePercent(options.explode);
           } else if (
             comp.linked3DPartId !== 'front-display' &&
-            comp.linked3DPartId !== 'back-glass' &&
             comp.linked3DPartId !== 'frame'
           ) {
             setExplodePercent((curr) => (curr < 55 ? 65 : curr));
@@ -138,14 +136,8 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const askAssistant = useCallback((question: string) => {
-    setPendingQuestion(question);
-    setActiveTab('assistant');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
   return (
-    <div className="min-h-screen bg-[#090B0F] text-[#F2F4F8]">
+    <div className="min-h-screen bg-[#090B0F] text-white">
       <TopNav
         activeTab={activeTab}
         collectionCount={totalCollectionCount}
@@ -156,12 +148,12 @@ export default function App() {
       />
 
       <main>
-        {activeTab === 'discover' && (
-          <DiscoverView
-            savedDeviceIds={collection.deviceIds}
-            onToggleSaveDevice={toggleSaveDevice}
-            onOpenExplorer={openExplorer}
-            onOpenLibraryComponent={openLibraryComponent}
+        {activeTab === 'home' && (
+          <HomeView
+            onStartExploring={(deviceId) =>
+              openExplorer({ deviceId: deviceId ?? activeDeviceId, explode: 0 })
+            }
+            onOpenPartInExplorer={(partId) => openExplorer({ partId })}
           />
         )}
 
@@ -178,7 +170,15 @@ export default function App() {
             onSelectComponent={setSelectedComponentId}
             onToggleSaveDevice={toggleSaveDevice}
             onToggleSaveComponent={toggleSaveComponent}
-            onAskAssistant={askAssistant}
+          />
+        )}
+
+        {activeTab === 'discover' && (
+          <DiscoverView
+            savedDeviceIds={collection.deviceIds}
+            onToggleSaveDevice={toggleSaveDevice}
+            onOpenExplorer={openExplorer}
+            onOpenLibraryComponent={openLibraryComponent}
           />
         )}
 
@@ -191,18 +191,6 @@ export default function App() {
             onToggleSaveDevice={toggleSaveDevice}
             onToggleSaveComponent={toggleSaveComponent}
             onViewIn3D={(deviceId, partId) => openExplorer({ deviceId, partId })}
-          />
-        )}
-
-        {activeTab === 'assistant' && (
-          <AssistantView
-            pendingQuestion={pendingQuestion}
-            activeDeviceId={activeDeviceId}
-            selectedComponentId={selectedComponentId}
-            explodePercent={explodePercent}
-            onConsumePendingQuestion={() => setPendingQuestion(null)}
-            onViewIn3D={(deviceId, partId) => openExplorer({ deviceId, partId })}
-            onRunExplorerAction={(action) => openExplorer(action)}
           />
         )}
 

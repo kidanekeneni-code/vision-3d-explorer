@@ -77,7 +77,7 @@ export function buildProceduralWatch(
 
   const faceTex = trackTex(createWatchFaceTexture(maxAnisotropy));
   const sipTex = trackTex(
-    createGenericBoardTexture(maxAnisotropy, 'VISION W1 SiP', 'DUAL-CORE · UWB')
+    createGenericBoardTexture(maxAnisotropy, 'APPLE S10 SiP', '64GB · WATCHOS 11', '#141129')
   );
   const batteryTex = trackTex(createLaptopBatteryTexture(maxAnisotropy));
 
@@ -170,8 +170,8 @@ export function buildProceduralWatch(
     addMesh(caseMesh, true);
   });
 
-  // 3. Crown / Button
-  registerPart('watch-crown-button', [0.78, 0.18, 0.02], [0.76, 0.1, 0.12], (_g, addMesh) => {
+  // 3. Digital Crown
+  registerPart('watch-crown', [0.78, 0.2, 0.02], [0.82, 0.15, 0.12], (_g, addMesh) => {
     const crownShaft = new THREE.Mesh(
       trackGeo(new THREE.CylinderGeometry(0.13, 0.13, 0.16, 24)),
       titaniumMat
@@ -181,21 +181,23 @@ export function buildProceduralWatch(
 
     const crownAccent = new THREE.Mesh(
       trackGeo(new THREE.CylinderGeometry(0.1, 0.1, 0.03, 24)),
-      trackMat(new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.25, metalness: 0.5 }))
+      trackMat(new THREE.MeshStandardMaterial({ color: 0x8b5cf6, roughness: 0.25, metalness: 0.5 }))
     );
     crownAccent.rotation.z = Math.PI / 2;
     crownAccent.position.x = 0.075;
     addMesh(crownAccent);
+  });
 
+  // 4. Side Button
+  registerPart('watch-side-button', [0.76, -0.32, 0.02], [0.82, -0.28, 0.12], (_g, addMesh) => {
     const sideButton = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.09, 0.36, 0.14)),
       titaniumMat
     );
-    sideButton.position.set(-0.02, -0.45, 0);
     addMesh(sideButton, true);
   });
 
-  // 4. Speaker / Microphone
+  // 5. Speaker / Microphone
   registerPart('watch-speaker-mic', [-0.75, 0, 0.02], [-0.74, 0, 0.05], (_g, addMesh) => {
     const chamber = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.14, 0.62, 0.22)),
@@ -205,7 +207,7 @@ export function buildProceduralWatch(
 
     const grille = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.04, 0.42, 0.07)),
-      trackMat(new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.6, roughness: 0.3 }))
+      trackMat(new THREE.MeshStandardMaterial({ color: 0x8b5cf6, metalness: 0.6, roughness: 0.3 }))
     );
     grille.position.x = -0.065;
     addMesh(grille);
@@ -300,47 +302,44 @@ export function buildProceduralWatch(
     });
   });
 
-  // 9. Top Strap
-  registerPart('watch-top-strap', [0, 1.46, -0.02], [0, 0.92, 0.12], (_g, addMesh) => {
-    const lug = new THREE.Mesh(
+  // 10. Watch Strap (Top & Bottom Fluoroelastomer Bands)
+  registerPart('watch-strap', [0, 0, -0.02], [0, 0, -0.95], (_g, addMesh) => {
+    const topLug = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.92, 0.16, 0.22)),
       titaniumMat
     );
-    lug.position.y = -0.52;
-    addMesh(lug, true);
+    topLug.position.y = 0.94;
+    addMesh(topLug, true);
 
-    const band = new THREE.Mesh(
+    const topBand = new THREE.Mesh(
       trackGeo(createExtrudedRoundedBox(0.86, 1.05, 0.14, 0.12, 0.02)),
       strapMat
     );
-    band.rotation.x = -0.18;
-    band.position.set(0, 0.05, -0.1);
-    addMesh(band, true);
-  });
+    topBand.rotation.x = -0.18;
+    topBand.position.set(0, 1.51, -0.1);
+    addMesh(topBand, true);
 
-  // 10. Bottom Strap
-  registerPart('watch-bottom-strap', [0, -1.46, -0.02], [0, -0.92, 0.12], (_g, addMesh) => {
-    const lug = new THREE.Mesh(
+    const botLug = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.92, 0.16, 0.22)),
       titaniumMat
     );
-    lug.position.y = 0.52;
-    addMesh(lug, true);
+    botLug.position.y = -0.94;
+    addMesh(botLug, true);
 
-    const band = new THREE.Mesh(
+    const botBand = new THREE.Mesh(
       trackGeo(createExtrudedRoundedBox(0.86, 1.05, 0.14, 0.12, 0.02)),
       strapMat
     );
-    band.rotation.x = 0.18;
-    band.position.set(0, -0.05, -0.1);
-    addMesh(band, true);
+    botBand.rotation.x = 0.18;
+    botBand.position.set(0, -1.51, -0.1);
+    addMesh(botBand, true);
 
     const claspPin = new THREE.Mesh(
       trackGeo(new THREE.CylinderGeometry(0.05, 0.05, 0.16, 16)),
       titaniumMat
     );
     claspPin.rotation.x = Math.PI / 2;
-    claspPin.position.set(0, -0.25, -0.14);
+    claspPin.position.set(0, -1.71, -0.14);
     addMesh(claspPin);
   });
 

@@ -157,6 +157,7 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'car-battery-pack':
       return BatteryCharging;
     case 'camera-module':
+    case 'phone-front-camera':
     case 'book-webcam':
     case 'tab-front-camera':
     case 'tab-rear-camera':
@@ -170,10 +171,10 @@ function getComponentIcon(comp: HardwareComponent) {
       return Camera;
     case 'logic-board':
     case 'book-motherboard':
-    case 'book-cooling-fan':
     case 'sound-bluetooth':
     case 'play-motherboard':
     case 'play-cooling-fan':
+    case 'play-heatsink':
     case 'tab-motherboard':
     case 'watch-motherboard':
     case 'view-motherboard':
@@ -196,7 +197,11 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'speaker':
       return Speaker;
     case 'charging-port':
+    case 'book-magsafe':
+    case 'play-usb-ports':
+    case 'play-hdmi-port':
     case 'tab-usbc-port':
+    case 'tab-smart-connector':
     case 'view-hdmi-usb':
     case 'buds-usbc-port':
     case 'air-ethernet-ports':
@@ -210,11 +215,13 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'lamp-power-cable':
     case 'lamp-usb-port':
       return Plug;
-    case 'buttons':
+    case 'phone-s-pen':
+    case 'watch-crown':
+    case 'watch-side-button':
       return Sliders;
     case 'sim-tray':
+    case 'sound-carrying-case':
       return Shield;
-    case 'sensors':
     case 'watch-hr-sensor':
     case 'air-antenna-1':
     case 'air-antenna-2':
@@ -285,13 +292,12 @@ export function LibraryView({
     <div className="mx-auto max-w-[1360px] px-4 py-8 pb-24 sm:px-6 md:py-10 md:pb-16 space-y-8">
       {/* Header & Search */}
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <div className="space-y-2">
-          <h1 className="font-display text-2xl font-bold text-white sm:text-3xl">
-            Object Library
+        <div className="space-y-1.5">
+          <h1 className="font-display text-3xl font-bold text-white">
+            Library
           </h1>
-          <p className="text-sm text-slate-400">
-            Browse all {ALL_DEVICES.length} complete Vision devices and {HARDWARE_COMPONENTS.length} internal
-            hardware components, inspect detail sheets, or jump straight into 3D.
+          <p className="text-base text-slate-300">
+            Browse all {ALL_DEVICES.length} devices and {HARDWARE_COMPONENTS.length} parts.
           </p>
         </div>
 
@@ -299,14 +305,14 @@ export function LibraryView({
           <label htmlFor="library-search" className="sr-only">
             Search devices and components
           </label>
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             id="library-search"
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Filter by device, part, or spec..."
-            className="w-full rounded-xl border border-white/12 bg-[#11151C] py-2.5 pl-10 pr-9 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
+            placeholder="Search device, part, or spec..."
+            className="min-h-[48px] w-full rounded-xl border border-white/15 bg-[#11131A] py-2.5 pl-11 pr-9 text-sm text-white placeholder:text-slate-500 focus:border-violet-400 focus:outline-none"
           />
           {searchQuery && (
             <button
@@ -323,13 +329,13 @@ export function LibraryView({
 
       {/* Device Filter Bar */}
       <div className="space-y-3 border-b border-white/10 pb-5">
-        <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-[#11151C] p-1 border border-white/8 w-fit">
+        <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-[#11131A] p-1 border border-white/10 w-fit">
           <button
             type="button"
             onClick={() => setSelectedDevice('All')}
-            className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+            className={`min-h-[44px] rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
               selectedDevice === 'All'
-                ? 'bg-sky-500 text-slate-950 font-semibold'
+                ? 'bg-violet-500 text-white font-semibold'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -342,9 +348,9 @@ export function LibraryView({
                 key={dev.id}
                 type="button"
                 onClick={() => setSelectedDevice(dev.id)}
-                className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`min-h-[44px] rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-sky-500 text-slate-950 font-semibold'
+                    ? 'bg-violet-500 text-white font-semibold'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -356,7 +362,7 @@ export function LibraryView({
 
         {/* Category Filters */}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-[#11151C] p-1 border border-white/8">
+          <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-[#11131A] p-1 border border-white/10">
             {CATEGORIES.map((category) => {
               const active = selectedCategory === category;
               return (
@@ -391,10 +397,11 @@ export function LibraryView({
               const Icon = getDeviceIcon(dev.id);
               const saved = savedDeviceIds.includes(dev.id);
               const visual = DEVICE_STUDIO_VISUALS[dev.id];
+              const isReal = dev.verified === 'real';
               return (
                 <div
                   key={dev.id}
-                  className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#11151C] p-5 transition-colors hover:border-white/25"
+                  className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#11131A] p-5 transition-colors hover:border-violet-400/40"
                 >
                   <div>
                     <StudioVisualImage
@@ -404,17 +411,21 @@ export function LibraryView({
                       FallbackIcon={Icon}
                     />
                     <div className="mt-3.5 flex items-center justify-between gap-2">
-                      <span className="text-[11px] text-slate-400">
-                        {visual.sourceKind === 'nano-banana-render'
-                          ? 'AI-generated visual'
-                          : 'Studio visual'}
+                      <span
+                        className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+                          isReal
+                            ? 'bg-violet-500/20 text-violet-300'
+                            : 'bg-white/10 text-slate-300'
+                        }`}
+                      >
+                        {isReal ? 'Real device' : 'Concept — example device'}
                       </span>
                       <button
                         type="button"
                         onClick={() => onToggleSaveDevice(dev.id)}
                         className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                           saved
-                            ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
+                            ? 'border-violet-400/50 bg-violet-500/20 text-violet-300'
                             : 'border-white/10 bg-[#090B0F] text-slate-400 hover:text-white'
                         }`}
                       >
@@ -428,25 +439,27 @@ export function LibraryView({
                     <h3 className="mt-1 font-display text-lg font-semibold text-white">
                       {dev.name}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-400 line-clamp-2">
-                      {dev.summary}
-                    </p>
+                    {!isReal && (
+                      <p className="mt-1 text-xs text-slate-400">
+                        Example device — specs are illustrative, not a real model.
+                      </p>
+                    )}
                   </div>
 
-                  <div className="mt-5 flex items-center gap-2 border-t border-white/8 pt-4">
+                  <div className="mt-5 flex items-center gap-2 border-t border-white/10 pt-4">
                     <button
                       type="button"
                       onClick={() => setActiveDeviceModal(dev)}
-                      className="flex-1 rounded-xl border border-white/12 bg-[#090B0F] px-3 py-2 text-xs font-medium text-slate-200 hover:border-white/25 hover:text-white whitespace-nowrap"
+                      className="min-h-[48px] flex-1 rounded-xl border border-white/12 bg-[#090B0F] px-3 py-2 text-xs font-medium text-white hover:border-violet-400/40 whitespace-nowrap"
                     >
                       Specs
                     </button>
                     <button
                       type="button"
                       onClick={() => onViewIn3D(dev.id)}
-                      className="inline-flex items-center gap-1 rounded-xl bg-sky-500/15 px-3 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/25 whitespace-nowrap"
+                      className="min-h-[48px] inline-flex items-center gap-1 rounded-xl bg-violet-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-violet-400 whitespace-nowrap"
                     >
-                      <span>View in 3D</span>
+                      <span>Explore</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
@@ -496,7 +509,7 @@ export function LibraryView({
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#090B0F] text-sky-400">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#090B0F] text-violet-400">
                         <Icon className="h-5 w-5" />
                       </div>
                       <button
@@ -507,7 +520,7 @@ export function LibraryView({
                         }
                         className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                           saved
-                            ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
+                            ? 'border-violet-400/50 bg-violet-500/15 text-violet-300'
                             : 'border-white/10 bg-[#090B0F] text-slate-400 hover:text-white'
                         }`}
                       >
@@ -555,7 +568,7 @@ export function LibraryView({
                       <button
                         type="button"
                         onClick={() => onViewIn3D(comp.deviceId, comp.id)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-sky-500/15 px-3 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/25 whitespace-nowrap"
+                        className="min-h-[48px] inline-flex items-center gap-1.5 rounded-xl bg-violet-500/15 px-3 py-2 text-xs font-semibold text-violet-300 hover:bg-violet-500/25 whitespace-nowrap"
                       >
                         <span>View in 3D</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -583,18 +596,35 @@ export function LibraryView({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
-              <div className="space-y-1">
-                <p className="text-xs text-slate-400">
-                  {activeDeviceModal.deviceType} · {activeDeviceModal.releaseYear} ·{' '}
-                  {activeDeviceModal.subtitle}
-                </p>
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    className={`rounded-md px-2.5 py-0.5 text-xs font-semibold ${
+                      activeDeviceModal.verified === 'real'
+                        ? 'bg-violet-500/20 text-violet-300'
+                        : 'bg-white/10 text-slate-300'
+                    }`}
+                  >
+                    {activeDeviceModal.verified === 'real'
+                      ? 'Real device'
+                      : 'Concept — example device'}
+                  </span>
+                  <span className="text-xs text-slate-400">
+                    {activeDeviceModal.deviceType} · {activeDeviceModal.releaseYear} ·{' '}
+                    {activeDeviceModal.source}
+                  </span>
+                </div>
                 <h2
                   id="device-modal-title"
                   className="font-display text-2xl font-bold text-white"
                 >
                   {activeDeviceModal.name}
                 </h2>
-                <p className="text-sm text-slate-300 pt-1">{activeDeviceModal.summary}</p>
+                <p className="text-sm text-slate-300 pt-1">
+                  {activeDeviceModal.verified === 'real'
+                    ? activeDeviceModal.summary
+                    : 'Example device — specs are illustrative, not a real model.'}
+                </p>
               </div>
               <button
                 type="button"
@@ -633,7 +663,7 @@ export function LibraryView({
                         aspectClass="aspect-[4/3]"
                         eager
                       />
-                      <p className="text-[11px] text-sky-400">
+                      <p className="text-[11px] text-violet-400">
                         AI-generated exploded technical illustration (Nano Banana)
                       </p>
                     </div>
@@ -668,7 +698,7 @@ export function LibraryView({
                 onClick={() => onToggleSaveDevice(activeDeviceModal.id)}
                 className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors ${
                   savedDeviceIds.includes(activeDeviceModal.id)
-                    ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
+                    ? 'border-violet-400/50 bg-violet-500/15 text-violet-300'
                     : 'border-white/15 bg-[#090B0F] text-slate-200 hover:border-white/30'
                 }`}
               >
@@ -690,7 +720,7 @@ export function LibraryView({
                   setActiveDeviceModal(null);
                   onViewIn3D(id);
                 }}
-                className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-2.5 text-xs font-semibold text-slate-950 hover:bg-sky-400"
+                className="inline-flex items-center gap-2 rounded-xl bg-violet-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-400 min-h-[48px]"
               >
                 <span>View {activeDeviceModal.name} in 3D</span>
                 <ArrowRight className="h-4 w-4" />
@@ -726,7 +756,7 @@ export function LibraryView({
                 >
                   {detailComponent.name}
                 </h2>
-                <p className="text-sm text-sky-300">{detailComponent.shortRole}</p>
+                <p className="text-sm text-violet-300">{detailComponent.shortRole}</p>
               </div>
               <button
                 type="button"
@@ -769,7 +799,7 @@ export function LibraryView({
               </div>
 
               <div className="rounded-xl border border-white/8 bg-[#090B0F] p-4">
-                <h3 className="text-xs font-semibold text-sky-400">Fun Fact</h3>
+                <h3 className="text-xs font-semibold text-violet-400">Fun Fact</h3>
                 <p className="mt-1 text-sm leading-relaxed text-slate-300">
                   {detailComponent.funFact}
                 </p>
@@ -782,7 +812,7 @@ export function LibraryView({
                 onClick={() => onToggleSaveComponent(detailComponent.id)}
                 className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors ${
                   savedComponentIds.includes(detailComponent.id)
-                    ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
+                    ? 'border-violet-400/50 bg-violet-500/15 text-violet-300'
                     : 'border-white/15 bg-[#090B0F] text-slate-200 hover:border-white/30'
                 }`}
               >
@@ -805,7 +835,7 @@ export function LibraryView({
                   closeDetail();
                   onViewIn3D(deviceId, id);
                 }}
-                className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-2.5 text-xs font-semibold text-slate-950 hover:bg-sky-400"
+                className="inline-flex items-center gap-2 rounded-xl bg-violet-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-400 min-h-[48px]"
               >
                 <span>View in 3D</span>
                 <ArrowRight className="h-4 w-4" />
