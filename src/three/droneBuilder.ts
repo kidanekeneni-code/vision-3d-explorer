@@ -23,7 +23,10 @@ export function buildProceduralDrone(
   };
 
   const fcTex = trackTex(
-    createGenericBoardTexture(maxAnisotropy, 'VISION FLIGHT AVIONICS', 'DUAL IMU · 4-IN-1 ESC')
+    createGenericBoardTexture(maxAnisotropy, 'DJI MINI 4 PRO', 'SUB-249G · O4 20KM · 4K60')
+  );
+  const rcScreenTex = trackTex(
+    createGenericBoardTexture(maxAnisotropy, 'DJI RC 2 LINK', 'O4 HD VIDEO · 20KM MAX', '#0f172a')
   );
   const batteryTex = trackTex(createLaptopBatteryTexture(maxAnisotropy));
 
@@ -34,10 +37,17 @@ export function buildProceduralDrone(
     trackMat
   );
 
+  const shellMat = trackMat(
+    new THREE.MeshStandardMaterial({
+      color: 0x9aa3b2,
+      roughness: 0.44,
+      metalness: 0.25,
+    })
+  );
   const carbonMat = trackMat(
     new THREE.MeshStandardMaterial({
       color: 0x202632,
-      roughness: 0.46,
+      roughness: 0.48,
       metalness: 0.35,
     })
   );
@@ -51,43 +61,55 @@ export function buildProceduralDrone(
   );
   const bladeMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0x11161f,
-      roughness: 0.38,
+      color: 0x161b24,
+      roughness: 0.36,
       metalness: 0.22,
     })
   );
 
   const buildRotorPair = (
     mirror: number,
+    px: number,
+    py: number,
+    pz: number,
     addMesh: (mesh: THREE.Mesh, addEdges?: boolean) => void
   ) => {
     const hub = new THREE.Mesh(
       trackGeo(new THREE.CylinderGeometry(0.11, 0.13, 0.08, 20)),
       brushedMat
     );
+    hub.position.set(px, py, pz);
     addMesh(hub, true);
 
     const bladeA = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(1.18, 0.018, 0.12)), bladeMat);
+    bladeA.position.set(px, py, pz);
     bladeA.rotation.y = mirror * 0.25;
     bladeA.rotation.x = mirror * 0.08;
     addMesh(bladeA, true);
 
     const tipA = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.14, 0.02, 0.12)),
-      trackMat(new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 }))
+      trackMat(new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.3 }))
     );
-    tipA.position.set(0.54, 0, mirror * -0.14);
+    tipA.position.set(px + 0.54, py, pz + mirror * -0.14);
     tipA.rotation.y = mirror * 0.25;
     addMesh(tipA);
   };
 
-  // 1. Drone Body (Central Carbon Chassis + 4 Arms + 4 Motor Bells)
+  // 1. Sub-249g Foldable Airframe & Internal Flight Board
   registerPart('drone-body', [0, 0, 0], [0, 0, 0], (_g, addMesh) => {
     const fuselage = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.95, 0.36, 1.85)),
-      carbonMat
+      trackGeo(new THREE.BoxGeometry(0.92, 0.36, 1.82)),
+      shellMat
     );
     addMesh(fuselage, true);
+
+    const fcBoard = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.7, 0.06, 1.25)),
+      trackMat(new THREE.MeshStandardMaterial({ map: fcTex, roughness: 0.48, metalness: 0.28 }))
+    );
+    fcBoard.position.y = -0.02;
+    addMesh(fcBoard, true);
 
     const arms: [number, number, number, number][] = [
       [-0.88, 0.08, 0.82, -0.68],
@@ -96,43 +118,57 @@ export function buildProceduralDrone(
       [0.88, -0.02, -0.82, -0.68],
     ];
     arms.forEach(([ax, ay, az, rotY]) => {
-      const arm = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.14, 0.09, 1.38)), carbonMat);
+      const arm = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.14, 0.09, 1.38)), shellMat);
       arm.position.set(ax, ay, az);
       arm.rotation.y = rotY;
       addMesh(arm, true);
     });
 
-    const motors: [number, number, number][] = [
-      [-1.36, 0.14, 1.32],
-      [1.36, 0.14, 1.32],
-      [-1.36, 0.04, -1.32],
-      [1.36, 0.04, -1.32],
+    // Integrated front landing legs
+    const legCoords: [number, number][] = [
+      [-1.12, 1.08],
+      [1.12, 1.08],
     ];
-    motors.forEach(([mx, my, mz]) => {
+    legCoords.forEach(([lx, lz]) => {
+      const strut = new THREE.Mesh(
+        trackGeo(new THREE.CylinderGeometry(0.04, 0.03, 0.42, 12)),
+        shellMat
+      );
+      strut.position.set(lx, -0.18, lz);
+      addMesh(strut, true);
+    });
+  });
+
+  // 2–5. Four Brushless Motors
+  const motorSpecs: [
+    'drone-motor-fl' | 'drone-motor-fr' | 'drone-motor-rl' | 'drone-motor-rr',
+    [number, number, number],
+    [number, number, number]
+  ][] = [
+    ['drone-motor-fl', [-1.36, 0.14, 1.32], [-0.45, 0.6, 0.45]],
+    ['drone-motor-fr', [1.36, 0.14, 1.32], [0.45, 0.6, 0.45]],
+    ['drone-motor-rl', [-1.36, 0.04, -1.32], [-0.45, 0.6, -0.45]],
+    ['drone-motor-rr', [1.36, 0.04, -1.32], [0.45, 0.6, -0.45]],
+  ];
+  motorSpecs.forEach(([id, pos, exp]) => {
+    registerPart(id, pos, exp, (_g, addMesh) => {
       const bell = new THREE.Mesh(
         trackGeo(new THREE.CylinderGeometry(0.18, 0.18, 0.16, 24)),
         brushedMat
       );
-      bell.position.set(mx, my, mz);
       addMesh(bell, true);
     });
   });
 
-  // 2–5. Four Propellers
-  registerPart('drone-prop-fl', [-1.36, 0.26, 1.32], [-0.45, 1.02, 0.42], (_g, addMesh) => {
-    buildRotorPair(1, addMesh);
-  });
-  registerPart('drone-prop-fr', [1.36, 0.26, 1.32], [0.45, 1.02, 0.42], (_g, addMesh) => {
-    buildRotorPair(-1, addMesh);
-  });
-  registerPart('drone-prop-rl', [-1.36, 0.16, -1.32], [-0.45, 1.02, -0.42], (_g, addMesh) => {
-    buildRotorPair(-1, addMesh);
-  });
-  registerPart('drone-prop-rr', [1.36, 0.16, -1.32], [0.45, 1.02, -0.42], (_g, addMesh) => {
-    buildRotorPair(1, addMesh);
+  // 6. Quick-Release Low-Noise Propellers (All 4 Rotors)
+  registerPart('drone-propellers', [0, 0.24, 0], [0, 1.08, 0], (_g, addMesh) => {
+    buildRotorPair(1, -1.36, 0.02, 1.32, addMesh);
+    buildRotorPair(-1, 1.36, 0.02, 1.32, addMesh);
+    buildRotorPair(-1, -1.36, -0.08, -1.32, addMesh);
+    buildRotorPair(1, 1.36, -0.08, -1.32, addMesh);
   });
 
-  // 6. Camera / Gimbal (3-Axis Stabilized 4K HDR)
+  // 7. 3-Axis 4K/60fps HDR Camera Gimbal
   registerPart('drone-gimbal', [0, -0.18, 1.04], [0, -0.32, 1.18], (_g, addMesh) => {
     const yoke = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.42, 0.28, 0.22)),
@@ -163,8 +199,8 @@ export function buildProceduralDrone(
     addMesh(lens);
   });
 
-  // 7. Battery (3,850 mAh 4S Smart Pack)
-  registerPart('drone-battery', [0, 0.24, -0.18], [0, 1.12, -0.62], (_g, addMesh) => {
+  // 8. Intelligent Flight Battery
+  registerPart('drone-battery', [0, 0.24, -0.18], [0, 1.12, -0.78], (_g, addMesh) => {
     const pack = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.76, 0.26, 1.18)),
       trackMat(new THREE.MeshStandardMaterial({ map: batteryTex, roughness: 0.45, metalness: 0.2 }))
@@ -172,42 +208,8 @@ export function buildProceduralDrone(
     addMesh(pack, true);
   });
 
-  // 8. Motherboard / Flight Controller
-  registerPart('drone-flight-controller', [0, -0.02, 0], [0, -0.58, 0], (_g, addMesh) => {
-    const fcBoard = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.76, 0.05, 1.35)),
-      trackMat(new THREE.MeshStandardMaterial({ map: fcTex, roughness: 0.48, metalness: 0.28 }))
-    );
-    addMesh(fcBoard, true);
-
-    const imuCube = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.24, 0.08, 0.24)),
-      brushedMat
-    );
-    imuCube.position.y = 0.05;
-    addMesh(imuCube);
-  });
-
-  // 9. Landing Legs
-  registerPart('drone-landing-legs', [0, -0.35, 0], [0, -0.95, 0], (_g, addMesh) => {
-    const legCoords: [number, number][] = [
-      [-1.12, 1.08],
-      [1.12, 1.08],
-      [-0.48, -0.78],
-      [0.48, -0.78],
-    ];
-    legCoords.forEach(([lx, lz]) => {
-      const strut = new THREE.Mesh(
-        trackGeo(new THREE.CylinderGeometry(0.045, 0.035, 0.48, 12)),
-        carbonMat
-      );
-      strut.position.set(lx, 0, lz);
-      addMesh(strut, true);
-    });
-  });
-
-  // 10. Obstacle Sensors (Forward Stereo Vision + Downward ToF)
-  registerPart('drone-obstacle-sensors', [0, 0.08, 0.98], [0, 0.48, 1.12], (_g, addMesh) => {
+  // 9. Omnidirectional Vision Obstacle Sensors
+  registerPart('drone-obstacle-sensors', [0, 0.08, 0.96], [0, 0.48, 1.12], (_g, addMesh) => {
     const bracket = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.72, 0.16, 0.16)),
       carbonMat
@@ -226,6 +228,41 @@ export function buildProceduralDrone(
       const eye = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.065, 16, 14)), eyeMat);
       eye.position.set(ex, 0, 0.08);
       addMesh(eye);
+    });
+  });
+
+  // 10. DJI RC 2 / RC-N2 Remote Controller (Accessory)
+  registerPart('drone-remote-controller', [2.15, -0.25, 0.35], [0.85, -0.35, 0.55], (_g, addMesh) => {
+    const body = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(1.18, 0.2, 0.78)),
+      carbonMat
+    );
+    body.rotation.x = -0.35;
+    addMesh(body, true);
+
+    const screen = new THREE.Mesh(
+      trackGeo(new THREE.PlaneGeometry(0.9, 0.52)),
+      trackMat(
+        new THREE.MeshStandardMaterial({
+          map: rcScreenTex,
+          emissive: 0xffffff,
+          emissiveMap: rcScreenTex,
+          emissiveIntensity: 0.35,
+          roughness: 0.18,
+        })
+      )
+    );
+    screen.rotation.x = -Math.PI / 2 - 0.35;
+    screen.position.set(0, 0.11, -0.02);
+    addMesh(screen);
+
+    [-0.42, 0.42].forEach((sx) => {
+      const stick = new THREE.Mesh(
+        trackGeo(new THREE.CylinderGeometry(0.035, 0.045, 0.18, 12)),
+        brushedMat
+      );
+      stick.position.set(sx, 0.16, 0.22);
+      addMesh(stick);
     });
   });
 

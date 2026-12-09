@@ -129,8 +129,7 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'keys-rgb-strip':
     case 'mon-display-panel':
     case 'pwr-led-display':
-    case 'car-headlights':
-    case 'cycle-lights':
+    case 'car-touchscreen':
     case 'lamp-led-panel':
       return Monitor;
     case 'battery':
@@ -142,9 +141,7 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'watch-charging-contacts':
     case 'view-power-supply':
     case 'cam-battery':
-    case 'home-psu':
     case 'home-power-cable':
-    case 'buds-battery':
     case 'buds-case-battery':
     case 'drone-battery':
     case 'air-psu':
@@ -152,9 +149,10 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'mouse-battery':
     case 'mon-psu':
     case 'pwr-battery-cells':
-    case 'pwr-wireless-coil':
-    case 'pwr-heat-shield':
+    case 'pwr-temp-sensor':
     case 'car-battery-pack':
+    case 'lamp-driver-board':
+    case 'lamp-power-contacts':
       return BatteryCharging;
     case 'camera-module':
     case 'phone-front-camera':
@@ -163,7 +161,6 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'tab-rear-camera':
     case 'cam-lens':
     case 'cam-sensor':
-    case 'cam-flash':
     case 'cam-viewfinder':
     case 'drone-gimbal':
     case 'drone-obstacle-sensors':
@@ -179,22 +176,30 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'watch-motherboard':
     case 'view-motherboard':
     case 'view-wifi-bt':
+    case 'cam-processor':
     case 'home-motherboard':
     case 'home-wifi-bt':
-    case 'drone-flight-controller':
+    case 'buds-h3-board':
+    case 'drone-motor-fl':
+    case 'drone-motor-fr':
+    case 'drone-motor-rl':
+    case 'drone-motor-rr':
     case 'air-motherboard':
     case 'air-wifi-radio':
-    case 'keys-pcb':
     case 'keys-bluetooth':
-    case 'mouse-pcb':
     case 'mouse-dongle':
     case 'mon-scaler-board':
     case 'pwr-pcb':
+    case 'car-front-motor':
     case 'car-electric-motor':
     case 'cycle-drivetrain':
-    case 'cycle-derailleur':
+    case 'lamp-color-chip':
+    case 'lamp-wireless-module':
       return Cpu;
     case 'speaker':
+    case 'home-tweeter':
+    case 'home-woofer':
+    case 'buds-drivers':
       return Speaker;
     case 'charging-port':
     case 'book-magsafe':
@@ -208,24 +213,27 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'keys-usbc-cable':
     case 'mouse-usbc-port':
     case 'mon-ports':
+    case 'mon-displayport':
+    case 'mon-hdmi-port':
     case 'pwr-usbc-port':
+    case 'pwr-usbc-port-2':
     case 'pwr-usba-port':
     case 'pwr-cable':
     case 'car-charging-port':
-    case 'lamp-power-cable':
-    case 'lamp-usb-port':
       return Plug;
     case 'phone-s-pen':
     case 'watch-crown':
     case 'watch-side-button':
+    case 'cam-hot-shoe':
+    case 'drone-remote-controller':
       return Sliders;
     case 'sim-tray':
     case 'sound-carrying-case':
+    case 'lamp-hue-bridge':
       return Shield;
     case 'watch-hr-sensor':
-    case 'air-antenna-1':
-    case 'air-antenna-2':
-    case 'air-antenna-3':
+    case 'buds-hr-sensor':
+    case 'air-antennas':
       return Radio;
     default:
       return Layers;

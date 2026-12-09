@@ -103,7 +103,7 @@ export type LayerPartId =
   | 'watch-speaker-mic'
   | 'watch-strap'
   | 'watch-charging-contacts'
-  // Vision View 65 (new)
+  // LG OLED evo C5 65-inch (2025)
   | 'view-display-panel'
   | 'view-back-cover'
   | 'view-stand-feet'
@@ -114,138 +114,138 @@ export type LayerPartId =
   | 'view-hdmi-usb'
   | 'view-remote'
   | 'view-wall-mount'
-  // Vision Cam One (unchanged)
-  | 'cam-lens'
+  // Sony Alpha A7 IV
   | 'cam-sensor'
+  | 'cam-lens'
   | 'cam-shutter-button'
-  | 'cam-display-screen'
   | 'cam-battery'
-  | 'cam-sd-slot'
-  | 'cam-flash'
   | 'cam-viewfinder'
+  | 'cam-display-screen'
+  | 'cam-processor'
+  | 'cam-sd-slot'
+  | 'cam-hot-shoe'
   | 'cam-body-grip'
-  | 'cam-mode-dial'
-  // Vision Home One (new)
-  | 'home-body'
+  // Amazon Echo (4th generation)
   | 'home-woofer'
   | 'home-tweeter'
   | 'home-mic-array'
   | 'home-motherboard'
-  | 'home-wifi-bt'
-  | 'home-psu'
-  | 'home-touch-controls'
-  | 'home-led-ring'
   | 'home-power-cable'
-  // Vision Buds One (new)
+  | 'home-body'
+  | 'home-led-ring'
+  | 'home-touch-controls'
+  | 'home-wifi-bt'
+  | 'home-base'
+  // Apple AirPods Pro 3
   | 'buds-left-earbud'
   | 'buds-right-earbud'
-  | 'buds-left-tip'
-  | 'buds-right-tip'
-  | 'buds-left-driver'
-  | 'buds-right-driver'
-  | 'buds-battery'
+  | 'buds-h3-board'
+  | 'buds-drivers'
+  | 'buds-hr-sensor'
+  | 'buds-microphones'
   | 'buds-charging-case'
-  | 'buds-case-battery'
   | 'buds-usbc-port'
-  // Vision Drone One (new)
-  | 'drone-body'
-  | 'drone-prop-fl'
-  | 'drone-prop-fr'
-  | 'drone-prop-rl'
-  | 'drone-prop-rr'
+  | 'buds-ear-tips'
+  | 'buds-case-battery'
+  // DJI Mini 4 Pro
   | 'drone-gimbal'
+  | 'drone-motor-fl'
+  | 'drone-motor-fr'
+  | 'drone-motor-rl'
+  | 'drone-motor-rr'
+  | 'drone-propellers'
   | 'drone-battery'
-  | 'drone-flight-controller'
-  | 'drone-landing-legs'
+  | 'drone-body'
   | 'drone-obstacle-sensors'
-  // Vision Air One (unchanged)
-  | 'air-body'
-  | 'air-antenna-1'
-  | 'air-antenna-2'
-  | 'air-antenna-3'
+  | 'drone-remote-controller'
+  // TP-Link Archer BE550
+  | 'air-antennas'
   | 'air-motherboard'
-  | 'air-wifi-radio'
   | 'air-ethernet-ports'
   | 'air-psu'
+  | 'air-wifi-radio'
   | 'air-led-indicators'
-  | 'air-power-button'
-  // Vision Keys One (new)
-  | 'keys-case'
+  | 'air-body'
+  | 'air-cooling-vents'
+  | 'air-reset-button'
+  | 'air-wall-mount'
+  // Logitech MX Keys S
   | 'keys-keycaps'
   | 'keys-switches'
-  | 'keys-pcb'
-  | 'keys-stabilisers'
-  | 'keys-usbc-cable'
-  | 'keys-rgb-strip'
-  | 'keys-wrist-rest'
   | 'keys-battery'
+  | 'keys-usbc-cable'
   | 'keys-bluetooth'
-  // Vision Mouse One (new)
-  | 'mouse-top-shell'
+  | 'keys-rgb-strip'
+  | 'keys-case'
+  | 'keys-palm-rest-area'
+  | 'keys-power-switch'
+  | 'keys-backlight-sensor'
+  // Logitech G PRO X SUPERLIGHT 2
+  | 'mouse-optical-sensor'
   | 'mouse-left-click'
   | 'mouse-right-click'
   | 'mouse-scroll-wheel'
-  | 'mouse-optical-sensor'
   | 'mouse-battery'
-  | 'mouse-pcb'
-  | 'mouse-side-buttons'
-  | 'mouse-usbc-port'
   | 'mouse-dongle'
-  // Vision Display 27 (new)
+  | 'mouse-usbc-port'
+  | 'mouse-top-shell'
+  | 'mouse-ptfe-feet'
+  | 'mouse-side-buttons'
+  // Dell UltraSharp 27 4K USB-C Hub Monitor U2723QE
   | 'mon-display-panel'
   | 'mon-stand'
-  | 'mon-base'
-  | 'mon-back-cover'
-  | 'mon-scaler-board'
-  | 'mon-psu'
-  | 'mon-speakers'
   | 'mon-ports'
+  | 'mon-displayport'
+  | 'mon-hdmi-port'
+  | 'mon-psu'
   | 'mon-controls'
   | 'mon-vesa-mount'
-  // Vision Power 20K (new)
-  | 'pwr-outer-case'
+  | 'mon-back-cover'
+  | 'mon-scaler-board'
+  // Anker 737 Power Bank (PowerCore 24K)
   | 'pwr-battery-cells'
-  | 'pwr-pcb'
   | 'pwr-usbc-port'
+  | 'pwr-usbc-port-2'
   | 'pwr-usba-port'
   | 'pwr-led-display'
   | 'pwr-power-button'
-  | 'pwr-wireless-coil'
+  | 'pwr-pcb'
+  | 'pwr-outer-case'
   | 'pwr-cable'
-  | 'pwr-heat-shield'
-  // Vision Car One (Phase 6)
-  | 'car-body-chassis'
+  | 'pwr-temp-sensor'
+  // Tesla Model 3 Long Range AWD (2024)
+  | 'car-battery-pack'
+  | 'car-front-motor'
+  | 'car-electric-motor'
+  | 'car-touchscreen'
   | 'car-front-wheels'
   | 'car-rear-wheels'
-  | 'car-battery-pack'
-  | 'car-electric-motor'
-  | 'car-windshield-glass'
-  | 'car-headlights'
-  | 'car-interior-seats'
-  | 'car-steering-wheel'
   | 'car-charging-port'
-  // Vision Cycle One (Phase 6)
+  | 'car-steering-wheel'
+  | 'car-windshield-glass'
+  | 'car-body-chassis'
+  // Trek Domane AL 2 (2024)
   | 'cycle-frame'
+  | 'cycle-carbon-fork'
   | 'cycle-front-wheel'
   | 'cycle-rear-wheel'
   | 'cycle-handlebars'
   | 'cycle-saddle'
   | 'cycle-drivetrain'
-  | 'cycle-pedals'
   | 'cycle-brakes'
-  | 'cycle-derailleur'
-  | 'cycle-lights'
-  // Vision Lamp One (Phase 6)
-  | 'lamp-base'
-  | 'lamp-arm'
-  | 'lamp-head'
+  | 'cycle-pedals'
+  | 'cycle-seat-post'
+  // Philips Hue White and Color Ambiance E27 smart bulb
   | 'lamp-led-panel'
-  | 'lamp-power-switch'
-  | 'lamp-power-cable'
   | 'lamp-shade'
-  | 'lamp-hinge'
-  | 'lamp-usb-port'
-  | 'lamp-dimmer';
+  | 'lamp-base'
+  | 'lamp-driver-board'
+  | 'lamp-color-chip'
+  | 'lamp-wireless-module'
+  | 'lamp-head'
+  | 'lamp-bulb-glass'
+  | 'lamp-power-contacts'
+  | 'lamp-hue-bridge';
 
 export type HardwareComponentId = LayerPartId;
 
@@ -562,40 +562,39 @@ export const VISION_WATCH_ONE: PhoneModel = {
 
 export const VISION_VIEW_65: PhoneModel = {
   id: 'vision-view-65',
-  name: 'Vision View 65',
-  deviceType: '65-inch Smart TV',
-  subtitle: '4K 144Hz QD-OLED Cinema Display',
-  releaseYear: '2026',
-  verified: 'concept',
-  source: 'Illustrative concept',
+  name: 'LG OLED evo C5 65-inch (2025)',
+  deviceType: 'TV',
+  subtitle: '65-inch 4K OLED evo · 144Hz · alpha 9 AI Processor Gen8',
+  releaseYear: '2025',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'A razor-thin 65-inch Quantum-Dot OLED panel featuring a Vision PQ1 AI image processor, 280W switching PSU, 60W 2.2-channel speaker bar, 4× HDMI 2.1 ports, VESA wall mount, and solar remote.',
+    'LG OLED evo C5 65-inch (2025) pairs a 65-inch 4K OLED evo panel (144Hz refresh) with the alpha 9 AI Processor Gen8, webOS 25, 4x HDMI 2.1 ports, Dolby Vision & Dolby Atmos, Filmmaker Mode, and 40W 2.2-channel speakers.',
   highlights: [
-    { label: 'Panel', value: '65-inch 4K QD-OLED · 144Hz' },
-    { label: 'Processor', value: 'Vision PQ1 Neural 4K Upscaler' },
-    { label: 'Audio', value: '60W 2.2-Channel Integrated Bar' },
-    { label: 'Ports', value: '4× HDMI 2.1 (48 Gbps) + 3× USB' },
-    { label: 'Wireless', value: 'Wi-Fi 7 + Bluetooth 5.3' },
-    { label: 'Mount & Remote', value: 'VESA 300×300 + Solar Remote' },
+    { label: 'Panel', value: '65-inch 4K OLED evo · 144Hz refresh' },
+    { label: 'Processor', value: 'alpha 9 AI Processor Gen8' },
+    { label: 'Platform', value: 'webOS 25 · Filmmaker Mode' },
+    { label: 'HDMI', value: '4x HDMI 2.1 ports' },
+    { label: 'HDR & Sound', value: 'Dolby Vision & Dolby Atmos · 40W 2.2-ch' },
+    { label: 'Dimensions & Weight', value: "Not listed — check the manufacturer's page" },
   ],
   fullSpecs: [
     {
-      group: 'Panel & Image Processing',
+      group: 'Panel & Processing',
       items: [
-        { label: 'Display', value: '65-inch 3840 × 2160 QD-OLED (1,500 nits)' },
-        { label: 'Refresh Rate', value: '144Hz VRR · 0.1 ms Response' },
-        { label: 'Processor', value: 'Vision PQ1 Quad-Core AI Image Engine' },
-        { label: 'Power Supply', value: '280W High-Efficiency Internal PSU' },
+        { label: 'Display', value: '65-inch 4K OLED evo panel' },
+        { label: 'Refresh Rate', value: '144Hz refresh' },
+        { label: 'Processor', value: 'alpha 9 AI Processor Gen8' },
+        { label: 'Smart OS', value: 'webOS 25' },
       ],
     },
     {
-      group: 'Connectivity, Sound & Mounting',
+      group: 'Audio, Ports & Extras',
       items: [
-        { label: 'I/O Block', value: '4× HDMI 2.1 (eARC) · 3× USB · Optical' },
-        { label: 'Wireless', value: 'Dual-Band Wi-Fi 7 + BT 5.3 Module' },
-        { label: 'Speakers', value: '60W 2.2-Channel Dual-Woofer Array' },
-        { label: 'Support', value: 'Brushed Pedestal Feet + VESA Wall Mount' },
-        { label: 'Remote', value: 'Anodized Aluminum Solar-Cell Remote' },
+        { label: 'Ports', value: '4x HDMI 2.1 ports' },
+        { label: 'Picture & Audio', value: 'Dolby Vision & Dolby Atmos · Filmmaker Mode' },
+        { label: 'Speakers', value: '40W 2.2-channel speakers' },
+        { label: 'Dimensions & Power Draw', value: "Not listed — check the manufacturer's page" },
       ],
     },
   ],
@@ -603,40 +602,39 @@ export const VISION_VIEW_65: PhoneModel = {
 
 export const VISION_CAM_ONE: PhoneModel = {
   id: 'vision-cam-one',
-  name: 'Vision Cam One',
-  deviceType: 'Mirrorless Camera',
-  subtitle: '45MP Full-Frame Stacked CMOS System',
-  releaseYear: '2026',
-  verified: 'concept',
-  source: 'Illustrative concept',
+  name: 'Sony Alpha A7 IV',
+  deviceType: 'Camera',
+  subtitle: '33MP Full-Frame Exmor R CMOS · BIONZ XR',
+  releaseYear: '2021',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'Built around a weather-sealed magnesium-alloy body, 45MP stabilized full-frame CMOS sensor, 50mm f/1.4 prime optics, 5.76M-dot OLED EVF, vari-angle LCD, and dual memory card slots.',
+    'Sony Alpha A7 IV combines a 33MP full-frame Exmor R CMOS sensor and BIONZ XR processor with 4K 60p video, 759-point phase-detection autofocus, 5-axis in-body stabilisation, 3-inch vari-angle touchscreen, 10 fps shooting, and NP-FZ100 battery.',
   highlights: [
-    { label: 'Sensor', value: '45MP Full-Frame Stacked CMOS' },
-    { label: 'Optics', value: '50mm f/1.4 Multi-Coated Prime' },
-    { label: 'Stabilization', value: '5-Axis 8-Stop In-Body IBIS' },
-    { label: 'Viewfinder', value: '5.76M-Dot 120Hz OLED EVF' },
-    { label: 'Video & Burst', value: '8K 30p RAW · 30 fps Electronic' },
-    { label: 'Storage & Power', value: 'Dual CFexpress/SD · 2,280 mAh' },
+    { label: 'Sensor', value: '33MP full-frame Exmor R CMOS sensor' },
+    { label: 'Processor', value: 'BIONZ XR processor' },
+    { label: 'Video & Burst', value: '4K 60p video · 10 fps continuous shooting' },
+    { label: 'Autofocus & IBIS', value: '759-pt phase-detect AF · 5-axis IBIS' },
+    { label: 'Screen & Battery', value: '3-inch vari-angle touchscreen · NP-FZ100' },
+    { label: 'Weight & Card Slots', value: "Not listed — check the manufacturer's page" },
   ],
   fullSpecs: [
     {
-      group: 'Imaging & Optics',
+      group: 'Sensor & Performance',
       items: [
-        { label: 'Image Sensor', value: '45MP Full-Frame BSI Stacked CMOS' },
-        { label: 'Prime Lens', value: '50mm f/1.4 · 14 Elements / 11 Groups' },
-        { label: 'Shutter', value: 'Two-Stage Mechanical + 1/32,000s Electronic' },
-        { label: 'Flash', value: 'Integrated Guide-12 Sync + Hot Shoe' },
+        { label: 'Image Sensor', value: '33MP full-frame Exmor R CMOS sensor' },
+        { label: 'Processor', value: 'BIONZ XR processor' },
+        { label: 'Autofocus', value: '759-point phase-detection autofocus' },
+        { label: 'Stabilisation', value: '5-axis in-body stabilisation' },
       ],
     },
     {
-      group: 'Body, Viewing & Media',
+      group: 'Video, Body & Power',
       items: [
-        { label: 'Chassis', value: 'Magnesium Alloy Frame + Textured Grip' },
-        { label: 'EVF & LCD', value: '5.76M EVF + 3.2" Vari-Angle Touchscreen' },
-        { label: 'Dials', value: 'Knurled Aluminum P/A/S/M Mode & Command' },
-        { label: 'Memory Slots', value: 'Dual CFexpress Type B + UHS-II SD' },
-        { label: 'Battery', value: '2,280 mAh Li-Ion (680 Shots CIPA)' },
+        { label: 'Video & Burst', value: '4K 60p video · 10 fps continuous shooting' },
+        { label: 'Screen', value: '3-inch vari-angle touchscreen' },
+        { label: 'Battery', value: 'NP-FZ100 battery' },
+        { label: 'Weight & EVF Resolution', value: "Not listed — check the manufacturer's page" },
       ],
     },
   ],
@@ -644,39 +642,39 @@ export const VISION_CAM_ONE: PhoneModel = {
 
 export const VISION_HOME_ONE: PhoneModel = {
   id: 'vision-home-one',
-  name: 'Vision Home One',
+  name: 'Amazon Echo (4th generation)',
   deviceType: 'Smart Speaker',
-  subtitle: '360° Spatial Audio & Neural Voice Hub',
-  releaseYear: '2026',
-  verified: 'concept',
-  source: 'Illustrative concept',
+  subtitle: '3.0-inch Woofer · Dual 0.8-inch Tweeters · Zigbee Hub',
+  releaseYear: '2020',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'Wrapped in acoustically transparent knit mesh, Vision Home One pairs a 4-inch high-excursion woofer, dome tweeter, 6-mic far-field array, Wi-Fi 6E / Thread radio, and capacitive LED ring.',
+    'Amazon Echo (4th generation) packs a 3.0-inch woofer and two 0.8-inch tweeters into a 5.7 x 5.7 x 5.2 inch sphere (34.2 oz) with Alexa voice assistant, a built-in Zigbee smart-home hub, Wi-Fi, and Bluetooth.',
   highlights: [
-    { label: 'Woofer', value: '4.0" Long-Throw Neodymium' },
-    { label: 'Tweeter', value: '20mm Silk-Dome Waveguide' },
-    { label: 'Microphones', value: '6-Mic Far-Field Beamforming' },
-    { label: 'Processor', value: 'Quad-Core Acoustic DSP SoC' },
-    { label: 'Connectivity', value: 'Wi-Fi 6E · BT 5.3 · Thread' },
-    { label: 'Power', value: '65W Internal PSU + Braided Cord' },
+    { label: 'Drivers', value: '3.0-inch woofer + two 0.8-inch tweeters' },
+    { label: 'Voice Assistant', value: 'Alexa voice assistant' },
+    { label: 'Smart Home', value: 'Built-in Zigbee smart-home hub' },
+    { label: 'Dimensions', value: '5.7 x 5.7 x 5.2 inches' },
+    { label: 'Weight', value: '34.2 oz' },
+    { label: 'Wireless', value: 'Wi-Fi & Bluetooth' },
   ],
   fullSpecs: [
     {
-      group: 'Acoustics & Voice',
+      group: 'Audio & Smart Home',
       items: [
-        { label: 'Low Frequency', value: '4.0-inch Down-Firing Woofer (45Hz)' },
-        { label: 'High Frequency', value: '20mm Silk-Dome Horn Tweeter' },
-        { label: 'Far-Field Mics', value: '6× MEMS Beamforming Array' },
-        { label: 'Top Surface', value: 'Capacitive Touch + RGB LED Halo' },
+        { label: 'Speakers', value: '3.0-inch woofer + two 0.8-inch tweeters' },
+        { label: 'Voice Control', value: 'Alexa voice assistant' },
+        { label: 'Hub', value: 'Built-in Zigbee smart-home hub' },
+        { label: 'Amplifier Wattage', value: "Not listed — check the manufacturer's page" },
       ],
     },
     {
-      group: 'Electronics & Power',
+      group: 'Physical & Connectivity',
       items: [
-        { label: 'Audio DSP', value: 'Real-Time Room Calibration Engine' },
-        { label: 'Wireless', value: 'Tri-Band Wi-Fi 6E · BT 5.3 · Matter' },
-        { label: 'Internal PSU', value: '65W High-Efficiency Switching Board' },
-        { label: 'Chassis', value: 'Acoustic Fabric + Die-Cast Base' },
+        { label: 'Dimensions', value: '5.7 x 5.7 x 5.2 inches' },
+        { label: 'Weight', value: '34.2 oz' },
+        { label: 'Connectivity', value: 'Wi-Fi & Bluetooth' },
+        { label: 'Power Adapter Rating', value: "Not listed — check the manufacturer's page" },
       ],
     },
   ],
@@ -684,39 +682,39 @@ export const VISION_HOME_ONE: PhoneModel = {
 
 export const VISION_BUDS_ONE: PhoneModel = {
   id: 'vision-buds-one',
-  name: 'Vision Buds One',
-  deviceType: 'Wireless Earbuds',
-  subtitle: 'Active Noise Cancelling TWS & Charging Case',
-  releaseYear: '2026',
-  verified: 'concept',
-  source: 'Illustrative concept',
+  name: 'Apple AirPods Pro 3',
+  deviceType: 'Earbuds',
+  subtitle: 'Apple H3 Chip · Active Noise Cancellation · Heart-Rate Sensing',
+  releaseYear: '2025',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'True-wireless earbuds featuring custom 11mm dynamic drivers, dual-seal silicone ear tips, -46 dB hybrid ANC, per-earbud coin cells, and a 600 mAh USB-C pocket charging case.',
+    'Apple AirPods Pro 3 features the Apple H3 chip, Active Noise Cancellation, heart-rate sensing, Live Translation, IP57 dust/sweat/water resistance, a USB-C charging case, up to 8 hours per charge with ANC on, and up to 24 hours total with the case.',
   highlights: [
-    { label: 'Drivers', value: '11mm Titanium-Coated Dynamic' },
-    { label: 'Noise Control', value: 'Hybrid -46 dB Adaptive ANC' },
-    { label: 'Earbud Cells', value: '55 mAh Per Bud (8h Playback)' },
-    { label: 'Case Battery', value: '600 mAh Li-Po (36h Total)' },
-    { label: 'Charging Port', value: 'USB-C Fast Charge + Qi Pad' },
-    { label: 'Ear Tips', value: 'Acoustic-Seal Medical Silicone' },
+    { label: 'Chip', value: 'Apple H3 chip' },
+    { label: 'Audio & Sensors', value: 'Active Noise Cancellation · Heart-rate sensing' },
+    { label: 'Features', value: 'Live Translation' },
+    { label: 'Durability', value: 'IP57 dust, sweat, and water resistance' },
+    { label: 'Battery (ANC On)', value: 'Up to 8 hours per charge · 24h with case' },
+    { label: 'Case Port', value: 'USB-C charging case' },
   ],
   fullSpecs: [
     {
-      group: 'Acoustic Architecture',
+      group: 'Chip, Audio & Sensors',
       items: [
-        { label: 'Transducers', value: '2× 11mm Titanium-Dome Drivers' },
-        { label: 'Ear Tips', value: 'Dual-Density Silicone Isolation' },
-        { label: 'Audio Codec', value: 'Bluetooth 5.4 · AAC / LC3 Lossless' },
-        { label: 'Ingress Rating', value: 'IP54 Sweat & Splash Resistant' },
+        { label: 'Audio Silicon', value: 'Apple H3 chip' },
+        { label: 'Noise Control', value: 'Active Noise Cancellation' },
+        { label: 'Health & AI', value: 'Heart-rate sensing · Live Translation' },
+        { label: 'Driver Size', value: "Not listed — check the manufacturer's page" },
       ],
     },
     {
-      group: 'Power & Charging Case',
+      group: 'Battery, Case & Protection',
       items: [
-        { label: 'Bud Batteries', value: '2× 55 mAh High-Rate Coin Cells' },
-        { label: 'Case Battery', value: '600 mAh Pouch with Hall Lid Switch' },
-        { label: 'USB-C Input', value: '10 min Charge = 3 Hours Playback' },
-        { label: 'Contacts', value: 'Gold-Plated Pogo Charging Pins' },
+        { label: 'Listening Time', value: 'Up to 8 hours per charge with ANC on' },
+        { label: 'Total With Case', value: 'Up to 24 hours total with charging case' },
+        { label: 'Charging & Ingress', value: 'USB-C charging case · IP57 resistance' },
+        { label: 'Weight & mAh Capacity', value: "Not listed — check the manufacturer's page" },
       ],
     },
   ],
@@ -724,39 +722,39 @@ export const VISION_BUDS_ONE: PhoneModel = {
 
 export const VISION_DRONE_ONE: PhoneModel = {
   id: 'vision-drone-one',
-  name: 'Vision Drone One',
-  deviceType: 'Camera Drone',
-  subtitle: '4K 60fps 3-Axis Gimbal Folding Quadcopter',
-  releaseYear: '2026',
-  verified: 'concept',
-  source: 'Illustrative concept',
+  name: 'DJI Mini 4 Pro',
+  deviceType: 'Drone',
+  subtitle: 'Under 249g · 48MP 4K/60fps HDR · 34 min Flight',
+  releaseYear: '2023',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'Aerodynamic folding quadcopter combining four low-noise tri-blade rotors, a 3-axis stabilized 4K HDR camera gimbal, omnidirectional obstacle sensors, smart LiPo flight pack, and dual-IMU flight controller.',
+    'DJI Mini 4 Pro stays under 249g and combines a 48MP 1/1.3-inch CMOS camera on a 3-axis gimbal, 4K/60fps HDR video, up to 34 minutes flight time, O4 video transmission up to 20 km, omnidirectional obstacle sensing, and a separate remote controller accessory.',
   highlights: [
-    { label: 'Camera', value: '1/1.3" CMOS · 4K 60fps 3-Axis Gimbal' },
-    { label: 'Flight Time', value: '38 Minutes (3,850 mAh LiPo)' },
-    { label: 'Propulsion', value: '4× Brushless Quiet Tri-Blade Motors' },
-    { label: 'Sensing', value: 'Binocular Front/Down Obstacle Avoidance' },
-    { label: 'Flight Brain', value: 'Dual-IMU GPS Flight Controller' },
-    { label: 'Frame', value: 'Carbon-Reinforced Composite Body' },
+    { label: 'Takeoff Weight', value: 'Under 249g' },
+    { label: 'Camera', value: '48MP 1/1.3-inch CMOS · 4K/60fps HDR' },
+    { label: 'Flight Time', value: 'Up to 34 minutes flight time' },
+    { label: 'Transmission', value: 'O4 video transmission up to 20 km' },
+    { label: 'Safety', value: 'Omnidirectional obstacle sensing · 3-axis gimbal' },
+    { label: 'Battery Capacity', value: "Not listed — check the manufacturer's page" },
   ],
   fullSpecs: [
     {
-      group: 'Flight & Avionics',
+      group: 'Imaging & Flight',
       items: [
-        { label: 'Airframe', value: 'Carbon-Composite Folding Chassis' },
-        { label: 'Flight Controller', value: 'Dual-IMU + Barometer + GNSS' },
-        { label: 'Rotors', value: '4× Quick-Release Aerodynamic Props' },
-        { label: 'Landing Gear', value: 'Shock-Damped Carbon Skid Legs' },
+        { label: 'Weight Class', value: 'Under 249g' },
+        { label: 'Camera Sensor', value: '48MP 1/1.3-inch CMOS camera · 3-axis gimbal' },
+        { label: 'Video Capture', value: '4K/60fps HDR video' },
+        { label: 'Flight Time', value: 'Up to 34 minutes flight time' },
       ],
     },
     {
-      group: 'Imaging, Sensing & Power',
+      group: 'Sensing & Link',
       items: [
-        { label: 'Gimbal Camera', value: '3-Axis Brushless 48MP / 4K HDR' },
-        { label: 'Obstacle Array', value: 'Dual Stereo Vision + ToF Sensors' },
-        { label: 'Battery Pack', value: '3,850 mAh 4S Smart LiPo Module' },
-        { label: 'Transmission', value: '15 km Low-Latency Dual-Band Link' },
+        { label: 'Transmission', value: 'O4 video transmission up to 20 km' },
+        { label: 'Obstacle Sensing', value: 'Omnidirectional obstacle sensing' },
+        { label: 'Controller', value: 'Separate Remote Controller accessory' },
+        { label: 'Battery Wh / Max Speed', value: "Not listed — check the manufacturer's page" },
       ],
     },
   ],
@@ -764,39 +762,39 @@ export const VISION_DRONE_ONE: PhoneModel = {
 
 export const VISION_AIR_ONE: PhoneModel = {
   id: 'vision-air-one',
-  name: 'Vision Air One',
-  deviceType: 'Wi-Fi 7 Router',
-  subtitle: 'Tri-Band 12 Gbps Multi-Gigabit Wireless Router',
-  releaseYear: '2026',
-  verified: 'concept',
-  source: 'Illustrative concept',
+  name: 'TP-Link Archer BE550',
+  deviceType: 'Router',
+  subtitle: 'Tri-Band Wi-Fi 7 · Up to 9.3 Gbps (BE9300) · 5x 2.5G Ports',
+  releaseYear: '2023',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'Engineered with three high-gain external dipole antennas, a quad-core 2.2 GHz network processor, tri-band Wi-Fi 7 RF front-end, 10GbE + 4× 2.5GbE LAN ports, and passive anodized heatsink spine.',
+    'TP-Link Archer BE550 delivers tri-band Wi-Fi 7 (2.4 GHz / 5 GHz / 6 GHz) with combined speeds up to 9.3 Gbps (BE9300), 5x 2.5G ports, Multi-Link Operation, and TP-Link HomeShield security.',
   highlights: [
-    { label: 'Wireless', value: 'Tri-Band Wi-Fi 7 (BE12000)' },
-    { label: 'Antennas', value: '3× High-Gain Articulated Dipoles' },
-    { label: 'Processor', value: 'Quad-Core 2.2 GHz Network SoC' },
-    { label: 'Wired Ports', value: '1× 10GbE WAN + 4× 2.5GbE LAN' },
-    { label: 'RF Front-End', value: '6 GHz 320 MHz FEM Radio Board' },
-    { label: 'Power & UI', value: '48W Regulated PSU + Status LEDs' },
+    { label: 'Wi-Fi Standard', value: 'Wi-Fi 7 (BE9300)' },
+    { label: 'Combined Speed', value: 'Up to 9.3 Gbps' },
+    { label: 'Bands', value: '2.4 GHz / 5 GHz / 6 GHz bands' },
+    { label: 'Wired Ports', value: '5x 2.5G ports' },
+    { label: 'Features', value: 'Multi-Link Operation · TP-Link HomeShield' },
+    { label: 'CPU / Dimensions', value: "Not listed — check the manufacturer's page" },
   ],
   fullSpecs: [
     {
-      group: 'Routing & Wireless RF',
+      group: 'Wireless & Features',
       items: [
-        { label: 'Main Processor', value: 'Quad-Core 2.2 GHz + Hardware NAT' },
-        { label: 'Wi-Fi Radio', value: '2.4 / 5 / 6 GHz 320 MHz Wi-Fi 7' },
-        { label: 'Antennas', value: '3× Dual-Polarized Swivel Blades' },
-        { label: 'Memory', value: '1GB DDR4 Packet Buffer + 256MB Flash' },
+        { label: 'Standard', value: 'Wi-Fi 7 (BE9300)' },
+        { label: 'Combined Speed', value: 'Up to 9.3 Gbps' },
+        { label: 'Radio Bands', value: '2.4 GHz / 5 GHz / 6 GHz bands' },
+        { label: 'Capabilities', value: 'Multi-Link Operation · TP-Link HomeShield' },
       ],
     },
     {
-      group: 'Networking, Power & Enclosure',
+      group: 'Ports & Hardware',
       items: [
-        { label: 'Ethernet', value: '10G WAN + 4× 2.5G Shielded RJ45' },
-        { label: 'Power Supply', value: '48W Low-Ripple Internal Power Stage' },
-        { label: 'Front Panel', value: 'WAN / Wi-Fi / Link Status LED Bar' },
-        { label: 'Controls', value: 'Tactile Rear Power & WPS Switch' },
+        { label: 'Ethernet Ports', value: '5x 2.5G ports' },
+        { label: 'Processor & RAM', value: "Not listed — check the manufacturer's page" },
+        { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+        { label: 'Power Rating', value: "Not listed — check the manufacturer's page" },
       ],
     },
   ],
@@ -804,39 +802,39 @@ export const VISION_AIR_ONE: PhoneModel = {
 
 export const VISION_KEYS_ONE: PhoneModel = {
   id: 'vision-keys-one',
-  name: 'Vision Keys One',
-  deviceType: 'Mechanical Keyboard',
-  subtitle: '75% Gasket-Mount Wireless Tri-Mode Aluminum Deck',
-  releaseYear: '2026',
-  verified: 'concept',
-  source: 'Illustrative concept',
+  name: 'Logitech MX Keys S',
+  deviceType: 'Keyboard',
+  subtitle: 'Low-Profile Keys · Smart Backlighting · Bluetooth & Logi Bolt',
+  releaseYear: '2023',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'CNC-milled 6063 aluminum keyboard built with hot-swappable tactile switches, double-shot PBT keycaps, screw-in stabilisers, per-key RGB lightbar, magnetic wrist rest, and a 4,000 mAh wireless battery.',
+    'Logitech MX Keys S features low-profile keys with smart backlighting, USB-C charging, Bluetooth & Logi Bolt wireless, multi-device pairing for up to 3 devices, and battery life up to 10 days backlit (or up to 5 months with backlighting off).',
   highlights: [
-    { label: 'Layout', value: '75% Compact (84 Hot-Swap Keys)' },
-    { label: 'Chassis', value: 'CNC 6063 Anodized Aluminum' },
-    { label: 'Switches', value: 'Pre-Lubed Tactile Linear 45g' },
-    { label: 'Keycaps', value: 'Double-Shot Matte PBT Set' },
-    { label: 'Wireless', value: 'Bluetooth 5.3 + 1000Hz USB-C' },
-    { label: 'Battery & Rest', value: '4,000 mAh + Magnetic Wrist Rest' },
+    { label: 'Keys & Lighting', value: 'Low-profile keys · Smart backlighting' },
+    { label: 'Wireless', value: 'Bluetooth & Logi Bolt wireless' },
+    { label: 'Multi-Device', value: 'Multi-device pairing up to 3 devices' },
+    { label: 'Battery (Lit)', value: 'Up to 10 days with backlight on' },
+    { label: 'Battery (Off)', value: 'Up to 5 months with backlight off' },
+    { label: 'Charging', value: 'USB-C charging' },
   ],
   fullSpecs: [
     {
-      group: 'Typing Mechanics',
+      group: 'Typing & Illumination',
       items: [
-        { label: 'Mount', value: 'Silicone Gasket-Isolated Plate' },
-        { label: 'Switches', value: '5-Pin Hot-Swap POM Stem (50M)' },
-        { label: 'Stabilisers', value: 'Screw-In PCB Gold-Plated Wire' },
-        { label: 'Wrist Rest', value: 'Magnetic Alcantara / Memory Foam' },
+        { label: 'Key Architecture', value: 'Low-profile keys' },
+        { label: 'Backlighting', value: 'Smart backlighting' },
+        { label: 'Dimensions & Weight', value: "Not listed — check the manufacturer's page" },
+        { label: 'Battery mAh', value: "Not listed — check the manufacturer's page" },
       ],
     },
     {
-      group: 'Electronics & Connectivity',
+      group: 'Connectivity & Power',
       items: [
-        { label: 'Main PCB', value: '1.6 mm South-Facing QMK/VIA' },
-        { label: 'Lighting', value: 'Per-Key & Perimeter RGB LED Strip' },
-        { label: 'Battery', value: '4,000 mAh Dual Flat Pouch' },
-        { label: 'Connectivity', value: 'Bluetooth 5.3 · Braided USB-C' },
+        { label: 'Wireless', value: 'Bluetooth & Logi Bolt wireless' },
+        { label: 'Host Switching', value: 'Multi-device pairing up to 3 devices' },
+        { label: 'Battery Life', value: 'Up to 10 days (backlight on) / up to 5 months (off)' },
+        { label: 'Port', value: 'USB-C charging' },
       ],
     },
   ],
@@ -844,39 +842,39 @@ export const VISION_KEYS_ONE: PhoneModel = {
 
 export const VISION_MOUSE_ONE: PhoneModel = {
   id: 'vision-mouse-one',
-  name: 'Vision Mouse One',
-  deviceType: 'Wireless Mouse',
-  subtitle: '56g Ergonomic 26,000 DPI Low-Latency Wireless',
-  releaseYear: '2026',
-  verified: 'concept',
-  source: 'Illustrative concept',
+  name: 'Logitech G PRO X SUPERLIGHT 2',
+  deviceType: 'Mouse',
+  subtitle: '60g · HERO 2 Sensor 32,000 DPI · 8K Polling w/ LIGHTSPEED Receiver',
+  releaseYear: '2023',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'Featherweight 56-gram magnesium-skeleton mouse housing optical left/right micro-switches, notched aluminum scroll wheel, 26,000 DPI tracking sensor, thumb side buttons, and a stowable 4KHz dongle.',
+    'Logitech G PRO X SUPERLIGHT 2 weighs 60g and houses the HERO 2 sensor (up to 32,000 DPI), LIGHTSPEED wireless with 8K polling via the LIGHTSPEED receiver, USB-C charging, and up to 95 hours of battery life.',
   highlights: [
-    { label: 'Sensor', value: '26,000 DPI 650 IPS Optical' },
-    { label: 'Weight', value: '56 g Lightweight Exoskeleton' },
-    { label: 'Clicks', value: '90M Optical Micro-Switches' },
-    { label: 'Scroll Wheel', value: 'CNC Aluminum + Dual-Mode Encoder' },
-    { label: 'Battery', value: '500 mAh Li-Po (95h Wireless)' },
-    { label: 'Connectivity', value: '4,000Hz Dongle + USB-C Fast' },
+    { label: 'Weight', value: '60g ultra-lightweight shell' },
+    { label: 'Sensor', value: 'HERO 2 sensor up to 32,000 DPI' },
+    { label: 'Polling Rate', value: '8K polling with LIGHTSPEED receiver' },
+    { label: 'Wireless', value: 'LIGHTSPEED wireless' },
+    { label: 'Battery Life', value: 'Up to 95 hours battery life' },
+    { label: 'Charging', value: 'USB-C charging' },
   ],
   fullSpecs: [
     {
-      group: 'Tracking & Switches',
+      group: 'Tracking & Weight',
       items: [
-        { label: 'Optical Sensor', value: '26,000 DPI / 50G Acceleration' },
-        { label: 'L/R Buttons', value: 'Zero-Debounce Optical Switches' },
-        { label: 'Side Buttons', value: 'Dual Tactile Thumb Forward/Back' },
-        { label: 'Scroll Encoder', value: '24-Step Optical Wheel + Middle Click' },
+        { label: 'Sensor', value: 'HERO 2 sensor up to 32,000 DPI' },
+        { label: 'Weight', value: '60g weight' },
+        { label: 'Buttons', value: 'Left click, right click, scroll wheel, side buttons' },
+        { label: 'Dimensions & mAh', value: "Not listed — check the manufacturer's page" },
       ],
     },
     {
-      group: 'Power, Shell & Radio',
+      group: 'Wireless & Power',
       items: [
-        { label: 'Top Shell', value: 'Matte Grip-Coated 0.8 mm Polymer' },
-        { label: 'Battery', value: '500 mAh (1 min Charge = 3h Use)' },
-        { label: 'USB-C Port', value: 'Front Paracord Drag-Free Charge' },
-        { label: 'Receiver', value: '2.4 GHz 4KHz USB-A Nano Dongle' },
+        { label: 'Wireless Link', value: 'LIGHTSPEED wireless' },
+        { label: 'High-Speed Polling', value: '8K polling with LIGHTSPEED receiver' },
+        { label: 'Battery Endurance', value: 'Up to 95 hours battery life' },
+        { label: 'Charging Port', value: 'USB-C charging' },
       ],
     },
   ],
@@ -884,39 +882,39 @@ export const VISION_MOUSE_ONE: PhoneModel = {
 
 export const VISION_DISPLAY_27: PhoneModel = {
   id: 'vision-display-27',
-  name: 'Vision Display 27',
-  deviceType: '27-inch Monitor',
-  subtitle: '5K Retina IPS Black 120Hz Studio Monitor',
-  releaseYear: '2026',
-  verified: 'concept',
-  source: 'Illustrative concept',
+  name: 'Dell UltraSharp 27 4K USB-C Hub Monitor U2723QE',
+  deviceType: 'Monitor',
+  subtitle: '27-inch 3840x2160 IPS Black · 98% DCI-P3 · 90W USB-C Hub',
+  releaseYear: '2022',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'Reference-grade 27-inch 5K display combining an anti-reflective IPS Black panel, height-adjustable aluminum stand and base, scalar timing board, 180W PSU, stereo speakers, dual HDMI/DP inputs, and VESA 100×100 mount.',
+    'Dell UltraSharp 27 4K USB-C Hub Monitor U2723QE features a 27-inch 3840x2160 IPS Black panel covering 98% DCI-P3 colour, an integrated USB-C hub with up to 90W power delivery, DisplayPort & HDMI inputs, and an adjustable height/tilt/swivel stand (no built-in speakers).',
   highlights: [
-    { label: 'Panel', value: '27" 5K (5120×2880) 120Hz IPS Black' },
-    { label: 'Color', value: '99.8% DCI-P3 · ΔE < 1 Factory Cal' },
-    { label: 'Ergonomics', value: 'Height / Pivot / Tilt Stand & Base' },
-    { label: 'Inputs', value: '2× HDMI 2.1 · DisplayPort 2.1 · USB-C' },
-    { label: 'Audio', value: 'Dual 10W Force-Canceling Speakers' },
-    { label: 'Mount & Power', value: 'VESA 100×100 + 180W Internal PSU' },
+    { label: 'Panel', value: '27-inch 3840x2160 IPS Black panel' },
+    { label: 'Colour', value: '98% DCI-P3 colour' },
+    { label: 'USB-C Hub', value: 'USB-C hub with up to 90W power delivery' },
+    { label: 'Video Inputs', value: 'DisplayPort & HDMI' },
+    { label: 'Stand', value: 'Adjustable height, tilt & swivel stand' },
+    { label: 'Audio', value: 'No built-in speakers' },
   ],
   fullSpecs: [
     {
-      group: 'Panel & Image Scaler',
+      group: 'Panel & Ergonomics',
       items: [
-        { label: 'Resolution', value: '5120 × 2880 (218 PPI) 600 Nits' },
-        { label: 'Scaler Board', value: '10-Bit 120Hz T-Con & MST Hub' },
-        { label: 'Power Supply', value: '180W Internal High-Efficiency PSU' },
-        { label: 'OSD Controls', value: '5-Way Rear Tactile Joystick' },
+        { label: 'Display', value: '27-inch 3840x2160 IPS Black panel' },
+        { label: 'Colour Coverage', value: '98% DCI-P3 colour' },
+        { label: 'Stand', value: 'Adjustable height/tilt/swivel stand' },
+        { label: 'Refresh Rate & Nits', value: "Not listed — check the manufacturer's page" },
       ],
     },
     {
-      group: 'Stand, Audio & I/O',
+      group: 'Hub & Connectivity',
       items: [
-        { label: 'Stand & Base', value: 'Bead-Blasted Aluminum Counterbalance' },
-        { label: 'Ports', value: 'HDMI 2.1 · DP 2.1 · 96W USB-C PD' },
-        { label: 'Speakers', value: '2× 10W Down-Firing Stereo Chambers' },
-        { label: 'Mounting', value: 'Quick-Release VESA 100 × 100 mm' },
+        { label: 'USB-C Hub', value: 'USB-C hub with up to 90W power delivery' },
+        { label: 'Video Inputs', value: 'DisplayPort & HDMI' },
+        { label: 'Built-in Speakers', value: 'None (no built-in speakers)' },
+        { label: 'Weight & Dimensions', value: "Not listed — check the manufacturer's page" },
       ],
     },
   ],
@@ -924,39 +922,39 @@ export const VISION_DISPLAY_27: PhoneModel = {
 
 export const VISION_POWER_20K: PhoneModel = {
   id: 'vision-power-20k',
-  name: 'Vision Power 20K',
+  name: 'Anker 737 Power Bank (PowerCore 24K)',
   deviceType: 'Power Bank',
-  subtitle: '20,000 mAh 140W GaN Fast-Charge & Qi2 Pack',
-  releaseYear: '2026',
-  verified: 'concept',
-  source: 'Illustrative concept',
+  subtitle: '24,000 mAh · Up to 140W Total Output · Smart Digital Display',
+  releaseYear: '2022',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'Airline-approved 20,000 mAh high-discharge power bank featuring four 21700 lithium cells, bidirectional 140W USB-C + USB-A ports, smart OLED wattage readout, 15W Qi2 coil, braided strap cable, and graphene heat shielding.',
+    'Anker 737 Power Bank (PowerCore 24K) packs 24,000 mAh capacity with up to 140W total output across 2x USB-C ports and 1x USB-A port, a smart digital display, enough power to charge a 16-inch laptop, and a separate included USB-C cable accessory.',
   highlights: [
-    { label: 'Capacity', value: '20,000 mAh / 74 Wh (4× 21700)' },
-    { label: 'USB-C PD 3.1', value: '140W Bidirectional In / Out' },
-    { label: 'USB-A Port', value: '22.5W Quick-Charge Output' },
-    { label: 'Wireless Coil', value: '15W Magnetic Qi2 Top Pad' },
-    { label: 'Telemetry Screen', value: 'Live Voltage / Wattage LED Display' },
-    { label: 'Thermal Design', value: 'Graphene & Mica Heat Shielding' },
+    { label: 'Capacity', value: '24,000 mAh capacity' },
+    { label: 'Output', value: 'Up to 140W total output' },
+    { label: 'Ports', value: '2x USB-C ports and 1x USB-A port' },
+    { label: 'Display', value: 'Smart digital display' },
+    { label: 'Compatibility', value: 'Charges a 16-inch laptop' },
+    { label: 'Accessory', value: 'Included USB-C Cable (separate accessory)' },
   ],
   fullSpecs: [
     {
-      group: 'Cells & Thermal Safety',
+      group: 'Battery & Output',
       items: [
-        { label: 'Battery Array', value: '4× 5,000 mAh Automotive 21700' },
-        { label: 'Heat Shield', value: 'Aluminum Foil + Graphene Sheet' },
-        { label: 'Shell', value: 'Flame-Retardant Matte Unibody' },
-        { label: 'Built-In Cable', value: 'Detachable 140W Braided Lanyard' },
+        { label: 'Capacity', value: '24,000 mAh capacity' },
+        { label: 'Max Output', value: 'Up to 140W total output' },
+        { label: 'Laptop Support', value: 'Charges a 16-inch laptop' },
+        { label: 'Weight & Cell Count', value: "Not listed — check the manufacturer's page" },
       ],
     },
     {
-      group: 'Power Electronics & UI',
+      group: 'Ports & Display',
       items: [
-        { label: 'Buck-Boost PCB', value: 'GaN Bidirectional 140W Controller' },
-        { label: 'USB-C & USB-A', value: '2× USB-C (140W) + 1× USB-A (22.5W)' },
-        { label: 'Qi2 Pad', value: '15W Copper Litz Induction Coil' },
-        { label: 'Display & Key', value: 'Percentage/Wattage LED + Side Wake' },
+        { label: 'Ports', value: '2x USB-C ports and 1x USB-A port' },
+        { label: 'Screen', value: 'Smart digital display' },
+        { label: 'Accessory', value: 'USB-C Cable (external accessory)' },
+        { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
       ],
     },
   ],
@@ -964,39 +962,39 @@ export const VISION_POWER_20K: PhoneModel = {
 
 export const VISION_CAR_ONE: PhoneModel = {
   id: 'vision-car-one',
-  name: 'Vision Car One',
+  name: 'Tesla Model 3 Long Range AWD (2024)',
   deviceType: 'Electric Car',
-  subtitle: '800V Dual-Motor Performance EV Architecture',
-  releaseYear: '2026',
-  verified: 'concept',
-  source: 'Illustrative concept',
+  subtitle: 'Dual-Motor AWD · 0-60 mph 4.2s · Up to 341 mi EPA Range',
+  releaseYear: '2024',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'Sleek fastback electric coupe built around a structural 92 kWh LFP skateboard battery pack, rear permanent-magnet drive motor, panoramic acoustic glass cabin, adaptive matrix LED headlights, and 350 kW CCS2/NACS fast charging.',
+    'Tesla Model 3 Long Range AWD (2024) pairs dual-motor all-wheel drive (0-60 mph in 4.2 seconds) with up to 341 miles EPA-estimated range, a 15.4-inch centre touchscreen, and Autopilot included.',
   highlights: [
-    { label: 'Battery Pack', value: '92 kWh Structural 800V Skateboard' },
-    { label: 'Drivetrain', value: '320 kW Permanent-Magnet Rear Motor' },
-    { label: 'Range (WLTP)', value: '610 km · 0.21 Cd Aero Fastback' },
-    { label: 'DC Fast Charge', value: '350 kW (10–80% in 18 mins)' },
-    { label: 'Chassis', value: 'Mega-Cast Aluminum Front & Rear' },
-    { label: 'Cabin & Controls', value: 'Panoramic Glass + Haptic Yoke Wheel' },
+    { label: 'Drivetrain', value: 'Dual-motor all-wheel drive' },
+    { label: 'Acceleration', value: '0-60 mph in 4.2 seconds' },
+    { label: 'Range', value: 'Up to 341 miles EPA-estimated range' },
+    { label: 'Display', value: '15.4-inch touchscreen' },
+    { label: 'Driver Assist', value: 'Autopilot included' },
+    { label: 'Battery Capacity', value: 'Battery capacity: not published by Tesla' },
   ],
   fullSpecs: [
     {
-      group: 'Powertrain & Energy',
+      group: 'Drivetrain & Range',
       items: [
-        { label: 'Battery Architecture', value: '92 kWh Cell-to-Chassis 800V Pack' },
-        { label: 'Drive Unit', value: '320 kW Hairpin PMSM + SiC Inverter' },
-        { label: 'Charging Port', value: '350 kW DC / 22 kW AC Motorized Flap' },
-        { label: 'Wheels & Tires', value: '20" Forged Aero Alloys · Low-Roll EV' },
+        { label: 'Drivetrain', value: 'Dual-motor all-wheel drive' },
+        { label: '0-60 mph', value: '4.2 seconds' },
+        { label: 'EPA Range', value: 'Up to 341 miles EPA-estimated range' },
+        { label: 'Battery Capacity', value: 'Battery capacity: not published by Tesla' },
       ],
     },
     {
-      group: 'Body & Cabin',
+      group: 'Cabin & Software',
       items: [
-        { label: 'Body / Chassis', value: '6000-Series Aluminum & Boron Steel' },
-        { label: 'Windshield / Glass', value: 'IR-Coated Laminated Acoustic Canopy' },
-        { label: 'Headlights', value: 'Matrix Pixel LED + DRL Lightbar' },
-        { label: 'Interior & Wheel', value: '4-Seat Lounge + Capacitive Steering' },
+        { label: 'Touchscreen', value: '15.4-inch touchscreen' },
+        { label: 'Driver Assist', value: 'Autopilot included' },
+        { label: 'Motor Wattage', value: "Not listed — check the manufacturer's page" },
+        { label: 'Dimensions & Weight', value: "Not listed — check the manufacturer's page" },
       ],
     },
   ],
@@ -1004,39 +1002,39 @@ export const VISION_CAR_ONE: PhoneModel = {
 
 export const VISION_CYCLE_ONE: PhoneModel = {
   id: 'vision-cycle-one',
-  name: 'Vision Cycle One',
+  name: 'Trek Domane AL 2 (2024)',
   deviceType: 'Bicycle',
-  subtitle: 'Monocoque Carbon Endurance Road & Gravel Bike',
-  releaseYear: '2026',
-  verified: 'concept',
-  source: 'Illustrative concept',
+  subtitle: 'Aluminium Frame · Carbon Fork · Shimano Claris 2x8',
+  releaseYear: '2024',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'Lightweight 7.8 kg carbon-frame endurance bicycle equipped with 45mm deep-section wheels, integrated drop handlebars, 12-speed drivetrain and rear derailleur, hydraulic disc brakes, ergonomic saddle, and USB-C integrated safety lights.',
+    'Trek Domane AL 2 (2024) combines an aluminium frame and carbon fork in endurance road-bike geometry with a Shimano Claris 2x8-speed drivetrain, mechanical disc brakes, and 700x32c tyres.',
   highlights: [
-    { label: 'Frame Geometry', value: '7.8 kg Toray T800 Carbon Diamond' },
-    { label: 'Wheelset', value: '700c × 32mm · 45mm Carbon Rim' },
-    { label: 'Drivetrain', value: '50/34T Hollow Crank + 12-Speed Chain' },
-    { label: 'Shifting', value: 'Electronic Clutch Rear Derailleur' },
-    { label: 'Braking', value: '160mm Hydraulic Disc Rotors' },
-    { label: 'Lighting', value: '600-Lumen Front + Brake-Sense Rear LED' },
+    { label: 'Frame & Fork', value: 'Aluminium frame with carbon fork' },
+    { label: 'Drivetrain', value: 'Shimano Claris 2x8-speed drivetrain' },
+    { label: 'Brakes', value: 'Mechanical disc brakes' },
+    { label: 'Tyres', value: '700x32c tyres' },
+    { label: 'Geometry', value: 'Endurance road-bike geometry' },
+    { label: 'Weight', value: "Not listed — check the manufacturer's page" },
   ],
   fullSpecs: [
     {
-      group: 'Frame & Rolling Stock',
+      group: 'Frame & Cockpit',
       items: [
-        { label: 'Frame & Fork', value: 'Monocoque Carbon + Thru-Axle Carbon Fork' },
-        { label: 'Front / Rear Wheels', value: '24-Spoke Sealed-Bearing Carbon Aero' },
-        { label: 'Handlebars', value: 'Internal-Routed Flared Carbon Drops' },
-        { label: 'Saddle', value: 'Pressure-Relief 3D-Printed Carbon Rail' },
+        { label: 'Frame', value: 'Aluminium frame' },
+        { label: 'Fork', value: 'Carbon fork' },
+        { label: 'Geometry', value: 'Endurance road-bike geometry' },
+        { label: 'Frame Weight', value: "Not listed — check the manufacturer's page" },
       ],
     },
     {
-      group: 'Drivetrain & Braking',
+      group: 'Drivetrain, Brakes & Wheels',
       items: [
-        { label: 'Chain / Drivetrain', value: 'Hollowtech Crankset + 12s X-Bridge Chain' },
-        { label: 'Gears / Derailleur', value: '10–36T Cassette + Carbon Cage Mech' },
-        { label: 'Pedals', value: 'CNC Alloy Clipless Platform Dual-Bearing' },
-        { label: 'Brakes & Lights', value: 'Flat-Mount Calipers + 600 lm LED Pair' },
+        { label: 'Drivetrain', value: 'Shimano Claris 2x8-speed drivetrain' },
+        { label: 'Brakes', value: 'Mechanical disc brakes' },
+        { label: 'Tyres', value: '700x32c tyres' },
+        { label: 'Hub / Cassette Spec', value: "Not listed — check the manufacturer's page" },
       ],
     },
   ],
@@ -1044,39 +1042,39 @@ export const VISION_CYCLE_ONE: PhoneModel = {
 
 export const VISION_LAMP_ONE: PhoneModel = {
   id: 'vision-lamp-one',
-  name: 'Vision Lamp One',
-  deviceType: 'Desk Lamp',
-  subtitle: 'CNC Articulated CRI 98 Task Lamp + USB-C Hub',
-  releaseYear: '2026',
-  verified: 'concept',
-  source: 'Illustrative concept',
+  name: 'Philips Hue White and Color Ambiance E27 smart bulb',
+  deviceType: 'Lighting',
+  subtitle: '1100 Lumens · 16 Million Colours · Bluetooth & Zigbee',
+  releaseYear: '2021',
+  verified: 'real',
+  source: 'Manufacturer specs',
   summary:
-    'Precision-balanced desktop task lamp pairing a weighted cast-iron base, dual-axis aluminum arm, friction hinge joint, glare-free anodized shade, CRI 98 tunable LED panel, stepless rotary dimmer, tactile switch, braided cord, and 20W USB-C charging port.',
+    'Philips Hue White and Color Ambiance E27 smart bulb outputs 1100 lumens across 16 million colours and a 2200-6500K white range, connects via Bluetooth and Zigbee with the Hue app for up to 25,000 hours of life, and pairs optionally with the separate Hue Bridge accessory.',
   highlights: [
-    { label: 'LED Panel', value: '14W CRI 98+ Full-Spectrum Array' },
-    { label: 'Color Tuning', value: '2700K Warm to 6500K Daylight' },
-    { label: 'Dimmer Control', value: 'CNC Knurled Rotary 1–100% Dial' },
-    { label: 'Articulation', value: 'Dual-Axis Machined Friction Hinges' },
-    { label: 'Desk Charging', value: '20W USB-C PD Built Into Base' },
-    { label: 'Base & Arm', value: '1.8 kg Weighted Base + Anodized Tube' },
+    { label: 'Brightness', value: '1100 lumens' },
+    { label: 'Colours', value: '16 million colours' },
+    { label: 'White Range', value: '2200-6500K white range' },
+    { label: 'Connectivity', value: 'Bluetooth & Zigbee · Hue app' },
+    { label: 'Lifespan', value: 'Up to 25,000 hours life' },
+    { label: 'Optional Bridge', value: 'Hue Bridge (optional accessory, not part of bulb)' },
   ],
   fullSpecs: [
     {
-      group: 'Optics & Illumination',
+      group: 'Light Output & Colour',
       items: [
-        { label: 'LED Bulb / Panel', value: '48 Dual-Tone Flicker-Free SMD LEDs' },
-        { label: 'Lamp Shade', value: 'Micro-Prismatic Diffuser + Baffle Hood' },
-        { label: 'Lamp Head', value: 'Finned Cast-Aluminum Passive Heatsink' },
-        { label: 'Output', value: '950 Lumens · >1,400 Lux at 40 cm' },
+        { label: 'Luminous Flux', value: '1100 lumens' },
+        { label: 'Colour Gamut', value: '16 million colours' },
+        { label: 'White Tuning', value: '2200-6500K white range' },
+        { label: 'Wattage', value: "Not listed — check the manufacturer's page" },
       ],
     },
     {
-      group: 'Mechanics & Power',
+      group: 'Control, Socket & Lifespan',
       items: [
-        { label: 'Base & Arm', value: 'Weighted Zinc-Iron Base + Twin-Strut Arm' },
-        { label: 'Hinge / Joint', value: 'Stainless Torsion Clutch (20,000 Cycles)' },
-        { label: 'Controls', value: 'Rotary Brass Dimmer + Rocker Switch' },
-        { label: 'Power & USB', value: '24V Braided Cord + 20W USB-C Output' },
+        { label: 'Wireless', value: 'Bluetooth & Zigbee · works with the Hue app' },
+        { label: 'Rated Life', value: 'Up to 25,000 hours life' },
+        { label: 'Optional Accessory', value: 'Hue Bridge (not part of the bulb)' },
+        { label: 'Dimensions & Weight', value: "Not listed — check the manufacturer's page" },
       ],
     },
   ],
@@ -2391,112 +2389,49 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
   },
 
   // =========================================================================
-  // VISION VIEW 65 (65-inch Smart TV — 10 Clickable 3D Parts)
+  // LG OLED EVO C5 65-INCH (2025) (vision-view-65 — 10 Clickable 3D Parts)
   // =========================================================================
   {
     id: 'view-display-panel',
     deviceId: 'vision-view-65',
-    name: 'Display Panel',
+    name: 'OLED Panel',
     category: 'Display',
     is3DLayer: true,
     layerOrder: 0,
     linked3DPartId: 'view-display-panel',
-    shortRole: '65-inch 4K 144Hz Quantum-Dot OLED cinema glass plane',
+    shortRole: '65-inch 4K OLED evo panel supporting 144Hz refresh and Dolby Vision',
     functionDesc:
-      'Combines self-emissive blue OLED light sources with printed red and green Quantum-Dot color converters inside a razor-thin 4.5 mm aluminum-rimmed glass chassis for pure blacks and wide color.',
+      'Self-emissive 65-inch 4K OLED evo display panel supporting up to 144Hz refresh rate, Dolby Vision HDR, and Filmmaker Mode.',
     specs: [
-      { label: 'Diagonal Size', value: '65 Inches (1,442 × 826 mm)' },
-      { label: 'Resolution', value: '3840 × 2160 4K UHD @ 144Hz' },
-      { label: 'Peak Brightness', value: '1,500 nits HDR10+ / Dolby Vision' },
-      { label: 'Color Volume', value: '99% BT.2020 / 100% DCI-P3' },
+      { label: 'Panel', value: '65-inch 4K OLED evo panel' },
+      { label: 'Refresh Rate', value: '144Hz refresh' },
+      { label: 'HDR', value: 'Dolby Vision · Filmmaker Mode' },
+      { label: 'Peak Brightness', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Quantum-Dot OLED emits light evenly at wide angles without traditional color filters, preserving saturated colors even from extreme side seats on a living room sofa.',
-    materials: 'QD-OLED glass substrate, anti-reflective polarizer, anodized bezel',
-  },
-  {
-    id: 'view-back-cover',
-    deviceId: 'vision-view-65',
-    name: 'Back Cover',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 1,
-    linked3DPartId: 'view-back-cover',
-    shortRole: 'Molded acoustic-vented rear electronics housing',
-    functionDesc:
-      'Encloses the power supply, PQ1 processor board, and internal wiring cleanly behind the lower panel belly while routing hidden cable channels down toward the pedestal stand.',
-    specs: [
-      { label: 'Material', value: 'Flame-Retardant Textured Polycarbonate' },
-      { label: 'Thermal Vents', value: 'Passive Convection Louver Slots' },
-      { label: 'Cable Management', value: 'Snap-On Rear Routing Channels' },
-      { label: 'Thickness', value: '2.2 mm Ribbed Molded Shell' },
-    ],
-    funFact:
-      'A sheet of stamped aluminum bonded to the back of the upper glass panel dissipates display heat silently so the slim top half of the TV stays under 6 mm thick.',
-    materials: 'Recycled PC/ABS rear cover, aluminum panel backplate, snap clips',
-  },
-  {
-    id: 'view-stand-feet',
-    deviceId: 'vision-view-65',
-    name: 'Stand / Feet',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 2,
-    linked3DPartId: 'view-stand-feet',
-    shortRole: 'Twin cast-aluminum pedestal blades with cable channels',
-    functionDesc:
-      'Supports the 21 kg 65-inch chassis cleanly on media consoles with two low-profile brushed aluminum feet offering two height positions to clear a soundbar underneath.',
-    specs: [
-      { label: 'Construction', value: 'Die-Cast Brushed Aluminum' },
-      { label: 'Height Modes', value: 'Standard (32 mm) / Soundbar (75 mm)' },
-      { label: 'Load Rating', value: 'Up to 35 kg Static Support' },
-      { label: 'Pads', value: 'High-Friction Silicone Desk Feet' },
-    ],
-    funFact:
-      'Hollow channels cast right inside the rear of each aluminum foot hide power and HDMI cables out of sight from the front.',
-    materials: 'Die-cast aluminum, brushed anodized coat, steel mounting bolts',
+      'Self-lit OLED pixels control brightness per pixel rather than shining through a uniform backlight.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'view-motherboard',
     deviceId: 'vision-view-65',
-    name: 'Motherboard / Processor',
+    name: 'alpha 9 Processor Board',
     category: 'Board',
     is3DLayer: true,
-    layerOrder: 3,
+    layerOrder: 1,
     linked3DPartId: 'view-motherboard',
-    shortRole: 'Vision PQ1 4K AI upscaling SoC and T-Con timing board',
+    shortRole: 'alpha 9 AI Processor Gen8 mainboard powering webOS 25 and 4K 144Hz',
     functionDesc:
-      'Processes incoming 4K/144Hz video streams in real time, running neural sharpening, motion interpolation, local pixel wear-leveling, and smart TV OS apps from a single heatsinked mainboard.',
+      'Main system board powered by the alpha 9 AI Processor Gen8, running webOS 25, Filmmaker Mode image processing, and high-bandwidth HDMI 2.1 switching.',
     specs: [
-      { label: 'Image SoC', value: 'Vision PQ1 Quad-Core + NPU' },
-      { label: 'Memory / OS', value: '4GB DDR4 · 32GB eMMC Flash' },
-      { label: 'Tone Mapping', value: '12-Bit Dynamic Frame-by-Frame' },
-      { label: 'Thermal', value: 'Extruded Finned Aluminum Sink' },
+      { label: 'Processor', value: 'alpha 9 AI Processor Gen8' },
+      { label: 'Operating System', value: 'webOS 25' },
+      { label: 'Modes', value: 'Filmmaker Mode · Dolby Vision' },
+      { label: 'Memory & Storage', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Inside the PQ1 chip, a dedicated OLED pixel-tracking memory map monitors cumulative brightness on all 8.3 million pixels to prevent static-logo burn-in.',
-    materials: '6-layer FR-4 PCB, extruded aluminum heatsink, copper T-Con ribbons',
-  },
-  {
-    id: 'view-power-supply',
-    deviceId: 'vision-view-65',
-    name: 'Power Supply',
-    category: 'Power',
-    is3DLayer: true,
-    layerOrder: 4,
-    linked3DPartId: 'view-power-supply',
-    shortRole: '280W low-profile internal AC/DC switching power board',
-    functionDesc:
-      'Steps down 100–240V wall power into high-current 24V rails for the OLED panel and speaker amplifiers alongside an ultra-low 0.4W standby rail for instant remote wake.',
-    specs: [
-      { label: 'Peak Output', value: '280W Continuous Regulated' },
-      { label: 'Standby Draw', value: '< 0.4 W Eco Standby' },
-      { label: 'Protection', value: 'Surge, Over-Volt & Thermal Cutoff' },
-      { label: 'Profile', value: '16 mm Flat Planar Transformers' },
-    ],
-    funFact:
-      'Flat planar transformers wound directly into circuit layers replace tall boxy copper coils so the power supply fits inside an ultra-slim wall-hugging TV.',
-    materials: 'High-voltage yellow PCB, planar ferrite cores, solid electrolytic caps',
+      'Gen8 of the alpha 9 processor handles both smart OS apps in webOS 25 and real-time picture processing.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'view-speakers',
@@ -2504,20 +2439,104 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Speakers',
     category: 'Audio',
     is3DLayer: true,
-    layerOrder: 5,
+    layerOrder: 2,
     linked3DPartId: 'view-speakers',
-    shortRole: '60W 2.2-channel integrated woofer and tweeter bar',
+    shortRole: '40W 2.2-channel speaker system with Dolby Atmos',
     functionDesc:
-      'Pairs two racetrack stereo drivers along the lower bezel with dual rear-mounted long-throw woofers to deliver crisp dialogue and deep room-filling bass without an external box.',
+      'Integrated 40W 2.2-channel speaker bar supporting Dolby Atmos playback across left/right drivers and dual low-frequency woofers.',
     specs: [
-      { label: 'Total Power', value: '60W RMS (2× 15W + 2× 15W Woofer)' },
-      { label: 'Channels', value: '2.2-Channel Spatial Virtualizer' },
-      { label: 'Frequency', value: '55 Hz – 20 kHz' },
-      { label: 'Mounting', value: 'Rubber-Damped Isolation Frame' },
+      { label: 'Total Output', value: '40W 2.2-channel speakers' },
+      { label: 'Spatial Audio', value: 'Dolby Atmos' },
+      { label: 'Driver Size', value: "Not listed — check the manufacturer's page" },
+      { label: 'Frequency Response', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Opposing dual woofers mounted back-to-back cancel mechanical cabinet vibration so loud explosions never blur the razor-thin OLED glass.',
-    materials: 'Damped ABS acoustic chambers, neodymium drivers, silicone bushings',
+      'A 2.2-channel layout pairs two stereo drivers with two dedicated bass woofers inside the lower TV chassis.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'view-stand-feet',
+    deviceId: 'vision-view-65',
+    name: 'TV Stand',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'view-stand-feet',
+    shortRole: 'Support stand elevating the 65-inch OLED evo chassis on flat surfaces',
+    functionDesc:
+      'Base support stand mounted beneath the lower housing to anchor the 65-inch panel steadily on media furniture.',
+    specs: [
+      { label: 'Compatibility', value: 'LG OLED evo C5 65-inch (2025)' },
+      { label: 'Height & Width', value: "Not listed — check the manufacturer's page" },
+      { label: 'Stand Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'A central or wide pedestal stand keeps the tall 65-inch glass pane stable while leaving the bezel clean.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'view-remote',
+    deviceId: 'vision-view-65',
+    name: 'Magic Remote',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'view-remote',
+    shortRole: 'Wireless LG Magic Remote for webOS 25 pointer and menu control',
+    functionDesc:
+      'Companion handheld Magic Remote for navigating webOS 25, switching HDMI 2.1 inputs, and toggling Filmmaker Mode and audio settings.',
+    specs: [
+      { label: 'Supported OS', value: 'webOS 25' },
+      { label: 'Link Type', value: "Not listed — check the manufacturer's page" },
+      { label: 'Battery Type', value: "Not listed — check the manufacturer's page" },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The LG Magic Remote works directly with webOS 25 quick menus so picture modes like Filmmaker Mode stay one click away.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'view-hdmi-usb',
+    deviceId: 'vision-view-65',
+    name: 'HDMI Ports',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'view-hdmi-usb',
+    shortRole: '4x HDMI 2.1 ports for 4K 144Hz consoles, PCs, and audio return',
+    functionDesc:
+      'Four HDMI 2.1 ports built onto the side I/O block to carry 4K 144Hz video streams and multi-channel Dolby Atmos audio.',
+    specs: [
+      { label: 'Port Count', value: '4x HDMI 2.1 ports' },
+      { label: 'Max Video Rate', value: '4K at 144Hz refresh' },
+      { label: 'Bandwidth / USB Count', value: "Not listed — check the manufacturer's page" },
+      { label: 'Port Shielding', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Having four full HDMI 2.1 inputs means multiple consoles and streaming boxes can plug in without swapping cables.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'view-power-supply',
+    deviceId: 'vision-view-65',
+    name: 'Power Supply',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'view-power-supply',
+    shortRole: 'Internal AC-to-DC power board feeding panel, processor, and speakers',
+    functionDesc:
+      'Low-profile internal power supply board tucked behind the rear cover to feed regulated DC rails to the 65-inch OLED panel, alpha 9 board, and 40W speakers.',
+    specs: [
+      { label: 'Audio Load Supported', value: '40W 2.2-channel speaker stage' },
+      { label: 'Rated Wattage', value: "Not listed — check the manufacturer's page" },
+      { label: 'Standby Power', value: "Not listed — check the manufacturer's page" },
+      { label: 'Input Voltage', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Using flat planar inductors keeps the power board thin enough to tuck inside the lower rear enclosure behind an OLED panel.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'view-wifi-bt',
@@ -2525,364 +2544,322 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Wi-Fi / Bluetooth Module',
     category: 'Board',
     is3DLayer: true,
-    layerOrder: 6,
-    linked3DPartId: 'view-wifi-bt',
-    shortRole: 'Dual-band Wi-Fi 7 and Bluetooth 5.3 streaming card',
-    functionDesc:
-      'Positioned near the bottom non-metallic bezel edge for unobstructed signal reception, streaming high-bitrate 4K HDR video and linking wireless headphones or gamepads via Bluetooth 5.3.',
-    specs: [
-      { label: 'Wi-Fi Standard', value: 'Wi-Fi 7 (802.11be) 2×2 MIMO' },
-      { label: 'Bluetooth', value: 'BT 5.3 Dual-Audio Headphone Link' },
-      { label: 'Antennas', value: 'Printed Planar Copper Dipoles' },
-      { label: 'Wake Support', value: 'Wake-on-LAN & Cast Ready' },
-    ],
-    funFact:
-      'Placing the wireless card behind the plastic lower chin rather than behind the metal panel shield boosts 5 GHz and 6 GHz throughput by more than 4×.',
-    materials: 'RF PCB module, stamped nickel shield, coaxial micro-cables',
-  },
-  {
-    id: 'view-hdmi-usb',
-    deviceId: 'vision-view-65',
-    name: 'HDMI / USB Ports',
-    category: 'Board',
-    is3DLayer: true,
     layerOrder: 7,
-    linked3DPartId: 'view-hdmi-usb',
-    shortRole: 'Side-facing 4× HDMI 2.1 (48 Gbps) and 3× USB I/O hub',
+    linked3DPartId: 'view-wifi-bt',
+    shortRole: 'Internal wireless radio module for webOS 25 streaming and accessories',
     functionDesc:
-      'Angles high-speed HDMI 2.1 sockets, eARC audio return, USB 3.0 media ports, Gigabit Ethernet, and optical TOSLINK sideways so cables plug in cleanly even when flush wall-mounted.',
+      'Wireless transceiver module linking webOS 25 to home Wi-Fi networks and pairing wireless audio accessories and the Magic Remote.',
     specs: [
-      { label: 'HDMI', value: '4× HDMI 2.1 (48 Gbps · 4K 144Hz · VRR)' },
-      { label: 'Audio Return', value: 'HDMI eARC (Lossless Atmos / DTS:X)' },
-      { label: 'USB & LAN', value: '3× USB-A + Gigabit RJ45 + Optical' },
-      { label: 'Orientation', value: '90° Flush Wall-Mount Side Panel' },
+      { label: 'Smart Platform', value: 'webOS 25' },
+      { label: 'Wi-Fi Version', value: "Not listed — check the manufacturer's page" },
+      { label: 'Bluetooth Version', value: "Not listed — check the manufacturer's page" },
+      { label: 'Antenna Type', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Supporting full 48 Gbps HDMI 2.1 bandwidth requires gold-plated differential traces tuned to matching millimeter lengths on the motherboard.',
-    materials: 'Shielded stainless port cages, gold contacts, ESD protection arrays',
+      'Wireless modules sit along the lower non-metallic edge of large TVs so metallic panel backing layers do not block radio signals.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'view-remote',
+    id: 'view-back-cover',
     deviceId: 'vision-view-65',
-    name: 'Remote Control',
-    category: 'Controls',
+    name: 'Rear Cover',
+    category: 'Body',
     is3DLayer: true,
     layerOrder: 8,
-    linked3DPartId: 'view-remote',
-    shortRole: 'Machined aluminum Bluetooth remote with solar rear strip',
+    linked3DPartId: 'view-back-cover',
+    shortRole: 'Protective rear chassis enclosing the electronics belly and backplate',
     functionDesc:
-      'Connects over low-energy Bluetooth and IR with a tactile anodized directional ring, voice search microphone, and an indoor photovoltaic solar strip on the back eliminating disposable batteries.',
+      'Protective rear housing covering the alpha 9 Processor Board, Power Supply, Wi-Fi / Bluetooth Module, and internal routing channels.',
     specs: [
-      { label: 'Connectivity', value: 'Bluetooth LE + Wide-Angle IR' },
-      { label: 'Power', value: 'Indoor Solar Cell + USB-C Backup' },
-      { label: 'Voice Input', value: 'Push-to-Talk Near-Field Mic' },
-      { label: 'Chassis', value: 'Bead-Blasted Anodized Aluminum' },
+      { label: 'Role', value: 'Rear enclosure & thermal shroud' },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Thickness', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'An amorphous silicon solar panel on the rear face harvests energy even from dim indoor living room lamps—keeping the internal supercapacitor topped up indefinitely.',
-    materials: 'Anodized aluminum shell, tactile dome switches, solar PV strip',
+      'Separating the upper thin OLED glass from the lower electronics belly keeps the upper half of the TV remarkably slim.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'view-wall-mount',
     deviceId: 'vision-view-65',
-    name: 'Wall Mount',
+    name: 'Wall-Mount Bracket',
     category: 'Body',
     is3DLayer: true,
     layerOrder: 9,
     linked3DPartId: 'view-wall-mount',
-    shortRole: 'Zero-gap VESA 300×300 steel bracket and locking rails',
+    shortRole: 'Rear mounting interface supporting flush wall installation',
     functionDesc:
-      'Bolts directly into reinforced threaded steel bosses anchored to the TV’s internal structural frame, holding the 65-inch panel within 15 mm of a living room wall.',
+      'Rear mounting hardware and threaded boss frame securing the 65-inch OLED chassis to a wall mount.',
     specs: [
-      { label: 'Pattern', value: 'VESA 300 × 300 mm M6 Threaded' },
-      { label: 'Wall Gap', value: '15 mm Slim-Flush Clearance' },
-      { label: 'Material', value: '2.5 mm Powder-Coated Cold-Rolled Steel' },
-      { label: 'Safety Factor', value: '4× Load Tested (85 kg Rating)' },
+      { label: 'Screen Supported', value: '65-inch LG OLED evo C5 (2025)' },
+      { label: 'VESA Pattern', value: "Not listed — check the manufacturer's page" },
+      { label: 'Max Load Rating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Built-in magnetic kickstand tabs on the lower mount arms tilt the TV 10° outward temporarily so you can plug in HDMI cables without taking the screen off the wall.',
-    materials: 'Cold-rolled steel rails, M6 stainless machine bolts, magnetic catch',
+      'Wall-mounting brackets anchor straight into internal frame bosses behind the OLED panel rather than the outer plastic cover.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION CAM ONE (Mirrorless Camera — 10 Clickable 3D Parts)
+  // SONY ALPHA A7 IV (vision-cam-one — 10 Clickable 3D Parts)
   // =========================================================================
-  {
-    id: 'cam-lens',
-    deviceId: 'vision-cam-one',
-    name: 'Lens',
-    category: 'Camera',
-    is3DLayer: true,
-    layerOrder: 0,
-    linked3DPartId: 'cam-lens',
-    shortRole: '50mm f/1.4 multi-coated prime optical barrel',
-    functionDesc:
-      'Focuses crisp, low-distortion light onto the full-frame sensor via 14 glass elements (including 3 aspherical and 2 ED elements), driven silently by dual linear focus motors and a manual knurled ring.',
-    specs: [
-      { label: 'Focal & Aperture', value: '50 mm · f/1.4 – f/16 (11-Blade)' },
-      { label: 'Optical Design', value: '14 Elements in 11 Groups' },
-      { label: 'Autofocus', value: 'Dual Linear Silent Stepping Motors' },
-      { label: 'Filter Thread', value: '67 mm Anodized Front Ring' },
-    ],
-    funFact:
-      'Nano-crystal anti-reflective coatings inside the lens have refractive indices tuned at the nanometer scale to kill ghosting and flare when shooting directly into sunsets.',
-    materials: 'Low-dispersion optical glass, anodized aluminum barrel, brass bayonet',
-  },
   {
     id: 'cam-sensor',
     deviceId: 'vision-cam-one',
-    name: 'Image Sensor',
+    name: 'Image Sensor 33MP',
+    category: 'Camera',
+    is3DLayer: true,
+    layerOrder: 0,
+    linked3DPartId: 'cam-sensor',
+    shortRole: '33MP full-frame Exmor R CMOS sensor with 5-axis in-body stabilisation',
+    functionDesc:
+      'Captures 33MP stills and 4K 60p video while floating on a 5-axis in-body stabilisation stage paired with 759-point phase-detection autofocus.',
+    specs: [
+      { label: 'Sensor', value: '33MP full-frame Exmor R CMOS sensor' },
+      { label: 'Autofocus', value: '759-point phase-detection autofocus' },
+      { label: 'Stabilisation', value: '5-axis in-body stabilisation' },
+      { label: 'Video Capture', value: '4K 60p video' },
+    ],
+    funFact:
+      'Moving the 33MP full-frame sensor across five axes inside the body compensates for handheld camera shake regardless of which E-mount lens is attached.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'cam-lens',
+    deviceId: 'vision-cam-one',
+    name: 'Lens Mount',
     category: 'Camera',
     is3DLayer: true,
     layerOrder: 1,
-    linked3DPartId: 'cam-sensor',
-    shortRole: '45MP full-frame stacked CMOS sensor with 5-axis IBIS',
+    linked3DPartId: 'cam-lens',
+    shortRole: 'Precision bayonet lens mount flange and electronic pogo contacts',
     functionDesc:
-      'Captures 36 × 24 mm full-frame 14-bit RAW frames at up to 30 fps while floating on a magnetic 5-axis voice-coil suspension that counteracts pitch, yaw, roll, X, and Y handshake.',
+      'Secures interchangeable lenses accurately over the 33MP full-frame Exmor R CMOS sensor while passing power and 759-point phase-detection autofocus signals.',
     specs: [
-      { label: 'Resolution', value: '45.7 MP (8256 × 5504 px)' },
-      { label: 'Sensor Format', value: '36 × 24 mm BSI Stacked CMOS' },
-      { label: 'Dynamic Range', value: '14.8 Stops · Dual Native ISO' },
-      { label: 'Stabilization', value: '5-Axis 8.0-Stop Magnetic IBIS' },
+      { label: 'Sensor Match', value: 'Full-frame Exmor R CMOS bay' },
+      { label: 'AF Interface', value: 'Electronic mount contacts for 759-pt AF' },
+      { label: 'Flange Distance', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'The sensor also vibrates ultrasonically at 30,000 Hz on every power-off to shake microscopic dust specks off the low-pass filter glass.',
-    materials: 'Monocrystalline stacked CMOS wafer, ceramic carrier, copper IBIS coils',
+      'Golden spring pins along the inside bottom lip of the lens mount exchange focus motor commands hundreds of times per second during 10 fps bursts.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'cam-shutter-button',
     deviceId: 'vision-cam-one',
-    name: 'Shutter Button',
+    name: 'Shutter',
     category: 'Controls',
     is3DLayer: true,
     layerOrder: 2,
     linked3DPartId: 'cam-shutter-button',
-    shortRole: 'Two-stage half-press autofocus and release switch',
+    shortRole: 'Shutter release and focal-plane shutter stage supporting 10 fps',
     functionDesc:
-      'Positioned ergonomically atop the right-hand grip angled toward the index finger: a feather-light half-press locks continuous eye autofocus and exposure, while full travel fires the shutter.',
+      'Combines the angled two-stage top shutter button with the focal-plane shutter curtain directly ahead of the 33MP sensor for up to 10 fps continuous shooting.',
     specs: [
-      { label: 'Stages', value: 'Two-Stage Gold Leaf Contact Switch' },
-      { label: 'Half-Press Force', value: '95 gf Smooth Tactile Detent' },
-      { label: 'Full-Press Force', value: '210 gf Low-Shock Release' },
-      { label: 'Surrounding', value: 'Integrated On/Off Lever + Front Dial' },
+      { label: 'Burst Speed', value: '10 fps continuous shooting' },
+      { label: 'AF Trigger', value: '759-point phase-detection autofocus' },
+      { label: 'Shutter Speed Range', value: "Not listed — check the manufacturer's page" },
+      { label: 'Shutter Life Rating', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'High-end shutter buttons use dual curved gold-plated leaf springs rather than cheap snap domes so half-pressing feels silky smooth without disturbing sharp handheld exposures.',
-    materials: 'CNC anodized aluminum cap, gold leaf contacts, rubber weather boot',
-  },
-  {
-    id: 'cam-display-screen',
-    deviceId: 'vision-cam-one',
-    name: 'Display Screen',
-    category: 'Display',
-    is3DLayer: true,
-    layerOrder: 3,
-    linked3DPartId: 'cam-display-screen',
-    shortRole: '3.2-inch 2.1M-dot vari-angle capacitive rear LCD',
-    functionDesc:
-      'Displays live exposure histograms, focus peaking, zebras, and touch-to-track AF targets on a rugged hinge that flips outward 180° for low-angle or overhead framing.',
-    specs: [
-      { label: 'Panel', value: '3.2-inch 2.1M-Dot Wide-Gamut LCD' },
-      { label: 'Articulation', value: '3-Axis Flip-Out Vari-Angle Hinge' },
-      { label: 'Touch', value: 'Capacitive Touch-AF & Menu Control' },
-      { label: 'Luminance', value: '1,100 nits Sunny-Day Mode' },
-    ],
-    funFact:
-      'Closing the screen inward with the glass facing the camera body shields the LCD from backpack scratches while hiking.',
-    materials: 'Tempered glass, magnesium rear frame, hollow multi-axis ribbon hinge',
+      'The focal-plane shutter sits millimeters in front of the 33MP sensor, sliding thin blades across the full-frame window in milliseconds.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'cam-battery',
     deviceId: 'vision-cam-one',
-    name: 'Battery',
+    name: 'Battery NP-FZ100',
     category: 'Power',
     is3DLayer: true,
-    layerOrder: 4,
+    layerOrder: 3,
     linked3DPartId: 'cam-battery',
-    shortRole: '2,280 mAh high-discharge smart Li-Ion camera pack',
+    shortRole: 'NP-FZ100 high-capacity rechargeable camera battery in the grip bay',
     functionDesc:
-      'Slides into the insulated grip chamber to power burst shooting, 8K video encoding, and IBIS coils, reporting exact remaining shot percentage and cell age to the camera processor.',
+      'Slides into the right-hand grip compartment to power the 33MP sensor, BIONZ XR processor, 5-axis IBIS stage, viewfinder, and touchscreen.',
     specs: [
-      { label: 'Capacity', value: '2,280 mAh / 16.4 Wh @ 7.2 V' },
-      { label: 'CIPA Rating', value: '680 Shots · 140 min 4K Video' },
-      { label: 'In-Body Charge', value: 'USB-C PD Continuous Power' },
-      { label: 'Telemetry', value: 'Chip-Tracked Remaining % & Cycles' },
+      { label: 'Battery Model', value: 'NP-FZ100 battery' },
+      { label: 'Voltage & mAh', value: "Not listed — check the manufacturer's page" },
+      { label: 'CIPA Shot Rating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Charge Time', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Using a dual-cell 7.2V pack instead of a single 3.7V cell doubles voltage efficiency for the heavy lens focusing motors and mechanical shutter solenoids.',
-    materials: 'Flame-retardant ABS shell, dual Li-Ion cells, 5-pin gold contact block',
-  },
-  {
-    id: 'cam-sd-slot',
-    deviceId: 'vision-cam-one',
-    name: 'Memory Card Slot',
-    category: 'Storage',
-    is3DLayer: true,
-    layerOrder: 5,
-    linked3DPartId: 'cam-sd-slot',
-    shortRole: 'Weather-sealed dual CFexpress Type B & UHS-II SD bay',
-    functionDesc:
-      'Writes massive 45MP RAW bursts and 8K video streams simultaneously across redundant dual card slots behind a gasketed spring-latch side door.',
-    specs: [
-      { label: 'Slot A', value: 'CFexpress Type B (1,700 MB/s Write)' },
-      { label: 'Slot B', value: 'SDXC UHS-II (300 MB/s)' },
-      { label: 'Modes', value: 'Simultaneous Backup / Overflow / RAW+JPEG' },
-      { label: 'Seal', value: 'EPDM Foam Perimeter Gasket' },
-    ],
-    funFact:
-      'CFexpress Type B cards are actually tiny ruggedized PCIe NVMe SSDs inside a thumb-sized shell—delivering 5× the write speed of standard SD cards.',
-    materials: 'Stainless steel card cages, gold spring pins, weather-sealed door',
-  },
-  {
-    id: 'cam-flash',
-    deviceId: 'vision-cam-one',
-    name: 'Flash',
-    category: 'Camera',
-    is3DLayer: true,
-    layerOrder: 6,
-    linked3DPartId: 'cam-flash',
-    shortRole: 'Integrated pop-up strobe and multi-interface hot shoe',
-    functionDesc:
-      'Provides balanced daylight-calibrated fill flash from a compact high-voltage capacitor Xenon tube, alongside a standard locking metal hot shoe for studio radio triggers.',
-    specs: [
-      { label: 'Guide Number', value: 'GN 12 (ISO 100 · Meters)' },
-      { label: 'Color Temp', value: '5,500 K Daylight Balanced' },
-      { label: 'Sync Speed', value: '1/250 s Mechanical · HSS Ready' },
-      { label: 'Hot Shoe', value: 'Stainless Multi-Contact Rail' },
-    ],
-    funFact:
-      'Inside the flash module, a step-up circuit charges a capacitor to over 300 volts in two seconds so the Xenon tube can fire an intense microsecond burst of light.',
-    materials: 'Xenon flash tube, Fresnel polycarbonate diffuser, stainless hot shoe',
+      'Stowing the tall NP-FZ100 pack inside the deep right-hand grip places the battery weight directly under the photographer’s palm.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'cam-viewfinder',
     deviceId: 'vision-cam-one',
-    name: 'Viewfinder',
+    name: 'Electronic Viewfinder',
     category: 'Display',
     is3DLayer: true,
-    layerOrder: 7,
+    layerOrder: 4,
     linked3DPartId: 'cam-viewfinder',
-    shortRole: '5.76M-dot 120Hz OLED electronic viewfinder and eyecup',
+    shortRole: 'Eye-level electronic viewfinder integrated into the top prism hump',
     functionDesc:
-      'Projects a real-time exposure preview through a 4-element glass diopter optic inside a shaded rubber eyecup, letting photographers see exact depth of field and color in harsh daylight.',
+      'Displays live exposure, focus-peaking, and framing fed from the BIONZ XR processor inside a shaded eyecup for bright outdoor shooting.',
     specs: [
-      { label: 'Micro-OLED', value: '5.76 Million Dots · 120Hz' },
-      { label: 'Magnification', value: '0.80× Full-Frame Equivalent' },
-      { label: 'Diopter', value: '-4.0 to +2.0 m⁻¹ Adjustment' },
-      { label: 'Eye Sensor', value: 'IR Auto-Switch EVF / Rear LCD' },
+      { label: 'Processor Feed', value: 'BIONZ XR live view pipeline' },
+      { label: 'Dot Count', value: "Not listed — check the manufacturer's page" },
+      { label: 'Refresh Rate', value: "Not listed — check the manufacturer's page" },
+      { label: 'Magnification', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'An infrared proximity sensor right below the viewfinder glass instantly switches off the rear screen and wakes the EVF the moment you lift the camera to your eye.',
-    materials: '0.5" Silicon Micro-OLED, 4-element glass loupe, soft silicone eyecup',
+      'Because mirrorless cameras have no optical reflex mirror, the EVF receives a real-time feed straight off the 33MP Exmor R sensor.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'cam-display-screen',
+    deviceId: 'vision-cam-one',
+    name: 'LCD Touchscreen',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'cam-display-screen',
+    shortRole: '3-inch vari-angle touchscreen hinged to the rear of the body',
+    functionDesc:
+      'Articulates sideways and rotates to face forward or downward for 4K 60p video monitoring, touch autofocus, and menu navigation.',
+    specs: [
+      { label: 'Size & Hinge', value: '3-inch vari-angle touchscreen' },
+      { label: 'Video Monitoring', value: '4K 60p video framing' },
+      { label: 'Dot Resolution', value: "Not listed — check the manufacturer's page" },
+      { label: 'Brightness', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Side-hinged vari-angle screens swing clear of top-mounted microphones on the Hot Shoe and flip inward to protect the glass during transport.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'cam-processor',
+    deviceId: 'vision-cam-one',
+    name: 'BIONZ XR Processor',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'cam-processor',
+    shortRole: 'BIONZ XR processor mainboard driving 4K 60p video and 759-pt AF',
+    functionDesc:
+      'Processes high-throughput readout from the 33MP Exmor R CMOS sensor to drive 759-point phase-detection autofocus, 10 fps bursts, and 4K 60p video encoding.',
+    specs: [
+      { label: 'Processor', value: 'BIONZ XR processor' },
+      { label: 'Video Throughput', value: '4K 60p video' },
+      { label: 'AF & Burst', value: '759-point AF · 10 fps continuous' },
+      { label: 'Clock Speed / RAM', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The BIONZ XR board sits tightly sandwiched between the rear LCD housing and the sensor’s 5-axis stabilisation assembly to shorten data paths.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'cam-sd-slot',
+    deviceId: 'vision-cam-one',
+    name: 'Memory Card Slots',
+    category: 'Storage',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'cam-sd-slot',
+    shortRole: 'Dual side-mounted memory card bay for stills and 4K 60p recording',
+    functionDesc:
+      'Side-door dual card bay writing continuous 10 fps 33MP stills and 4K 60p video streams from the BIONZ XR processor.',
+    specs: [
+      { label: 'Workload', value: '33MP 10 fps bursts · 4K 60p video' },
+      { label: 'Supported Formats', value: "Not listed — check the manufacturer's page" },
+      { label: 'Write Speeds', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Putting two card slots behind a latch on the grip side keeps both hands clear of tripod plates when swapping full cards.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'cam-hot-shoe',
+    deviceId: 'vision-cam-one',
+    name: 'Hot Shoe',
+    category: 'Camera',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'cam-hot-shoe',
+    shortRole: 'Top accessory mounting shoe with electronic interface pins',
+    functionDesc:
+      'Top stainless-steel mounting rail positioned above the viewfinder hump for attaching external flashes, wireless triggers, or digital microphones.',
+    specs: [
+      { label: 'Location', value: 'Top deck accessory rail' },
+      { label: 'Pin Count & Rating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Flash Sync Speed', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Unlike entry-level cameras with pop-up strobes, full-frame bodies dedicate the entire top deck over the EVF to a rigid Hot Shoe rail.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'cam-body-grip',
     deviceId: 'vision-cam-one',
-    name: 'Grip / Body',
+    name: 'Camera Grip',
     category: 'Body',
     is3DLayer: true,
-    layerOrder: 8,
-    linked3DPartId: 'cam-body-grip',
-    shortRole: 'Thixomolded magnesium-alloy chassis and textured handgrip',
-    functionDesc:
-      'Forms a rigid, lightweight skeleton anchoring the stainless lens mount, IBIS sensor assembly, and tripod socket while wrapping the deep right-hand grip in high-traction elastomer.',
-    specs: [
-      { label: 'Chassis', value: 'AZ91D Magnesium Alloy Monocoque' },
-      { label: 'Weather Seal', value: 'Dust & Moisture Sealed Seams' },
-      { label: 'Grip Wrap', value: 'Micro-Pebbled Elastomer Skin' },
-      { label: 'Mount', value: 'Stainless 4-Screw Bayonet Flange' },
-    ],
-    funFact:
-      'Magnesium alloy is 33% lighter than aluminum yet absorbs high-frequency mechanical shutter vibrations naturally for sharper slow-shutter frames.',
-    materials: 'Thixomolded magnesium alloy, vulcanized grip rubber, stainless mount',
-  },
-  {
-    id: 'cam-mode-dial',
-    deviceId: 'vision-cam-one',
-    name: 'Mode Dial',
-    category: 'Controls',
-    is3DLayer: true,
     layerOrder: 9,
-    linked3DPartId: 'cam-mode-dial',
-    shortRole: 'Locking machined aluminum exposure mode and custom dial',
+    linked3DPartId: 'cam-body-grip',
+    shortRole: 'Main camera chassis and contoured right-hand grip',
     functionDesc:
-      'Lets photographers switch instantly by feel between Manual, Aperture Priority, Shutter Priority, Program, Video, and 3 Custom User presets via crisp mechanical ball-detent clicks.',
+      'Contoured camera body and deep right-hand grip housing the NP-FZ100 battery, 33MP Exmor R sensor, BIONZ XR board, and dual memory card slots.',
     specs: [
-      { label: 'Modes', value: 'P / A / S / M / Video / C1–C3' },
-      { label: 'Detents', value: 'Spring-Loaded Steel Ball Bearings' },
-      { label: 'Safety Lock', value: 'Center Push-Release Pin' },
-      { label: 'Material', value: 'Diamond-Knurled Anodized Aluminum' },
+      { label: 'Design', value: 'Contoured body & deep right grip' },
+      { label: 'Chassis Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Spring-loaded steel ball bearings click into tiny machined V-grooves beneath the dial, giving tactile precision even when wearing thick winter gloves.',
-    materials: 'CNC anodized aluminum, laser-engraved legends, stainless ball detents',
+      'A deep grip balances heavier full-frame lenses comfortably without straining the photographer’s wrist over long shoots.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION HOME ONE (Smart Speaker — 10 Selectable 3D Parts)
+  // AMAZON ECHO (4TH GENERATION) (vision-home-one — 10 Clickable 3D Parts)
   // =========================================================================
-  {
-    id: 'home-body',
-    deviceId: 'vision-home-one',
-    name: 'Speaker Grille / Body',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 0,
-    linked3DPartId: 'home-body',
-    shortRole: '360° acoustically transparent mesh cylinder and damped base',
-    functionDesc:
-      'Surrounds the internal woofer and electronics in an acoustically zero-loss 3D knit fabric sleeve stretched over an injection-molded skeleton and weighted silicone vibration-isolation foot.',
-    specs: [
-      { label: 'Weave', value: '3D Acoustic Seamless Knit' },
-      { label: 'Transparency', value: '99.2% Acoustic Pass-Through' },
-      { label: 'Base Pad', value: 'Weighted Sorbothane Foot Ring' },
-      { label: 'Dimensions', value: '142 × 168 mm Cylinder' },
-    ],
-    funFact:
-      'Ordinary speaker cloth muffles high frequencies above 10 kHz; 3D spacer knit creates microscopic honeycomb pores that let sound waves pass almost untouched while hiding hardware.',
-    materials: 'Recycled acoustic polyester yarn, ABS inner cage, weighted silicone base',
-  },
   {
     id: 'home-woofer',
     deviceId: 'vision-home-one',
-    name: 'Woofer',
+    name: 'Woofer 3-inch',
     category: 'Audio',
     is3DLayer: true,
-    layerOrder: 1,
+    layerOrder: 0,
     linked3DPartId: 'home-woofer',
-    shortRole: '4.0-inch long-throw neodymium bass driver',
+    shortRole: '3.0-inch neodymium bass woofer mounted inside the spherical acoustic chamber',
     functionDesc:
-      'Drives deep room-filling bass down to 45 Hz using a stiff aluminum-cone diaphragm, high-excursion rubber surround, and massive neodymium magnet slug cooled by aluminum pole vents.',
+      'Generates low-frequency bass inside the spherical 5.7 x 5.7 x 5.2 inch housing alongside two 0.8-inch tweeters.',
     specs: [
-      { label: 'Cone Size', value: '4.0 inches (102 mm)' },
-      { label: 'Excursion', value: '±10 mm Peak-to-Peak Travel' },
-      { label: 'Magnet', value: 'N52 High-Flux Neodymium' },
-      { label: 'Amplification', value: '45W Class-D Dedicated Channel' },
+      { label: 'Driver Size', value: '3.0-inch woofer' },
+      { label: 'Paired With', value: 'Two 0.8-inch tweeters' },
+      { label: 'Amplifier Output', value: "Not listed — check the manufacturer's page" },
+      { label: 'Frequency Range', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Real-time current sensing on the woofer voice coil lets the DSP predict cone excursion 5 milliseconds ahead, pushing bass deep without ever bottoming out.',
-    materials: 'Anodized aluminum cone, nitrile rubber surround, N52 magnet, copper voice coil',
+      'Moving from a tall cylinder to a 5.7-inch sphere gave the 4th-generation Echo deeper bass enclosure volume around its 3.0-inch woofer.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'home-tweeter',
     deviceId: 'vision-home-one',
-    name: 'Tweeter',
+    name: 'Tweeters',
     category: 'Audio',
     is3DLayer: true,
-    layerOrder: 2,
+    layerOrder: 1,
     linked3DPartId: 'home-tweeter',
-    shortRole: '20mm silk-dome omnidirectional high-frequency transducer',
+    shortRole: 'Two 0.8-inch front-angled high-frequency tweeters',
     functionDesc:
-      'Radiates crisp vocals and cymbals evenly 360 degrees into a precision-molded acoustic phase-plug diffuser cone mounted directly above the woofer chamber.',
+      'Dual 0.8-inch tweeters positioned ahead of the 3.0-inch woofer to project crisp speech and upper harmonics cleanly into the room.',
     specs: [
-      { label: 'Dome Diameter', value: '20 mm Treated Silk' },
-      { label: 'Frequency Band', value: '2.2 kHz – 24 kHz' },
-      { label: 'Dispersion', value: '360° Conical Waveguide' },
-      { label: 'Amplification', value: '20W Ultra-Low-THD Class-D' },
+      { label: 'Driver Configuration', value: 'Two 0.8-inch tweeters' },
+      { label: 'Crossover / Wattage', value: "Not listed — check the manufacturer's page" },
+      { label: 'Cone Material', value: "Not listed — check the manufacturer's page" },
+      { label: 'Dispersion', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Aiming the tweeter straight upward into a mathematically curved parabolic diffuser creates uniform sound clarity anywhere in the room without sweet-spot seating.',
-    materials: 'Damped silk dome, ferrofluid gap cooling, polycarbonate waveguide horn',
+      'Pairing two angled 0.8-inch tweeters with one central 3.0-inch woofer lets the spherical speaker maintain stereo separation in treble.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'home-mic-array',
@@ -2890,150 +2867,171 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Microphone Array',
     category: 'Audio',
     is3DLayer: true,
-    layerOrder: 3,
+    layerOrder: 2,
     linked3DPartId: 'home-mic-array',
-    shortRole: '6-element radial MEMS far-field voice pickup ring',
+    shortRole: 'Far-field voice pickup microphones under the top cap for Alexa',
     functionDesc:
-      'Captures voice commands across noisy rooms using six phase-matched MEMS microphones arranged in a perimeter circle for acoustic beamforming and echo cancellation.',
+      'Detects wake words and voice requests across the room for the Alexa voice assistant, even while music is playing through the 3.0-inch woofer.',
     specs: [
-      { label: 'Elements', value: '6× Digital PDM MEMS Mics' },
-      { label: 'SNR', value: '69 dB High-Sensitivity Pickup' },
-      { label: 'Beamforming', value: '360° Directional Null Steering' },
-      { label: 'Mute Switch', value: 'Hardware Power Cut Circuit' },
+      { label: 'Voice Service', value: 'Alexa voice assistant' },
+      { label: 'Element Count', value: "Not listed — check the manufacturer's page" },
+      { label: 'SNR / Type', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'By subtracting the exact audio waveform being sent to the woofer in real time, the mic ring hears quiet whispers even when music is playing at full volume.',
-    materials: 'Circular flex PCB, acoustic elastomer gaskets, stainless mesh ports',
+      'Placing the microphones along the upper crown isolates them mechanically from the 3.0-inch woofer’s low-frequency cabinet vibrations.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'home-motherboard',
     deviceId: 'vision-home-one',
-    name: 'Motherboard / Chip',
+    name: 'Alexa Processor Board',
     category: 'Board',
     is3DLayer: true,
-    layerOrder: 4,
+    layerOrder: 3,
     linked3DPartId: 'home-motherboard',
-    shortRole: 'Quad-core DSP audio processor and amplifier mainboard',
+    shortRole: 'Main compute board running Alexa voice processing and audio amplification',
     functionDesc:
-      'Runs neural wake-word detection, spatial room tuning, and dual Class-D amplification stages on a dense 8-layer circular logic board mounted horizontally inside the chassis.',
+      'Houses the main processor, audio amplifiers for the 3.0-inch woofer and dual 0.8-inch tweeters, and local Alexa voice assistant control logic.',
     specs: [
-      { label: 'SoC', value: 'Quad-Core ARM + Neural DSP' },
-      { label: 'Memory', value: '2GB LPDDR4 + 8GB eMMC' },
-      { label: 'DAC', value: '32-Bit / 192 kHz Low-Jitter' },
-      { label: 'Amplifiers', value: 'Dual Monolithic Class-D ICs' },
+      { label: 'Assistant', value: 'Alexa voice assistant' },
+      { label: 'Drivers Driven', value: '3.0-inch woofer + two 0.8-inch tweeters' },
+      { label: 'CPU / RAM', value: "Not listed — check the manufacturer's page" },
+      { label: 'Flash Storage', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Circular PCBs waste slightly more panel stock than rectangles, yet fitting the exact cylinder cross-section keeps internal speaker air volume maximized for deeper bass.',
-    materials: '8-layer circular FR-4 PCB, aluminum EMI cans, high-conductivity thermal pads',
-  },
-  {
-    id: 'home-wifi-bt',
-    deviceId: 'vision-home-one',
-    name: 'Wi-Fi / Bluetooth Module',
-    category: 'Board',
-    is3DLayer: true,
-    layerOrder: 5,
-    linked3DPartId: 'home-wifi-bt',
-    shortRole: 'Tri-band Wi-Fi 6E, Bluetooth 5.3, and Thread smart-home radio',
-    functionDesc:
-      'Streams lossless multi-room audio over Wi-Fi 6E while doubling as a Matter-over-Thread border router to bridge smart bulbs, locks, and thermostats across the home.',
-    specs: [
-      { label: 'Wi-Fi', value: 'Tri-Band 2×2 Wi-Fi 6E' },
-      { label: 'Bluetooth', value: '5.3 Dual-Stream Audio' },
-      { label: 'Smart Home', value: 'Thread 1.3 + Matter Controller' },
-      { label: 'Antennas', value: 'Twin Stamped LDS Mezzanine' },
-    ],
-    funFact:
-      'Positioning the wireless antennas near the top dome keeps signals clear of the heavy iron woofer magnet below.',
-    materials: 'RF shield housing, ceramic diplexer, stamped copper LDS antennas',
-  },
-  {
-    id: 'home-psu',
-    deviceId: 'vision-home-one',
-    name: 'Power Supply',
-    category: 'Power',
-    is3DLayer: true,
-    layerOrder: 6,
-    linked3DPartId: 'home-psu',
-    shortRole: '65W internal AC-to-DC low-noise switching supply',
-    functionDesc:
-      'Converts household AC wall voltage cleanly into ripple-free 24V amplifier rails and 5V logic power inside an isolated lower base bay without an external brick.',
-    specs: [
-      { label: 'Output', value: '65W Peak (24V / 5V Dual Rail)' },
-      { label: 'Input', value: '100–240V Universal AC' },
-      { label: 'Efficiency', value: '91% Active-Clamp Flyback' },
-      { label: 'Isolation', value: '4 kV Reinforced Barrier' },
-    ],
-    funFact:
-      'High-frequency switching above 130 kHz keeps switching noise completely outside the audible spectrum so the tweeter never emits faint hiss.',
-    materials: 'Potted high-voltage PCB, polypropylene safety caps, ferrite transformer',
-  },
-  {
-    id: 'home-touch-controls',
-    deviceId: 'vision-home-one',
-    name: 'Touch Controls',
-    category: 'Controls',
-    is3DLayer: true,
-    layerOrder: 7,
-    linked3DPartId: 'home-touch-controls',
-    shortRole: 'Top glass capacitive volume, play/pause, and mic-mute plate',
-    functionDesc:
-      'Senses finger taps and circular volume gestures through etched satin top glass using etched copper capacitive electrodes coupled directly to the upper control board.',
-    specs: [
-      { label: 'Surface', value: 'Etched Anti-Fingerprint Glass' },
-      { label: 'Sensing', value: '12-Zone Mutual Capacitance' },
-      { label: 'Gestures', value: 'Tap, Hold, Circular Volume' },
-      { label: 'Privacy', value: 'Dedicated Mic Mute Indicator' },
-    ],
-    funFact:
-      'Mutual-capacitance sensing measures electric field distortion between adjacent electrodes, letting touch pads ignore humid kitchen steam while staying crisp to a light tap.',
-    materials: 'Tempered etched glass, ITO capacitive electrode film, silicone bezel ring',
-  },
-  {
-    id: 'home-led-ring',
-    deviceId: 'vision-home-one',
-    name: 'LED Ring',
-    category: 'Display',
-    is3DLayer: true,
-    layerOrder: 8,
-    linked3DPartId: 'home-led-ring',
-    shortRole: '24-LED addressable RGB perimeter halo lightguide',
-    functionDesc:
-      'Displays soft directional voice wake animations, volume arcs, and mute feedback around the top crown using 24 individually diffused RGB diodes inside an acrylic lightpipe.',
-    specs: [
-      { label: 'Diodes', value: '24× Addressable RGB SMD LEDs' },
-      { label: 'Refresh', value: '120 Hz Smooth PWM Dimming' },
-      { label: 'Diffuser', value: 'Opal Frosted Polycarbonate Ring' },
-      { label: 'Ambient Dim', value: 'Automatic Light-Sensor Scaling' },
-    ],
-    funFact:
-      'An integrated ambient light sensor automatically dims the LED halo at night so the speaker blends unobtrusively into a dark bedroom.',
-    materials: 'Optical acrylic diffuser ring, white reflective solder-mask PCB, RGB LEDs',
+      'Local wake-word detection runs continuously on low power before streaming voice commands over Wi-Fi.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'home-power-cable',
     deviceId: 'vision-home-one',
-    name: 'Power Cable',
+    name: 'Power Adapter Port',
     category: 'Power',
     is3DLayer: true,
-    layerOrder: 9,
+    layerOrder: 4,
     linked3DPartId: 'home-power-cable',
-    shortRole: 'Detachable braided figure-8 AC cord with flush base plug',
+    shortRole: 'Rear DC power barrel port supplying continuous wall power',
     functionDesc:
-      'Routes household AC power cleanly through an angled recessed channel under the speaker base so the cylinder sits completely flat on tables or shelves.',
+      'Recessed DC barrel input socket near the rear base supplying regulated power to the processor, wireless radios, LED light ring, and audio drivers.',
     specs: [
-      { label: 'Connector', value: 'Recessed IEC C7 Locking Plug' },
-      { label: 'Jacket', value: 'Color-Matched Nylon Braided' },
-      { label: 'Length', value: '2.0 Meters (18 AWG Copper)' },
-      { label: 'Exit Path', value: '90° Low-Profile Base Channel' },
+      { label: 'Interface', value: 'Recessed rear power adapter port' },
+      { label: 'Adapter Voltage / Watts', value: "Not listed — check the manufacturer's page" },
+      { label: 'Standby Draw', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Recessing the figure-8 socket 25 mm upward inside the base cavity creates a clean 90-degree bend without kinking the braided copper conductors.',
-    materials: 'Woven nylon sleeve, TPE strain relief, 18 AWG oxygen-free copper',
+      'Using an external wall power brick keeps AC transformers outside the 5.7-inch speaker sphere, maximizing acoustic air volume.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'home-body',
+    deviceId: 'vision-home-one',
+    name: 'Speaker Enclosure',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'home-body',
+    shortRole: '5.7 x 5.7 x 5.2 inch fabric-wrapped spherical acoustic enclosure (34.2 oz)',
+    functionDesc:
+      'Iconic 4th-generation spherical enclosure measuring 5.7 x 5.7 x 5.2 inches and weighing 34.2 oz, enclosing the woofer, tweeters, and electronics behind acoustic knit fabric.',
+    specs: [
+      { label: 'Dimensions', value: '5.7 x 5.7 x 5.2 inches' },
+      { label: 'Total Weight', value: '34.2 oz' },
+      { label: 'Shape', value: 'Spherical 4th-gen acoustic shell' },
+      { label: 'Fabric Spec', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The rounded 5.7 x 5.7 x 5.2 inch enclosure removes flat parallel internal walls that can cause standing acoustic waves.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'home-led-ring',
+    deviceId: 'vision-home-one',
+    name: 'LED Light Ring',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'home-led-ring',
+    shortRole: 'Signature bottom perimeter LED light ring reflecting off tabletop surfaces',
+    functionDesc:
+      'Ring of diffused LEDs positioned around the lower base rim so Alexa listening, mute, and notification cues reflect softly onto the table beneath the sphere.',
+    specs: [
+      { label: 'Placement', value: 'Bottom base perimeter ring' },
+      { label: 'States', value: 'Alexa listening, mute & notifications' },
+      { label: 'LED Count', value: "Not listed — check the manufacturer's page" },
+      { label: 'Power Draw', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'On the 4th-generation Echo, the light ring moved from the top lid down to the bottom edge to glow softly onto desks and nightstands.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'home-touch-controls',
+    deviceId: 'vision-home-one',
+    name: 'Volume Controls',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'home-touch-controls',
+    shortRole: 'Top physical buttons for volume up/down, Alexa action, and mic off',
+    functionDesc:
+      'Four tactile top-crown controls allowing instant volume adjustments, manual Alexa wake, and physical microphone muting.',
+    specs: [
+      { label: 'Controls', value: 'Volume +/-, Action & Mic-Off buttons' },
+      { label: 'Location', value: 'Top crown cap' },
+      { label: 'Actuation Force', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Physical tactile domes let users adjust volume or mute microphones by touch even in a completely dark room.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'home-wifi-bt',
+    deviceId: 'vision-home-one',
+    name: 'Zigbee Hub Module',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'home-wifi-bt',
+    shortRole: 'Built-in Zigbee smart-home hub paired with Wi-Fi and Bluetooth radios',
+    functionDesc:
+      'Integrates Wi-Fi, Bluetooth, and a built-in Zigbee smart-home hub to link compatible lights, plugs, and sensors directly with Alexa.',
+    specs: [
+      { label: 'Smart Home', value: 'Built-in Zigbee smart-home hub' },
+      { label: 'Wireless', value: 'Wi-Fi & Bluetooth' },
+      { label: 'Wi-Fi Bands', value: "Not listed — check the manufacturer's page" },
+      { label: 'Antenna Gain', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'A built-in Zigbee hub removes the need for a separate smart-home bridge when pairing compatible bulbs or switches.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'home-base',
+    deviceId: 'vision-home-one',
+    name: 'Base',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'home-base',
+    shortRole: 'Weighted bottom foot housing the LED light ring diffuser and table pad',
+    functionDesc:
+      'Flat bottom support ring beneath the 34.2 oz sphere that isolates speaker vibration from tabletops and frames the bottom LED Light Ring.',
+    specs: [
+      { label: 'Supported Weight', value: '34.2 oz total unit' },
+      { label: 'Footprint Diameter', value: "Not listed — check the manufacturer's page" },
+      { label: 'Pad Material', value: "Not listed — check the manufacturer's page" },
+      { label: 'Mount Thread', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The sloped bottom base lifts the LED Light Ring just high enough to cast an even halo onto wood or stone tabletops.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION BUDS ONE (Wireless Earbuds + Case — 10 Selectable 3D Parts)
+  // APPLE AIRPODS PRO 3 (vision-buds-one — 10 Clickable 3D Parts)
   // =========================================================================
   {
     id: 'buds-left-earbud',
@@ -3043,18 +3041,18 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     is3DLayer: true,
     layerOrder: 0,
     linked3DPartId: 'buds-left-earbud',
-    shortRole: 'Ergonomic left acoustic shell, pinch stem, and ANC mics',
+    shortRole: 'Left IP57 acoustic shell housing driver, mics, H3 chip, and HR sensor',
     functionDesc:
-      'Houses the left Bluetooth 5.4 receiver, optical in-ear wear sensor, force-touch pinch stem, dual beamforming call microphones, and acoustic chamber tuned for zero ear fatigue.',
+      'Contoured left in-ear enclosure rated IP57 for dust, sweat, and water resistance, delivering up to 8 hours per charge with Active Noise Cancellation on.',
     specs: [
-      { label: 'Weight', value: '4.8 g Ultra-Light Shell' },
-      { label: 'Protection', value: 'IP54 Dust & Sweat Seal' },
-      { label: 'Control', value: 'Capacitive Force-Sensing Stem' },
-      { label: 'Wear Detect', value: 'Skin-Contact IR Optical Sensor' },
+      { label: 'Resistance', value: 'IP57 dust, sweat, and water resistance' },
+      { label: 'Battery (ANC On)', value: 'Up to 8 hours listening per charge' },
+      { label: 'Features', value: 'Active Noise Cancellation · Live Translation' },
+      { label: 'Weight & mAh', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Laser-welding the two polycarbonate halves along an invisible micro-seam seals out sweat while tolerating tiny internal pressure changes when tapped.',
-    materials: 'High-gloss acoustic ABS/PC polymer, gold charging contacts, stainless mesh',
+      'IP57 protection shields the tightly packed electronics from both fine dust and brief water immersion during workouts or rain.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'buds-right-earbud',
@@ -3064,123 +3062,102 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     is3DLayer: true,
     layerOrder: 1,
     linked3DPartId: 'buds-right-earbud',
-    shortRole: 'Ergonomic right acoustic shell, stem, and low-latency sync',
+    shortRole: 'Right IP57 acoustic shell mirrored for balanced stereo and ANC',
     functionDesc:
-      'Mirrors the left bud with independent Bluetooth LE dual-channel audio reception, bone-conduction voice accelerometer, and twin external wind-shielded microphones.',
+      'Matched right in-ear enclosure built to IP57 dust/sweat/water resistance, pairing seamlessly with the left bud for spatial audio, Live Translation, and heart-rate sensing.',
     specs: [
-      { label: 'Weight', value: '4.8 g Balanced Fit' },
-      { label: 'Radio Sync', value: 'Independent Dual-Channel BT 5.4' },
-      { label: 'Voice Sensor', value: 'Jaw-Vibration Accelerometer' },
-      { label: 'Charging Pins', value: 'Dual Gold Base Rings' },
+      { label: 'Resistance', value: 'IP57 dust, sweat, and water resistance' },
+      { label: 'Battery (ANC On)', value: 'Up to 8 hours listening per charge' },
+      { label: 'Silicon', value: 'Apple H3 chip' },
+      { label: 'Weight & Dimensions', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'A tiny accelerometer detects vibrations conducted through your jawbone during calls so the earbud knows precisely when you are speaking versus background street noise.',
-    materials: 'Acoustic-grade polymer shell, titanium mic mesh, gold-plated stem rings',
+      'Stems along the outside of each earbud keep wireless antennas angled clear of the ear canal while housing stem controls.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'buds-left-tip',
+    id: 'buds-h3-board',
     deviceId: 'vision-buds-one',
-    name: 'Left Ear Tip',
-    category: 'Body',
+    name: 'H3 Chip Board',
+    category: 'Board',
     is3DLayer: true,
     layerOrder: 2,
-    linked3DPartId: 'buds-left-tip',
-    shortRole: 'Medical-grade silicone passive acoustic seal (Left)',
+    linked3DPartId: 'buds-h3-board',
+    shortRole: 'Miniaturized audio logic board powered by the Apple H3 chip',
     functionDesc:
-      'Conforms gently to the left ear canal to block high-frequency ambient chatter passively and lock in deep sub-bass pressure without discomfort.',
+      'Curved ultra-compact internal PCB powered by the Apple H3 chip to run Active Noise Cancellation, Live Translation, heart-rate sensor readout, and wireless audio.',
     specs: [
-      { label: 'Material', value: 'Platinum-Cured Liquid Silicone' },
-      { label: 'Isolation', value: '-22 dB Passive Attenuation' },
-      { label: 'Nozzle Core', value: 'Oval Snap-Lock Retention Ring' },
-      { label: 'Wax Guard', value: 'Integrated Micro-Woven Screen' },
+      { label: 'Silicon', value: 'Apple H3 chip' },
+      { label: 'Capabilities', value: 'Active Noise Cancellation · Live Translation' },
+      { label: 'Sensor Support', value: 'Heart-rate sensing' },
+      { label: 'Clock / RAM', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Without a tight silicone seal, active noise cancellation loses most of its bass efficiency—the physical ear tip handles everything above 2 kHz automatically.',
-    materials: 'Medical-grade liquid silicone rubber, acoustic wax-mesh baffle',
+      'High-integration system-in-package boards fold around internal ear contours to leave room for acoustic chambers and batteries.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'buds-right-tip',
+    id: 'buds-drivers',
     deviceId: 'vision-buds-one',
-    name: 'Right Ear Tip',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 3,
-    linked3DPartId: 'buds-right-tip',
-    shortRole: 'Medical-grade silicone passive acoustic seal (Right)',
-    functionDesc:
-      'Seals the right ear canal cleanly with dual-durometer thickness—softer outer skirt for comfort and firmer inner nozzle collar to resist deformation.',
-    specs: [
-      { label: 'Durometer', value: 'Dual-Shore 30A / 50A Silicone' },
-      { label: 'Fit Check', value: 'Internal Feedback Mic Seal Test' },
-      { label: 'Mount', value: 'Keyed Oval Acoustic Nozzle' },
-      { label: 'Finish', value: 'Hypoallergenic Matte Soft-Touch' },
-    ],
-    funFact:
-      'Using an inward-facing microphone, the earbuds briefly play an ultrasonic chime to measure whether your left or right tip has a perfect acoustic seal.',
-    materials: 'Dual-durometer platinum-cured silicone, hydrophobic dust screen',
-  },
-  {
-    id: 'buds-left-driver',
-    deviceId: 'vision-buds-one',
-    name: 'Left Speaker Driver',
+    name: 'Speaker Drivers',
     category: 'Audio',
     is3DLayer: true,
-    layerOrder: 4,
-    linked3DPartId: 'buds-left-driver',
-    shortRole: '11mm titanium-coated dynamic micro-transducer (Left)',
+    layerOrder: 3,
+    linked3DPartId: 'buds-drivers',
+    shortRole: 'Matched left and right acoustic transducers inside the earbud nozzles',
     functionDesc:
-      'Converts amplified digital audio into crisp sound inside the left nozzle using an ultra-light titanium-coated dome and high-flux micro-neodymium magnet.',
+      'Miniature dynamic transducers positioned behind the ear-tip nozzles in both earbuds to reproduce music and active anti-noise waveforms.',
     specs: [
-      { label: 'Diameter', value: '11.0 mm Dynamic Micro-Driver' },
-      { label: 'Diaphragm', value: 'Titanium-Plated Polymer Dome' },
-      { label: 'Response', value: '18 Hz – 22 kHz' },
-      { label: 'Distortion', value: '< 0.15% THD at 1 kHz' },
+      { label: 'Channels', value: 'Matched Left + Right Earbud Drivers' },
+      { label: 'Audio Mode', value: 'Active Noise Cancellation tuned' },
+      { label: 'Driver Diameter', value: "Not listed — check the manufacturer's page" },
+      { label: 'Impedance', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Microscopic copper-clad aluminum wire thinner than a human hair makes up the voice coil, keeping moving mass light enough for lightning-fast treble transients.',
-    materials: 'Titanium-vapor dome, micro-neodymium ring magnet, CCAW voice coil',
+      'Active Noise Cancellation relies on these miniature drivers playing phase-inverted sound waves synchronized to external mic readings.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'buds-right-driver',
+    id: 'buds-hr-sensor',
     deviceId: 'vision-buds-one',
-    name: 'Right Speaker Driver',
+    name: 'Heart-Rate Sensor',
+    category: 'Camera',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'buds-hr-sensor',
+    shortRole: 'In-ear optical sensor assembly enabling heart-rate sensing',
+    functionDesc:
+      'Skin-facing biometric sensor module seated against the inner ear contour to provide real-time heart-rate sensing without a separate chest strap or watch.',
+    specs: [
+      { label: 'Biometric Feature', value: 'Heart-rate sensing' },
+      { label: 'Processing', value: 'Apple H3 chip integration' },
+      { label: 'LED Wavelength', value: "Not listed — check the manufacturer's page" },
+      { label: 'Sampling Rate', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Blood vessels close to the inner ear cartilage give optical sensors a stable, low-motion site to measure heart rate during workouts.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'buds-microphones',
+    deviceId: 'vision-buds-one',
+    name: 'Microphones',
     category: 'Audio',
     is3DLayer: true,
     layerOrder: 5,
-    linked3DPartId: 'buds-right-driver',
-    shortRole: '11mm titanium-coated dynamic micro-transducer (Right)',
+    linked3DPartId: 'buds-microphones',
+    shortRole: 'Outward and inward microphones driving ANC, calls, and Live Translation',
     functionDesc:
-      'Acoustically sensitivity-matched within 0.5 dB to the left transducer so stereo imaging stays dead center across both music and active noise cancellation.',
+      'Precision acoustic vents and microphones capturing ambient noise for Active Noise Cancellation alongside speech for voice calls and Live Translation.',
     specs: [
-      { label: 'Diameter', value: '11.0 mm Dynamic Micro-Driver' },
-      { label: 'Matching', value: '±0.5 dB Factory Pair Calibration' },
-      { label: 'Impedance', value: '16 Ohms Nominal' },
-      { label: 'Venting', value: 'Front/Rear Pressure Relief Port' },
+      { label: 'Functions', value: 'Active Noise Cancellation · Live Translation' },
+      { label: 'Protection', value: 'IP57 dust, sweat, and water resistance' },
+      { label: 'Mic Count / SNR', value: "Not listed — check the manufacturer's page" },
+      { label: 'Mesh Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Tiny calibrated pressure-relief vents behind the driver prevent that plugged-ear "stethoscope" thud when walking or running.',
-    materials: 'Titanium-coated diaphragm, brass pole piece, porous tuning mesh',
-  },
-  {
-    id: 'buds-battery',
-    deviceId: 'vision-buds-one',
-    name: 'Battery (Per Earbud)',
-    category: 'Power',
-    is3DLayer: true,
-    layerOrder: 6,
-    linked3DPartId: 'buds-battery',
-    shortRole: 'Dual 55 mAh laser-welded stainless coin lithium cells',
-    functionDesc:
-      'Fits compactly inside each earbud body to deliver up to 8 hours of ANC playback per charge while supporting rapid 3C top-ups inside the magnetic pocket case.',
-    specs: [
-      { label: 'Capacity', value: '55 mAh × 2 (0.21 Wh Each)' },
-      { label: 'Form Factor', value: '1254 Cylindrical Coin Cell' },
-      { label: 'Fast Charge', value: '10 min Case Dock = 3h Audio' },
-      { label: 'Protection', value: 'Onboard NTC Thermal Cutoff' },
-    ],
-    funFact:
-      'Miniaturized steel-can coin cells replaced rigid pouch packs in earbuds because circular cells resist swelling across over 800 fast-charge cycles.',
-    materials: 'Laser-welded 316L stainless steel can, high-rate Li-Ion jellyroll',
+      'Acoustic mesh grilles shield sensitive microphone diaphragms from wind gusts and sweat while remaining transparent to sound.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'buds-charging-case',
@@ -3188,20 +3165,62 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Charging Case',
     category: 'Body',
     is3DLayer: true,
-    layerOrder: 7,
+    layerOrder: 6,
     linked3DPartId: 'buds-charging-case',
-    shortRole: 'Pebble-contoured magnetic dock with stainless snap hinge',
+    shortRole: 'Pocket USB-C charging case extending total listening up to 24 hours',
     functionDesc:
-      'Protects and aligns both earbuds using polarized N52 magnets, detects open/close states instantaneously via a Hall-effect sensor, and triggers instant device pairing.',
+      'Hinged pocket charging dock protecting both earbuds and recharging them on the go for up to 24 hours of total listening time with ANC on.',
     specs: [
-      { label: 'Hinge', value: 'Spring-Loaded Stainless Pivot' },
-      { label: 'Retention', value: 'Multi-Pole Neodymium Snap Docks' },
-      { label: 'Total Weight', value: '44 g Empty / 53.6 g Loaded' },
-      { label: 'Sensor', value: 'Zero-Power Hall Lid Detector' },
+      { label: 'Total Endurance', value: 'Up to 24 hours total with charging case' },
+      { label: 'Charging Port', value: 'USB-C charging case' },
+      { label: 'Ingress Rating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Dimensions & Weight', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'When you flip open the lid, a tiny Hall-effect chip senses the moving magnet before the hinge even reaches halfway, waking the earbuds in milliseconds.',
-    materials: 'Matte anodized-feel polycarbonate, MIM stainless hinge, neodymium magnets',
+      'Small magnets pull each earbud straight onto its gold charging contacts inside the pocket cradle the moment you drop it in.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'buds-usbc-port',
+    deviceId: 'vision-buds-one',
+    name: 'USB-C Port',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'buds-usbc-port',
+    shortRole: 'Bottom USB-C charging port replenishing the case battery',
+    functionDesc:
+      'Reversible bottom-edge USB-C port charging the Case Battery and earbuds using standard USB-C cables.',
+    specs: [
+      { label: 'Connector', value: 'USB-C charging case' },
+      { label: 'Input Wattage', value: "Not listed — check the manufacturer's page" },
+      { label: 'Charge Time', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Standardizing the pocket case on USB-C allows the exact same charging cable as laptops and phones to top up your earbuds.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'buds-ear-tips',
+    deviceId: 'vision-buds-one',
+    name: 'Ear Tips',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'buds-ear-tips',
+    shortRole: 'Conforming acoustic seal tips isolating outside noise for ANC',
+    functionDesc:
+      'Removable soft ear tips sealing the ear canal passively so the Speaker Drivers and Active Noise Cancellation deliver clean isolation.',
+    specs: [
+      { label: 'Set', value: 'Left + Right Acoustic Ear Tips' },
+      { label: 'Purpose', value: 'Passive seal supporting Active Noise Cancellation' },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+      { label: 'Sizes Included', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'A proper passive ear-tip seal blocks high-frequency chatter naturally, allowing Active Noise Cancellation to focus on low rumble.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'buds-case-battery',
@@ -3209,171 +3228,150 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Case Battery',
     category: 'Power',
     is3DLayer: true,
-    layerOrder: 8,
-    linked3DPartId: 'buds-case-battery',
-    shortRole: '600 mAh high-density reserve pouch for 3.5 extra recharges',
-    functionDesc:
-      'Tucked neatly between the left and right earbud cradles inside the lower case housing, providing 36 total hours of combined listening and powering wireless Qi pads.',
-    specs: [
-      { label: 'Capacity', value: '600 mAh / 2.28 Wh Li-Po' },
-      { label: 'Extra Charges', value: '3.5 Full Earbud Recharges' },
-      { label: 'Step-Up', value: '5V Synchronous Boost Converter' },
-      { label: 'Wireless RX', value: 'Qi Induction Foil Backing' },
-    ],
-    funFact:
-      'Because the case battery sits at 3.8V while the earbuds expect 5V charging rails, a high-efficiency boost IC inside the case steps voltage up cleanly with minimal heat.',
-    materials: 'Laminated Li-Po pouch, nickel-tab flex lead, thermal graphite sheet',
-  },
-  {
-    id: 'buds-usbc-port',
-    deviceId: 'vision-buds-one',
-    name: 'USB-C Charging Port',
-    category: 'Power',
-    is3DLayer: true,
     layerOrder: 9,
-    linked3DPartId: 'buds-usbc-port',
-    shortRole: 'Water-resistant bottom USB-C receptacle and power PCB',
+    linked3DPartId: 'buds-case-battery',
+    shortRole: 'Internal case battery powering up to 24 hours total listening',
     functionDesc:
-      'Accepts universal USB-C 5V fast charging and firmware updates through a corrosion-resistant stainless steel tongue bordered by a front battery status LED.',
+      'Internal rechargeable cell nestled inside the lower USB-C charging case to top up both earbuds multiple times up to 24 hours total runtime.',
     specs: [
-      { label: 'Standard', value: 'USB Type-C (5V / 1.5A Input)' },
-      { label: 'Protection', value: 'Moisture & OVP Surge Guard' },
-      { label: 'Indicator', value: 'RGB Case Charge LED Lightpipe' },
-      { label: 'Mounting', value: 'Through-Board Reinforced Shield' },
+      { label: 'Combined Runtime', value: 'Up to 24 hours total with charging case' },
+      { label: 'Per-Charge Buds', value: 'Up to 8 hours per charge with ANC on' },
+      { label: 'Capacity (mAh / Wh)', value: "Not listed — check the manufacturer's page" },
+      { label: 'Chemistry', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Over-voltage clamping diodes beside the USB-C pins protect the tiny 600 mAh case cell even if plugged into a high-wattage 140W laptop charger.',
-    materials: 'Stainless USB-C shell, gold-plated 12-pin tongue, FR-4 charge PCB',
+      'Even a tiny lithium cell tucked between the two earbud docks holds multiple full earbud charges because earbuds sip tiny currents.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION DRONE ONE (Camera Drone — 10 Selectable 3D Parts)
+  // DJI MINI 4 PRO (vision-drone-one — 10 Clickable 3D Parts)
   // =========================================================================
-  {
-    id: 'drone-body',
-    deviceId: 'vision-drone-one',
-    name: 'Drone Body',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 0,
-    linked3DPartId: 'drone-body',
-    shortRole: 'Aerodynamic carbon-composite fuselage and folding motor arms',
-    functionDesc:
-      'Unites four lightweight hollow motor booms around a vented central airframe that channels prop wash downward over the internal flight electronics for continuous cooling.',
-    specs: [
-      { label: 'Airframe', value: 'Carbon-Filled Nylon Composite' },
-      { label: 'Takeoff Weight', value: '590 g Folding Quadcopter' },
-      { label: 'Cooling Ducts', value: 'Ram-Air Belly Intake Channels' },
-      { label: 'Motors', value: '4× 2206 Brushless Outrunners' },
-    ],
-    funFact:
-      'Using glass- and carbon-reinforced composite instead of pure aluminum shaves nearly 180 grams off the frame while flexing slightly on hard landings without bending permanently.',
-    materials: 'Carbon-fiber composite shell, CNC anodized motor bells, titanium hinge pins',
-  },
-  {
-    id: 'drone-prop-fl',
-    deviceId: 'vision-drone-one',
-    name: 'Front-Left Propeller',
-    category: 'Controls',
-    is3DLayer: true,
-    layerOrder: 1,
-    linked3DPartId: 'drone-prop-fl',
-    shortRole: 'Clockwise low-noise swept-tip rotor (Front-Left)',
-    functionDesc:
-      'Generates forward-left vertical lift using quiet swept wingtips and flexible glass-nylon blades that twist predictably under high RPM for crisp hover stability.',
-    specs: [
-      { label: 'Rotation', value: 'Clockwise (CW) Locked Hub' },
-      { label: 'Diameter', value: '7.5 inches (190 mm)' },
-      { label: 'Mount', value: 'Spring Twist-Lock Quick Release' },
-      { label: 'Noise Tip', value: 'Swept Low-Vortex Trailing Edge' },
-    ],
-    funFact:
-      'Sawtooth and swept propeller tips break up air turbulence at the blade edge, dropping perceived drone whine by roughly 4 decibels.',
-    materials: 'Glass-fiber reinforced polyamide, anodized quick-lock hub',
-  },
-  {
-    id: 'drone-prop-fr',
-    deviceId: 'vision-drone-one',
-    name: 'Front-Right Propeller',
-    category: 'Controls',
-    is3DLayer: true,
-    layerOrder: 2,
-    linked3DPartId: 'drone-prop-fr',
-    shortRole: 'Counter-clockwise low-noise swept-tip rotor (Front-Right)',
-    functionDesc:
-      'Spins opposite the front-left rotor to cancel rotational torque cleanly while providing rapid differential thrust for pitch and roll maneuvers.',
-    specs: [
-      { label: 'Rotation', value: 'Counter-Clockwise (CCW)' },
-      { label: 'Dynamic RPM', value: '3,200 – 14,500 RPM' },
-      { label: 'Balance', value: 'Laser-Checked < 0.02 g·mm' },
-      { label: 'Safety Key', value: 'Silver Hub Orientation Color' },
-    ],
-    funFact:
-      'Even a tiny 0.1-gram imbalance in a 12,000 RPM drone blade produces jittery "jello" ripples in 4K video—each blade is laser balanced at the factory.',
-    materials: 'Glass-reinforced polymer blades, bayonet steel locking pin',
-  },
-  {
-    id: 'drone-prop-rl',
-    deviceId: 'vision-drone-one',
-    name: 'Rear-Left Propeller',
-    category: 'Controls',
-    is3DLayer: true,
-    layerOrder: 3,
-    linked3DPartId: 'drone-prop-rl',
-    shortRole: 'Counter-clockwise rear thrust rotor (Rear-Left)',
-    functionDesc:
-      'Controls rear-left altitude and forward pitch acceleration alongside the rear-right rotor, mounted slightly lower along the aft arms to avoid front-rotor downwash.',
-    specs: [
-      { label: 'Rotation', value: 'Counter-Clockwise (CCW)' },
-      { label: 'Arm Offset', value: 'Stepped Downwash Clearance' },
-      { label: 'Pitch', value: '4.2 inch Aerodynamic Twist' },
-      { label: 'Top Speed', value: '72 km/h Sport Mode' },
-    ],
-    funFact:
-      'Staggering the rear rotors slightly lower than the front pair keeps clean undisturbed air flowing into all four propellers during steep forward climbs.',
-    materials: 'Glass-filled nylon composite, matte safety-stripe tip paint',
-  },
-  {
-    id: 'drone-prop-rr',
-    deviceId: 'vision-drone-one',
-    name: 'Rear-Right Propeller',
-    category: 'Controls',
-    is3DLayer: true,
-    layerOrder: 4,
-    linked3DPartId: 'drone-prop-rr',
-    shortRole: 'Clockwise rear thrust rotor (Rear-Right)',
-    functionDesc:
-      'Completes the cross-coupled CW/CCW X-frame geometry so yaw turns are achieved effortlessly by speeding up one diagonal pair while slowing the other.',
-    specs: [
-      { label: 'Rotation', value: 'Clockwise (CW) Matched' },
-      { label: 'Thrust', value: 'Up to 780 g Peak Lift' },
-      { label: 'Max Wind', value: 'Level 6 (45 km/h Gusts)' },
-      { label: 'Mount', value: 'Tool-Free Quarter-Turn Lock' },
-    ],
-    funFact:
-      'Color-keyed bayonet pins physically prevent installing a clockwise propeller on a counter-clockwise motor shaft by mistake.',
-    materials: 'Fiber-reinforced composite, high-visibility tip stripe',
-  },
   {
     id: 'drone-gimbal',
     deviceId: 'vision-drone-one',
-    name: 'Camera / Gimbal',
+    name: 'Camera and Gimbal',
     category: 'Camera',
     is3DLayer: true,
-    layerOrder: 5,
+    layerOrder: 0,
     linked3DPartId: 'drone-gimbal',
-    shortRole: '4K 60fps 1/1.3-inch HDR camera on 3-axis brushless gimbal',
+    shortRole: '48MP 1/1.3-inch CMOS camera on a 3-axis stabilised gimbal',
     functionDesc:
-      'Suspends a 48MP 1/1.3-inch CMOS camera on three silent direct-drive brushless motors and silicone vibration dampers so horizon lines stay rock-steady in gusty wind.',
+      'Captures 48MP photos and 4K/60fps HDR video stabilised smoothly in flight by a three-axis mechanical gimbal.',
     specs: [
-      { label: 'Sensor', value: '1/1.3" 48MP Dual-Native ISO' },
-      { label: 'Video', value: '4K 60fps 10-Bit D-Log HDR' },
-      { label: 'Stabilization', value: '3-Axis Brushless (±0.005°)' },
-      { label: 'Dampers', value: '4× Silicone Suspension Balls' },
+      { label: 'Camera Sensor', value: '48MP 1/1.3-inch CMOS camera' },
+      { label: 'Video', value: '4K/60fps HDR video' },
+      { label: 'Gimbal', value: '3-axis gimbal' },
+      { label: 'Aperture & Bitrate', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Microscopic coaxial ribbon cables thinner than dental floss pass through the hollow gimbal arms, carrying 4K raw video without fighting the delicate motor torque.',
-    materials: 'CNC magnesium gimbal yoke, coated f/1.7 lens, brushless micro-motors',
+      'Three tiny brushless motors counteract pitch, roll, and yaw thousands of times a second to keep horizon lines steady in wind.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'drone-motor-fl',
+    deviceId: 'vision-drone-one',
+    name: 'Front Left Motor',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'drone-motor-fl',
+    shortRole: 'Front-left brushless motor driving the front-left rotor',
+    functionDesc:
+      'Spins the front-left propeller under flight-controller speed commands to generate vertical lift and directional thrust while keeping total weight under 249g.',
+    specs: [
+      { label: 'Position', value: 'Front-left folding arm tip' },
+      { label: 'Flight Endurance', value: 'Up to 34 minutes flight time' },
+      { label: 'KV Rating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Compact outrunner bells rotate the outer rotor shell directly with high torque and minimal extra gear weight.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'drone-motor-fr',
+    deviceId: 'vision-drone-one',
+    name: 'Front Right Motor',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'drone-motor-fr',
+    shortRole: 'Front-right brushless motor balancing front-left torque',
+    functionDesc:
+      'Counter-rotates against the front-left drive unit so the under-249g quadcopter hovers cleanly without spinning in circles.',
+    specs: [
+      { label: 'Position', value: 'Front-right folding arm tip' },
+      { label: 'Takeoff Weight Class', value: 'Under 249g aircraft' },
+      { label: 'KV Rating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Varying speed between left and right motors by tiny fractions tilts the entire aircraft immediately without moving control flaps.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'drone-motor-rl',
+    deviceId: 'vision-drone-one',
+    name: 'Rear Left Motor',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'drone-motor-rl',
+    shortRole: 'Rear-left brushless motor providing aft lift and pitch thrust',
+    functionDesc:
+      'Pushes rear-left lift slightly lower along the aft folding arm and adjusts speed rapidly for forward flight and braking.',
+    specs: [
+      { label: 'Position', value: 'Rear-left folding arm tip' },
+      { label: 'Flight Endurance', value: 'Up to 34 minutes flight time' },
+      { label: 'KV Rating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Stepping the rear arms slightly lower helps keep undisturbed air flowing cleanly to the rear blades during forward flight.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'drone-motor-rr',
+    deviceId: 'vision-drone-one',
+    name: 'Rear Right Motor',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'drone-motor-rr',
+    shortRole: 'Rear-right brushless motor completing four-corner quad thrust',
+    functionDesc:
+      'Works diagonally with the front-left motor to control yaw turns and keep the sub-249g airframe stable during 4K/60fps HDR shoots.',
+    specs: [
+      { label: 'Position', value: 'Rear-right folding arm tip' },
+      { label: 'Takeoff Weight Class', value: 'Under 249g aircraft' },
+      { label: 'KV Rating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Diagonal motor pairs spin in the same direction, allowing clean yaw turns simply by speeding one pair up and slowing the other.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'drone-propellers',
+    deviceId: 'vision-drone-one',
+    name: 'Propellers',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'drone-propellers',
+    shortRole: 'Four lightweight folding rotor blades lifting the under-249g frame',
+    functionDesc:
+      'Four paired clockwise and counter-clockwise rotor blades converting brushless motor rotation into lift for up to 34 minutes of flight time.',
+    specs: [
+      { label: 'Set', value: '4× Folding Quadcopter Propellers' },
+      { label: 'Takeoff Weight Class', value: 'Under 249g' },
+      { label: 'Diameter & Pitch', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Folding propellers tuck neatly alongside the drone body when packed, letting a 4K/60fps camera drone fit in a jacket pocket.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'drone-battery',
@@ -3383,60 +3381,39 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     is3DLayer: true,
     layerOrder: 6,
     linked3DPartId: 'drone-battery',
-    shortRole: '3,850 mAh 4S smart lithium flight pack with LED gauge',
+    shortRole: 'Rear slide-in flight battery supporting up to 34 minutes flight time',
     functionDesc:
-      'Slides into the dorsal fuselage spine and locks with dual spring latches, powering all four motors for up to 38 minutes while auto-discharging safely during storage.',
+      'Powers all four motors, the 3-axis gimbal, omnidirectional obstacle sensors, and O4 video transmission for up to 34 minutes per flight.',
     specs: [
-      { label: 'Capacity', value: '3,850 mAh / 59.3 Wh (4S)' },
-      { label: 'Flight Time', value: 'Up to 38 Minutes Hover' },
-      { label: 'Weight', value: '248 g Slide-Lock Module' },
-      { label: 'Safety', value: 'Auto Storage Self-Discharge' },
+      { label: 'Flight Time', value: 'Up to 34 minutes flight time' },
+      { label: 'Aircraft Weight', value: 'Under 249g with standard battery' },
+      { label: 'Capacity (mAh / Wh)', value: "Not listed — check the manufacturer's page" },
+      { label: 'Chemistry', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'If left fully charged for more than 5 days, the smart BMS inside the pack gently bleeds energy down to 65% to protect cell longevity.',
-    materials: 'High-discharge 4S LiPo cells, flame-retardant ABS cartridge, gold blade terminals',
+      'Every extra gram inside the battery costs lift efficiency, so sub-249g drones tune cell weight tightly against flight time.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'drone-flight-controller',
+    id: 'drone-body',
     deviceId: 'vision-drone-one',
-    name: 'Motherboard / Flight Controller',
-    category: 'Board',
-    is3DLayer: true,
-    layerOrder: 7,
-    linked3DPartId: 'drone-flight-controller',
-    shortRole: 'Dual-IMU flight avionics, 4-in-1 ESC, and 15 km video link',
-    functionDesc:
-      'Samples redundant gyroscopes, accelerometers, barometer, and multi-constellation GPS thousands of times per second to command all four brushless speed controllers smoothly.',
-    specs: [
-      { label: 'Avionics', value: 'Redundant Dual-IMU + Barometer' },
-      { label: 'ESC Stage', value: '4× 35A Sine-Wave Field Control' },
-      { label: 'Navigation', value: 'GPS + Galileo + BeiDou GNSS' },
-      { label: 'Video Link', value: '1080p60 Ocu-Vision 15 km' },
-    ],
-    funFact:
-      'Foam-isolated IMU chips allow the flight controller to distinguish slow drone tilt from high-frequency motor buzz cleanly.',
-    materials: 'High-copper 10-layer ESC/FC PCB, aluminum heatsink plate, U.FL RF pigtails',
-  },
-  {
-    id: 'drone-landing-legs',
-    deviceId: 'vision-drone-one',
-    name: 'Landing Legs',
+    name: 'Drone Arms',
     category: 'Body',
     is3DLayer: true,
-    layerOrder: 8,
-    linked3DPartId: 'drone-landing-legs',
-    shortRole: 'Shock-absorbing struts raising gimbal clearance and housing antennas',
+    layerOrder: 7,
+    linked3DPartId: 'drone-body',
+    shortRole: 'Ultra-light folding central airframe and four motor arms under 249g',
     functionDesc:
-      'Elevates the delicate camera gimbal safely above grass and gravel during takeoff and touchdown while doubling as vertical dipoles for long-range radio reception.',
+      'Links the central avionics fuselage, rear battery bay, and four folding motor arms into an ultra-light under-249g structure with O4 video transmission up to 20 km.',
     specs: [
-      { label: 'Clearance', value: '42 mm Gimbal Ground Buffer' },
-      { label: 'Foot Tips', value: 'High-Friction Silicone Bumpers' },
-      { label: 'Hidden Role', value: 'Integrated 2.4/5.8 GHz Antennas' },
-      { label: 'Mount', value: 'Reinforced Arm Pivot Struts' },
+      { label: 'Weight Class', value: 'Under 249g' },
+      { label: 'Video Link', value: 'O4 video transmission up to 20 km' },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Shell Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Running the vertical telemetry antennas down inside the front landing legs keeps them as far away as possible from motor magnetic interference.',
-    materials: 'Carbon-nylon struts, TPE shock pads, internal copper foil dipoles',
+      'Staying under 249 grams keeps the aircraft below strict registration weight thresholds in many regions around the world.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'drone-obstacle-sensors',
@@ -3444,192 +3421,151 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Obstacle Sensors',
     category: 'Camera',
     is3DLayer: true,
-    layerOrder: 9,
+    layerOrder: 8,
     linked3DPartId: 'drone-obstacle-sensors',
-    shortRole: 'Binocular stereo vision pods and downward Time-of-Flight array',
+    shortRole: 'Omnidirectional vision sensors scanning all directions around the drone',
     functionDesc:
-      'Builds a real-time 3D depth map of branches, walls, and terrain using wide-angle front stereo cameras paired with downward optical-flow and infrared altitude sensors.',
+      'Provides omnidirectional obstacle sensing using wide-angle angled vision pods across the nose and rear fuselage so the drone avoids branches and walls.',
     specs: [
-      { label: 'Forward Pod', value: 'Dual Wide-Angle Stereo Vision' },
-      { label: 'Range', value: '0.5 m – 32 m Obstacle Detection' },
-      { label: 'Belly Array', value: 'Infrared ToF + Optical Flow' },
-      { label: 'Response', value: 'APAS Auto-Bypass Pathing' },
+      { label: 'Coverage', value: 'Omnidirectional obstacle sensing' },
+      { label: 'Detection Range', value: "Not listed — check the manufacturer's page" },
+      { label: 'Sensor Count', value: "Not listed — check the manufacturer's page" },
+      { label: 'Optics', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Even indoors with zero GPS signal, the downward optical-flow camera locks onto floor carpet patterns like an optical mouse to hold steady position.',
-    materials: 'Dual glass fisheye lenses, IR laser diode emitter, magnesium sensor bracket',
+      'Angling wide-angle lenses diagonally on the top corners lets fewer optical sensors cover up, down, forward, back, and sideways at once.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'drone-remote-controller',
+    deviceId: 'vision-drone-one',
+    name: 'Remote Controller',
+    category: 'Controls',
+    is3DLayer: true,
+    isAccessory: true,
+    layerOrder: 9,
+    linked3DPartId: 'drone-remote-controller',
+    shortRole: 'Accessory: handheld O4 flight controller (separate from the aircraft)',
+    functionDesc:
+      'External handheld accessory included alongside the drone to pilot the aircraft and receive O4 video transmission up to 20 km. Separate accessory — not part of the aircraft body.',
+    specs: [
+      { label: 'Type', value: 'Separate Handheld Accessory' },
+      { label: 'Transmission Link', value: 'O4 video transmission up to 20 km' },
+      { label: 'Screen & Battery', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Dual antennas built into the controller keep the 20 km O4 video feed locked while dual spring-centered sticks steer roll, pitch, yaw, and throttle.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION AIR ONE (Wi-Fi 7 Router — 10 Selectable 3D Parts)
+  // TP-LINK ARCHER BE550 (vision-air-one — 10 Clickable 3D Parts)
   // =========================================================================
   {
-    id: 'air-body',
+    id: 'air-antennas',
     deviceId: 'vision-air-one',
-    name: 'Router Body',
-    category: 'Body',
+    name: 'Antennas',
+    category: 'Board',
     is3DLayer: true,
     layerOrder: 0,
-    linked3DPartId: 'air-body',
-    shortRole: 'Thermal chimney enclosure with top convection vents',
+    linked3DPartId: 'air-antennas',
+    shortRole: 'Internal tri-band Wi-Fi 7 antenna array covering 2.4, 5, and 6 GHz',
     functionDesc:
-      'Uses natural vertical chimney convection—drawing cool air through lower perimeter slots and exhausting heat cleanly through louvered top vents with zero noisy fans.',
+      'Internal high-gain antenna blades housed inside the upright enclosure to beam simultaneous 2.4 GHz, 5 GHz, and 6 GHz Wi-Fi 7 signals across the home.',
     specs: [
-      { label: 'Cooling', value: 'Fanless Chimney Convection' },
-      { label: 'Finish', value: 'Matte Graphite Flame-Retardant' },
-      { label: 'Vents', value: 'Laser-Slotted Upper Exhaust' },
-      { label: 'Footprint', value: '240 × 154 × 54 mm' },
+      { label: 'Wireless Bands', value: '2.4 GHz / 5 GHz / 6 GHz bands' },
+      { label: 'Combined Speed', value: 'Up to 9.3 Gbps (BE9300)' },
+      { label: 'Antenna Count & Gain', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Sculpting a continuous slope inside the upper shell speeds up warm air exhaust by nearly 25%, keeping the Wi-Fi 7 SoC cool silently for years of 24/7 operation.',
-    materials: 'Matte polycarbonate/ABS blend, aluminum thermal spine, rubber feet',
-  },
-  {
-    id: 'air-antenna-1',
-    deviceId: 'vision-air-one',
-    name: 'Antenna 1',
-    category: 'Board',
-    is3DLayer: true,
-    layerOrder: 1,
-    linked3DPartId: 'air-antenna-1',
-    shortRole: 'Left high-gain dual-band 2.4 / 5 GHz articulated dipole blade',
-    functionDesc:
-      'Radiates omnidirectional wireless waves across rooms via a precision-etched copper PCB dipole inside a 90°-articulated blade connected through a shielded coaxial pigtail.',
-    specs: [
-      { label: 'Gain', value: '5.5 dBi High-Efficiency Blade' },
-      { label: 'Bands', value: '2.4 GHz + 5 GHz Simultaneous' },
-      { label: 'Articulation', value: '0°–90° Detented Swivel Hinge' },
-      { label: 'Feedline', value: 'Low-Loss 50-Ohm Micro-Coax' },
-    ],
-    funFact:
-      'Angling two outer blades outward at 30° helps catch signals from phones held both vertically and horizontally.',
-    materials: 'Ultrasonically welded ABS blade, etched FR-4 dipole, gold IPEX connector',
-  },
-  {
-    id: 'air-antenna-2',
-    deviceId: 'vision-air-one',
-    name: 'Antenna 2',
-    category: 'Board',
-    is3DLayer: true,
-    layerOrder: 2,
-    linked3DPartId: 'air-antenna-2',
-    shortRole: 'Center ultra-wide 6 GHz 320 MHz Wi-Fi 7 beamforming array',
-    functionDesc:
-      'Specializes in ultra-fast 6 GHz channels up to 320 MHz wide, pairing tightly with the outer blades to steer phased beamforming signals straight toward active laptops.',
-    specs: [
-      { label: 'Specialty', value: '6 GHz Ultra-Wide 320 MHz' },
-      { label: 'Gain', value: '6.0 dBi Peak Radiation' },
-      { label: 'Beamforming', value: '8-Stream MU-MIMO Phase Lock' },
-      { label: 'Shielding', value: 'Choke-Balanced Base Balun' },
-    ],
-    funFact:
-      'Because 6 GHz wavelengths are roughly half the length of 2.4 GHz waves, the internal etched copper antenna elements inside this center blade are compact high-precision meanders.',
-    materials: 'Polycarbonate radome blade, Rogers high-frequency PCB element, coax feed',
-  },
-  {
-    id: 'air-antenna-3',
-    deviceId: 'vision-air-one',
-    name: 'Antenna 3',
-    category: 'Board',
-    is3DLayer: true,
-    layerOrder: 3,
-    linked3DPartId: 'air-antenna-3',
-    shortRole: 'Right tri-band diversity dipole and IoT/MLO spatial leg',
-    functionDesc:
-      'Completes the three-blade spatial diversity array to support Wi-Fi 7 Multi-Link Operation (MLO), letting clients aggregate 5 GHz and 6 GHz streams at once.',
-    specs: [
-      { label: 'Technology', value: 'Wi-Fi 7 MLO Spatial Diversity' },
-      { label: 'Gain', value: '5.5 dBi Balanced Dipole' },
-      { label: 'Swivel', value: 'Reinforced Brass Torque Hinge' },
-      { label: 'Polarization', value: 'Vertical / Tilted Dual Angle' },
-    ],
-    funFact:
-      'Multi-Link Operation sends packets over two different frequency bands at the exact same moment—if microwave interference hits one band, the packet still arrives instantaneously.',
-    materials: 'Matte ABS shroud, precision copper PCB trace, brass swivel barrel',
+      'Hiding all antennas upright inside the sculpted chassis eliminates clumsy external plastic paddles while maintaining multi-band coverage.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'air-motherboard',
     deviceId: 'vision-air-one',
-    name: 'Motherboard / Processor',
+    name: 'Main Processor Board',
     category: 'Board',
     is3DLayer: true,
-    layerOrder: 4,
+    layerOrder: 1,
     linked3DPartId: 'air-motherboard',
-    shortRole: 'Quad-core 2.2 GHz network SoC and finned aluminum heatsink',
+    shortRole: 'System board coordinating BE9300 traffic, Multi-Link Operation, and HomeShield',
     functionDesc:
-      'Routes gigabit packets at line speed using dedicated hardware NAT acceleration, 1GB DDR4 buffer RAM, and an extruded black anodized heatsink spanning almost the entire PCB.',
+      'Handles packet routing across all five 2.5G ports, Wi-Fi 7 Multi-Link Operation across bands, and TP-Link HomeShield network protection.',
     specs: [
-      { label: 'Network CPU', value: 'Quad-Core 2.2 GHz ARMv8' },
-      { label: 'Packet Engine', value: 'Hardware 10Gbps Offload' },
-      { label: 'Memory', value: '1GB DDR4 + 256MB SPI NAND' },
-      { label: 'Cooling', value: 'Full-Width Extruded Heatsink' },
+      { label: 'Features', value: 'Multi-Link Operation · TP-Link HomeShield' },
+      { label: 'Throughput Class', value: 'Up to 9.3 Gbps (BE9300)' },
+      { label: 'CPU / RAM', value: "Not listed — check the manufacturer's page" },
+      { label: 'Board Layers', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Without dedicated hardware packet-acceleration silicon, even a fast desktop processor would max out trying to encrypt and route 10 gigabits per second continuously.',
-    materials: '8-layer high-Tg PCB, stamped EMI shields, extruded anodized aluminum heatsink',
-  },
-  {
-    id: 'air-wifi-radio',
-    deviceId: 'vision-air-one',
-    name: 'Wi-Fi Radio Module',
-    category: 'Board',
-    is3DLayer: true,
-    layerOrder: 5,
-    linked3DPartId: 'air-wifi-radio',
-    shortRole: 'Shielded tri-band RF transceiver and high-power FEM stage',
-    functionDesc:
-      'Houses the 2.4 GHz, 5 GHz, and 6 GHz baseband transceivers plus low-noise amplifiers and power-amplifier front-end modules (FEMs) inside precision-soldered metal RF cans.',
-    specs: [
-      { label: 'Standard', value: 'IEEE 802.11be (Wi-Fi 7)' },
-      { label: 'Throughput', value: 'Up to 12 Gbps Aggregate' },
-      { label: 'Modulation', value: '4096-QAM Ultra-Dense Symbol' },
-      { label: 'Isolation', value: '3× Compartment RF Shields' },
-    ],
-    funFact:
-      '4096-QAM packs 12 bits of data into every single radio symbol—requiring ultra-clean metal shielding cans so internal clock noise never blurs the constellation grid.',
-    materials: 'Nickel-silver EMI/RF cages, gallium-nitride FEM ICs, gold U.FL coaxial jacks',
+      'Multi-Link Operation lets Wi-Fi 7 devices combine multiple bands at the same time to reduce lag and sustain multi-gigabit speeds.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'air-ethernet-ports',
     deviceId: 'vision-air-one',
-    name: 'Ethernet Ports',
+    name: '2.5G Ethernet Ports',
     category: 'Board',
     is3DLayer: true,
-    layerOrder: 6,
+    layerOrder: 2,
     linked3DPartId: 'air-ethernet-ports',
-    shortRole: '1× 10GbE WAN and 4× 2.5GbE shielded RJ45 jack bank',
+    shortRole: 'Rear bank of 5x 2.5G ports for multi-gigabit WAN and LAN connections',
     functionDesc:
-      'Provides multi-gigabit wired backhaul for fiber modems, NAS servers, and gaming rigs through magnetic isolation-transformer RJ45 receptacles with built-in link LEDs.',
+      'Five 2.5G multi-gigabit ports along the back panel supporting fast fibre internet modems alongside wired desktops, NAS drives, and gaming consoles.',
     specs: [
-      { label: 'WAN Port', value: '1× 10 Gigabit (Sky Accented)' },
-      { label: 'LAN Ports', value: '4× 2.5 Gigabit RJ45' },
-      { label: 'Magnetics', value: 'Integrated Isolation Transformers' },
-      { label: 'USB Port', value: 'USB 3.2 NAS File Share' },
+      { label: 'Port Count & Speed', value: '5x 2.5G ports' },
+      { label: 'USB Port Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Shielding', value: "Not listed — check the manufacturer's page" },
+      { label: 'Link Rate Max', value: '2.5 Gbps per RJ45 port' },
     ],
     funFact:
-      'Inside every Ethernet jack sit tiny wire-wound isolation transformers that protect your computer and router up to 1,500 volts from ground loops across long building cables.',
-    materials: 'Shielded stainless steel RJ45 cages, gold spring contacts, internal magnetics',
+      'Giving every single WAN and LAN jack 2.5G bandwidth stops fast multi-gig internet plans from bottlenecking at an old 1G port.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'air-psu',
     deviceId: 'vision-air-one',
-    name: 'Power Supply',
+    name: 'Power Adapter Port',
     category: 'Power',
     is3DLayer: true,
-    layerOrder: 7,
+    layerOrder: 3,
     linked3DPartId: 'air-psu',
-    shortRole: '48W ultra-low-ripple DC power conditioning stage',
+    shortRole: 'Rear DC power input socket and voltage regulation stage',
     functionDesc:
-      'Filters incoming 12V/4A DC input through solid polymer capacitors and shielded buck inductors to feed sensitive 6 GHz radio amplifiers with razor-flat voltage.',
+      'Accepts DC power at the lower rear panel and supplies clean regulated voltage to the Main Processor Board and Wi-Fi 7 radio modules.',
     specs: [
-      { label: 'Input Rating', value: '12V / 4.0A (48W Peak)' },
-      { label: 'Ripple', value: '< 15 mV High-Purity Filtering' },
-      { label: 'Inductors', value: 'Molded Shielded Power Chokes' },
-      { label: 'Protection', value: 'ESD & Lightning Transient Guard' },
+      { label: 'Location', value: 'Lower rear input panel' },
+      { label: 'Adapter Voltage / Amps', value: "Not listed — check the manufacturer's page" },
+      { label: 'Power Draw', value: "Not listed — check the manufacturer's page" },
+      { label: 'Protection', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Clean voltage rails directly increase Wi-Fi range—any electrical ripple on power lines creates phase noise that reduces maximum 6 GHz throughput at distance.',
-    materials: 'Solid polymer capacitors, ferrite power chokes, barrel jack PCB daughterboard',
+      'Low-noise power regulation keeps high-frequency 6 GHz radio signals crisp without electrical interference.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'air-wifi-radio',
+    deviceId: 'vision-air-one',
+    name: 'Wi-Fi Radio Modules',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'air-wifi-radio',
+    shortRole: 'Tri-band Wi-Fi 7 RF stages for 2.4 GHz, 5 GHz, and 6 GHz',
+    functionDesc:
+      'Shielded RF transceivers generating simultaneous 2.4 GHz, 5 GHz, and 6 GHz Wi-Fi 7 channels up to 9.3 Gbps combined throughput.',
+    specs: [
+      { label: 'Standard', value: 'Wi-Fi 7' },
+      { label: 'Bands', value: '2.4 GHz / 5 GHz / 6 GHz bands' },
+      { label: 'Combined Speed', value: 'Up to 9.3 Gbps (BE9300)' },
+      { label: 'Features', value: 'Multi-Link Operation' },
+    ],
+    funFact:
+      'Adding the clean 6 GHz spectrum opens wide wireless highways free from legacy Wi-Fi 4 and Wi-Fi 5 congestion.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'air-led-indicators',
@@ -3637,280 +3573,343 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'LED Indicators',
     category: 'Display',
     is3DLayer: true,
-    layerOrder: 8,
+    layerOrder: 5,
     linked3DPartId: 'air-led-indicators',
-    shortRole: 'Front-edge optical lightpipes for Power, WAN, Wi-Fi, and Mesh',
+    shortRole: 'Front panel status lights showing power and connection health',
     functionDesc:
-      'Channels subtle diffused status light from surface-mount LEDs on the mainboard out to the matte front lip so network health is readable at a glance without room glare.',
+      'Diffused front-edge indicators displaying system power, internet link, and Wi-Fi band status at a glance.',
     specs: [
-      { label: 'Indicators', value: 'Power / Internet / 5G / 6G / Mesh' },
-      { label: 'Lightguide', value: '5-Channel Frosted Acrylic Bar' },
-      { label: 'Night Mode', value: 'Software Dimming / Off Toggle' },
-      { label: 'Color Coding', value: 'Sky Blue Ready · Amber Fault' },
+      { label: 'Placement', value: 'Front vertical light strip' },
+      { label: 'Supported Features', value: 'TP-Link HomeShield · Wi-Fi 7 status' },
+      { label: 'Brightness Control', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Molded optical acrylic lightpipes carry light around 90-degree bends from flat board LEDs straight to the curved front edge while preventing light bleed between adjacent icons.',
-    materials: 'Optical polycarbonate lightpipe array, black opaque baffle, SMD LEDs',
+      'Routing LED light through frosted optical bars spreads harsh pinpoint glare into a calm status glow.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'air-power-button',
+    id: 'air-body',
     deviceId: 'vision-air-one',
-    name: 'Power Button',
-    category: 'Controls',
+    name: 'Router Enclosure',
+    category: 'Body',
     is3DLayer: true,
-    layerOrder: 9,
-    linked3DPartId: 'air-power-button',
-    shortRole: 'Rear tactile power switch, WPS pairing key, and pinhole reset',
+    layerOrder: 6,
+    linked3DPartId: 'air-body',
+    shortRole: 'Sculpted upright vertical shell housing the internal Wi-Fi 7 hardware',
     functionDesc:
-      'Combines a crisp latching rear power rocker, instant encrypted WPS push-button pairing key, and recessed factory-reset micro-switch on a durable rear I/O control tab.',
+      'Slim vertical wedge housing protecting the Main Processor Board, internal antenna blades, and Wi-Fi 7 radios with minimal desk footprint.',
     specs: [
-      { label: 'Power Switch', value: 'Rear Tactile Latch / Soft Off' },
-      { label: 'WPS Pairing', value: '2-Minute Encrypted Mesh Sync' },
-      { label: 'Reset Key', value: 'Recessed 5-Second Tactile Pin' },
-      { label: 'Lifespan', value: '50,000+ Actuation Cycles' },
+      { label: 'Form Factor', value: 'Upright vertical router chassis' },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Recessing the factory-reset switch behind a 1.5 mm pinhole keeps accidental bumps from ever wiping your home Wi-Fi name and security password.',
-    materials: 'Anodized aluminum button caps, sealed silicone dome switches, rear PCB mount',
+      'Standing the circuit board vertically instead of flat lets natural warm air rise cleanly upward out of the casing.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'air-cooling-vents',
+    deviceId: 'vision-air-one',
+    name: 'Cooling Vents',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'air-cooling-vents',
+    shortRole: 'Slotted top and rear airflow grilles venting warm internal air',
+    functionDesc:
+      'Channel warm air out of the upper and rear enclosure seams to keep BE9300 Wi-Fi 7 electronics cool during continuous operation.',
+    specs: [
+      { label: 'Placement', value: 'Upper exhaust & rear airflow slots' },
+      { label: 'Cooling Type', value: "Not listed — check the manufacturer's page" },
+      { label: 'Airflow Rate', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Routers run 24/7 all year round, so clever vent placement prevents thermal throttling without noisy fans.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'air-reset-button',
+    deviceId: 'vision-air-one',
+    name: 'Reset Button',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'air-reset-button',
+    shortRole: 'Rear hardware reset pinhole and setup control keys',
+    functionDesc:
+      'Recessed rear reset switch alongside physical WPS/Wi-Fi controls for pairing devices or restoring factory settings.',
+    specs: [
+      { label: 'Placement', value: 'Rear I/O bay' },
+      { label: 'Security', value: 'TP-Link HomeShield supported' },
+      { label: 'Hold Duration', value: "Not listed — check the manufacturer's page" },
+      { label: 'Switch Type', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Recessing the factory reset button inside a pinhole protects saved Wi-Fi passwords from accidental finger presses.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'air-wall-mount',
+    deviceId: 'vision-air-one',
+    name: 'Wall-Mount Slots',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'air-wall-mount',
+    shortRole: 'Rear mounting keyhole slots for elevating the router on a wall',
+    functionDesc:
+      'Molded keyhole mounting recesses on the rear panel letting you hang the router higher on a wall for cleaner cable routing and fewer furniture obstructions.',
+    specs: [
+      { label: 'Placement', value: 'Rear backplate mounting slots' },
+      { label: 'Mount Spacing', value: "Not listed — check the manufacturer's page" },
+      { label: 'Screw Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight Rating', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Mounting a Wi-Fi 7 router higher on a wall clears sofas and monitors that absorb 6 GHz signals at desk height.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION KEYS ONE (Mechanical Keyboard — 10 Selectable 3D Parts)
+  // LOGITECH MX KEYS S (vision-keys-one — 10 Clickable 3D Parts)
   // =========================================================================
-  {
-    id: 'keys-case',
-    deviceId: 'vision-keys-one',
-    name: 'Keyboard Case / Frame',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 0,
-    linked3DPartId: 'keys-case',
-    shortRole: 'CNC-milled 6063 aluminum top bezel and weighted gasket tray',
-    functionDesc:
-      'Isolates typing vibrations from desktop surfaces using recessed silicone gasket socks cradling the switch plate inside a rigid 1.4 kg anodized aluminum housing.',
-    specs: [
-      { label: 'Material', value: 'CNC 6063 Bead-Blasted Aluminum' },
-      { label: 'Mount Style', value: 'Poron & Silicone Gasket Isolation' },
-      { label: 'Typing Angle', value: '6.5° Ergonomic Wedge' },
-      { label: 'Dampening', value: 'Dual Poron Case & Plate Foam' },
-    ],
-    funFact:
-      'Suspending the keyboard internals solely on soft silicone gaskets instead of metal screws eliminates hollow metallic ping and gives every keystroke a cushioned bottom-out.',
-    materials: '6063 aluminum alloy, silicone gasket socks, acoustic Poron foam',
-  },
   {
     id: 'keys-keycaps',
     deviceId: 'vision-keys-one',
-    name: 'Keycap Set',
+    name: 'Keycaps',
     category: 'Controls',
     is3DLayer: true,
-    layerOrder: 1,
+    layerOrder: 0,
     linked3DPartId: 'keys-keycaps',
-    shortRole: '84 double-shot sculpted PBT caps with crisp backlit legends',
+    shortRole: 'Low-profile spherically dished keycaps with Easy-Switch pairing keys',
     functionDesc:
-      'Delivers textured fingertip grip across staggered Cherry-profile key rows using two-layer molded PBT plastic so key legends can never wear off even after decades of coding.',
+      'Low-profile keycaps sculpted for fingertip comfort across the full layout, including dedicated multi-device Easy-Switch keys for pairing up to 3 devices.',
     specs: [
-      { label: 'Material', value: '1.5 mm Double-Shot Matte PBT' },
-      { label: 'Profile', value: 'Sculpted Cherry Row Contours' },
-      { label: 'Count', value: '84 Keys (75% ANSI Layout)' },
-      { label: 'Stem Fit', value: 'Standard MX Cross Mount' },
+      { label: 'Key Profile', value: 'Low-profile keys' },
+      { label: 'Multi-Device Keys', value: 'Multi-device pairing up to 3 devices' },
+      { label: 'Layout Count', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'PBT plastic resists developing shiny finger-oil spots far longer than standard ABS keycaps and creates a deeper, warmer "thock" acoustic pitch.',
-    materials: 'Thick double-shot polybutylene terephthalate (PBT), translucent legend core',
+      'Translucent laser-etched legends let the smart backlighting shine softly through every character in dim rooms.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'keys-switches',
     deviceId: 'vision-keys-one',
-    name: 'Mechanical Switches',
+    name: 'Low-Profile Keys / Switches',
     category: 'Controls',
     is3DLayer: true,
-    layerOrder: 2,
+    layerOrder: 1,
     linked3DPartId: 'keys-switches',
-    shortRole: 'Hot-swappable factory-lubed POM-stem mechanical switch bank',
+    shortRole: 'Low-profile scissor key mechanisms for quiet, stable key travel',
     functionDesc:
-      'Registers every key press through gold-alloy crosspoint leaf contacts seated inside self-lubricating POM stems with progressive stainless springs rated for 50 million clicks.',
+      'Low-profile key switch assemblies under each cap delivering crisp, quiet typing feel and uniform actuation across the deck.',
     specs: [
-      { label: 'Actuation', value: '45 gf at 2.0 mm Travel' },
-      { label: 'Total Travel', value: '3.8 mm Pre-Lubed Smooth Rail' },
-      { label: 'Contacts', value: '18K Gold Crosspoint Leaf' },
-      { label: 'Mounting', value: '5-Pin Tool-Free Hot-Swap' },
+      { label: 'Design', value: 'Low-profile keys' },
+      { label: 'Actuation Force', value: "Not listed — check the manufacturer's page" },
+      { label: 'Key Travel', value: "Not listed — check the manufacturer's page" },
+      { label: 'Rated Lifespan', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Adding a tiny chamfered light diffuser lens directly inside each switch housing spreads underside RGB glow evenly onto the keycap legends.',
-    materials: 'Polycarbonate top housing, nylon bottom, self-lubricating POM stem, stainless spring',
-  },
-  {
-    id: 'keys-pcb',
-    deviceId: 'vision-keys-one',
-    name: 'PCB / Motherboard',
-    category: 'Board',
-    is3DLayer: true,
-    layerOrder: 3,
-    linked3DPartId: 'keys-pcb',
-    shortRole: '1.6 mm hot-swap QMK/VIA matrix board with ARM MCU',
-    functionDesc:
-      'Scans all 84 switches at 1,000 Hz zero-ghosting N-key rollover using anti-rebound diodes and Kailh hot-swap sockets mounted on a matte black flex-cut circuit board.',
-    specs: [
-      { label: 'MCU', value: 'ARM Cortex-M4 (QMK/VIA Open)' },
-      { label: 'Polling Rate', value: '1,000 Hz Wired / 2.4GHz' },
-      { label: 'Sockets', value: '84× Kailh Gold Hot-Swap Clips' },
-      { label: 'LED Layout', value: 'South-Facing SMD Matrix' },
-    ],
-    funFact:
-      'A tiny diode soldered beside every single switch lets you press all 84 keys simultaneously without false "ghost" keystrokes ever appearing.',
-    materials: '1.6 mm ENIG matte-black FR-4 PCB, brass switch sockets, STM32 controller',
-  },
-  {
-    id: 'keys-stabilisers',
-    deviceId: 'vision-keys-one',
-    name: 'Stabilisers',
-    category: 'Controls',
-    is3DLayer: true,
-    layerOrder: 4,
-    linked3DPartId: 'keys-stabilisers',
-    shortRole: 'Tuned screw-in balance wires for Spacebar, Enter, and Shifts',
-    functionDesc:
-      'Keeps wide keys completely level no matter where your thumb hits the edge by linking twin slider housings with precision-straightened gold-plated steel torque wires.',
-    specs: [
-      { label: 'Locations', value: 'Space (6.25u), Enter, Shifts, Backspace' },
-      { label: 'Wire Gauge', value: '1.6 mm Gold-Plated Steel' },
-      { label: 'Mount', value: 'PCB Screw-In Zero-Rattle' },
-      { label: 'Lube', value: 'Krytox Dielectric Dampened' },
-    ],
-    funFact:
-      'Without steel stabiliser wires underneath, pressing the far left edge of a wide Spacebar would tilt it like a seesaw and jam the center switch stem.',
-    materials: 'Nylon POM slider housings, straightened steel wire, silicone PCB washers',
-  },
-  {
-    id: 'keys-usbc-cable',
-    deviceId: 'vision-keys-one',
-    name: 'USB-C Cable / Port',
-    category: 'Power',
-    is3DLayer: true,
-    layerOrder: 5,
-    linked3DPartId: 'keys-usbc-cable',
-    shortRole: 'Unified daughterboard USB-C port and coiled paracord cable',
-    functionDesc:
-      'Separates the rear USB-C receptacle onto a flexible JST daughterboard so typing flex on the main PCB never stresses the soldered cable connector.',
-    specs: [
-      { label: 'Interface', value: 'USB Type-C 1000Hz + Fast Charge' },
-      { label: 'Daughterboard', value: 'Unified ESD-Protected Flex Hub' },
-      { label: 'Cable', value: '1.8 m Double-Sleeved Coiled Paracord' },
-      { label: 'Power Draw', value: '5V / 1.0A Peak Backlit Charge' },
-    ],
-    funFact:
-      'Mounting the USB-C port on a separate daughterboard linked by a flexible ribbon is the secret that lets the main keyboard plate bounce freely on its gaskets.',
-    materials: 'Anodized USB-C shell, braided nylon paracord jacket, gold-plated pins',
-  },
-  {
-    id: 'keys-rgb-strip',
-    deviceId: 'vision-keys-one',
-    name: 'RGB LED Strip',
-    category: 'Display',
-    is3DLayer: true,
-    layerOrder: 6,
-    linked3DPartId: 'keys-rgb-strip',
-    shortRole: 'Side-diffused addressable RGB lightbar and per-key accent strip',
-    functionDesc:
-      'Paints subtle frosted desk underglow and layer-state cues using high-frequency flicker-free PWM LEDs tucked behind an opal polycarbonate diffuser bar.',
-    specs: [
-      { label: 'Zones', value: '18-LED Perimeter Underglow Bar' },
-      { label: 'Color Depth', value: '16.8M Full 24-Bit RGB' },
-      { label: 'Diffuser', value: 'Milky Opal Acrylic Lightguide' },
-      { label: 'Modes', value: 'Reactive, Solid Cyan, Battery Gauge' },
-    ],
-    funFact:
-      'Holding Function + Space briefly turns the perimeter strip into a visual battery meter from 10% to 100% without needing desktop software.',
-    materials: 'Addressable WS2812-class SMD LEDs, frosted acrylic diffuser bar',
-  },
-  {
-    id: 'keys-wrist-rest',
-    deviceId: 'vision-keys-one',
-    name: 'Wrist Rest',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 7,
-    linked3DPartId: 'keys-wrist-rest',
-    shortRole: 'Magnetic ergonomic palm support aligning wrist angle',
-    functionDesc:
-      'Snaps effortlessly against the front aluminum lip via concealed neodymium magnets to keep wrists neutral during marathon typing or gaming sessions.',
-    specs: [
-      { label: 'Attachment', value: 'Hidden N52 Magnetic Alignment' },
-      { label: 'Slope', value: '6.5° Continuous Deck Match' },
-      { label: 'Core', value: 'High-Density Viscoelastic Foam' },
-      { label: 'Surface', value: 'Breathable Micro-Suede Wrap' },
-    ],
-    funFact:
-      'Because the magnets sit recessed behind silicone bumpers, the wrist rest snaps cleanly into place without ever scratching the anodized aluminum keyboard front.',
-    materials: 'Aluminum base tray, high-density memory foam, Alcantara-style fabric',
+      'Interlocking scissor linkages keep wide keys from wobbling even if your finger strikes near the edge of the cap.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'keys-battery',
     deviceId: 'vision-keys-one',
-    name: 'Battery (Wireless)',
+    name: 'Battery',
     category: 'Power',
     is3DLayer: true,
-    layerOrder: 8,
+    layerOrder: 2,
     linked3DPartId: 'keys-battery',
-    shortRole: '4,000 mAh dual flat pouch pack for multi-week untethered use',
+    shortRole: 'Rechargeable internal battery lasting up to 10 days lit or 5 months off',
     functionDesc:
-      'Sits inside twin milled recesses in the lower case floor beneath foam dampening to deliver up to 240 hours of typing with RGB off or 48 hours fully lit.',
+      'Internal rechargeable cell delivering up to 10 days with smart backlighting on, or stretching up to 5 months with backlighting switched off.',
     specs: [
-      { label: 'Capacity', value: '4,000 mAh / 14.8 Wh Dual Pouch' },
-      { label: 'Endurance', value: 'Up to 240 Hours (LEDs Off)' },
-      { label: 'Sleep Wake', value: '< 1 ms Instant First-Key Wake' },
-      { label: 'Protection', value: 'Dual Thermal & Overcharge Guard' },
+      { label: 'Runtime (Backlit)', value: 'Up to 10 days with backlight on' },
+      { label: 'Runtime (Off)', value: 'Up to 5 months with backlight off' },
+      { label: 'Capacity (mAh)', value: "Not listed — check the manufacturer's page" },
+      { label: 'Charging Port', value: 'USB-C charging' },
     ],
     funFact:
-      'Placing two slim flat batteries symmetrically inside the bottom case adds clean acoustic mass while keeping the front typing height low.',
-    materials: 'Twin laminated Li-Po pouches, JST-PH 3-pin NTC connector, insulating kapton',
+      'Turning off keyboard backlighting stretches runtime by roughly fifteen times because LEDs use far more power than key scanning.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'keys-usbc-cable',
+    deviceId: 'vision-keys-one',
+    name: 'USB-C Port',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'keys-usbc-cable',
+    shortRole: 'Top-edge USB-C charging port for topping up the battery',
+    functionDesc:
+      'Rear USB Type-C port along the raised top spine allowing clean charging without interrupting wireless Bluetooth or Logi Bolt typing.',
+    specs: [
+      { label: 'Connector', value: 'USB-C charging' },
+      { label: 'Battery Runtime', value: 'Up to 10 days (lit) / 5 months (off)' },
+      { label: 'Charge Time', value: "Not listed — check the manufacturer's page" },
+      { label: 'Included Cable Length', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Using standard USB-C lets the exact same charger on your desk top up your laptop, phone, and keyboard.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'keys-bluetooth',
     deviceId: 'vision-keys-one',
-    name: 'Bluetooth Module',
+    name: 'Bluetooth / Logi Bolt Board',
     category: 'Board',
     is3DLayer: true,
-    layerOrder: 9,
+    layerOrder: 4,
     linked3DPartId: 'keys-bluetooth',
-    shortRole: 'Tri-host Bluetooth 5.3 + 2.4GHz wireless transceiver card',
+    shortRole: 'Main PCB running Bluetooth & Logi Bolt wireless for up to 3 hosts',
     functionDesc:
-      'Pairs simultaneously with three computers or tablets and switches active hosts instantaneously via Fn+1/2/3 while routing RF energy past a rear polycarbonate antenna window.',
+      'Coordinates key scanning, smart backlighting, and dual Bluetooth & Logi Bolt wireless links with multi-device pairing across up to 3 devices.',
     specs: [
-      { label: 'Channels', value: '3× Bluetooth 5.3 + 1× 2.4GHz' },
-      { label: 'Switch Time', value: '< 150 ms Instant Host Hop' },
-      { label: 'Antenna', value: 'Rear Window Ceramic Chip Radiator' },
-      { label: 'Encryption', value: '128-Bit AES BLE Link Security' },
+      { label: 'Wireless', value: 'Bluetooth & Logi Bolt wireless' },
+      { label: 'Multi-Device', value: 'Multi-device pairing up to 3 devices' },
+      { label: 'Range & Polling', value: "Not listed — check the manufacturer's page" },
+      { label: 'Board Specs', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Because an all-aluminum box blocks radio waves like a Faraday cage, a small precision-milled plastic RF window sits right behind this module.',
-    materials: 'Nordic-class BLE SoC, ceramic chip antenna, stamped nickel RF shield',
+      'Pairing up to three computers via Bluetooth or Logi Bolt lets one tap hop instantly between a laptop, desktop, and tablet.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'keys-rgb-strip',
+    deviceId: 'vision-keys-one',
+    name: 'Backlight LEDs',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'keys-rgb-strip',
+    shortRole: 'Smart white backlighting sheet illuminating keys when hands approach',
+    functionDesc:
+      'Diffuses clean white smart backlighting beneath the low-profile key deck and dims automatically according to room brightness and hand proximity.',
+    specs: [
+      { label: 'Illumination', value: 'Smart backlighting' },
+      { label: 'Power Impact', value: 'Up to 10 days with backlight on' },
+      { label: 'LED Count', value: "Not listed — check the manufacturer's page" },
+      { label: 'Colour Temp', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Fading keys out smoothly a few seconds after your hands lift off saves battery all day without you noticing.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'keys-case',
+    deviceId: 'vision-keys-one',
+    name: 'Keyboard Frame',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'keys-case',
+    shortRole: 'Slim low-profile chassis keeping the entire keyboard rigid on the desk',
+    functionDesc:
+      'Rigid top plate and sloped rear electronics bar housing the internal battery, USB-C port, and Bluetooth / Logi Bolt board in a slim low-profile silhouette.',
+    specs: [
+      { label: 'Profile', value: 'Slim low-profile chassis' },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Tucking the battery and wireless board inside the thin raised rear bar gives the typing deck its natural comfortable incline.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'keys-palm-rest-area',
+    deviceId: 'vision-keys-one',
+    name: 'Palm Rest Area',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'keys-palm-rest-area',
+    shortRole: 'Low front typing bevel supporting neutral wrist posture',
+    functionDesc:
+      'Ultra-thin front deck lip engineered alongside the low-profile keys so wrists rest comfortably near desk level during long typing sessions.',
+    specs: [
+      { label: 'Design', value: 'Integrated low-profile front bevel' },
+      { label: 'Front Height', value: "Not listed — check the manufacturer's page" },
+      { label: 'Tilt Angle', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Because the front edge sits just millimetres above the desk, most typists can rest their hands flat without an external pad.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'keys-power-switch',
+    deviceId: 'vision-keys-one',
+    name: 'Power Switch',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'keys-power-switch',
+    shortRole: 'Physical top-edge power slider next to the USB-C charging port',
+    functionDesc:
+      'Hardware power slider along the rear edge allowing complete shutdown when tossing the keyboard in a travel bag.',
+    specs: [
+      { label: 'Placement', value: 'Top rear bar beside USB-C port' },
+      { label: 'Battery Savings', value: 'Preserves up to 5-month standby' },
+      { label: 'Switch Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Indicator', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'A mechanical power switch ensures stray key presses inside a backpack never wake Bluetooth or drain the battery.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'keys-backlight-sensor',
+    deviceId: 'vision-keys-one',
+    name: 'Smart Backlight Sensor',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'keys-backlight-sensor',
+    shortRole: 'Hand-proximity & ambient light sensor driving smart backlighting',
+    functionDesc:
+      'Detects approaching hands and surrounding room light levels so the smart backlighting wakes right as fingers reach the keys and adapts brightness automatically.',
+    specs: [
+      { label: 'Function', value: 'Smart backlighting control' },
+      { label: 'Runtime Savings', value: 'Supports up to 10 days backlit runtime' },
+      { label: 'Sensing Distance', value: "Not listed — check the manufacturer's page" },
+      { label: 'Sensor Type', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Capacitive hand-proximity sensing wakes the keyboard LEDs right before your fingertips even touch the keycaps.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION MOUSE ONE (Wireless Mouse — 10 Selectable 3D Parts)
+  // LOGITECH G PRO X SUPERLIGHT 2 (vision-mouse-one — 10 Clickable 3D Parts)
   // =========================================================================
   {
-    id: 'mouse-top-shell',
+    id: 'mouse-optical-sensor',
     deviceId: 'vision-mouse-one',
-    name: 'Top Shell',
-    category: 'Body',
+    name: 'HERO 2 Sensor',
+    category: 'Camera',
     is3DLayer: true,
     layerOrder: 0,
-    linked3DPartId: 'mouse-top-shell',
-    shortRole: '0.8 mm ultra-thin sculpted palm shell with grip coating',
+    linked3DPartId: 'mouse-optical-sensor',
+    shortRole: 'HERO 2 optical sensor tracking up to 32,000 DPI',
     functionDesc:
-      'Supports palm and claw grips comfortably at just 0.8 mm wall thickness through internal honeycombed structural ribs and an oleophobic matte soft-touch finish.',
+      'Captures high-speed surface motion underneath the mouse at up to 32,000 DPI, feeding position updates to the LIGHTSPEED radio for up to 8K polling with the LIGHTSPEED receiver.',
     specs: [
-      { label: 'Wall Thickness', value: '0.8 mm Thin-Wall Molded ABS' },
-      { label: 'Total Weight', value: '56 g Complete Mouse Assembly' },
-      { label: 'Grip Finish', value: 'Dry Matte Micro-Textured Coat' },
-      { label: 'Frame Fit', value: 'Zero-Flex Snap Clip Architecture' },
+      { label: 'Sensor', value: 'HERO 2 sensor up to 32,000 DPI' },
+      { label: 'Wireless Link', value: 'LIGHTSPEED wireless (8K polling w/ receiver)' },
+      { label: 'IPS / Acceleration', value: "Not listed — check the manufacturer's page" },
+      { label: 'Lift-Off Range', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Using Finite Element Analysis ribs on the underside achieves solid zero-creak stiffness at half the plastic weight of traditional mice without exterior holes.',
-    materials: 'Thin-wall lightweight polycarbonate-ABS, matte UV elastomer coating',
+      'At its core, the HERO 2 sensor acts like a tiny ultra-fast camera reading microscopic texture changes across your mouse pad.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'mouse-left-click',
@@ -3920,18 +3919,18 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     is3DLayer: true,
     layerOrder: 1,
     linked3DPartId: 'mouse-left-click',
-    shortRole: 'Separated tensioned left trigger paddle & 90M optical switch',
+    shortRole: 'Primary independent left trigger button on the 60g shell',
     functionDesc:
-      'Detaches cleanly from the rear palm hump with pre-tensioned spring hinges so every click triggers an infrared beam optical switch in 0.2 ms with zero double-clicking.',
+      'Separated front-left trigger paddle actuating the primary left switch with consistent crisp feedback while keeping overall mouse weight at 60g.',
     specs: [
-      { label: 'Switch Type', value: '90M-Click Infrared Optical' },
-      { label: 'Debounce', value: '0.2 ms Zero-Delay Light Gate' },
-      { label: 'Force', value: '58 gf Crisp Tactile Snap' },
-      { label: 'Plunger', value: 'PTFE Anti-Wear Contact Pad' },
+      { label: 'Role', value: 'Primary left click trigger' },
+      { label: 'Mouse Weight', value: '60g complete mouse' },
+      { label: 'Switch Type & Rating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Optical mouse switches break a tiny beam of infrared light instead of slamming copper contacts together—eliminating mechanical bounce delay and wear-induced double clicks forever.',
-    materials: 'Glass-filled nylon paddle, optical switch housing, PTFE plunger pad',
+      'Separating the left paddle from the rear palm shell ensures click tension stays uniform no matter how far back or forward your finger rests.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'mouse-right-click',
@@ -3941,18 +3940,18 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     is3DLayer: true,
     layerOrder: 2,
     linked3DPartId: 'mouse-right-click',
-    shortRole: 'Matched tensioned right trigger paddle & 90M optical switch',
+    shortRole: 'Matched independent right trigger paddle',
     functionDesc:
-      'Paired with the left paddle for identical click pitch and rebound tension during rapid aiming, creative CAD orbiting, and productivity shortcuts.',
+      'Front-right trigger paddle calibrated to match the left button response for rapid secondary clicks and smooth mouse movement at 60g.',
     specs: [
-      { label: 'Switch Type', value: 'Matched 90M Optical Beam' },
-      { label: 'Symmetry', value: '±2 gf Factory Click Matching' },
-      { label: 'Pre-Travel', value: 'Zero Slack Spring Tensioning' },
-      { label: 'Contour', value: 'Subtle Finger-Centering Groove' },
+      { label: 'Role', value: 'Secondary right click trigger' },
+      { label: 'Polling Support', value: '8K polling with LIGHTSPEED receiver' },
+      { label: 'Switch Actuation', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'A tiny microscopic strip of PTFE tape placed on the underside plunger eliminates plastic-on-plastic friction over millions of right-clicks.',
-    materials: 'Independent nylon trigger paddle, infrared optical micro-switch',
+      'Matching click force between left and right paddles helps keep your aim steady when firing rapid bursts or holding right-click.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'mouse-scroll-wheel',
@@ -3962,39 +3961,18 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     is3DLayer: true,
     layerOrder: 3,
     linked3DPartId: 'mouse-scroll-wheel',
-    shortRole: 'Skeletonized aluminum wheel with notched rubber grip & middle click',
+    shortRole: 'Lightweight notched scroll wheel with middle-click switch',
     functionDesc:
-      'Combines a hollow CNC aluminum rim, high-grip ribbed tire, 24-detent rotary encoder, and tactile middle-click micro-switch for crisp weapon swaps and timeline scrubbing.',
+      'Hollowed lightweight wheel positioned between the primary paddles for notched scrolling and middle-button input.',
     specs: [
-      { label: 'Core', value: 'Skeletonized Anodized Aluminum' },
-      { label: 'Steps', value: '24 Crisp Tactile Detents / Rev' },
-      { label: 'Middle Click', value: 'Dedicated Tactile Micro-Switch' },
-      { label: 'Encoder', value: 'Dust-Sealed Optical Rotary Disc' },
+      { label: 'Design', value: 'Lightweight notched scroll wheel' },
+      { label: 'Total Mouse Weight', value: '60g' },
+      { label: 'Notch Count & Encoder', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Hollowing out the aluminum spokes drops wheel inertia by 40% so fast flick-scrolls stop dead on the exact notched line you want.',
-    materials: 'CNC aluminum core, vulcanized tread band, optical encoder axle',
-  },
-  {
-    id: 'mouse-optical-sensor',
-    deviceId: 'vision-mouse-one',
-    name: 'Optical Sensor',
-    category: 'Camera',
-    is3DLayer: true,
-    layerOrder: 4,
-    linked3DPartId: 'mouse-optical-sensor',
-    shortRole: '26,000 DPI 650 IPS CMOS surface-tracking camera & prism lens',
-    functionDesc:
-      'Photographs your mousepad at up to 20,000 tiny high-contrast frames per second using an angled IR LED and precision molded Fresnel prism lens to track pixel-accurate motion.',
-    specs: [
-      { label: 'Resolution', value: '100 – 26,000 DPI (1:1 Raw)' },
-      { label: 'Max Speed', value: '650 IPS · 50G Acceleration' },
-      { label: 'Lift-Off', value: '1 mm / 2 mm Adjustable' },
-      { label: 'Tracking', value: 'Tracks Even on Polished Glass' },
-    ],
-    funFact:
-      'At its core, a gaming mouse optical sensor is literally a super-high-framerate miniature camera comparing microscopic shadows on your desk thousands of times per second.',
-    materials: 'CMOS optical sensor IC, angled 850nm IR LED, precision acrylic prism lens',
+      'Trimming extra weight out of the wheel core shaves crucial grams off the front of the mouse.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'mouse-battery',
@@ -4002,41 +3980,104 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Battery',
     category: 'Power',
     is3DLayer: true,
-    layerOrder: 5,
+    layerOrder: 4,
     linked3DPartId: 'mouse-battery',
-    shortRole: '500 mAh lightweight centered Li-Po cell (95 hours runtime)',
+    shortRole: 'Centered internal battery providing up to 95 hours battery life',
     functionDesc:
-      'Positioned directly over the sensor center of mass so weight distribution feels balanced during rapid lifts while delivering nearly two weeks of daily wireless use.',
+      'Lightweight internal rechargeable battery recharged over USB-C and delivering up to 95 hours of wireless use.',
     specs: [
-      { label: 'Capacity', value: '500 mAh / 1.85 Wh Lightweight' },
-      { label: 'Battery Life', value: 'Up to 95 Hours (1000Hz)' },
-      { label: 'Weight', value: '9.4 g Slim Pouch' },
-      { label: 'Quick Charge', value: '5 min USB-C = 15 Hours' },
+      { label: 'Battery Life', value: 'Up to 95 hours battery life' },
+      { label: 'Charging', value: 'USB-C charging' },
+      { label: 'Capacity (mAh)', value: "Not listed — check the manufacturer's page" },
+      { label: 'Battery Weight', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Centering a 9-gram battery right above the optical sensor keeps the mouse from feeling tail-heavy when picking it up mid-swipe.',
-    materials: 'High-density lithium-polymer pouch, 3-wire JST thermistor cable',
+      'Mounting the lightweight battery near the middle of the chassis balances the 60g mouse so the rear does not feel heavy when lifted.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'mouse-pcb',
+    id: 'mouse-dongle',
     deviceId: 'vision-mouse-one',
-    name: 'PCB / Motherboard',
+    name: 'LIGHTSPEED Receiver',
     category: 'Board',
     is3DLayer: true,
-    layerOrder: 6,
-    linked3DPartId: 'mouse-pcb',
-    shortRole: 'Ultra-thin 0.8 mm skeletonized mainboard and Nordic 4KHz MCU',
+    layerOrder: 5,
+    linked3DPartId: 'mouse-dongle',
+    shortRole: 'LIGHTSPEED wireless receiver enabling 8K polling',
     functionDesc:
-      'Integrates the 2.4GHz wireless transceiver, optical sensor, click switches, and power charger on a weight-relieved multi-layer board framed by low-friction PTFE base skates.',
+      'Dedicated LIGHTSPEED wireless USB receiver pairing with the mouse to deliver low-latency wireless tracking and 8K polling with the LIGHTSPEED receiver.',
     specs: [
-      { label: 'Thickness', value: '0.8 mm Weight-Relieved FR-4' },
-      { label: 'Wireless SoC', value: 'Nordic 2.4GHz + BLE 5.3' },
-      { label: 'Polling', value: 'Up to 4,000 Hz Ultra-Low Latency' },
-      { label: 'Memory', value: 'Onboard 5-Profile DPI Flash' },
+      { label: 'Wireless Link', value: 'LIGHTSPEED wireless' },
+      { label: 'Polling Rate', value: '8K polling with LIGHTSPEED receiver' },
+      { label: 'Range', value: "Not listed — check the manufacturer's page" },
+      { label: 'Chipset', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Cutting unnecessary fiberglass lobes out of the main PCB saves over 4 grams without hurting signal integrity.',
-    materials: '0.8 mm ENIG FR-4 PCB, Nordic RF chip, stamped ceramic PCB antenna',
+      'Reaching 8K wireless polling requires the dedicated LIGHTSPEED receiver rather than standard Bluetooth.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'mouse-usbc-port',
+    deviceId: 'vision-mouse-one',
+    name: 'USB-C Port',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'mouse-usbc-port',
+    shortRole: 'Front USB-C charging and wired data port',
+    functionDesc:
+      'Front-facing USB-C port for USB-C charging of the internal 95-hour battery and optional wired desktop connection.',
+    specs: [
+      { label: 'Port Type', value: 'USB-C charging' },
+      { label: 'Battery Endurance', value: 'Up to 95 hours battery life' },
+      { label: 'Charge Speed', value: "Not listed — check the manufacturer's page" },
+      { label: 'Cable Length', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Placing the USB-C socket slightly recessed in the nose keeps the front edge tidy and supports wired play while recharging.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'mouse-top-shell',
+    deviceId: 'vision-mouse-one',
+    name: 'Mouse Shell',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'mouse-top-shell',
+    shortRole: 'Symmetrical ultra-light 60g sculpted mouse enclosure',
+    functionDesc:
+      'Thin-wall sculpted top shell and lower chassis achieving a 60g total weight without exterior honeycomb holes while enclosing the HERO 2 sensor and battery.',
+    specs: [
+      { label: 'Total Weight', value: '60g weight' },
+      { label: 'Wireless Tech', value: 'LIGHTSPEED wireless' },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Shell Thickness', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Careful internal structural moulding keeps the mouse at just 60g without cutting open holes across your palm grip.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'mouse-ptfe-feet',
+    deviceId: 'vision-mouse-one',
+    name: 'PTFE Feet',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'mouse-ptfe-feet',
+    shortRole: 'Low-friction underside glide skates around the HERO 2 sensor',
+    functionDesc:
+      'Broad smooth underside skates supporting effortless sweeping movements across cloth or hard mouse pads without catching edges.',
+    specs: [
+      { label: 'Placement', value: 'Underside front, sensor ring & rear puck' },
+      { label: 'Mouse Weight', value: '60g glide mass' },
+      { label: 'PTFE Grade & Thickness', value: "Not listed — check the manufacturer's page" },
+      { label: 'Replacement Included', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Rounding the outer edges of each PTFE skate prevents soft cloth mouse pads from dragging during fast flicks.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'mouse-side-buttons',
@@ -4044,87 +4085,45 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Side Buttons',
     category: 'Controls',
     is3DLayer: true,
-    layerOrder: 7,
-    linked3DPartId: 'mouse-side-buttons',
-    shortRole: 'Twin thumb forward/back tactile paddles on vertical daughterboard',
-    functionDesc:
-      'Sits high along the left thumb arch so accidental palm pressure never triggers unwanted browser back actions while crisp horizontal tactile switches stay effortless to roll-press.',
-    specs: [
-      { label: 'Buttons', value: 'Forward + Back Thumb Paddles' },
-      { label: 'Switches', value: 'Horizontal Tactile Micro-Dots' },
-      { label: 'Placement', value: 'Ergonomic Thumb Ridge Contour' },
-      { label: 'Mapping', value: 'Programmable Macros & Media' },
-    ],
-    funFact:
-      'Mounting side switches vertically on a separate mini PCB aligns button click travel straight along your thumb tip.',
-    materials: 'Matte ABS thumb paddles, mini daughterboard PCB, silver-dome switches',
-  },
-  {
-    id: 'mouse-usbc-port',
-    deviceId: 'vision-mouse-one',
-    name: 'USB-C Charging Port',
-    category: 'Power',
-    is3DLayer: true,
-    layerOrder: 8,
-    linked3DPartId: 'mouse-usbc-port',
-    shortRole: 'Angled front USB-C fast-charge and wired paracord jack',
-    functionDesc:
-      'Angles upward 6 degrees at the front nose so plugging in a lightweight paracord cable lifts the wire cleanly off the mousepad for zero drag while playing and charging.',
-    specs: [
-      { label: 'Connector', value: 'USB Type-C (Upward 6° Lift)' },
-      { label: 'Mode', value: 'Seamless Wired Data + Charge' },
-      { label: 'Charge Rate', value: '5V / 1A Fast Top-Up' },
-      { label: 'Shielding', value: 'Reinforced Grounding Tabs' },
-    ],
-    funFact:
-      'Tilting the front USB-C socket slightly upward lifts the plugged-in cable off the desk surface like a built-in mouse bungee.',
-    materials: 'Stainless steel USB-C cage, gold-plated pins, ESD protection diode',
-  },
-  {
-    id: 'mouse-dongle',
-    deviceId: 'vision-mouse-one',
-    name: 'Wireless Receiver / Dongle',
-    category: 'Board',
-    is3DLayer: true,
     layerOrder: 9,
-    linked3DPartId: 'mouse-dongle',
-    shortRole: 'Magnetic stowable 2.4 GHz 4,000 Hz low-latency USB-A receiver',
+    linked3DPartId: 'mouse-side-buttons',
+    shortRole: 'Two thumb-side programmable navigation buttons',
     functionDesc:
-      'Stores securely inside a magnetic underside belly garage for travel and plugs into any PC USB port for sub-millisecond 4,000 Hz wireless polling.',
+      'Twin tactile buttons along the left thumb ridge for forward/back browser shortcuts or quick in-game actions.',
     specs: [
-      { label: 'Protocol', value: 'Proprietary 2.4 GHz 4,000 Hz' },
-      { label: 'Latency', value: '0.25 ms Polling Interval' },
-      { label: 'Range', value: 'Up to 10 Meters Line-of-Sight' },
-      { label: 'Storage', value: 'Magnetic Belly Bay Dock' },
+      { label: 'Placement', value: 'Left thumb side ridge' },
+      { label: 'Configuration', value: 'Dual thumb paddles' },
+      { label: 'Switch Model', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'High-speed 4,000 Hz polling updates cursor coordinates four times faster than standard 1,000 Hz gaming mice, matching 240Hz–360Hz monitors seamlessly.',
-    materials: 'Nickel USB-A connector, compact RF transceiver PCB, matte polymer cap',
+      'Positioning the side paddles high on the thumb contour prevents accidental presses while picking up the 60g shell.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION DISPLAY 27 (27-inch Monitor — 10 Selectable 3D Parts)
+  // DELL ULTRASHARP 27 4K USB-C HUB MONITOR U2723QE (vision-display-27 — 10 Clickable 3D Parts)
   // =========================================================================
   {
     id: 'mon-display-panel',
     deviceId: 'vision-display-27',
-    name: 'Display Panel',
+    name: 'IPS Black Panel',
     category: 'Display',
     is3DLayer: true,
     layerOrder: 0,
     linked3DPartId: 'mon-display-panel',
-    shortRole: '27-inch 5K (5120×2880) 120Hz Nano-Matte IPS Black LCD stack',
+    shortRole: '27-inch 3840x2160 IPS Black panel with 98% DCI-P3 colour',
     functionDesc:
-      'Pairs a 218 PPI oxide-TFT LCD matrix with dual optical brightness-enhancing films and an etched nano-texture polarizer to banish studio reflections with 2000:1 black contrast.',
+      'Sharp 4K UHD (3840x2160) IPS Black LCD panel delivering deep dark tones alongside wide 98% DCI-P3 colour coverage across the 27-inch canvas.',
     specs: [
-      { label: 'Size & Res', value: '27.0" 5K (5120 × 2880 · 218 PPI)' },
-      { label: 'Refresh Rate', value: '120 Hz Adaptive Sync' },
-      { label: 'Color Gamut', value: '99.8% DCI-P3 · 100% sRGB' },
-      { label: 'Contrast', value: '2000:1 IPS Black Oxide-TFT' },
+      { label: 'Panel & Resolution', value: '27-inch 3840x2160 IPS Black panel' },
+      { label: 'Colour Gamut', value: '98% DCI-P3 colour' },
+      { label: 'Audio', value: 'No built-in speakers' },
+      { label: 'Refresh Rate & Brightness', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'IPS Black panels use modified liquid-crystal alignment layers that cut off-axis light leakage in half compared to standard IPS studio monitors.',
-    materials: 'Etched anti-glare glass, oxide-TFT LCD, prism diffuser sheets, anodized bezel',
+      'IPS Black aligns liquid crystals more tightly than standard IPS panels to cut dark-scene glow while preserving wide viewing angles and 98% DCI-P3 colour.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'mon-stand',
@@ -4134,81 +4133,81 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     is3DLayer: true,
     layerOrder: 1,
     linked3DPartId: 'mon-stand',
-    shortRole: 'Counterbalanced anodized aluminum height, tilt, and pivot arm',
+    shortRole: 'Adjustable height, tilt, and swivel stand with flat silver base',
     functionDesc:
-      'Balances the 5 kg screen weight on an internal constant-force steel spring coil inside a sleek aluminum column, enabling one-finger height, -5°/+22° tilt, and 90° portrait pivot.',
+      'Ergonomic vertical column and compact silver desk foot offering adjustable height, tilt, and swivel plus integrated rear cable slot.',
     specs: [
-      { label: 'Height Travel', value: '130 mm Smooth Counterbalance' },
-      { label: 'Tilt & Swivel', value: '-5° to +22° Tilt · ±30° Swivel' },
-      { label: 'Pivot', value: '90° Clockwise Portrait Mode' },
-      { label: 'Cable Slot', value: 'Machined Pass-Through Window' },
+      { label: 'Adjustments', value: 'Adjustable height/tilt/swivel stand' },
+      { label: 'Dimensions & Ranges', value: "Not listed — check the manufacturer's page" },
+      { label: 'Total Stand Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'A rolled constant-force clock spring inside the vertical column matches the exact downward gravity pull of the panel at every height.',
-    materials: 'Extruded bead-blasted 6061 aluminum, internal steel spring, acetal glide rails',
+      'Combining height lift, tilt, and swivel inside one compact column lets you tune eye level cleanly without monitor risers.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'mon-base',
+    id: 'mon-ports',
     deviceId: 'vision-display-27',
-    name: 'Monitor Base',
-    category: 'Body',
+    name: 'USB-C Hub Ports',
+    category: 'Board',
     is3DLayer: true,
     layerOrder: 2,
-    linked3DPartId: 'mon-base',
-    shortRole: 'Solid weighted flat-plate aluminum desk foot with tool-free screw',
+    linked3DPartId: 'mon-ports',
+    shortRole: 'USB-C hub providing display signal, data, and up to 90W power delivery',
     functionDesc:
-      'Anchors the entire monitor securely onto shallow desks with a thin 6 mm brushed metal footprint flat enough to rest notebooks, audio interfaces, or pens directly on top.',
+      'Integrated USB-C hub along the rear and lower I/O bay supporting single-cable laptop video, downstream USB peripherals, and up to 90W USB-C power delivery.',
     specs: [
-      { label: 'Footprint', value: '260 × 210 × 6 mm Flat Profile' },
-      { label: 'Attachment', value: 'Captive Tool-Free Thumbscrew' },
-      { label: 'Traction', value: '6× High-Grip Silicone Pads' },
-      { label: 'Core', value: 'Die-Cast Steel Ballast + Aluminum' },
+      { label: 'Power Delivery', value: 'USB-C hub with up to 90W power delivery' },
+      { label: 'Built-in Speakers', value: 'None (no built-in speakers)' },
+      { label: 'Downstream Port Speed', value: "Not listed — check the manufacturer's page" },
+      { label: 'Total USB Port Count', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Making the base plate completely flat rather than arched frees up valuable square inches right beneath your screen for keyboards or sketchpads.',
-    materials: 'Anodized aluminum top skin, die-cast steel counterweight, silicone pads',
+      'Up to 90W power delivery lets one USB-C cable drive the 4K display, wake desk USB accessories, and charge a laptop simultaneously.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'mon-back-cover',
+    id: 'mon-displayport',
     deviceId: 'vision-display-27',
-    name: 'Back Cover',
-    category: 'Body',
+    name: 'DisplayPort',
+    category: 'Board',
     is3DLayer: true,
     layerOrder: 3,
-    linked3DPartId: 'mon-back-cover',
-    shortRole: 'Bead-blasted aluminum rear unibody enclosure with convective slots',
+    linked3DPartId: 'mon-displayport',
+    shortRole: 'Dedicated DisplayPort connector for 3840x2160 desktop video',
     functionDesc:
-      'Encapsulates the internal scaler board and 180W PSU behind a clean tapered metal housing while venting warm rising air silently out the top perimeter seam.',
+      'Rear DisplayPort interface accepting uncompressed 3840x2160 4K desktop signals from workstations, docks, or graphics cards.',
     specs: [
-      { label: 'Cooling', value: '100% Fanless Convection Exhaust' },
-      { label: 'Shell', value: 'Tapered Anodized Aluminum Rear' },
-      { label: 'Security', value: 'Reinforced Kensington Lock Slot' },
-      { label: 'Seam', value: 'Concealed Perimeter Intake Vent' },
+      { label: 'Interface', value: 'DisplayPort' },
+      { label: 'Target Panel', value: '3840x2160 4K IPS Black' },
+      { label: 'DisplayPort Version', value: "Not listed — check the manufacturer's page" },
+      { label: 'Daisy-Chain Spec', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Using the entire aluminum rear shell as a passive heat sink keeps a 600-nit 5K monitor completely silent with zero internal cooling fans.',
-    materials: 'Pressed aluminum shell, matte anodized finish, EMI conductive foam gaskets',
+      'DisplayPort latches firmly in place and remains a workstation staple for crisp full-resolution 3840x2160 desktop workflows.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'mon-scaler-board',
+    id: 'mon-hdmi-port',
     deviceId: 'vision-display-27',
-    name: 'Motherboard / Scaler Board',
+    name: 'HDMI Port',
     category: 'Board',
     is3DLayer: true,
     layerOrder: 4,
-    linked3DPartId: 'mon-scaler-board',
-    shortRole: '5K 120Hz Display Engine, 10-bit LUT, and USB-C hub controller',
+    linked3DPartId: 'mon-hdmi-port',
+    shortRole: 'Dedicated HDMI input port alongside DisplayPort and USB-C',
     functionDesc:
-      'Decodes Display Stream Compression (DSC) video from DisplayPort 2.1, HDMI 2.1, and USB-C at 5120×2880 120Hz while driving factory 3D-LUT color calibration.',
+      'Standard HDMI receptacle on the downward rear I/O ledge for connecting laptops, desktops, media players, or secondary hosts.',
     specs: [
-      { label: 'Bandwidth', value: '5K 120Hz 10-Bit DSC 1.2a' },
-      { label: 'Calibration', value: 'Hardware 14-Bit 3D LUT Matrix' },
-      { label: 'USB Hub', value: 'Integrated 10 Gbps USB-C + 3× USB-A' },
-      { label: 'Heatsink', value: 'Extruded Finned Black Spreader' },
+      { label: 'Interface', value: 'HDMI' },
+      { label: 'Audio Note', value: 'Monitor has no built-in speakers' },
+      { label: 'HDMI Version', value: "Not listed — check the manufacturer's page" },
+      { label: 'Supported Refresh', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'A single 5K 120Hz 10-bit uncompressed stream needs over 46 gigabits per second—making lossless Display Stream Compression essential over a single cable.',
-    materials: '8-layer FR-4 PCB, anodized aluminum heatsink, high-speed LVDS/eDP ribbons',
+      'Because this monitor focuses on colour-accurate visual work and has no built-in speakers, desk audio connects via your computer or external output.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'mon-psu',
@@ -4218,81 +4217,39 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     is3DLayer: true,
     layerOrder: 5,
     linked3DPartId: 'mon-psu',
-    shortRole: '180W internal AC-to-DC supply with 96W laptop power delivery',
+    shortRole: 'Internal AC-to-DC supply powering the 27-inch panel and 90W USB-C PD',
     functionDesc:
-      'Delivers rock-steady power simultaneously to the high-brightness mini-edge backlight strips and up to 96W of USB-C Power Delivery to charge a connected laptop over one cord.',
+      'Built-in power board inside the monitor housing driving the 27-inch IPS Black panel, USB Hub Board, and up to 90W laptop power delivery without a floor power brick.',
     specs: [
-      { label: 'Total Output', value: '180W Continuous Active PFC' },
-      { label: 'Host Charge', value: '96W USB-C PD 3.0 Rail' },
-      { label: 'LED Driver', value: 'High-Frequency Flicker-Free DC' },
-      { label: 'Design', value: 'No External Floor Power Brick' },
+      { label: 'Supports', value: '27-inch panel + up to 90W power delivery' },
+      { label: 'Location', value: 'Internal monitor chassis board' },
+      { label: 'Input Voltage / Peak Watts', value: "Not listed — check the manufacturer's page" },
+      { label: 'Standby Draw', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Building the 180W power supply directly inside the monitor chassis lets you plug a single clean power cord into the wall without hiding a chunky floor brick.',
-    materials: 'High-isolation yellow switching transformer, 105°C Japanese caps, copper chokes',
-  },
-  {
-    id: 'mon-speakers',
-    deviceId: 'vision-display-27',
-    name: 'Speakers',
-    category: 'Audio',
-    is3DLayer: true,
-    layerOrder: 6,
-    linked3DPartId: 'mon-speakers',
-    shortRole: 'Dual 10W downward-firing tuned acoustic stereo chambers',
-    functionDesc:
-      'Mounts twin opposing racetrack speaker capsules along the lower chin edge so video calls, alerts, and editing timelines sound crisp without desktop speaker clutter.',
-    specs: [
-      { label: 'Output', value: '2× 10W Full-Range Stereo' },
-      { label: 'Enclosures', value: 'Bass-Ported Acoustic Chambers' },
-      { label: 'Isolation', value: 'Silicone Grommets vs Panel Buzz' },
-      { label: 'Response', value: '110 Hz – 20 kHz Vocal Tuned' },
-    ],
-    funFact:
-      'Soft silicone mounting grommets decouple the speaker boxes from the LCD frame so heavy bass lines never vibrate the glass.',
-    materials: 'Neodymium racetrack drivers, ABS acoustic chambers, rubber isolation mounts',
-  },
-  {
-    id: 'mon-ports',
-    deviceId: 'vision-display-27',
-    name: 'HDMI / DisplayPort Ports',
-    category: 'Board',
-    is3DLayer: true,
-    layerOrder: 7,
-    linked3DPartId: 'mon-ports',
-    shortRole: 'Rear I/O bank: 2× HDMI 2.1, DisplayPort 2.1, and 96W USB-C',
-    functionDesc:
-      'Aligns gold-plated multi-gigabit video connectors and downstream USB ports cleanly along the lower rear recess for tidy cable management.',
-    specs: [
-      { label: 'HDMI', value: '2× HDMI 2.1 (48 Gbps FRL)' },
-      { label: 'DisplayPort', value: '1× DisplayPort 2.1 (UHBR13.5)' },
-      { label: 'USB-C Upstream', value: '5K Video + 96W PD + Data' },
-      { label: 'Downstream', value: '3× USB-A 10Gbps + 3.5mm Audio' },
-    ],
-    funFact:
-      'High-speed HDMI 2.1 and DisplayPort 2.1 pins switch signals billions of times per second, requiring thick stainless cages and ground tabs for zero EMI flicker.',
-    materials: 'Stainless steel shielded video ports, gold contacts, high-speed retimer ICs',
+      'Integrating the power supply inside the monitor means a single thin power cord runs to the wall with no bulky brick dangling behind your desk.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'mon-controls',
     deviceId: 'vision-display-27',
-    name: 'Control Buttons',
+    name: 'On-Screen Display Buttons',
     category: 'Controls',
     is3DLayer: true,
-    layerOrder: 8,
+    layerOrder: 6,
     linked3DPartId: 'mon-controls',
-    shortRole: '5-way tactile OSD joystick and quick-input power switch',
+    shortRole: 'Rear lower-right joystick and power key for menu and input switching',
     functionDesc:
-      'Lets you navigate brightness, color presets, PiP split-screen, and video inputs blindly by touch using a single precision 5-way mini-joystick tucked behind the bottom-right corner.',
+      'Rear thumb joystick and tactile power control navigating input selection (DisplayPort, HDMI, USB-C) and colour presets without cluttering the front bezel.',
     specs: [
-      { label: 'Control', value: '5-Way Tactile Mini-Joystick' },
-      { label: 'Power Key', value: 'Separate Recessed Standby Switch' },
-      { label: 'Location', value: 'Lower-Right Rear Thumb Reach' },
-      { label: 'Shortcuts', value: 'Direct Input & Brightness Flicks' },
+      { label: 'Role', value: 'On-Screen Display navigation & power' },
+      { label: 'Placement', value: 'Rear lower-right edge' },
+      { label: 'Switch Specs', value: "Not listed — check the manufacturer's page" },
+      { label: 'Menu Shortcuts', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Replacing five confusing unlabeled bezel buttons with one intuitive 5-way joystick cut OSD menu navigation time dramatically.',
-    materials: 'Anodized joystick cap, 5-axis ALPS micro-switch, flex ribbon board',
+      'Hiding the joystick behind the bottom-right corner keeps all four sides of the monitor bezel clean and minimal.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'mon-vesa-mount',
@@ -4300,150 +4257,171 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'VESA Mount',
     category: 'Body',
     is3DLayer: true,
-    layerOrder: 9,
+    layerOrder: 7,
     linked3DPartId: 'mon-vesa-mount',
-    shortRole: 'Quick-release steel 100×100 mm VESA plate & locking latch',
+    shortRole: 'Rear mounting plate supporting the stand or third-party monitor arms',
     functionDesc:
-      'Reinforces the center rear spine with heavy-gauge stamped steel so either the included Vision stand or any third-party monitor arm clicks in securely with four M4 threads.',
+      'Central reinforced rear mounting recess connecting the adjustable stand via quick-release latch or standard multi-monitor desk arms.',
     specs: [
-      { label: 'Pattern', value: 'Standard 100 × 100 mm VESA' },
-      { label: 'Latch', value: 'Tool-Free Spring Quick Release' },
-      { label: 'Load Rating', value: 'Tested to 25 kg Static Pull' },
-      { label: 'Hardware', value: '4× Stainless M4 Threaded Inserts' },
+      { label: 'Function', value: 'Stand latch & external arm mount' },
+      { label: 'Built-in Audio', value: 'No built-in speakers' },
+      { label: 'Mount Pattern', value: "Not listed — check the manufacturer's page" },
+      { label: 'Load Rating', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Hidden spring-loaded steel paws engage automatically when sliding the monitor stand into this plate, holding tight with a single audible click.',
-    materials: '2.5 mm galvanized cold-rolled steel, spring latch paw, stainless threads',
+      'Dual-arm desk setups rely on the standardized rear mount plate so both 27-inch monitors align side by side at identical heights.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'mon-back-cover',
+    deviceId: 'vision-display-27',
+    name: 'Monitor Bezel',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'mon-back-cover',
+    shortRole: 'Slim surrounding bezel and textured silver rear housing',
+    functionDesc:
+      'Protective slim bezel and contoured rear enclosure framing the 27-inch IPS Black panel and shielding the internal USB Hub Board and power supply (no built-in speakers).',
+    specs: [
+      { label: 'Design', value: 'Slim bezel & silver rear cover' },
+      { label: 'Speakers Inside', value: 'No built-in speakers' },
+      { label: 'Dimensions & Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Keeping bezels razor-thin around all four sides makes side-by-side multi-monitor spreadsheets and timelines feel almost seamless.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'mon-scaler-board',
+    deviceId: 'vision-display-27',
+    name: 'USB Hub Board',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'mon-scaler-board',
+    shortRole: 'Display controller and USB-C hub board (no built-in speaker amplifier)',
+    functionDesc:
+      'Processes 3840x2160 video from DisplayPort, HDMI, and USB-C while managing the built-in USB-C hub with up to 90W power delivery. Contains no speaker hardware — this monitor has no built-in speakers.',
+    specs: [
+      { label: 'Video Resolution', value: '3840x2160 4K · 98% DCI-P3 calibrated' },
+      { label: 'Hub Integration', value: 'USB-C hub with up to 90W power delivery' },
+      { label: 'Audio Hardware', value: 'None (no built-in speakers)' },
+      { label: 'Controller Chip', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'A single internal hub board turns the monitor into a complete desk dock so mice, keyboards, and drives stay plugged into the screen instead of your laptop.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION POWER 20K (Power Bank — 10 Selectable 3D Parts)
+  // ANKER 737 POWER BANK (POWERCORE 24K) (vision-power-20k — 10 Clickable 3D Parts)
   // =========================================================================
-  {
-    id: 'pwr-outer-case',
-    deviceId: 'vision-power-20k',
-    name: 'Outer Case',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 0,
-    linked3DPartId: 'pwr-outer-case',
-    shortRole: 'Crush-resistant UL94-V0 flame-retardant unibody sleeve',
-    functionDesc:
-      'Protects four high-energy lithium cells inside an anodized-gray polycarbonate/ABS monocoque rated for travel drops, luggage compression, and magnetic Qi2 alignment.',
-    specs: [
-      { label: 'Shell Rating', value: 'UL94-V0 Flame-Retardant PC/ABS' },
-      { label: 'Dimensions', value: '152 × 78 × 26 mm Travel Brick' },
-      { label: 'Airline Safe', value: '74 Wh (< 100 Wh FAA Limit)' },
-      { label: 'Weight', value: '410 g High-Density Pack' },
-    ],
-    funFact:
-      'We kept the total pack capacity at 74 Watt-hours—just under the 100 Wh aviation limit—so you can carry Vision Power 20K in any carry-on bag worldwide without airline permits.',
-    materials: 'UL94-V0 polycarbonate/ABS composite, matte grip finish, silicone skid pad',
-  },
   {
     id: 'pwr-battery-cells',
     deviceId: 'vision-power-20k',
-    name: 'Battery Cells',
+    name: 'Battery Cells 24,000 mAh',
     category: 'Power',
     is3DLayer: true,
-    layerOrder: 1,
+    layerOrder: 0,
     linked3DPartId: 'pwr-battery-cells',
-    shortRole: 'Four automotive-grade 21700 5,000 mAh lithium-ion cylinders',
+    shortRole: '24,000 mAh rechargeable battery cell array powering up to 140W output',
     functionDesc:
-      'Wired in a balanced 4-series (14.8V nominal) array using heavy nickel busbars so 140W laptop output flows cleanly at low current without overheating the cells.',
+      'High-capacity 24,000 mAh cell pack storing enough energy to recharge phones multiple times or charge a 16-inch laptop on the move.',
     specs: [
-      { label: 'Configuration', value: '4S1P (4× 5,000 mAh 21700 Cells)' },
-      { label: 'Total Energy', value: '20,000 mAh · 74.0 Wh Nominal' },
-      { label: 'Busbars', value: 'Spot-Welded Pure Nickel Strips' },
-      { label: 'Monitoring', value: 'Dual NTC Temperature Probes' },
+      { label: 'Capacity', value: '24,000 mAh capacity' },
+      { label: 'Output Support', value: 'Up to 140W total output · charges a 16-inch laptop' },
+      { label: 'Cell Chemistry', value: "Not listed — check the manufacturer's page" },
+      { label: 'Cell Count', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Cylindrical 21700 steel-can cells—the same format engineered for electric vehicles—handle sustained 140W discharge loads with far less swelling than flat pouches.',
-    materials: 'Steel-can 21700 NMC lithium cells, pure nickel spot-weld tabs, fishpaper rings',
-  },
-  {
-    id: 'pwr-pcb',
-    deviceId: 'vision-power-20k',
-    name: 'PCB / Motherboard',
-    category: 'Board',
-    is3DLayer: true,
-    layerOrder: 2,
-    linked3DPartId: 'pwr-pcb',
-    shortRole: '140W bidirectional GaN buck-boost power conversion controller',
-    functionDesc:
-      'Steps internal 14.8V cell voltage seamlessly up to 28V (5A) or down to 5V/9V using synchronous GaN FETs and shielded power inductors for up to 94% conversion efficiency.',
-    specs: [
-      { label: 'Protocol', value: 'USB PD 3.1 EPR (28V / 5A 140W)' },
-      { label: 'Architecture', value: 'Bidirectional 4-Switch Buck-Boost' },
-      { label: 'Efficiency', value: '94% Synchronous GaN Stage' },
-      { label: 'Safety', value: 'OVP, OCP, SCP & Cell Balancing' },
-    ],
-    funFact:
-      'Whether you plug in a 5V smartwatch or a 28V workstation laptop, this single bidirectional buck-boost circuit adjusts voltage smoothly in 20 mV programmable PPS steps.',
-    materials: '2oz heavy-copper FR-4 PCB, shielded ferrite power inductors, GaN MOSFETs',
+      'Combining high-capacity cylindrical cells into a balanced multi-cell series lets the bank deliver sustained 140W laptop power safely.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'pwr-usbc-port',
     deviceId: 'vision-power-20k',
-    name: 'USB-C Input/Output Port',
+    name: 'USB-C Port 1',
     category: 'Power',
     is3DLayer: true,
-    layerOrder: 3,
+    layerOrder: 1,
     linked3DPartId: 'pwr-usbc-port',
-    shortRole: 'Dual 140W bidirectional PD 3.1 USB-C receptacles',
+    shortRole: 'Primary bidirectional USB-C port supporting up to 140W output',
     functionDesc:
-      'Accepts up to 140W fast recharge input (0–100% in 42 minutes) or outputs 140W simultaneously across Vision Book 14 and Vision One via high-current reinforced gold pins.',
+      'First of 2x USB-C ports on the top end cap, capable of delivering high-wattage power to charge a 16-inch laptop up to 140W total output or recharging the power bank.',
     specs: [
-      { label: 'Ports', value: '2× USB-C (140W PD 3.1 + 65W)' },
-      { label: 'Recharge Time', value: '42 Minutes Full 140W Recharge' },
-      { label: 'Pin Plating', value: '30µ" Thick Gold Power Pins' },
-      { label: 'Detection', value: 'E-Marker 5A Cable Handshake' },
+      { label: 'Configuration', value: '1 of 2x USB-C ports' },
+      { label: 'System Max Output', value: 'Up to 140W total output' },
+      { label: 'Laptop Support', value: 'Charges a 16-inch laptop' },
+      { label: 'Pin Spec', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Before sending 140 watts at 28 volts, the port controller reads an electronic E-Marker chip inside your USB-C cable to confirm the wire can handle 5 amps safely.',
-    materials: 'Seamless stainless USB-C shell, LCP high-temp insulator, heavy gold pins',
+      'Bidirectional USB-C electronics let this exact same socket both fast-charge a workstation laptop and rapidly refill the power bank itself.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'pwr-usbc-port-2',
+    deviceId: 'vision-power-20k',
+    name: 'USB-C Port 2',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'pwr-usbc-port-2',
+    shortRole: 'Second USB-C port enabling simultaneous multi-device charging',
+    functionDesc:
+      'Second of 2x USB-C ports on the top bezel, sharing up to 140W total output alongside USB-C Port 1 and the USB-A port to power phones, tablets, or a laptop.',
+    specs: [
+      { label: 'Configuration', value: '2nd of 2x USB-C ports' },
+      { label: 'Total Bank Output', value: 'Up to 140W total output' },
+      { label: 'Single-Port Limit', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Having two USB-C ports eliminates choosing between charging your phone or your tablet while working away from a wall socket.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'pwr-usba-port',
     deviceId: 'vision-power-20k',
-    name: 'USB-A Output Port',
+    name: 'USB-A Port',
     category: 'Power',
     is3DLayer: true,
-    layerOrder: 4,
+    layerOrder: 3,
     linked3DPartId: 'pwr-usba-port',
-    shortRole: '22.5W Quick-Charge legacy USB-A and low-current accessory port',
+    shortRole: '1x USB-A output port for legacy cables and accessories',
     functionDesc:
-      'Keeps older cables, cameras, and low-draw wearables charged cleanly without auto-shutting off, supporting 5V–12V fast-charge handshakes alongside both USB-C ports.',
+      'Single USB-A socket beside the 2x USB-C ports for headphones, cameras, smartwatches, and older USB-A cables.',
     specs: [
-      { label: 'Max Output', value: '22.5W QC3.0 / SCP Fast Charge' },
-      { label: 'Low-Current Mode', value: 'Continuous 5V for Watches/Buds' },
-      { label: 'Contacts', value: 'High-Retention Phosphor Bronze' },
-      { label: 'Housing', value: 'Sky-Accented Reinforced Shell' },
+      { label: 'Configuration', value: '1x USB-A port (alongside 2x USB-C ports)' },
+      { label: 'System Total Output', value: 'Up to 140W total output' },
+      { label: 'Per-Port Wattage', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Double-pressing the power button locks this port into low-current trickle mode so tiny 50 mA devices like earbuds never trigger automatic idle shutoff.',
-    materials: 'Nickel-plated steel shroud, phosphor bronze spring leaves, sky polymer insert',
+      'Keeping one classic USB-A port alongside twin USB-C receptacles makes shared travel bags work with almost any cable.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'pwr-led-display',
     deviceId: 'vision-power-20k',
-    name: 'LED Display / Indicators',
+    name: 'Digital Display',
     category: 'Display',
     is3DLayer: true,
-    layerOrder: 5,
+    layerOrder: 4,
     linked3DPartId: 'pwr-led-display',
-    shortRole: 'Hidden-till-lit smart OLED telemetry window showing % and watts',
+    shortRole: 'Smart digital display showing live battery and charging status',
     functionDesc:
-      'Streams real-time battery percentage, live per-port wattage (e.g. +140W IN / 96W OUT), and estimated remaining runtime cleanly behind a seamless smoked flush window.',
+      'Front smart digital display recessed behind a glossy window to show remaining 24,000 mAh charge level and live charging power readout.',
     specs: [
-      { label: 'Display', value: 'Smoked-Glass Monochrome OLED' },
-      { label: 'Readouts', value: 'SOC %, Live Watts, Time Remaining' },
-      { label: 'Alerts', value: 'Temp Gauge & Fast-Charge Icon' },
-      { label: 'Visibility', value: 'Invisible Dead-Front When Off' },
+      { label: 'Screen', value: 'Smart digital display' },
+      { label: 'Pack Capacity', value: '24,000 mAh' },
+      { label: 'Screen Size & Resolution', value: "Not listed — check the manufacturer's page" },
+      { label: 'Glass Type', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'A smoked acrylic polarizer filter over the tiny OLED screen makes the bezel disappear into solid black until you wake the pack.',
-    materials: 'Dead-front smoked polycarbonate lens, 128×64 OLED micro-panel, flex FPC',
+      'Replacing four vague blinking dots with a smart digital display shows instantly whether a laptop is drawing full speed or nearing 100%.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'pwr-power-button',
@@ -4451,108 +4429,193 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Power Button',
     category: 'Controls',
     is3DLayer: true,
-    layerOrder: 6,
+    layerOrder: 5,
     linked3DPartId: 'pwr-power-button',
-    shortRole: 'Flush side wake switch, telemetry cycler, and trickle-mode toggle',
+    shortRole: 'Side wake button activating the smart digital display and output',
     functionDesc:
-      'Wakes the OLED readout on single press, cycles live voltage/current diagnostics, and toggles low-current accessory mode on double-tap.',
+      'Flush side tactile button used to wake the smart digital display, check remaining capacity, and cycle display views.',
     specs: [
-      { label: 'Single Press', value: 'Wake Display & Output Check' },
-      { label: 'Double Press', value: 'Toggle Low-Current Trickle Mode' },
-      { label: 'Actuator', value: 'Dust-Sealed Side Tactile Dome' },
-      { label: 'Finish', value: 'Anodized Aluminum Flush Cap' },
+      { label: 'Action', value: 'Wakes smart digital display' },
+      { label: 'Placement', value: 'Side housing edge' },
+      { label: 'Switch Rating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Unlike cheap banks that switch off if nothing pulls 100 mA, double-tapping this button keeps 5V active for hours to safely charge tiny Bluetooth wearables.',
-    materials: 'CNC anodized aluminum keycap, stainless dome switch, side flex bracket',
+      'Placing the wake button right beside the smart digital display turns checking charge into a quick one-thumb glance.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'pwr-wireless-coil',
+    id: 'pwr-pcb',
     deviceId: 'vision-power-20k',
-    name: 'Wireless Charging Coil',
-    category: 'Power',
+    name: 'Charging Circuit Board',
+    category: 'Board',
     is3DLayer: true,
-    layerOrder: 7,
-    linked3DPartId: 'pwr-wireless-coil',
-    shortRole: '15W Qi2 magnetic induction coil & ferrite shield ring',
+    layerOrder: 6,
+    linked3DPartId: 'pwr-pcb',
+    shortRole: 'Power conversion PCB regulating up to 140W total output safely',
     functionDesc:
-      'Aligns Vision One or Vision Buds One magnetically onto the top face via an N52 neodymium ring while a nanocrystalline ferrite sheet blocks stray magnetic flux from hitting the cells.',
+      'Distributes up to 140W total output across 2x USB-C ports and 1x USB-A port while communicating charging voltages required for phones or a 16-inch laptop.',
     specs: [
-      { label: 'Standard', value: '15W Qi2 Magnetic MPP Alignment' },
-      { label: 'Windings', value: 'Litz-Wire High-Q Copper Coil' },
-      { label: 'Magnets', value: '16-Segment N52 Alignment Ring' },
-      { label: 'Shielding', value: 'Nanocrystalline Ferrite Backing' },
+      { label: 'Max Output', value: 'Up to 140W total output' },
+      { label: 'Supported Devices', value: 'Charges a 16-inch laptop + phones' },
+      { label: 'Controller IC & Efficiency', value: "Not listed — check the manufacturer's page" },
+      { label: 'Board Specs', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Braided multi-strand Litz wire reduces high-frequency "skin effect" resistance, keeping the wireless pad noticeably cooler when topping up your phone.',
-    materials: 'Enamel Litz copper coil, flexible ferrite sheet, N52 magnet ring',
+      'Power conversion stages automatically split available wattage across all active sockets whenever multiple cables are plugged in.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'pwr-outer-case',
+    deviceId: 'vision-power-20k',
+    name: 'Power Bank Enclosure',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'pwr-outer-case',
+    shortRole: 'Vertical bar housing protecting the 24,000 mAh cells and circuit board',
+    functionDesc:
+      'Ridged vertical chassis framing the smart digital display, 24,000 mAh battery array, and top 2x USB-C / 1x USB-A port plate.',
+    specs: [
+      { label: 'Capacity Housed', value: '24,000 mAh capacity' },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Shaping a 24,000 mAh power bank into a compact tall bar rather than a flat slab helps it stand neatly upright beside a laptop.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'pwr-cable',
     deviceId: 'vision-power-20k',
-    name: 'Cable',
+    name: 'USB-C Cable',
     category: 'Power',
     is3DLayer: true,
+    isAccessory: true,
     layerOrder: 8,
     linked3DPartId: 'pwr-cable',
-    shortRole: 'Detachable 140W E-marked braided USB-C lanyard cord',
+    shortRole: 'Accessory: separate USB-C cable included alongside the power bank',
     functionDesc:
-      'Clips cleanly into the side recessed slot to double as a rugged carry strap while staying ready to deliver full 140W PD 3.1 laptop fast charging anywhere.',
+      'External USB-C to USB-C charging cord placed alongside the Anker 737 Power Bank to link USB-C Port 1 or 2 to a 16-inch laptop or wall charger. Separate accessory — not part of the power bank body.',
     specs: [
-      { label: 'Rating', value: '140W (28V / 5A) E-Marker Chip' },
-      { label: 'Function', value: 'Carry Lanyard + Detachable Cord' },
-      { label: 'Conductors', value: 'Heavy-Gauge Tinned Copper' },
-      { label: 'Length', value: '28 cm Reinforced Braided Loop' },
+      { label: 'Type', value: 'Separate Included Accessory' },
+      { label: 'Pairs With', value: '2x USB-C ports · charges a 16-inch laptop' },
+      { label: 'Length & Rating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Embedding an active E-Marker microchip inside the compact lanyard plug guarantees safe 140W laptop charging without packing extra cords.',
-    materials: 'Tight-weave ballistic nylon braid, anodized alloy plugs, 5A copper core',
+      'High-wattage USB-C cables carry built-in electronic chips so the power bank confirms high-power compatibility before delivering full laptop charging speed.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'pwr-heat-shield',
+    id: 'pwr-temp-sensor',
     deviceId: 'vision-power-20k',
-    name: 'Heat Shield / Insulation',
-    category: 'Body',
+    name: 'Temperature Sensor',
+    category: 'Board',
     is3DLayer: true,
     layerOrder: 9,
-    linked3DPartId: 'pwr-heat-shield',
-    shortRole: 'Graphene spreader, aluminum plate, and mica thermal isolation barrier',
+    linked3DPartId: 'pwr-temp-sensor',
+    shortRole: 'Thermal thermistor probe monitoring cell heat during 140W charging',
     functionDesc:
-      'Separates the warm 140W buck-boost power electronics from the 21700 battery pack with high-dielectric mica sheets while spreading converter heat uniformly across the outer shell.',
+      'Monitors battery cell temperatures continuously during sustained high-wattage discharge (up to 140W total output) so charging stays within safe thermal limits.',
     specs: [
-      { label: 'Layers', value: 'Copper-Graphene + Dielectric Mica' },
-      { label: 'Isolation', value: 'Flameproof 600°C Mica Divider' },
-      { label: 'Peak Temp', value: 'Reduces Hotspot Delta by 11°C' },
-      { label: 'Contact', value: 'High-K Silicone Gap Pad' },
+      { label: 'Role', value: 'Continuous cell thermal monitoring' },
+      { label: 'Peak Load Guarded', value: 'Up to 140W total output' },
+      { label: 'Sample Rate & Threshold', value: "Not listed — check the manufacturer's page" },
+      { label: 'Sensor Type', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'By spreading localized 140W inductor heat over the entire casing with synthetic graphene film, no single spot feels hot in your hand or pocket.',
-    materials: 'Synthetic graphene thermal film, stamped aluminum spreader, mica sheet',
+      'Direct-contact thermistor probes sit right against the cylindrical cells so temperature spikes are caught long before warmth reaches the outer shell.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION CAR ONE (Electric Car — 10 3D Parts)
+  // TESLA MODEL 3 LONG RANGE AWD (2024) (vision-car-one — 10 Clickable 3D Parts)
   // =========================================================================
   {
-    id: 'car-body-chassis',
+    id: 'car-battery-pack',
     deviceId: 'vision-car-one',
-    name: 'Body / Chassis',
-    category: 'Body',
+    name: 'Battery Pack',
+    category: 'Power',
     is3DLayer: true,
     layerOrder: 0,
-    linked3DPartId: 'car-body-chassis',
-    shortRole: 'Aerodynamic fastback shell and mega-cast aluminum unibody frame',
+    linked3DPartId: 'car-battery-pack',
+    shortRole: 'Structural underfloor traction battery supporting up to 341 miles EPA range',
     functionDesc:
-      'Forms a rigid 0.21 Cd aerodynamic silhouette around the passenger safety cage while integrating front and rear single-piece aluminum mega-castings that carry suspension, crash-absorption rails, and the structural floor pan.',
+      'Mounted low beneath the flat cabin floor between both axles to feed the dual-motor all-wheel drive system for up to 341 miles EPA-estimated range.',
     specs: [
-      { label: 'Drag Coefficient', value: '0.21 Cd Wind-Tunnel Tuned' },
-      { label: 'Structure', value: 'Mega-Cast Aluminum + UHSS Cage' },
-      { label: 'Wheelbase', value: '2,920 mm Long-Platform Footprint' },
-      { label: 'Finish', value: 'Multi-Coat Metallic Obsidian Pearl' },
+      { label: 'Battery Capacity', value: 'Battery capacity: not published by Tesla' },
+      { label: 'EPA Range', value: 'Up to 341 miles EPA-estimated range' },
+      { label: 'Drivetrain', value: 'Dual-motor all-wheel drive' },
+      { label: 'Chemistry & Weight', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Replacing 70 stamped steel rear underbody pieces with one high-pressure aluminum mega-casting cuts chassis weld joints by over 1,400.',
-    materials: '6000-series aluminum castings, hot-stamped boron steel, clearcoated alloy skin',
+      'Placing the traction pack low along the floor pan between the axles keeps the centre of gravity low for flat, stable cornering.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'car-front-motor',
+    deviceId: 'vision-car-one',
+    name: 'Front Motor',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'car-front-motor',
+    shortRole: 'Front axle drive unit forming part of the dual-motor all-wheel drive',
+    functionDesc:
+      'Powers the front wheels on demand alongside the rear motor to deliver dual-motor all-wheel drive traction and 0-60 mph in 4.2 seconds.',
+    specs: [
+      { label: 'System', value: 'Dual-motor all-wheel drive' },
+      { label: '0-60 mph', value: '4.2 seconds (combined AWD)' },
+      { label: 'Motor Output', value: "Not listed — check the manufacturer's page" },
+      { label: 'Architecture', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'With an electric motor on each axle, torque splits electronically between front and rear tyres in milliseconds without mechanical centre driveshafts.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'car-electric-motor',
+    deviceId: 'vision-car-one',
+    name: 'Rear Motor',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'car-electric-motor',
+    shortRole: 'Rear axle drive motor pairing with the Front Motor for AWD propulsion',
+    functionDesc:
+      'Drives the rear wheels as the primary traction half of the dual-motor all-wheel drive powertrain supporting 0-60 mph in 4.2 seconds.',
+    specs: [
+      { label: 'System', value: 'Dual-motor all-wheel drive' },
+      { label: 'Acceleration', value: '0-60 mph in 4.2 seconds (combined)' },
+      { label: 'Motor Output', value: "Not listed — check the manufacturer's page" },
+      { label: 'Range Support', value: 'Up to 341 miles EPA-estimated range' },
+    ],
+    funFact:
+      'During deceleration, the drive motors run in reverse as generators to capture rolling kinetic energy back into the Battery Pack.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'car-touchscreen',
+    deviceId: 'vision-car-one',
+    name: 'Touchscreen 15.4-inch',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'car-touchscreen',
+    shortRole: 'Central 15.4-inch touchscreen displaying navigation, controls, and Autopilot',
+    functionDesc:
+      'Mounted in the centre of the minimalist dashboard to handle media, climate, drive mode selection, navigation, and Autopilot status across a single 15.4-inch screen.',
+    specs: [
+      { label: 'Screen Size', value: '15.4-inch touchscreen' },
+      { label: 'Driver Assistance', value: 'Autopilot included' },
+      { label: 'Resolution & Panel', value: "Not listed — check the manufacturer's page" },
+      { label: 'Infotainment CPU', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Consolidating instrument gauges, gear selection, and climate controls into one 15.4-inch display leaves the dashboard clean and open.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'car-front-wheels',
@@ -4560,20 +4623,20 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Front Wheels',
     category: 'Body',
     is3DLayer: true,
-    layerOrder: 1,
+    layerOrder: 4,
     linked3DPartId: 'car-front-wheels',
-    shortRole: 'Steerable 20-inch forged aero wheels, disc brakes, and low-drag tires',
+    shortRole: 'Steerable front aero wheels driven by the Front Motor',
     functionDesc:
-      'Steers and supports the front axle via double-wishbone geometry while housing ventilated 355 mm brake discs and directional flush alloy spokes designed to reduce wheel-well turbulence.',
+      'Aero-sculpted front wheel and brake assemblies receiving steering input and front all-wheel drive torque from the dual-motor layout.',
     specs: [
-      { label: 'Wheel Size', value: '20 × 8.5J Forged Aero Alloy' },
-      { label: 'Tire Profile', value: '245/40R20 Low Rolling Resistance' },
-      { label: 'Brakes', value: '355 mm Ventilated Iron Rotors' },
-      { label: 'Noise Control', value: 'Acoustic Foam Tire Liner' },
+      { label: 'Drive', value: 'Driven by dual-motor all-wheel drive' },
+      { label: 'Wheel & Tyre Size', value: "Not listed — check the manufacturer's page" },
+      { label: 'Brake Rotor Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Flush aero wheel covers and narrow spoke channels can add up to 4% real-world highway driving range simply by smoothing air off the spinning rim.',
-    materials: 'Forged 6061 aluminum rim, silica-compound rubber tire, cast iron rotor',
+      'Flush aerodynamic wheel covers smooth swirling air across the outer rims to cut highway drag and preserve EPA range.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'car-rear-wheels',
@@ -4581,146 +4644,20 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Rear Wheels',
     category: 'Body',
     is3DLayer: true,
-    layerOrder: 2,
-    linked3DPartId: 'car-rear-wheels',
-    shortRole: 'Driven 20-inch wide rear traction wheels with regenerative braking hubs',
-    functionDesc:
-      'Transfers up to 540 Nm of instant electric motor torque to the road through staggered 275 mm contact patches while channeling regenerative deceleration torque back into the rear drive unit.',
-    specs: [
-      { label: 'Wheel Size', value: '20 × 9.5J Staggered Forged Alloy' },
-      { label: 'Tire Profile', value: '275/35R20 High-Grip EV Compound' },
-      { label: 'Suspension', value: '5-Link Independent Rear Subframe' },
-      { label: 'Regen Coupling', value: 'Up to 220 kW Braking Recovery' },
-    ],
-    funFact:
-      'Because the electric motor handles most everyday braking through regeneration, the rear mechanical brake pads often last well over 120,000 km.',
-    materials: 'Forged aluminum hub, steel half-shaft spline, high-silica EV rubber',
-  },
-  {
-    id: 'car-battery-pack',
-    deviceId: 'vision-car-one',
-    name: 'Battery Pack',
-    category: 'Power',
-    is3DLayer: true,
-    layerOrder: 3,
-    linked3DPartId: 'car-battery-pack',
-    shortRole: '92 kWh 800V cell-to-chassis skateboard energy floor',
-    functionDesc:
-      'Bolts directly into the underfloor chassis rails to lower the center of gravity while storing 92 kWh across liquid-cooled prismatic cells managed by a 16-zone high-voltage Battery Management System.',
-    specs: [
-      { label: 'Capacity', value: '92 kWh Usable · 800V Architecture' },
-      { label: 'Chemistry', value: 'Cell-to-Chassis Prismatic Modules' },
-      { label: 'Thermal Loop', value: 'Dual-Plate Glycol Serpentines' },
-      { label: 'Protection', value: 'Titanium Ballistic Underbody Shield' },
-    ],
-    funFact:
-      'Mounting the heavy 480 kg battery pack flat between the axles drops the car’s center of gravity below a mid-engine sports coupe, almost eliminating body roll.',
-    materials: 'Extruded aluminum tray, prismatic lithium cells, ceramic thermal barriers',
-  },
-  {
-    id: 'car-electric-motor',
-    deviceId: 'vision-car-one',
-    name: 'Electric Motor',
-    category: 'Board',
-    is3DLayer: true,
-    layerOrder: 4,
-    linked3DPartId: 'car-electric-motor',
-    shortRole: '320 kW permanent-magnet rear drive unit with silicon-carbide inverter',
-    functionDesc:
-      'Converts 800V DC battery power into three-phase AC inside a compact silicon-carbide inverter mounted atop a hairpin-wound rotor, single-speed helical gearbox, and open differential.',
-    specs: [
-      { label: 'Peak Output', value: '320 kW (429 hp) · 540 Nm Torque' },
-      { label: 'Inverter', value: '800V Silicon-Carbide MOSFET Bridge' },
-      { label: 'Max Speed', value: '18,500 RPM Oil-Cooled Rotor' },
-      { label: 'Efficiency', value: '97.2% Peak Electromechanical' },
-    ],
-    funFact:
-      'Unlike a piston engine with hundreds of reciprocating parts, a permanent-magnet EV drive unit has only one main spinning shaft and delivers 100% torque from 0 RPM.',
-    materials: 'Die-cast aluminum housing, copper hairpin stator windings, NdFeB magnets',
-  },
-  {
-    id: 'car-windshield-glass',
-    deviceId: 'vision-car-one',
-    name: 'Windshield / Glass',
-    category: 'Body',
-    is3DLayer: true,
     layerOrder: 5,
-    linked3DPartId: 'car-windshield-glass',
-    shortRole: 'Continuous acoustic laminated windshield and panoramic glass roof',
+    linked3DPartId: 'car-rear-wheels',
+    shortRole: 'Rear aero drive wheels transferring Rear Motor torque to the road',
     functionDesc:
-      'Sweeps seamlessly from the front cowl up over both seating rows with an embedded PVB acoustic damping interlayer and metallic infrared-reflective coating to keep cabin noise and solar heat low.',
+      'Rear wheel assemblies transmitting primary acceleration torque and regenerative braking energy cleanly onto the road.',
     specs: [
-      { label: 'Construction', value: '5.2 mm Acoustic Laminated Glass' },
-      { label: 'Solar Rejection', value: '99% UV + 82% Infrared Coating' },
-      { label: 'Curvature', value: '27° Aerodynamic Rake Angle' },
-      { label: 'Camera Cutout', value: 'Heated ADAS Stereo Housing' },
+      { label: 'Drive', value: 'Driven by dual-motor all-wheel drive' },
+      { label: 'Acceleration Aid', value: '0-60 mph in 4.2 seconds (AWD)' },
+      { label: 'Wheel & Tyre Size', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'An invisible silver-oxide coating sandwiched inside the glass reflects summer infrared heat before it warms the seats, trimming air-conditioning power draw by up to 15%.',
-    materials: 'Tempered low-iron soda-lime glass, acoustic PVB interlayer, frit ceramic border',
-  },
-  {
-    id: 'car-headlights',
-    deviceId: 'vision-car-one',
-    name: 'Headlights',
-    category: 'Display',
-    is3DLayer: true,
-    layerOrder: 6,
-    linked3DPartId: 'car-headlights',
-    shortRole: 'Adaptive matrix LED projector pods and full-width daytime lightbar',
-    functionDesc:
-      'Projects high-intensity 6000K road illumination using independently dimmable 64-pixel matrix LEDs that carve shadows around oncoming vehicles while sweeping a sharp LED daytime running signature across the nose.',
-    specs: [
-      { label: 'Optics', value: '64-Pixel Adaptive Matrix LED' },
-      { label: 'Color Temp', value: '6000K High-Contrast Daylight' },
-      { label: 'Lightbar', value: 'Homogeneous Polycarbonate Lightguide' },
-      { label: 'Cooling', value: 'Rear Finned Die-Cast Heatsink' },
-    ],
-    funFact:
-      'Each headlamp houses a tiny aluminum heatsink and silent stepper leveling actuator so the beam stays level even when the trunk is loaded with luggage.',
-    materials: 'Hard-coated polycarbonate lens, optical acrylic lightguide, LED array PCB',
-  },
-  {
-    id: 'car-interior-seats',
-    deviceId: 'vision-car-one',
-    name: 'Interior / Seats',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 7,
-    linked3DPartId: 'car-interior-seats',
-    shortRole: 'Flat-floor 4-seat cabin tub, center console, and bolstered sport seats',
-    functionDesc:
-      'Utilizes the flat skateboard EV floor to maximize legroom with sculpted high-bolster front seats, a dual-zone center console, and a rear bench contoured around integrated steel seat frames.',
-    specs: [
-      { label: 'Layout', value: 'Flat-Floor 4-Seat Lounge Cabin' },
-      { label: 'Upholstery', value: 'Perforated Vegan Microsuede Trim' },
-      { label: 'Climate', value: 'Tri-Zone Heated & Ventilated Cores' },
-      { label: 'Airbags', value: 'Side-Thorax & Far-Side Bolsters' },
-    ],
-    funFact:
-      'Removing the traditional transmission tunnel lets the center console float cleanly above the carpet, creating extra storage space for bags underneath.',
-    materials: 'Stamped tubular steel seat frames, dual-density foam, soft-touch polyurethane trim',
-  },
-  {
-    id: 'car-steering-wheel',
-    deviceId: 'vision-car-one',
-    name: 'Steering Wheel',
-    category: 'Controls',
-    is3DLayer: true,
-    layerOrder: 8,
-    linked3DPartId: 'car-steering-wheel',
-    shortRole: 'Flat-bottom ergonomic steering wheel, column, and haptic thumb pads',
-    functionDesc:
-      'Connects driver input to a variable-ratio electric power steering rack while integrating capacitive thumb scrollers, regen-paddle rockers, driver-monitoring indicator LEDs, and a dual-stage front airbag hub.',
-    specs: [
-      { label: 'Diameter', value: '355 mm Flat-Bottom Sport Rim' },
-      { label: 'Ratio', value: 'Progressive 10.5:1 Steer-by-Wire' },
-      { label: 'Inputs', value: 'Dual Haptic Thumbwheels + Paddles' },
-      { label: 'Heating', value: '360° Rim NTC Heating Element' },
-    ],
-    funFact:
-      'Two magnesium paddles behind the spokes let the driver dial regenerative braking strength up or down on the fly without touching the brake pedal.',
-    materials: 'Cast magnesium armature, wrapped micro-leather rim, anodized alloy paddles',
+      'Even weight balance across the front and rear axles helps all four tyres grip cleanly under brisk 4.2-second acceleration.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'car-charging-port',
@@ -4728,45 +4665,129 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Charging Port',
     category: 'Power',
     is3DLayer: true,
-    layerOrder: 9,
+    layerOrder: 6,
     linked3DPartId: 'car-charging-port',
-    shortRole: 'Motorized 800V DC fast-charge inlet, pin lock, and status LED ring',
+    shortRole: 'Rear-quarter charging inlet feeding the underfloor Battery Pack',
     functionDesc:
-      'Mounts in the rear-quarter fender behind a flush motorized door, routing high-current DC fast-charging pins and Pilot/Proximity communication wires directly into the rear high-voltage junction box.',
+      'Tucked neatly beside the left taillight housing to connect home AC chargers and DC fast-charging stalls to the underfloor Battery Pack.',
     specs: [
-      { label: 'Peak DC Input', value: '350 kW @ 800V (500A Liquid-Cooled)' },
-      { label: 'AC Onboard', value: '22 kW 3-Phase Bi-Directional V2L' },
-      { label: 'Thermal Safety', value: 'PT1000 Temp Sensors on Both Pins' },
-      { label: 'Telemetry', value: 'Multi-Color Charge State Halo' },
+      { label: 'Placement', value: 'Left rear quarter panel inlet' },
+      { label: 'Battery Capacity', value: 'Battery capacity: not published by Tesla' },
+      { label: 'Peak Charge kW', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Tiny platinum temperature sensors sit millimeters behind the thick copper DC pins to detect any worn public charger plug and throttle current safely in milliseconds.',
-    materials: 'Glass-filled PA66 insulator, silver-plated copper pins, anodized fender flap',
+      'Integrating the charge door seamlessly into the rear taillight contour keeps the body flanks completely smooth when unplugged.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'car-steering-wheel',
+    deviceId: 'vision-car-one',
+    name: 'Steering Wheel',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'car-steering-wheel',
+    shortRole: 'Driver steering wheel with thumb controls and Autopilot engagement',
+    functionDesc:
+      'Directs the front wheels and places haptic thumb scrollers, indicators, and Autopilot controls directly under the driver’s thumbs.',
+    specs: [
+      { label: 'Driver Assist', value: 'Autopilot included' },
+      { label: 'Cockpit Pairing', value: '15.4-inch touchscreen' },
+      { label: 'Diameter & Heating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Minimalist cockpit layout shifts turn signals and cruise controls directly onto thumb buttons for a stalk-free steering column.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'car-windshield-glass',
+    deviceId: 'vision-car-one',
+    name: 'Glass Roof',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'car-windshield-glass',
+    shortRole: 'Expansive panoramic glass roof and swept acoustic glazing',
+    functionDesc:
+      'Sweeps continuously over the passenger cabin with UV-tinted panoramic glass roof panels to keep the cabin bright, quiet, and spacious.',
+    specs: [
+      { label: 'Construction', value: 'Panoramic tinted glass roof & windshield' },
+      { label: 'UV / Thickness Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Acoustics', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Using structural laminated glass overhead adds generous headroom for rear passengers without steel roof crossbeams directly above their heads.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'car-body-chassis',
+    deviceId: 'vision-car-one',
+    name: 'Frunk and Trunk',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'car-body-chassis',
+    shortRole: 'Aerodynamic body shell with front trunk (frunk) and rear cargo trunk',
+    functionDesc:
+      'Sleek exterior body structure housing both a deep rear luggage trunk and a sealed front trunk ("frunk") where a combustion engine would traditionally sit.',
+    specs: [
+      { label: 'Layout', value: 'Front trunk (frunk) + rear trunk' },
+      { label: 'EPA Range Support', value: 'Up to 341 miles EPA-estimated range' },
+      { label: 'Cargo Volume (L)', value: "Not listed — check the manufacturer's page" },
+      { label: 'Body Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Because the Front Motor sits compactly low between the front suspension towers, electric sedans gain a bonus waterproof front luggage bay.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION CYCLE ONE (Bicycle — 10 3D Parts)
+  // TREK DOMANE AL 2 (2024) (vision-cycle-one — 10 Clickable 3D Parts)
   // =========================================================================
   {
     id: 'cycle-frame',
     deviceId: 'vision-cycle-one',
-    name: 'Frame',
+    name: 'Aluminium Frame',
     category: 'Body',
     is3DLayer: true,
     layerOrder: 0,
     linked3DPartId: 'cycle-frame',
-    shortRole: 'Monocoque Toray T800 carbon diamond frame and bladed front fork',
+    shortRole: 'Aluminium frame built around endurance road-bike geometry',
     functionDesc:
-      'Forms the structural triangle (head tube, top tube, down tube, seat tube, and asymmetric chainstays) alongside an aero carbon front fork engineered for high pedaling stiffness and vertical road-buzz compliance.',
+      'Main welded aluminium diamond frame featuring relaxed endurance road-bike geometry for confident stability and all-day riding posture.',
     specs: [
-      { label: 'Layup', value: 'Toray T800 / T1000 Carbon Composite' },
-      { label: 'Frame Weight', value: '890 g (Size M) · Fork 365 g' },
-      { label: 'Bottom Bracket', value: 'T47 Threaded Alloy Insert' },
-      { label: 'Axles', value: '12 × 100 Front / 12 × 142 Rear' },
+      { label: 'Material', value: 'Aluminium frame' },
+      { label: 'Geometry', value: 'Endurance road-bike geometry' },
+      { label: 'Frame Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Bottom Bracket Spec', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Modern carbon frames vary wall thickness from 0.7 mm in low-stress mid-tubes to over 3.5 mm around the bottom bracket to turn every pedal watt into forward motion.',
-    materials: 'Unidirectional carbon fiber prepreg, epoxy resin matrix, titanium dropouts',
+      'Endurance road-bike geometry raises the head tube slightly compared to racing frames to ease neck and lower-back strain on long rides.',
+    materials: 'Aluminium frame',
+  },
+  {
+    id: 'cycle-carbon-fork',
+    deviceId: 'vision-cycle-one',
+    name: 'Carbon Fork',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'cycle-carbon-fork',
+    shortRole: 'Bladed carbon fork paired with the aluminium frame to soften buzz',
+    functionDesc:
+      'Carbon-fibre front fork blades holding the front wheel axle and mechanical disc caliper while damping coarse pavement chatter before it reaches the handlebars.',
+    specs: [
+      { label: 'Construction', value: 'Carbon fork' },
+      { label: 'Steerer Pairing', value: 'Paired with Aluminium frame' },
+      { label: 'Fork Weight', value: "Not listed — check the manufacturer's page" },
+      { label: 'Rake / Offset', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Pairing an aluminium main triangle with a carbon fork is a proven road-bike recipe for crisp steering and smoother hand comfort.',
+    materials: 'Carbon fork',
   },
   {
     id: 'cycle-front-wheel',
@@ -4774,20 +4795,20 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Front Wheel',
     category: 'Body',
     is3DLayer: true,
-    layerOrder: 1,
+    layerOrder: 2,
     linked3DPartId: 'cycle-front-wheel',
-    shortRole: '700c 45mm carbon aero rim, 24 radial/crossed spokes, and tubeless tire',
+    shortRole: 'Front road wheel wrapped in 700x32c tyres for comfort and grip',
     functionDesc:
-      'Guides steering and absorbs bumps through a toroidal carbon rim laced with bladed stainless spokes to a ceramic-bearing straight-pull hub wrapped in a 32 mm tubeless tire.',
+      'Steers and cushions road imperfections on wide 700x32c tyres mounted to the Carbon Fork and front disc rotor.',
     specs: [
-      { label: 'Rim Depth', value: '45 mm Aero Carbon Hookless' },
-      { label: 'Tire', value: '700 × 32c Tubeless Endurance' },
-      { label: 'Spokes', value: '24 Straight-Pull Aero Stainless' },
-      { label: 'Hub Bearings', value: 'Sealed Low-Friction Cartridge' },
+      { label: 'Tyres', value: '700x32c tyres' },
+      { label: 'Geometry Fit', value: 'Endurance road-bike geometry' },
+      { label: 'Rim Depth & Width', value: "Not listed — check the manufacturer's page" },
+      { label: 'Spoke Count', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Spokes work purely in tension—hanging the hub from the top of the rim arch while the air cushion inside the tire spreads road impacts.',
-    materials: 'Carbon-epoxy rim, stainless steel bladed spokes, vulcanized natural/butyl rubber',
+      'Stepping up to 700x32c tyres increases air volume over classic skinny racing tyres, smoothing rough tarmac and light gravel effortlessly.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'cycle-rear-wheel',
@@ -4795,20 +4816,20 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Rear Wheel',
     category: 'Body',
     is3DLayer: true,
-    layerOrder: 2,
+    layerOrder: 3,
     linked3DPartId: 'cycle-rear-wheel',
-    shortRole: 'Driven 700c rear carbon wheel with 36-tooth ratchet freehub body',
+    shortRole: 'Driven rear wheel on 700x32c tyres carrying the 8-speed cassette',
     functionDesc:
-      'Converts chain torque into forward thrust via a 10° quick-engagement ratchet freehub and 2-cross asymmetric spoke lacing built to resist pedaling twist and rear disc braking loads.',
+      'Converts pedaling force from the Shimano Claris 2x8-speed drivetrain into forward motion on reliable 700x32c tyres.',
     specs: [
-      { label: 'Freehub', value: '36T Star-Ratchet (10° Engagement)' },
-      { label: 'Rim Width', value: '23 mm Internal / 30 mm External' },
-      { label: 'Cassette Mount', value: '12-Speed Splined Driver Body' },
-      { label: 'Lacing', value: '24-Spoke 2-Cross Drive / Radial' },
+      { label: 'Tyres', value: '700x32c tyres' },
+      { label: 'Cassette Pairing', value: 'Shimano Claris 2x8-speed drivetrain' },
+      { label: 'Freehub Engagement', value: "Not listed — check the manufacturer's page" },
+      { label: 'Wheel Weight', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'That crisp clicking sound when you coast comes from spring-loaded hardened steel ratchet teeth skipping smoothly until you pedal again.',
-    materials: 'Carbon composite rim, 7075 aluminum hub shell, hardened steel ratchet rings',
+      'Wide 700x32c rubber lets riders run slightly lower tyre pressure for better wet-road traction without sacrificing rolling speed.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'cycle-handlebars',
@@ -4816,20 +4837,20 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Handlebars',
     category: 'Controls',
     is3DLayer: true,
-    layerOrder: 3,
+    layerOrder: 4,
     linked3DPartId: 'cycle-handlebars',
-    shortRole: 'Integrated aero stem, flared drop bars, and brake/shift control hoods',
+    shortRole: 'Drop road handlebars with integrated Claris 2x8 brake/shift levers',
     functionDesc:
-      'Routes hydraulic hoses and shift wires cleanly inside a flattened aero top wing that tapers into flared ergonomic drops with dual-control brake levers and anti-slip bar tape.',
+      'Curved road drop bars offering multiple hand positions (tops, hoods, and drops) fitted with Shimano Claris shift/brake control hoods.',
     specs: [
-      { label: 'Width / Flare', value: '420 mm Tops · 12° Gravel Flare' },
-      { label: 'Stem Length', value: '100 mm One-Piece Carbon Cockpit' },
-      { label: 'Tape', value: '3.0 mm Shock-Damping Silicone EVA' },
-      { label: 'Routing', value: 'Full Internal Hose Channels' },
+      { label: 'Shifting Control', value: 'Shimano Claris 2x8-speed levers' },
+      { label: 'Braking Control', value: 'Mechanical disc brake levers' },
+      { label: 'Bar Width & Drop', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Flattening the top bar profile both lowers aerodynamic drag by ~4 watts at 35 km/h and lets carbon fibers flex slightly to soak up wrist vibration.',
-    materials: 'Molded carbon composite cockpit, textured EVA grip tape, alloy steerer wedge',
+      'Resting hands on the upper hoods keeps posture relaxed in city traffic, while moving down into the drops tucks out of headwinds.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'cycle-saddle',
@@ -4837,41 +4858,62 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Saddle',
     category: 'Body',
     is3DLayer: true,
-    layerOrder: 4,
+    layerOrder: 5,
     linked3DPartId: 'cycle-saddle',
-    shortRole: 'Pressure-relief ergonomic seat, carbon rails, and aero seatpost',
+    shortRole: 'Endurance road saddle mounted atop the adjustable Seat Post',
     functionDesc:
-      'Supports sit-bone weight cleanly through an open central relief channel and tuned lattice cushioning mounted atop an oval carbon rails clamp and D-shaped compliance seatpost.',
+      'Supportive endurance road saddle shaping a comfortable contact point across upright and long-distance rides.',
     specs: [
-      { label: 'Width', value: '143 mm Sit-Bone Anatomical Profile' },
-      { label: 'Rails', value: '7 × 9 mm Braided Carbon Oval' },
-      { label: 'Post Clamp', value: 'Micro-Adjust Twin-Bolt Alloy Head' },
-      { label: 'Weight', value: '175 g Saddle + 165 g Seatpost' },
+      { label: 'Fit Category', value: 'Endurance road-bike geometry' },
+      { label: 'Width & Length', value: "Not listed — check the manufacturer's page" },
+      { label: 'Rail Material', value: "Not listed — check the manufacturer's page" },
+      { label: 'Weight', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'A D-shaped seatpost is round in front and flat on the back so it bends backward gently over potholes without needing heavy mechanical suspension.',
-    materials: 'Carbon nylon base shell, multi-density lattice foam, braided carbon rails',
+      'Firmer contoured padding supports your sit bones without bottoming out during multi-hour endurance rides.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'cycle-drivetrain',
     deviceId: 'vision-cycle-one',
-    name: 'Chain / Drivetrain',
+    name: 'Chain and Drivetrain',
     category: 'Power',
     is3DLayer: true,
-    layerOrder: 5,
+    layerOrder: 6,
     linked3DPartId: 'cycle-drivetrain',
-    shortRole: 'Forged hollow crankset, 50/34T chainrings, and 12-speed roller chain',
+    shortRole: 'Shimano Claris 2x8-speed drivetrain with front/rear derailleurs',
     functionDesc:
-      'Multiplies rider leg torque via stiff forged aluminum crankarms and CNC-machined 50/34T chainrings feeding a hardened nickel-plated 12-speed roller chain to the rear cassette.',
+      'Complete Shimano Claris 2x8-speed drivetrain combining twin front chainrings, 8-speed rear cassette, roller chain, and precision derailleurs for 16 gear combinations.',
     specs: [
-      { label: 'Crankset', value: '50/34T Compact · 172.5 mm Arms' },
-      { label: 'Spindle', value: '24 mm Chromoly Hollow Axle' },
-      { label: 'Chain Spec', value: '12-Speed 116-Link Hard-Chrome' },
-      { label: 'Efficiency', value: '~98% Mechanical Power Transfer' },
+      { label: 'Groupset', value: 'Shimano Claris 2x8-speed drivetrain' },
+      { label: 'Total Speeds', value: '16 gears (2× front, 8× rear)' },
+      { label: 'Tooth Counts', value: "Not listed — check the manufacturer's page" },
+      { label: 'Crank Length', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'A clean lubricated bicycle roller chain transmits mechanical power at roughly 98% efficiency—surpassing almost every automotive gearbox ever built.',
-    materials: 'Forged 7075-T6 aluminum chainrings, chromoly spindle, hard-chrome steel links',
+      'Eight-speed chains use wider outer side plates than 11- or 12-speed chains, giving long service life in everyday all-weather riding.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'cycle-brakes',
+    deviceId: 'vision-cycle-one',
+    name: 'Disc Brakes',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'cycle-brakes',
+    shortRole: 'Cable-actuated mechanical disc brakes at both wheels',
+    functionDesc:
+      'Front and rear mechanical disc brake calipers clamping steel hub rotors for predictable all-weather stopping power without wearing wheel rims.',
+    specs: [
+      { label: 'Brake Type', value: 'Mechanical disc brakes' },
+      { label: 'Rotor Diameter', value: "Not listed — check the manufacturer's page" },
+      { label: 'Pad Compound', value: "Not listed — check the manufacturer's page" },
+      { label: 'Actuation', value: 'Cable-actuated mechanical caliper' },
+    ],
+    funFact:
+      'Mechanical disc brakes run off simple braided steel cables, making trailside tension tweaks or pad swaps quick with basic hex keys.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'cycle-pedals',
@@ -4879,297 +4921,256 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
     name: 'Pedals',
     category: 'Controls',
     is3DLayer: true,
-    layerOrder: 6,
-    linked3DPartId: 'cycle-pedals',
-    shortRole: 'CNC dual-bearing alloy pedals with stainless traction pins',
-    functionDesc:
-      'Transforms vertical and circular foot force into crank rotation around sealed needle and cartridge bearings spinning on hardened chromoly axles with adjustable cleat/grip tension.',
-    specs: [
-      { label: 'Body', value: 'CNC 6061 Aluminum Concave Platform' },
-      { label: 'Axle', value: '9/16" Heat-Treated Chromoly Spindle' },
-      { label: 'Bearings', value: 'Triple Sealed Cartridge + Bushings' },
-      { label: 'Grip Pins', value: 'Replaceable Stainless Traction Studs' },
-    ],
-    funFact:
-      'Look closely at the axle threads: the left pedal is reverse-threaded (left-hand thread) so pedaling forward naturally tightens both pedals instead of unscrewing the left one.',
-    materials: 'Anodized CNC aluminum cage, hardened chromoly steel spindle, stainless studs',
-  },
-  {
-    id: 'cycle-brakes',
-    deviceId: 'vision-cycle-one',
-    name: 'Brakes',
-    category: 'Controls',
-    is3DLayer: true,
-    layerOrder: 7,
-    linked3DPartId: 'cycle-brakes',
-    shortRole: 'Front and rear 160 mm floating disc rotors and hydraulic twin-piston calipers',
-    functionDesc:
-      'Delivers modulated one-finger stopping power in rain or descents by forcing mineral hydraulic fluid into dual-piston flat-mount calipers that clamp ceramic-backed pads onto vented stainless rotors.',
-    specs: [
-      { label: 'Rotor Size', value: '160 mm Front & Rear Centerlock' },
-      { label: 'Actuation', value: 'Hydraulic Mineral-Oil Twin-Piston' },
-      { label: 'Pad Compound', value: 'Resin-Ceramic Finned Cooling' },
-      { label: 'Mount Standard', value: 'Flat-Mount Aero Forged Alloy' },
-    ],
-    funFact:
-      'Moving braking force from the wheel rim down to a central steel disc keeps carbon rims from overheating on long mountain descents and stays crisp in heavy mud.',
-    materials: 'SUS410 martensitic stainless rotor, forged aluminum spider & caliper body',
-  },
-  {
-    id: 'cycle-derailleur',
-    deviceId: 'vision-cycle-one',
-    name: 'Gears / Derailleur',
-    category: 'Controls',
-    is3DLayer: true,
     layerOrder: 8,
-    linked3DPartId: 'cycle-derailleur',
-    shortRole: '12-speed 10–36T wide cassette and clutch-stabilized rear derailleur',
+    linked3DPartId: 'cycle-pedals',
+    shortRole: 'Crank-mounted foot pedals driving the 2x8-speed drivetrain',
     functionDesc:
-      'Guides the chain smoothly across twelve rear sprockets using an upper guide pulley and spring-clutch carbon lower cage that prevents chain slap over rough pavement and gravel.',
+      'Left and right pedals spinning on crankarm spindles to turn rider leg force smoothly into drivetrain torque.',
     specs: [
-      { label: 'Cassette', value: '12-Speed 10–36T Wide Range' },
-      { label: 'Cage Material', value: 'Carbon-Composite + Ceramic Pulleys' },
-      { label: 'Damping', value: 'One-Way Roller Chain-Slap Clutch' },
-      { label: 'Gear Ratios', value: '360% Total Climb-to-Sprint Span' },
+      { label: 'Role', value: 'Rider foot-to-crank drive interface' },
+      { label: 'Paired System', value: 'Shimano Claris 2x8-speed drivetrain' },
+      { label: 'Thread & Bearing Spec', value: "Not listed — check the manufacturer's page" },
+      { label: 'Included Type', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'The upper jockey pulley spins slightly offset from the cage pivot so it automatically tracks the growing diameter of each bigger cassette cog as you shift.',
-    materials: 'CNC steel & aluminum cassette cogs, carbon parallelogram, sealed pulley bearings',
+      'Left pedals always use reverse left-hand threads so forward pedaling keeps both spindles naturally tightened into the crank arms.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'cycle-lights',
+    id: 'cycle-seat-post',
     deviceId: 'vision-cycle-one',
-    name: 'Lights',
-    category: 'Display',
+    name: 'Seat Post',
+    category: 'Body',
     is3DLayer: true,
     layerOrder: 9,
-    linked3DPartId: 'cycle-lights',
-    shortRole: '600-lumen anti-glare front headlight and accelerometer rear taillight',
+    linked3DPartId: 'cycle-seat-post',
+    shortRole: 'Height-adjustable cylindrical tube linking Saddle to the Aluminium Frame',
     functionDesc:
-      'Pairs an out-front CNC aluminum 600-lumen cutoff headlight that illuminates the road without dazzling oncoming traffic with a seatpost-mounted 120-lumen rear LED beacon featuring automatic braking brightness boost.',
+      'Slides into the frame seat tube with an external collar clamp and micro-tilt saddle head so riders dial in optimal leg extension and saddle level.',
     specs: [
-      { label: 'Front Output', value: '600 Lumens · StVZO Cutoff Optics' },
-      { label: 'Rear Output', value: '120 Lumens · 270° Side Visibility' },
-      { label: 'Smart Mode', value: 'Built-In Deceleration Brake Flash' },
-      { label: 'Charging', value: 'USB-C Rechargeable IPX6 Sealed' },
+      { label: 'Function', value: 'Supports Saddle & sets rider height' },
+      { label: 'Diameter & Offset', value: "Not listed — check the manufacturer's page" },
+      { label: 'Length', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'An embedded MEMS accelerometer inside the tiny tail lamp senses rapid bike deceleration and triples LED brightness automatically just like a car brake light.',
-    materials: 'CNC anodized aluminum barrel, TIR optical polycarbonate lens, silicone straps',
+      'Setting seat post height within just 3 millimetres of your ideal leg extension can noticeably boost knee comfort and pedaling power.',
+    materials: "Not listed — check the manufacturer's page",
   },
 
   // =========================================================================
-  // VISION LAMP ONE (Desk Lamp — 10 3D Parts)
+  // PHILIPS HUE WHITE AND COLOR AMBIANCE E27 SMART BULB (vision-lamp-one — 10 Clickable 3D Parts)
   // =========================================================================
-  {
-    id: 'lamp-base',
-    deviceId: 'vision-lamp-one',
-    name: 'Lamp Base',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 0,
-    linked3DPartId: 'lamp-base',
-    shortRole: '1.8 kg weighted anchor base with anti-slip silicone desk pad',
-    functionDesc:
-      'Houses a CNC-machined cast-iron ballast core inside a brushed anodized aluminum shell with a full-coverage micro-suction silicone pad underneath so the lamp never tips even when the arm extends fully forward.',
-    specs: [
-      { label: 'Footprint', value: '180 mm Diameter · 24 mm Low Profile' },
-      { label: 'Total Mass', value: '1.82 kg Counterbalanced Core' },
-      { label: 'Underside', value: 'Non-Marring Silicone Desk Pad' },
-      { label: 'Finish', value: 'Bead-Blasted Anodized Obsidian' },
-    ],
-    funFact:
-      'The internal iron ballast sits offset slightly toward the rear of the base so its center of mass resists the forward pull of the cantilevered lamp head.',
-    materials: 'CNC 6061 aluminum outer shell, cast-iron ballast core, molded silicone foot',
-  },
-  {
-    id: 'lamp-arm',
-    deviceId: 'vision-lamp-one',
-    name: 'Lamp Arm',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 1,
-    linked3DPartId: 'lamp-arm',
-    shortRole: 'Twin-strut extruded aluminum arm with concealed low-voltage wiring',
-    functionDesc:
-      'Supports vertical reach and forward projection using hollow precision-extruded aluminum struts that conceal the internal 24V DC silicone conductors cleanly without exposed wires.',
-    specs: [
-      { label: 'Reach', value: '440 mm Lower + 360 mm Upper Span' },
-      { label: 'Channel', value: 'Concealed Internal 24V Conduit' },
-      { label: 'Cross-Section', value: '16 × 10 mm Chamfered Alloy Beam' },
-      { label: 'Finish', value: 'Hard-Anodized Matte Graphite' },
-    ],
-    funFact:
-      'Running low-voltage 24V DC up the hollow aluminum arm instead of mains AC keeps the slender frame ultra-slim and cool to the touch.',
-    materials: 'Extruded 6063-T5 aluminum alloy, silicone-insulated 24V twin wire',
-  },
-  {
-    id: 'lamp-head',
-    deviceId: 'vision-lamp-one',
-    name: 'Lamp Head',
-    category: 'Body',
-    is3DLayer: true,
-    layerOrder: 2,
-    linked3DPartId: 'lamp-head',
-    shortRole: 'Finned die-cast aluminum optical housing and passive thermal sink',
-    functionDesc:
-      'Draws waste heat rapidly off the high-CRI LED MCPCB across rear micro-convection fins so the light engine runs silently with zero cooling fan and lasts over 50,000 hours.',
-    specs: [
-      { label: 'Dimensions', value: '320 × 62 × 18 mm Linear Bar' },
-      { label: 'Cooling', value: '100% Passive Finned Aluminum Sink' },
-      { label: 'Articulation', value: '180° Pitch / ±45° Swivel Ball' },
-      { label: 'Max Temp', value: '< 44°C Steady Desk Operation' },
-    ],
-    funFact:
-      'High-CRI LEDs lose color accuracy and lifespan if they run hot; bonding the circuit board directly to the cast-aluminum lamp head cuts junction temperature by nearly 25°C.',
-    materials: 'Die-cast ADC12 aluminum alloy, thermal interface pad, anodized bevel rim',
-  },
   {
     id: 'lamp-led-panel',
     deviceId: 'vision-lamp-one',
-    name: 'LED Bulb / Panel',
+    name: 'LED Light Source',
     category: 'Display',
     is3DLayer: true,
-    layerOrder: 3,
+    layerOrder: 0,
     linked3DPartId: 'lamp-led-panel',
-    shortRole: '14W CRI 98+ dual-spectrum flicker-free SMD LED array',
+    shortRole: '1100-lumen RGBWW LED array spanning 16M colours & 2200-6500K whites',
     functionDesc:
-      'Alternates 24 warm 2700K and 24 cool 6500K high-CRI SMD emitter chips on an aluminum-core PCB driven by constant-current DC regulation for zero camera flicker and true-to-life color rendering.',
+      'Multi-channel LED emitter ring producing up to 1100 lumens across 16 million colours and a 2200-6500K warm-to-cool white range for up to 25,000 hours of life.',
     specs: [
-      { label: 'Color Accuracy', value: 'CRI Ra 98+ · R9 > 94' },
-      { label: 'Color Tuning', value: '2700K Warm – 6500K Daylight' },
-      { label: 'Luminous Flux', value: '950 Lumens · > 1,400 Lux Desk' },
-      { label: 'Driver', value: 'Constant-Current Zero-PWM (No Flicker)' },
+      { label: 'Brightness', value: '1100 lumens' },
+      { label: 'Colour Range', value: '16 million colours' },
+      { label: 'White Range', value: '2200-6500K white range' },
+      { label: 'Rated Life', value: 'Up to 25,000 hours life' },
     ],
     funFact:
-      'Cheap LED lamps dim by flashing hundreds of times per second (PWM), which tires your eyes; constant-current analog dimming lowers LED current smoothly with zero flicker.',
-    materials: 'Aluminum-clad MCPCB, 48 dual-phosphor SMD emitters, gold wire bonds',
-  },
-  {
-    id: 'lamp-power-switch',
-    deviceId: 'vision-lamp-one',
-    name: 'Power Switch',
-    category: 'Controls',
-    is3DLayer: true,
-    layerOrder: 4,
-    linked3DPartId: 'lamp-power-switch',
-    shortRole: 'Tactile anodized power rocker and preset color-temperature button',
-    functionDesc:
-      'Toggles main illumination cleanly with a soft-click tactile dome and cycles color temperature presets (2700K Relax, 4000K Focus, 6500K Studio) while remembering the last brightness level.',
-    specs: [
-      { label: 'Functions', value: 'Power Toggle + Color Temp Cycle' },
-      { label: 'Switch Life', value: '100,000-Cycle Tactile Dome' },
-      { label: 'Memory', value: 'EEPROM Last-State Brightness Recall' },
-      { label: 'Indicator', value: 'Subtle Pinpoint Amber/White Dot' },
-    ],
-    funFact:
-      'A tiny non-volatile memory chip inside the switch board saves your exact dimmer and warmth setting even if you unplug the desk lamp.',
-    materials: 'CNC anodized aluminum cap, brass tactile dome, base control daughterboard',
-  },
-  {
-    id: 'lamp-power-cable',
-    deviceId: 'vision-lamp-one',
-    name: 'Power Cable',
-    category: 'Power',
-    is3DLayer: true,
-    layerOrder: 5,
-    linked3DPartId: 'lamp-power-cable',
-    shortRole: '2-meter nylon-braided 24V DC cord with molded strain-relief grommet',
-    functionDesc:
-      'Delivers clean 24V / 1.5A DC power from a compact wall adapter into the rear base jack via a supple woven-nylon cord reinforced against sharp desk-edge bending.',
-    specs: [
-      { label: 'Input Supply', value: '24V DC / 1.5A (36W Total System)' },
-      { label: 'Jacket', value: 'Tangle-Free Braided Nylon Sheath' },
-      { label: 'Length', value: '2.0 Meters with Silicone Tie' },
-      { label: 'Connector', value: 'Recessed Right-Angle Coaxial Barrel' },
-    ],
-    funFact:
-      'Putting the AC-to-DC transformer in the wall plug keeps dangerous high voltage off your desk and eliminates transformer hum near your microphone.',
-    materials: 'Woven charcoal nylon braid, 18AWG copper conductors, TPU strain relief',
+      'Blending dedicated warm-white, cool-white, and RGB LEDs lets smart bulbs produce crisp natural reading whites alongside rich saturated colours.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
     id: 'lamp-shade',
     deviceId: 'vision-lamp-one',
-    name: 'Shade',
+    name: 'Diffuser Dome',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'lamp-shade',
+    shortRole: 'Frosted inner optical dome blending LED diodes into even glow',
+    functionDesc:
+      'Translucent frosted dome positioned over the LED Light Source to blend red, green, blue, and white emitters uniformly without harsh point glare.',
+    specs: [
+      { label: 'Optics', value: 'Even 1100-lumen light diffusion' },
+      { label: 'Colour Blending', value: 'Smooths 16 million colours' },
+      { label: 'Beam Angle', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Tiny light-scattering particles inside a frosted diffuser mix red, green, and blue emitters so the whole bulb surface glows in one uniform hue.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'lamp-base',
+    deviceId: 'vision-lamp-one',
+    name: 'E27 Screw Base',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'lamp-base',
+    shortRole: 'Standard threaded E27 Edison screw base fitting household sockets',
+    functionDesc:
+      '27 mm Edison screw threads gripping standard ceiling pendants, table lamps, and floor fixtures while forming the outer neutral mains shell.',
+    specs: [
+      { label: 'Fitting Type', value: 'E27 Edison screw base' },
+      { label: 'Voltage & Frequency', value: "Not listed — check the manufacturer's page" },
+      { label: 'Thread Diameter', value: '27 mm E27 standard' },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'The E27 screw thread carries over a century of standardization—allowing smart wireless LEDs and chips to drop straight into existing home light fittings.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'lamp-driver-board',
+    deviceId: 'vision-lamp-one',
+    name: 'Driver Board',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'lamp-driver-board',
+    shortRole: 'Internal AC-to-DC constant-current LED driver circuitry',
+    functionDesc:
+      'Converts incoming wall mains power from the E27 Screw Base into steady low-voltage DC current powering the LED Light Source, Colour Control Chip, and wireless radios.',
+    specs: [
+      { label: 'Rated Bulb Life', value: 'Up to 25,000 hours life' },
+      { label: 'Output Light Supported', value: '1100 lumens' },
+      { label: 'Wattage & Power Factor', value: "Not listed — check the manufacturer's page" },
+      { label: 'Standby Power', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Because a smart bulb radio stays listening even when the light is turned off in the Hue app, the driver board keeps a tiny always-on low-voltage rail running.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'lamp-color-chip',
+    deviceId: 'vision-lamp-one',
+    name: 'Colour Control Chip',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'lamp-color-chip',
+    shortRole: 'Microcontroller blending 16 million colours & 2200-6500K whites',
+    functionDesc:
+      'Translates commands from the Hue app into balanced multi-channel dimming across 16 million colours and the 2200-6500K white range.',
+    specs: [
+      { label: 'Colour Output', value: '16 million colours' },
+      { label: 'White Tuning', value: '2200-6500K white range' },
+      { label: 'App Integration', value: 'Works with the Hue app' },
+      { label: 'Dimming Depth', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Each colour chip calculates custom channel mixes so warm 2200K candlelight and crisp 6500K daylight match smooth curves without colour shifts.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'lamp-wireless-module',
+    deviceId: 'vision-lamp-one',
+    name: 'Bluetooth / Zigbee Module',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'lamp-wireless-module',
+    shortRole: 'Dual Bluetooth and Zigbee wireless transceiver inside the bulb',
+    functionDesc:
+      'Dual-protocol radio listening directly over Bluetooth from a nearby phone running the Hue app or forming a long-range Zigbee mesh with a Hue Bridge.',
+    specs: [
+      { label: 'Protocols', value: 'Bluetooth & Zigbee' },
+      { label: 'Control Software', value: 'Works with the Hue app' },
+      { label: 'Range & Frequency', value: "Not listed — check the manufacturer's page" },
+      { label: 'Max Devices Per Bridge', value: "Not listed — check the manufacturer's page" },
+    ],
+    funFact:
+      'Zigbee bulbs relay wireless commands to neighboring bulbs in a mesh network, extending smart-home reach down hallways where Wi-Fi routers struggle.',
+    materials: "Not listed — check the manufacturer's page",
+  },
+  {
+    id: 'lamp-head',
+    deviceId: 'vision-lamp-one',
+    name: 'Heat Sink',
     category: 'Body',
     is3DLayer: true,
     layerOrder: 6,
-    linked3DPartId: 'lamp-shade',
-    shortRole: 'Glare-control optical diffuser plate and asymmetric aluminum baffle hood',
+    linked3DPartId: 'lamp-head',
+    shortRole: 'Thermally conductive collar dissipating heat from the LED board',
     functionDesc:
-      'Softens raw LED die hotspots through a multi-layer frosted acrylic micro-prism diffuser while an angled perimeter aluminum shroud blocks direct glare from hitting your eyes or glossy monitors.',
+      'Draws waste heat away from the 1100-lumen LED Light Source and Driver Board into surrounding room air to help sustain up to 25,000 hours of operating life.',
     specs: [
-      { label: 'Optics', value: 'Micro-Prismatic Acrylic + Louver Lip' },
-      { label: 'Beam Angle', value: 'Asymmetric 110° Desk Spread' },
-      { label: 'Glare Shield', value: 'UGR < 13 Screen-Friendly Cutoff' },
-      { label: 'Attachment', value: 'Magnetic Quick-Clean Snap Frame' },
+      { label: 'Thermal Purpose', value: 'Sustains up to 25,000 hours life' },
+      { label: 'Light Thermal Load', value: '1100-lumen LED array' },
+      { label: 'Max Operating Temp', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Thousands of microscopic etched honeycomb facets inside the diffuser bend light sideways across your entire keyboard instead of glaring off monitor glass.',
-    materials: 'Optical-grade PMMA micro-prism sheet, matte powder-coated aluminum hood',
+      'Unlike old hot-filament bulbs, LED emitters must stay cool inside the base collar or electronics age early—making the lower heat sink essential.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'lamp-hinge',
+    id: 'lamp-bulb-glass',
     deviceId: 'vision-lamp-one',
-    name: 'Hinge / Joint',
+    name: 'Bulb Glass',
     category: 'Body',
     is3DLayer: true,
     layerOrder: 7,
-    linked3DPartId: 'lamp-hinge',
-    shortRole: 'Precision stainless friction clutch joints at base, elbow, and head',
+    linked3DPartId: 'lamp-bulb-glass',
+    shortRole: 'Outer A60 bulb envelope shielding the optics and electronics',
     functionDesc:
-      'Uses concentric hardened stainless-steel disc springs calibrated to hold the lamp head effortlessly at any angle with one-hand adjustment and zero exposed loose thumbscrews.',
+      'Protective classic A-shape outer bulb shell encasing the Diffuser Dome and 1100-lumen LED array against dust and accidental bumps.',
     specs: [
-      { label: 'Joints', value: '3 Calibrated Friction Axes' },
-      { label: 'Endurance', value: '20,000 Articulation Cycles < 5% Drift' },
-      { label: 'Hardware', value: 'Belleville Spring Washers + Bronze Sleeve' },
-      { label: 'Wire Pass', value: 'Hollow Center Pivot Pin' },
+      { label: 'Shape', value: 'Standard E27 smart bulb envelope' },
+      { label: 'Transmission', value: 'Supports 1100 lumens output' },
+      { label: 'Dimensions', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Hollow stainless pivot pins let the power cable pass straight through the center of the hinge so rotating the joint never twists or pinches the wire.',
-    materials: '304 stainless steel shaft, phosphor-bronze friction bushings, anodized knuckles',
+      'Classic pear-shaped silhouettes allow smart bulbs to drop naturally into open chandeliers and lampshades designed a century ago.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'lamp-usb-port',
+    id: 'lamp-power-contacts',
     deviceId: 'vision-lamp-one',
-    name: 'USB Charging Port',
+    name: 'Power Contacts',
     category: 'Power',
     is3DLayer: true,
     layerOrder: 8,
-    linked3DPartId: 'lamp-usb-port',
-    shortRole: '20W USB-C Power Delivery desk convenience port built into the base',
+    linked3DPartId: 'lamp-power-contacts',
+    shortRole: 'Insulated bottom live contact tip and neutral shell return path',
     functionDesc:
-      'Shares the 36W 24V base supply through an isolated buck converter to output up to 20W USB-C PD fast charging for phones, earbuds, or mice even when the lamp LEDs are turned off.',
+      'Bottom brass contact button and ceramic/polymer insulator ring completing the AC power circuit inside the E27 socket into the Driver Board.',
     specs: [
-      { label: 'Output', value: '20W USB-C PD (5V/3A, 9V/2.22A)' },
-      { label: 'Standby Ready', value: 'Active Even When Lamp Is Off' },
-      { label: 'Isolation', value: 'Dedicated Step-Down Buck Stage' },
-      { label: 'Housing', value: 'Stainless Front-Edge Bezel Slot' },
+      { label: 'Socket Standard', value: 'E27 live center tip + side shell' },
+      { label: 'Voltage Rating', value: "Not listed — check the manufacturer's page" },
+      { label: 'Material', value: "Not listed — check the manufacturer's page" },
+      { label: 'Insulation Spec', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Because the 24V supply has 22W of headroom above the 14W LED panel, charging your smartphone at 20W never dims the desk light.',
-    materials: 'Stainless USB-C receptacle, synchronous buck converter PCB, EMI shield',
+      'The dark ceramic or polymer ring at the tip of every Edison bulb separates the bottom live contact safely from the outer threaded shell.',
+    materials: "Not listed — check the manufacturer's page",
   },
   {
-    id: 'lamp-dimmer',
+    id: 'lamp-hue-bridge',
     deviceId: 'vision-lamp-one',
-    name: 'Dimmer Control',
-    category: 'Controls',
+    name: 'Hue Bridge',
+    category: 'Board',
     is3DLayer: true,
+    isAccessory: true,
     layerOrder: 9,
-    linked3DPartId: 'lamp-dimmer',
-    shortRole: 'Weighted knurled rotary dial for smooth 1%–100% stepless dimming',
+    linked3DPartId: 'lamp-hue-bridge',
+    shortRole: 'Optional accessory (not part of the bulb): Ethernet Zigbee hub',
     functionDesc:
-      'Uses a magnetic Hall-effect rotary encoder beneath a diamond-knurled aluminum dial to adjust brightness logarithmically from 1% nightlight glow to 100% studio output with crisp physical inertia.',
+      'Optional accessory (not part of the bulb) that plugs into a home router to connect Zigbee smart lights and extend controls in the Hue app. Separate hub — the E27 bulb itself also works directly over Bluetooth without a Bridge.',
     specs: [
-      { label: 'Range', value: '1% – 100% Logarithmic Dimming' },
-      { label: 'Sensing', value: 'Contactless 256-Step Magnetic Encoder' },
-      { label: 'Press Action', value: 'Click Dial to Toggle Warm/Cool Shift' },
-      { label: 'Feel', value: 'Weighted Dual-Bearing Knurled Cap' },
+      { label: 'Status', value: 'Optional accessory (not part of the bulb)' },
+      { label: 'Protocols', value: 'Zigbee bridge · works with the Hue app' },
+      { label: 'Dimensions & Ports', value: "Not listed — check the manufacturer's page" },
+      { label: 'Power Supply', value: "Not listed — check the manufacturer's page" },
     ],
     funFact:
-      'Human eyes perceive light logarithmically, so the dimmer ramps electrical current gently at low brightness and faster near full power for an even visual curve.',
-    materials: 'Diamond-knurled CNC aluminum knob, brass inertia collar, Hall encoder IC',
+      'Adding the optional Hue Bridge offloads schedules and automations onto a plugged-in hub so lights keep running even when your phone leaves the house.',
+    materials: "Not listed — check the manufacturer's page",
   },
 ];
 
@@ -5181,270 +5182,284 @@ export interface AssistantReply {
 export function queryHardwareAssistant(query: string): AssistantReply {
   const q = query.toLowerCase().trim();
 
-  // Electric Car / Vision Car One queries
+  // Electric Car / Tesla Model 3 Long Range AWD (2024) queries
   if (
-    q.includes('car one') ||
+    q.includes('tesla') ||
+    q.includes('model 3') ||
     q.includes('electric car') ||
-    q.includes('windshield') ||
-    q.includes('headlight') ||
+    q.includes('autopilot') ||
+    q.includes('frunk') ||
+    q.includes('glass roof') ||
+    q.includes('front motor') ||
+    q.includes('rear motor') ||
     q.includes('steering wheel') ||
-    q.includes('electric motor') ||
     q.includes('battery pack') ||
-    (q.includes('car') && !q.includes('card') && !q.includes('silicon-carbon'))
+    (q.includes('car') && !q.includes('card') && !q.includes('carbon'))
   ) {
-    if (q.includes('battery') || q.includes('motor') || q.includes('charg')) {
+    if (q.includes('battery') || q.includes('range') || q.includes('motor') || q.includes('charg')) {
       return {
         answer:
-          'Vision Car One pairs a structural 92 kWh 800V skateboard Battery Pack bolted into the floor pan with a 320 kW permanent-magnet rear Electric Motor and a 350 kW motorized Charging Port.',
-        relatedPartIds: ['car-battery-pack', 'car-electric-motor', 'car-charging-port'],
+          'Tesla Model 3 Long Range AWD (2024) pairs dual-motor all-wheel drive (Front Motor + Rear Motor) for 0-60 mph in 4.2 seconds with up to 341 miles EPA-estimated range. Battery capacity: not published by Tesla.',
+        relatedPartIds: ['car-battery-pack', 'car-front-motor', 'car-electric-motor', 'car-charging-port'],
       };
     }
     return {
       answer:
-        'Vision Car One is an 800V electric fastback built around a mega-cast Body / Chassis, 20-inch Front & Rear Wheels, 92 kWh Battery Pack, 320 kW Electric Motor, acoustic Windshield / Glass, Matrix LED Headlights, 4-seat Interior, Steering Wheel, and 350 kW Charging Port.',
-      relatedPartIds: ['car-body-chassis', 'car-battery-pack', 'car-electric-motor', 'car-steering-wheel'],
+        'Tesla Model 3 Long Range AWD (2024) combines dual-motor all-wheel drive (0-60 mph in 4.2 seconds, up to 341 miles EPA-estimated range), a 15.4-inch touchscreen, Autopilot included, Glass Roof, Steering Wheel, Charging Port, and Frunk and Trunk. Battery capacity: not published by Tesla.',
+      relatedPartIds: ['car-battery-pack', 'car-front-motor', 'car-electric-motor', 'car-touchscreen'],
     };
   }
 
-  // Bicycle / Vision Cycle One queries
+  // Bicycle / Trek Domane AL 2 (2024) queries
   if (
-    q.includes('cycle') ||
+    q.includes('trek') ||
+    q.includes('domane') ||
     q.includes('bicycle') ||
     q.includes('bike') ||
+    q.includes('claris') ||
     q.includes('handlebar') ||
     q.includes('saddle') ||
+    q.includes('seat post') ||
     q.includes('drivetrain') ||
     q.includes('pedal') ||
-    q.includes('derailleur') ||
     q.includes('brake')
   ) {
-    if (q.includes('chain') || q.includes('gear') || q.includes('derailleur') || q.includes('pedal')) {
+    if (q.includes('chain') || q.includes('gear') || q.includes('claris') || q.includes('pedal')) {
       return {
         answer:
-          'Vision Cycle One pairs alloy Pedals and a 50/34T Chain / Drivetrain crankset with a 12-speed 10–36T cassette and clutch-stabilized carbon Gears / Derailleur transmitting power at ~98% efficiency.',
-        relatedPartIds: ['cycle-drivetrain', 'cycle-derailleur', 'cycle-pedals', 'cycle-rear-wheel'],
+          'Trek Domane AL 2 (2024) pairs Pedals and a Shimano Claris 2x8-speed Chain and Drivetrain with mechanical Disc Brakes and 700x32c tyres.',
+        relatedPartIds: ['cycle-drivetrain', 'cycle-brakes', 'cycle-pedals', 'cycle-rear-wheel'],
       };
     }
     return {
       answer:
-        'Vision Cycle One is a 7.8 kg carbon bicycle featuring a monocoque Frame, 45mm Front & Rear Wheels, aero drop Handlebars, ergonomic Saddle, 12-speed Chain / Drivetrain, Pedals, 160 mm hydraulic disc Brakes, clutch Derailleur, and USB-C Lights.',
-      relatedPartIds: ['cycle-frame', 'cycle-drivetrain', 'cycle-brakes', 'cycle-handlebars'],
+        'Trek Domane AL 2 (2024) pairs an Aluminium Frame and Carbon Fork in endurance road-bike geometry with Shimano Claris 2x8-speed drivetrain, mechanical disc brakes, 700x32c Front and Rear Wheels, Handlebars, Saddle, Pedals, and Seat Post.',
+      relatedPartIds: ['cycle-frame', 'cycle-carbon-fork', 'cycle-drivetrain', 'cycle-brakes'],
     };
   }
 
-  // Desk Lamp / Vision Lamp One queries
+  // Lighting / Philips Hue White and Color Ambiance E27 smart bulb queries
   if (
-    q.includes('lamp') ||
-    q.includes('dimmer') ||
-    q.includes('led bulb') ||
-    q.includes('led panel') ||
-    q.includes('shade') ||
-    q.includes('cri 98')
+    q.includes('hue') ||
+    q.includes('philips') ||
+    q.includes('bulb') ||
+    q.includes('e27') ||
+    q.includes('lumens') ||
+    q.includes('1100') ||
+    q.includes('2200-6500k') ||
+    q.includes('diffuser')
   ) {
-    if (q.includes('led') || q.includes('dimmer') || q.includes('shade') || q.includes('usb')) {
+    if (q.includes('bridge') || q.includes('zigbee') || q.includes('bluetooth') || q.includes('app')) {
       return {
         answer:
-          'Vision Lamp One combines a 14W CRI 98+ flicker-free LED Panel behind a micro-prismatic glare Shade, controlled by a stepless rotary Dimmer Control and powered alongside a 20W USB Charging Port inside the weighted base.',
-        relatedPartIds: ['lamp-led-panel', 'lamp-shade', 'lamp-dimmer', 'lamp-usb-port'],
+          'Philips Hue White and Color Ambiance E27 smart bulb supports Bluetooth and Zigbee directly with the Hue app. The Hue Bridge is an optional accessory (not part of the bulb).',
+        relatedPartIds: ['lamp-wireless-module', 'lamp-color-chip', 'lamp-hue-bridge', 'lamp-driver-board'],
       };
     }
     return {
       answer:
-        'Vision Lamp One pairs a 1.8 kg weighted Lamp Base, concealed-wire Lamp Arm, stainless friction Hinge / Joint, finned Lamp Head, CRI 98+ LED Panel, anti-glare Shade, rotary Dimmer Control, tactile Power Switch, 24V braided Power Cable, and 20W USB Charging Port.',
-      relatedPartIds: ['lamp-base', 'lamp-head', 'lamp-led-panel', 'lamp-hinge'],
+        'Philips Hue White and Color Ambiance E27 smart bulb outputs 1100 lumens across 16 million colours and a 2200-6500K white range for up to 25,000 hours life, with Bluetooth & Zigbee inside the E27 bulb plus an optional Hue Bridge accessory (not part of the bulb).',
+      relatedPartIds: ['lamp-led-panel', 'lamp-shade', 'lamp-base', 'lamp-driver-board'],
     };
   }
 
-  // Mechanical Keyboard / Vision Keys One queries
+  // Keyboard / Logitech MX Keys S queries
   if (
-    q.includes('keys') ||
+    q.includes('mx keys') ||
+    q.includes('logi bolt') ||
     q.includes('keyboard') ||
     q.includes('keycap') ||
-    q.includes('switch') ||
-    q.includes('stabilis') ||
-    q.includes('stabiliz') ||
-    q.includes('wrist rest') ||
-    q.includes('rgb strip')
+    q.includes('backlight') ||
+    q.includes('palm rest')
   ) {
-    if (q.includes('switch') || q.includes('keycap') || q.includes('stabil')) {
+    if (q.includes('battery') || q.includes('usb') || q.includes('backlight')) {
       return {
         answer:
-          'Vision Keys One combines 84 double-shot PBT keycaps over factory-lubed hot-swappable POM switches and screw-in gold-wire stabilisers mounted on a silicone gasket-isolated PCB.',
-        relatedPartIds: ['keys-keycaps', 'keys-switches', 'keys-stabilisers', 'keys-pcb'],
+          'Logitech MX Keys S features smart backlighting on low-profile keys with USB-C charging and up to 10 days battery life with backlight on, or up to 5 months with backlight off.',
+        relatedPartIds: ['keys-battery', 'keys-rgb-strip', 'keys-backlight-sensor', 'keys-usbc-cable'],
       };
     }
     return {
       answer:
-        'Vision Keys One is a 75% CNC aluminum wireless mechanical keyboard featuring PBT keycaps, hot-swap switches, screw-in stabilisers, QMK/VIA PCB, detachable USB-C cable, perimeter RGB LED strip, magnetic wrist rest, 4,000 mAh battery, and Bluetooth 5.3 module.',
-      relatedPartIds: ['keys-case', 'keys-switches', 'keys-battery', 'keys-wrist-rest'],
+        'Logitech MX Keys S combines low-profile keys, smart backlighting, USB-C charging, Bluetooth & Logi Bolt wireless, multi-device pairing up to 3 devices, and up to 10 days battery (lit) / up to 5 months (backlight off).',
+      relatedPartIds: ['keys-case', 'keys-keycaps', 'keys-switches', 'keys-bluetooth'],
     };
   }
 
-  // Wireless Mouse / Vision Mouse One queries
+  // Mouse / Logitech G PRO X SUPERLIGHT 2 queries
   if (
+    q.includes('superlight') ||
+    q.includes('hero 2') ||
+    q.includes('lightspeed') ||
     q.includes('mouse') ||
     q.includes('scroll wheel') ||
-    q.includes('optical sensor') ||
-    q.includes('dongle') ||
+    q.includes('ptfe') ||
     q.includes('dpi') ||
-    q.includes('left click') ||
-    q.includes('right click')
+    q.includes('32,000')
   ) {
-    if (q.includes('sensor') || q.includes('dpi') || q.includes('dongle') || q.includes('click')) {
+    if (q.includes('sensor') || q.includes('dpi') || q.includes('polling') || q.includes('8k') || q.includes('receiver')) {
       return {
         answer:
-          'Vision Mouse One uses a 26,000 DPI 650 IPS optical surface-tracking sensor paired with zero-debounce 90M infrared optical L/R switches and a stowable 4,000Hz wireless receiver dongle.',
-        relatedPartIds: ['mouse-optical-sensor', 'mouse-left-click', 'mouse-right-click', 'mouse-dongle'],
+          'Logitech G PRO X SUPERLIGHT 2 pairs the HERO 2 sensor (up to 32,000 DPI) with LIGHTSPEED wireless supporting 8K polling with the LIGHTSPEED receiver.',
+        relatedPartIds: ['mouse-optical-sensor', 'mouse-dongle', 'mouse-left-click', 'mouse-right-click'],
       };
     }
     return {
       answer:
-        'Vision Mouse One is a 56g wireless mouse housing a 0.8 mm top shell, separated optical left/right buttons, skeletonized aluminum scroll wheel, 26,000 DPI sensor, 500 mAh centered battery, weight-relieved PCB, thumb side buttons, angled USB-C port, and 4KHz dongle.',
-      relatedPartIds: ['mouse-top-shell', 'mouse-scroll-wheel', 'mouse-optical-sensor', 'mouse-battery'],
+        'Logitech G PRO X SUPERLIGHT 2 weighs 60g and features the HERO 2 sensor up to 32,000 DPI, up to 95 hours battery life, LIGHTSPEED wireless (8K polling with LIGHTSPEED receiver), USB-C charging, PTFE Feet, Left/Right Click, Scroll Wheel, and Side Buttons.',
+      relatedPartIds: ['mouse-top-shell', 'mouse-optical-sensor', 'mouse-dongle', 'mouse-battery'],
     };
   }
 
-  // 27-inch Monitor / Vision Display 27 queries
+  // Monitor / Dell UltraSharp 27 4K USB-C Hub Monitor U2723QE queries
   if (
-    q.includes('display 27') ||
+    q.includes('dell') ||
+    q.includes('u2723qe') ||
+    q.includes('ultrasharp') ||
     q.includes('monitor') ||
-    q.includes('scaler') ||
     q.includes('vesa') ||
     q.includes('displayport') ||
     q.includes('ips black') ||
-    q.includes('5k')
+    q.includes('90w')
   ) {
-    if (q.includes('stand') || q.includes('vesa') || q.includes('port') || q.includes('scaler')) {
+    if (q.includes('speaker') || q.includes('audio')) {
       return {
         answer:
-          'Vision Display 27 pairs a counterbalanced aluminum stand and flat desk base with a quick-release 100×100 VESA plate, 5K 120Hz scaler board, 180W internal PSU, and HDMI 2.1 / DisplayPort 2.1 / 96W USB-C inputs.',
-        relatedPartIds: ['mon-stand', 'mon-base', 'mon-scaler-board', 'mon-ports'],
+          'Dell UltraSharp 27 4K USB-C Hub Monitor U2723QE has no built-in speakers—it focuses on a 27-inch 3840x2160 IPS Black panel (98% DCI-P3 colour) and a USB-C hub with up to 90W power delivery.',
+        relatedPartIds: ['mon-display-panel', 'mon-scaler-board', 'mon-ports'],
       };
     }
     return {
       answer:
-        'Vision Display 27 is a 27-inch 5K 120Hz IPS Black monitor featuring a nano-matte panel, height/pivot aluminum stand and flat base, fanless back cover, 10-bit scaler board, 180W internal PSU, dual 10W speakers, HDMI/DP/USB-C hub, 5-way OSD joystick, and VESA mount.',
-      relatedPartIds: ['mon-display-panel', 'mon-stand', 'mon-scaler-board', 'mon-vesa-mount'],
+        'Dell UltraSharp 27 4K USB-C Hub Monitor U2723QE features a 27-inch 3840x2160 IPS Black panel, 98% DCI-P3 colour, USB-C hub with up to 90W power delivery, DisplayPort & HDMI inputs, and an adjustable height/tilt/swivel stand (no built-in speakers).',
+      relatedPartIds: ['mon-display-panel', 'mon-stand', 'mon-ports', 'mon-scaler-board'],
     };
   }
 
-  // Power Bank / Vision Power 20K queries
+  // Power Bank / Anker 737 Power Bank (PowerCore 24K) queries
   if (
-    q.includes('power 20k') ||
+    q.includes('anker') ||
+    q.includes('737') ||
+    q.includes('powercore') ||
     q.includes('power bank') ||
-    q.includes('20,000') ||
-    q.includes('20000') ||
-    q.includes('21700') ||
-    q.includes('heat shield') ||
+    q.includes('24,000') ||
+    q.includes('24000') ||
     q.includes('140w')
   ) {
-    if (q.includes('cell') || q.includes('coil') || q.includes('heat') || q.includes('usb')) {
+    if (q.includes('port') || q.includes('cable') || q.includes('laptop')) {
       return {
         answer:
-          'Vision Power 20K packs four automotive 5,000 mAh 21700 cells isolated from a 140W bidirectional GaN buck-boost PCB by graphene/mica heat shielding, outputting power via 140W USB-C, 22.5W USB-A, a 15W Qi2 coil, and a detachable E-marked lanyard cable.',
-        relatedPartIds: ['pwr-battery-cells', 'pwr-pcb', 'pwr-wireless-coil', 'pwr-heat-shield'],
+          'Anker 737 Power Bank (PowerCore 24K) provides 2x USB-C ports and 1x USB-A port delivering up to 140W total output to charge a 16-inch laptop, alongside a separate included USB-C Cable accessory.',
+        relatedPartIds: ['pwr-usbc-port', 'pwr-usbc-port-2', 'pwr-usba-port', 'pwr-cable'],
       };
     }
     return {
       answer:
-        'Vision Power 20K is a 20,000 mAh (74 Wh) 140W GaN power bank built with a flame-retardant case, 4× 21700 cells, buck-boost PCB, dual 140W USB-C & USB-A ports, live OLED wattage display, side button, 15W Qi2 coil, braided lanyard cable, and graphene heat shield.',
-      relatedPartIds: ['pwr-outer-case', 'pwr-battery-cells', 'pwr-led-display', 'pwr-usbc-port'],
+        'Anker 737 Power Bank (PowerCore 24K) offers 24,000 mAh capacity, up to 140W total output, 2x USB-C ports and 1x USB-A port, a smart digital display, charges a 16-inch laptop, and includes a separate USB-C Cable accessory.',
+      relatedPartIds: ['pwr-battery-cells', 'pwr-led-display', 'pwr-pcb', 'pwr-usbc-port'],
     };
   }
 
-  // Smart Speaker / Vision Home One queries
+  // Smart Speaker / Amazon Echo (4th generation) queries
   if (
-    q.includes('home one') ||
+    q.includes('echo') ||
+    q.includes('amazon') ||
+    q.includes('alexa') ||
+    q.includes('zigbee') ||
     q.includes('smart speaker') ||
     q.includes('woofer') ||
     q.includes('tweeter') ||
-    q.includes('led ring') ||
+    q.includes('led light ring') ||
     q.includes('mic array') ||
-    q.includes('microphone array') ||
-    q.includes('power cable')
+    q.includes('microphone array')
   ) {
-    if (q.includes('woofer') || q.includes('tweeter') || q.includes('grille') || q.includes('audio')) {
+    if (q.includes('woofer') || q.includes('tweeter') || q.includes('speaker') || q.includes('audio')) {
       return {
         answer:
-          'Vision Home One combines a downward-firing 4.0-inch long-throw neodymium woofer with an upward 20mm silk-dome tweeter firing into a 360° conical waveguide beneath seamless acoustic knit fabric.',
+          'Amazon Echo (4th generation) houses a 3.0-inch woofer and two 0.8-inch tweeters inside its 5.7 x 5.7 x 5.2 inch, 34.2 oz spherical enclosure.',
         relatedPartIds: ['home-woofer', 'home-tweeter', 'home-body'],
       };
     }
     return {
       answer:
-        'Vision Home One is a 360° smart speaker housing a 4-inch woofer, 20mm silk-dome tweeter, 6-mic far-field beamforming array, quad-core DSP motherboard, Wi-Fi 6E / Thread radio, 65W internal PSU, capacitive glass touch plate, 24-LED halo ring, and recessed braided power cable.',
-      relatedPartIds: ['home-woofer', 'home-mic-array', 'home-led-ring', 'home-motherboard'],
+        'Amazon Echo (4th generation) pairs a 3.0-inch woofer and two 0.8-inch tweeters with the Alexa voice assistant, a built-in Zigbee smart-home hub, Wi-Fi & Bluetooth in a 5.7 x 5.7 x 5.2 inch (34.2 oz) sphere.',
+      relatedPartIds: ['home-woofer', 'home-mic-array', 'home-wifi-bt', 'home-led-ring'],
     };
   }
 
-  // Wireless Earbuds / Vision Buds One queries
+  // Wireless Earbuds / Apple AirPods Pro 3 queries
   if (
+    q.includes('airpods') ||
     q.includes('buds') ||
     q.includes('earbud') ||
     q.includes('ear tip') ||
-    q.includes('charging case') ||
-    q.includes('case battery') ||
-    q.includes('55 mah') ||
-    q.includes('600 mah')
+    q.includes('h3') ||
+    q.includes('live translation') ||
+    q.includes('ip57')
   ) {
     if (q.includes('case') || q.includes('battery') || q.includes('usb')) {
       return {
         answer:
-          'Each Vision Buds One earbud holds a 55 mAh laser-welded coin lithium cell for 8 hours of ANC playback, while the magnetic Hall-sensor charging case adds a 600 mAh pouch battery and fast USB-C charging port for 36 hours total.',
-        relatedPartIds: ['buds-battery', 'buds-charging-case', 'buds-case-battery', 'buds-usbc-port'],
+          'Apple AirPods Pro 3 delivers up to 8 hours listening per charge with ANC on and up to 24 hours total with its USB-C charging case.',
+        relatedPartIds: ['buds-charging-case', 'buds-case-battery', 'buds-usbc-port', 'buds-left-earbud'],
       };
     }
     return {
       answer:
-        'Vision Buds One pairs ergonomic left and right ANC earbuds with dual-durometer silicone ear tips, sensitivity-matched 11mm titanium-dome speaker drivers, 55 mAh earbud coin cells, and a 600 mAh USB-C magnetic charging case.',
-      relatedPartIds: ['buds-left-earbud', 'buds-left-driver', 'buds-charging-case', 'buds-battery'],
+        'Apple AirPods Pro 3 runs on the Apple H3 chip with Active Noise Cancellation, heart-rate sensing, Live Translation, IP57 dust/sweat/water resistance, up to 8 hours ANC listening (24 hours with USB-C case), and replaceable Ear Tips.',
+      relatedPartIds: ['buds-h3-board', 'buds-hr-sensor', 'buds-drivers', 'buds-charging-case'],
     };
   }
 
-  // Camera Drone / Vision Drone One queries
+  // Camera Drone / DJI Mini 4 Pro queries
   if (
+    q.includes('dji') ||
+    q.includes('mini 4') ||
     q.includes('drone') ||
     q.includes('propeller') ||
     q.includes('gimbal') ||
-    q.includes('flight controller') ||
-    q.includes('landing leg') ||
+    q.includes('249g') ||
+    q.includes('o4') ||
     q.includes('obstacle')
   ) {
-    if (q.includes('gimbal') || q.includes('obstacle') || q.includes('sensor')) {
+    if (q.includes('gimbal') || q.includes('camera') || q.includes('obstacle')) {
       return {
         answer:
-          'Vision Drone One stabilizes a 48MP 4K 60fps camera on a 3-axis brushless gimbal with silicone vibration dampers, guided by binocular front stereo vision and downward Time-of-Flight obstacle sensors.',
-        relatedPartIds: ['drone-gimbal', 'drone-obstacle-sensors', 'drone-flight-controller'],
+          'DJI Mini 4 Pro carries a 48MP 1/1.3-inch CMOS camera on a 3-axis gimbal capturing 4K/60fps HDR video alongside omnidirectional obstacle sensing.',
+        relatedPartIds: ['drone-gimbal', 'drone-obstacle-sensors', 'drone-body'],
       };
     }
     return {
       answer:
-        'Vision Drone One features a folding carbon-composite body, four CW/CCW swept-tip propellers, a 3-axis 4K gimbal camera, 3,850 mAh 4S smart battery (38-minute flight), dual-IMU flight controller, shock-damped landing legs, and stereo obstacle avoidance sensors.',
-      relatedPartIds: ['drone-body', 'drone-prop-fl', 'drone-gimbal', 'drone-battery'],
+        'DJI Mini 4 Pro weighs under 249g with a 48MP 1/1.3-inch CMOS 4K/60fps HDR camera on a 3-axis gimbal, up to 34 minutes flight time, O4 video transmission up to 20 km, omnidirectional obstacle sensing, and a separate Remote Controller accessory.',
+      relatedPartIds: ['drone-gimbal', 'drone-body', 'drone-battery', 'drone-remote-controller'],
     };
   }
 
-  // Wi-Fi Router / Vision Air One queries
+  // Wi-Fi Router / TP-Link Archer BE550 queries
   if (
-    q.includes('air one') ||
+    q.includes('tp-link') ||
+    q.includes('archer') ||
+    q.includes('be550') ||
+    q.includes('be9300') ||
     q.includes('router') ||
-    q.includes('antenna') ||
+    q.includes('homeshield') ||
     q.includes('ethernet') ||
     q.includes('wi-fi 7') ||
     q.includes('wifi 7') ||
-    q.includes('led indicator')
+    q.includes('9.3 gbps')
   ) {
-    if (q.includes('ethernet') || q.includes('radio') || q.includes('antenna')) {
+    if (q.includes('ethernet') || q.includes('port') || q.includes('2.5g')) {
       return {
         answer:
-          'Vision Air One combines three articulated tri-band dipole blades with a shielded Wi-Fi 7 RF radio stage (6 GHz 320 MHz / 4096-QAM) and a 10GbE WAN + 4× 2.5GbE shielded RJ45 port bank.',
-        relatedPartIds: ['air-antenna-2', 'air-wifi-radio', 'air-ethernet-ports'],
+          'TP-Link Archer BE550 provides 5x 2.5G ports paired with tri-band Wi-Fi 7 (2.4 GHz / 5 GHz / 6 GHz) and Multi-Link Operation up to 9.3 Gbps combined.',
+        relatedPartIds: ['air-ethernet-ports', 'air-wifi-radio', 'air-motherboard'],
       };
     }
     return {
       answer:
-        'Vision Air One is a tri-band Wi-Fi 7 router built around a chimney-cooled chassis, 3 articulated antennas, quad-core 2.2 GHz processor board, shielded Wi-Fi radio module, 10G/2.5G Ethernet port bank, 48W low-ripple PSU, front LED lightpipe bar, and rear power/WPS button.',
-      relatedPartIds: ['air-body', 'air-motherboard', 'air-wifi-radio', 'air-ethernet-ports'],
+        'TP-Link Archer BE550 is a Wi-Fi 7 router rated up to 9.3 Gbps (BE9300) across 2.4 GHz, 5 GHz, and 6 GHz bands with 5x 2.5G ports, Multi-Link Operation, and TP-Link HomeShield.',
+      relatedPartIds: ['air-antennas', 'air-motherboard', 'air-wifi-radio', 'air-ethernet-ports'],
     };
   }
 
@@ -5496,12 +5511,15 @@ export function queryHardwareAssistant(query: string): AssistantReply {
     };
   }
 
-  // 65-inch TV / Vision View 65 queries
+  // 65-inch TV / LG OLED evo C5 65-inch (2025) queries
   if (
+    q.includes('lg') ||
+    q.includes('oled evo') ||
+    q.includes('c5') ||
+    q.includes('webos') ||
+    q.includes('alpha 9') ||
     q.includes('tv') ||
-    q.includes('view 65') ||
     q.includes('65') ||
-    q.includes('qd-oled') ||
     q.includes('hdmi') ||
     q.includes('remote') ||
     q.includes('wall mount')
@@ -5509,42 +5527,41 @@ export function queryHardwareAssistant(query: string): AssistantReply {
     if (q.includes('hdmi') || q.includes('port') || q.includes('wifi') || q.includes('remote')) {
       return {
         answer:
-          'Vision View 65 (illustrative concept) routes four HDMI 2.1 ports and three USB ports sideways alongside a Wi-Fi 7 + Bluetooth module and solar remote.',
-        relatedPartIds: ['view-hdmi-usb', 'view-wifi-bt', 'view-remote'],
+          'LG OLED evo C5 65-inch (2025) routes 4x HDMI 2.1 ports into the alpha 9 AI Processor Gen8 board alongside Wi-Fi/Bluetooth and the Magic Remote.',
+        relatedPartIds: ['view-hdmi-usb', 'view-motherboard', 'view-remote'],
       };
     }
     return {
       answer:
-        'Vision View 65 (illustrative concept) showcases a 65-inch TV assembly with display panel, processor board, power supply, speakers, HDMI/USB ports, stand/feet, wall mount, and remote.',
+        'LG OLED evo C5 65-inch (2025) pairs a 65-inch 4K OLED evo panel (144Hz refresh) with the alpha 9 AI Processor Gen8, webOS 25, 4x HDMI 2.1 ports, Dolby Vision & Dolby Atmos, Filmmaker Mode, and 40W 2.2-channel speakers.',
       relatedPartIds: ['view-display-panel', 'view-motherboard', 'view-speakers', 'view-wall-mount'],
     };
   }
 
-  // Mirrorless Camera / Vision Cam One queries
+  // Camera / Sony Alpha A7 IV queries
   if (
-    q.includes('cam one') ||
+    q.includes('a7 iv') ||
+    q.includes('alpha') ||
+    q.includes('bionz') ||
+    q.includes('exmor') ||
     q.includes('mirrorless') ||
     q.includes('shutter') ||
     q.includes('viewfinder') ||
-    q.includes('evf') ||
-    q.includes('dial') ||
-    q.includes('flash') ||
-    q.includes('sd') ||
-    q.includes('cfexpress') ||
-    q.includes('ibis') ||
-    q.includes('45mp')
+    q.includes('hot shoe') ||
+    q.includes('33mp') ||
+    q.includes('np-fz100')
   ) {
-    if (q.includes('sensor') || q.includes('lens') || q.includes('ibis')) {
+    if (q.includes('sensor') || q.includes('lens') || q.includes('processor')) {
       return {
         answer:
-          'Vision Cam One (illustrative concept) pairs a 50mm prime lens assembly with a stabilized image sensor inside a camera grip body.',
-        relatedPartIds: ['cam-lens', 'cam-sensor', 'cam-body-grip'],
+          'Sony Alpha A7 IV pairs a 33MP full-frame Exmor R CMOS sensor and BIONZ XR processor with 5-axis in-body stabilisation and 759-point phase-detection autofocus.',
+        relatedPartIds: ['cam-sensor', 'cam-processor', 'cam-lens', 'cam-body-grip'],
       };
     }
     return {
       answer:
-        'Vision Cam One is an illustrative mirrorless camera concept with 10 inspectable parts including lens, sensor, shutter button, display screen, battery, memory slot, flash, viewfinder, grip, and mode dial.',
-      relatedPartIds: ['cam-lens', 'cam-sensor', 'cam-viewfinder', 'cam-mode-dial'],
+        'Sony Alpha A7 IV features a 33MP full-frame Exmor R CMOS sensor, BIONZ XR processor, 4K 60p video, 759-point phase-detection autofocus, 5-axis in-body stabilisation, 3-inch vari-angle touchscreen, 10 fps continuous shooting, and NP-FZ100 battery.',
+      relatedPartIds: ['cam-sensor', 'cam-processor', 'cam-viewfinder', 'cam-battery'],
     };
   }
 
@@ -5632,70 +5649,70 @@ export function queryHardwareAssistant(query: string): AssistantReply {
   if (q.includes('battery') || q.includes('mah') || q.includes('power') || q.includes('life')) {
     return {
       answer:
-        'Compare batteries across the real devices: Samsung Galaxy S25 Ultra (5000 mAh, 45W wired / 15W wireless), MacBook Air M4 (53.8Wh, up to 18h), Sony WH-1000XM5 (up to 30h ANC), and Apple Watch Series 10 (up to 18h, 80% in ~30 min), plus concept devices like Vision Power 20K.',
-      relatedPartIds: ['battery', 'book-battery', 'sound-battery', 'watch-battery'],
+        'Compare batteries across the real devices: Samsung Galaxy S25 Ultra (5000 mAh), MacBook Air M4 (53.8Wh, up to 18h), Sony WH-1000XM5 (up to 30h ANC), Anker 737 PowerCore 24K (24,000 mAh, up to 140W), Logitech MX Keys S (10 days lit / 5 months off), and Logitech G PRO X SUPERLIGHT 2 (up to 95h).',
+      relatedPartIds: ['battery', 'pwr-battery-cells', 'mouse-battery', 'keys-battery'],
     };
   }
 
   if (q.includes('camera') || q.includes('lens') || q.includes('photo') || q.includes('zoom')) {
     return {
       answer:
-        'Samsung Galaxy S25 Ultra packs 200MP wide f/1.7 OIS, 50MP ultrawide, 50MP 5x telephoto, 10MP 3x telephoto, and a 12MP front camera. Apple iPad Air M3 includes 12MP rear and 12MP landscape Center Stage front cameras, and MacBook Air M4 features a 12MP Center Stage webcam.',
-      relatedPartIds: ['camera-module', 'phone-front-camera', 'tab-rear-camera', 'book-webcam'],
+        'Explore real camera systems across Sony Alpha A7 IV (33MP full-frame Exmor R CMOS, BIONZ XR, 4K 60p), DJI Mini 4 Pro (48MP 1/1.3-inch CMOS, 3-axis gimbal, 4K/60fps HDR), Samsung Galaxy S25 Ultra (200MP main), and Apple iPad Air M3 / MacBook Air M4.',
+      relatedPartIds: ['cam-sensor', 'drone-gimbal', 'camera-module', 'tab-rear-camera'],
     };
   }
 
   if (q.includes('logic') || q.includes('board') || q.includes('chip') || q.includes('ram') || q.includes('soc') || q.includes('processor')) {
     return {
       answer:
-        'Inspect real processor boards including Snapdragon 8 Elite for Galaxy (S25 Ultra), Apple M4 (MacBook Air 13"), Apple M3 (iPad Air 11"), AMD Zen 2 + RDNA 2 (PlayStation 5), S10 SiP (Apple Watch Series 10), and Sony WH-1000XM5 dual ANC processors.',
-      relatedPartIds: ['logic-board', 'book-motherboard', 'tab-motherboard', 'play-motherboard'],
+        'Inspect real processor boards including Snapdragon 8 Elite for Galaxy (S25 Ultra), Apple M4 (MacBook Air 13"), Apple M3 (iPad Air 11"), AMD Zen 2 + RDNA 2 (PS5), LG alpha 9 AI Processor Gen8 (C5 OLED), Sony BIONZ XR (A7 IV), and Apple H3 (AirPods Pro 3).',
+      relatedPartIds: ['logic-board', 'book-motherboard', 'view-motherboard', 'buds-h3-board'],
     };
   }
 
   if (q.includes('display') || q.includes('screen') || q.includes('oled') || q.includes('refresh')) {
     return {
       answer:
-        'Explore real displays: Samsung Galaxy S25 Ultra (6.9" Dynamic AMOLED 2X, 120Hz, 2600 nits), MacBook Air M4 (13.6" Liquid Retina, 500 nits), iPad Air M3 (11" Liquid Retina, 500 nits), and Apple Watch Series 10 (LTPO3 always-on OLED, 2000 nits).',
-      relatedPartIds: ['front-display', 'book-display-panel', 'tab-display-panel', 'watch-display'],
+        'Explore real displays: Samsung Galaxy S25 Ultra (6.9" Dynamic AMOLED 2X, 120Hz), LG OLED evo C5 65" (4K OLED evo, 144Hz), Dell UltraSharp U2723QE (27" 3840x2160 IPS Black, 98% DCI-P3), MacBook Air M4 (13.6"), and Tesla Model 3 (15.4" touchscreen).',
+      relatedPartIds: ['front-display', 'view-display-panel', 'mon-display-panel', 'car-touchscreen'],
     };
   }
 
   if (q.includes('frame') || q.includes('titanium') || q.includes('water') || q.includes('ip68')) {
     return {
       answer:
-        'Samsung Galaxy S25 Ultra uses a Titanium frame with Gorilla Armor 2 and IP68 rating, MacBook Air M4 and iPad Air M3 use fanless aluminium enclosures, and Apple Watch Series 10 features a 42mm/46mm Aluminium/Titanium case rated to 50 metres.',
-      relatedPartIds: ['frame', 'book-bottom-case', 'tab-frame', 'watch-case'],
+        'Inspect enclosures and frames across Samsung Galaxy S25 Ultra (Titanium frame, IP68), Apple Watch Series 10 (50m water resistance), Trek Domane AL 2 (Aluminium frame + Carbon fork), and TP-Link Archer BE550 (ventilated upright enclosure).',
+      relatedPartIds: ['frame', 'watch-case', 'cycle-frame', 'air-body'],
     };
   }
 
   if (q.includes('speaker')) {
     return {
       answer:
-        'Inspect speakers and audio drivers across Samsung Galaxy S25 Ultra, MacBook Air M4 (4-speaker sound), Sony WH-1000XM5 (30mm specially designed drivers), iPad Air M3, Apple Watch Series 10, and concept audio hardware like Vision Home One.',
-      relatedPartIds: ['speaker', 'book-speakers', 'sound-left-driver', 'watch-speaker-mic'],
+        'Explore real audio hardware: Amazon Echo 4th gen (3.0" woofer + dual 0.8" tweeters), LG OLED evo C5 65" (40W 2.2-ch), Sony WH-1000XM5 (30mm drivers), Apple AirPods Pro 3 (H3 + ANC), and MacBook Air M4 (4-speaker sound). Note: Dell U2723QE has no built-in speakers.',
+      relatedPartIds: ['home-woofer', 'view-speakers', 'sound-left-driver', 'buds-drivers'],
     };
   }
 
   if (q.includes('charg') || q.includes('usb') || q.includes('port')) {
     return {
       answer:
-        'Explore ports and charging hardware: USB-C on Galaxy S25 Ultra (45W wired / 15W wireless), MagSafe 3 + 2× Thunderbolt 4 / USB-C on MacBook Air M4, USB-C charging on Sony WH-1000XM5, HDMI/USB on PlayStation 5, and wireless charging on Apple Watch Series 10.',
-      relatedPartIds: ['charging-port', 'book-magsafe', 'sound-usb-controls', 'play-hdmi-port'],
+        'Explore charging and ports across Anker 737 PowerCore 24K (24,000 mAh, 2x USB-C + 1x USB-A, up to 140W), Dell U2723QE (USB-C hub up to 90W PD, DP, HDMI), LG C5 OLED (4x HDMI 2.1), and TP-Link Archer BE550 (5x 2.5G ports).',
+      relatedPartIds: ['pwr-usbc-port', 'mon-ports', 'view-hdmi-usb', 'air-ethernet-ports'],
     };
   }
 
   if (q.includes('explode') || q.includes('order') || q.includes('teardown') || q.includes('layer')) {
     return {
       answer:
-        'Every device in Vision explodes smoothly from 0% to 100% along clear axes—separating displays, enclosures, motherboards, batteries, cameras, and ports into 10 clickable parts per real device.',
-      relatedPartIds: ['front-display', 'book-motherboard', 'play-heatsink', 'watch-display'],
+        'Every device in Vision explodes smoothly from 0% to 100% along clear axes—separating displays, frames, circuit boards, batteries, motors, and optics into 10 clickable parts per device.',
+      relatedPartIds: ['front-display', 'book-motherboard', 'view-motherboard', 'car-battery-pack'],
     };
   }
 
   return {
     answer:
-      'Vision includes 6 real manufacturer-spec devices—Samsung Galaxy S25 Ultra, Apple MacBook Air 13-inch (M4, 2025), Sony WH-1000XM5, Sony PlayStation 5, Apple iPad Air 11-inch (M3, 2025), and Apple Watch Series 10—plus 13 illustrative concept assemblies. Tap any 3D part or ask a question!',
-    relatedPartIds: ['logic-board', 'book-motherboard', 'play-motherboard', 'watch-motherboard'],
+      'Vision lets you explore inside 19 real manufacturer-spec devices—from Samsung Galaxy S25 Ultra, Apple MacBook Air M4, Sony WH-1000XM5, and PlayStation 5 to LG OLED evo C5, Sony Alpha A7 IV, DJI Mini 4 Pro, Tesla Model 3, Trek Domane AL 2, and Philips Hue E27. Tap any 3D part or ask a question!',
+    relatedPartIds: ['logic-board', 'book-motherboard', 'view-motherboard', 'car-battery-pack'],
   };
 }

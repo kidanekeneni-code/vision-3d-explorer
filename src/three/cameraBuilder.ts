@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createLaptopBatteryTexture } from './extraTextures';
+import { createGenericBoardTexture, createLaptopBatteryTexture } from './extraTextures';
 import { BuiltDevice, createPartRegistrar } from './laptopBuilder';
 import { createCameraScreenTexture } from './moreTextures';
 
@@ -25,6 +25,9 @@ export function buildProceduralCamera(
 
   const lcdTex = trackTex(createCameraScreenTexture(maxAnisotropy));
   const batteryTex = trackTex(createLaptopBatteryTexture(maxAnisotropy));
+  const processorTex = trackTex(
+    createGenericBoardTexture(maxAnisotropy, 'SONY BIONZ XR', '33MP EXMOR R · CFEXPRESS A')
+  );
 
   const { layerList, registerPart } = createPartRegistrar(
     root,
@@ -35,23 +38,23 @@ export function buildProceduralCamera(
 
   const magBodyMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0x1a1f27,
+      color: 0x181c23,
       roughness: 0.52,
-      metalness: 0.42,
+      metalness: 0.44,
     })
   );
   const leatherGripMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0x11151b,
-      roughness: 0.84,
+      color: 0x101318,
+      roughness: 0.85,
       metalness: 0.08,
     })
   );
   const brushedSilverMat = trackMat(
     new THREE.MeshPhysicalMaterial({
-      color: 0x7c8594,
-      metalness: 0.9,
-      roughness: 0.24,
+      color: 0x8f98a6,
+      metalness: 0.92,
+      roughness: 0.22,
       anisotropy: 0.65,
     })
   );
@@ -62,59 +65,59 @@ export function buildProceduralCamera(
       roughness: 0.24,
     })
   );
+  const sonyOrangeMat = trackMat(
+    new THREE.MeshStandardMaterial({
+      color: 0xea580c,
+      roughness: 0.35,
+      metalness: 0.35,
+    })
+  );
+  const goldMat = trackMat(
+    new THREE.MeshStandardMaterial({
+      color: 0xeab308,
+      metalness: 0.92,
+      roughness: 0.2,
+    })
+  );
 
-  // 1. Lens (50mm f/1.4 Prime)
-  registerPart('cam-lens', [0.22, -0.08, 0.85], [0, 0, 1.55], (_g, addMesh) => {
-    const mountRing = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.68, 0.68, 0.14, 36)),
+  // 1. Sony E-Mount Bayonet Flange
+  registerPart('cam-lens', [0.22, -0.08, 0.52], [0, 0, 1.35], (_g, addMesh) => {
+    const outerFlange = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.68, 0.68, 0.12, 36)),
       brushedSilverMat
     );
-    mountRing.rotation.x = Math.PI / 2;
-    mountRing.position.z = -0.32;
-    addMesh(mountRing, true);
+    outerFlange.rotation.x = Math.PI / 2;
+    addMesh(outerFlange, true);
 
-    const barrel = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.7, 0.68, 0.72, 36)),
+    const innerThroat = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.54, 0.54, 0.14, 32)),
       magBodyMat
     );
-    barrel.rotation.x = Math.PI / 2;
-    barrel.position.z = 0.08;
-    addMesh(barrel, true);
+    innerThroat.rotation.x = Math.PI / 2;
+    addMesh(innerThroat);
 
-    const focusRing = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.73, 0.73, 0.28, 36)),
-      leatherGripMat
+    // Signature Sony Alpha cinnabar orange mount ring
+    const orangeRing = new THREE.Mesh(
+      trackGeo(new THREE.TorusGeometry(0.66, 0.022, 10, 40)),
+      sonyOrangeMat
     );
-    focusRing.rotation.x = Math.PI / 2;
-    focusRing.position.z = 0.18;
-    addMesh(focusRing);
+    orangeRing.position.z = -0.04;
+    addMesh(orangeRing);
 
-    const cinemaRing = new THREE.Mesh(
-      trackGeo(new THREE.TorusGeometry(0.71, 0.018, 10, 36)),
-      trackMat(new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.25, metalness: 0.5 }))
-    );
-    cinemaRing.position.z = 0.36;
-    addMesh(cinemaRing);
-
-    const frontGlass = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.54, 0.54, 0.05, 32)),
-      trackMat(
-        new THREE.MeshPhysicalMaterial({
-          color: 0x0b1628,
-          roughness: 0.05,
-          metalness: 0.4,
-          clearcoat: 1,
-          clearcoatRoughness: 0.04,
-        })
-      )
-    );
-    frontGlass.rotation.x = Math.PI / 2;
-    frontGlass.position.z = 0.44;
-    addMesh(frontGlass);
+    // Gold E-mount electronic pogo contacts along bottom inner lip
+    for (let i = 0; i < 8; i++) {
+      const a = -Math.PI * 0.72 + (i / 7) * Math.PI * 0.44;
+      const pin = new THREE.Mesh(
+        trackGeo(new THREE.BoxGeometry(0.032, 0.042, 0.04)),
+        goldMat
+      );
+      pin.position.set(Math.cos(a) * 0.52, Math.sin(a) * 0.52, 0.04);
+      addMesh(pin);
+    }
   });
 
-  // 2. Image Sensor (45MP Full-Frame IBIS)
-  registerPart('cam-sensor', [0.22, -0.08, 0.36], [0, 0, 0.72], (_g, addMesh) => {
+  // 2. 33MP Exmor R Full-Frame Sensor + 5-Axis IBIS
+  registerPart('cam-sensor', [0.22, -0.08, 0.3], [0, 0, 0.78], (_g, addMesh) => {
     const ibisFrame = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.95, 0.74, 0.08)),
       copperMat
@@ -138,32 +141,62 @@ export function buildProceduralCamera(
     addMesh(cmosDie, true);
   });
 
-  // 3. Grip / Body (Magnesium Alloy Unibody)
+  // 3. BIONZ XR Image Processor PCB
+  registerPart('cam-processor', [0.22, -0.1, -0.16], [0, -0.1, -0.68], (_g, addMesh) => {
+    const pcb = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(1.42, 0.96, 0.055)),
+      trackMat(
+        new THREE.MeshStandardMaterial({
+          map: processorTex,
+          roughness: 0.46,
+          metalness: 0.28,
+        })
+      )
+    );
+    addMesh(pcb, true);
+
+    const bionzDie = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.42, 0.42, 0.045)),
+      brushedSilverMat
+    );
+    bionzDie.position.set(-0.18, 0.05, 0.045);
+    addMesh(bionzDie, true);
+  });
+
+  // 4. Body / Magnesium Chassis & Deep Grip
   registerPart('cam-body-grip', [0, -0.08, 0], [0, 0, 0], (_g, addMesh) => {
     const mainChassis = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(2.72, 1.66, 0.88)),
+      trackGeo(new THREE.BoxGeometry(2.68, 1.64, 0.86)),
       magBodyMat
     );
     addMesh(mainChassis, true);
 
-    const topDeck = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(2.72, 0.16, 0.88)),
-      brushedSilverMat
+    const topPlate = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(2.68, 0.14, 0.86)),
+      magBodyMat
     );
-    topDeck.position.y = 0.88;
-    addMesh(topDeck, true);
+    topPlate.position.y = 0.87;
+    addMesh(topPlate, true);
 
-    // Sculpted photographer's right-hand grip (left side when facing +Z lens)
+    // Deep sculpted Alpha A7 IV grip
     const grip = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.38, 0.4, 1.58, 20)),
+      trackGeo(new THREE.CylinderGeometry(0.4, 0.42, 1.58, 22)),
       leatherGripMat
     );
-    grip.position.set(-1.12, -0.02, 0.34);
+    grip.position.set(-1.12, -0.02, 0.36);
     addMesh(grip, true);
+
+    // Exposure / mode dials molded into top plate
+    const modeDial = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.22, 0.23, 0.14, 24)),
+      magBodyMat
+    );
+    modeDial.position.set(-0.58, 0.98, -0.14);
+    addMesh(modeDial, true);
   });
 
-  // 4. Shutter Button
-  registerPart('cam-shutter-button', [-1.06, 0.9, 0.24], [-0.35, 0.72, 0.25], (_g, addMesh) => {
+  // 5. Shutter Release Button & Front Control Dial
+  registerPart('cam-shutter-button', [-1.06, 0.88, 0.28], [-0.42, 0.72, 0.35], (_g, addMesh) => {
     const collar = new THREE.Mesh(
       trackGeo(new THREE.CylinderGeometry(0.17, 0.18, 0.08, 24)),
       magBodyMat
@@ -176,28 +209,44 @@ export function buildProceduralCamera(
     );
     releaseBtn.position.y = 0.05;
     addMesh(releaseBtn, true);
+
+    const movieRecBtn = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.08, 0.08, 0.08, 20)),
+      trackMat(new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.3 }))
+    );
+    movieRecBtn.position.set(0.28, 0.04, -0.12);
+    addMesh(movieRecBtn);
   });
 
-  // 5. Mode Dial
-  registerPart('cam-mode-dial', [-0.62, 0.92, -0.14], [-0.15, 0.85, -0.1], (_g, addMesh) => {
-    const dial = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.24, 0.25, 0.14, 28)),
-      magBodyMat
-    );
-    addMesh(dial, true);
-
-    const cap = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.2, 0.2, 0.02, 24)),
+  // 6. Multi-Interface Hot Shoe
+  registerPart('cam-hot-shoe', [0.22, 1.24, 0.06], [0, 1.08, 0.2], (_g, addMesh) => {
+    const shoeBase = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.46, 0.08, 0.44)),
       brushedSilverMat
     );
-    cap.position.y = 0.075;
-    addMesh(cap);
+    addMesh(shoeBase, true);
+
+    [-0.19, 0.19].forEach((rx) => {
+      const rail = new THREE.Mesh(
+        trackGeo(new THREE.BoxGeometry(0.06, 0.07, 0.44)),
+        brushedSilverMat
+      );
+      rail.position.set(rx, 0.06, 0);
+      addMesh(rail, true);
+    });
+
+    const miContacts = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.24, 0.03, 0.08)),
+      goldMat
+    );
+    miContacts.position.set(0, 0.045, 0.16);
+    addMesh(miContacts);
   });
 
-  // 6. Viewfinder (EVF Hump)
-  registerPart('cam-viewfinder', [0.22, 1.0, -0.14], [0, 0.85, -0.45], (_g, addMesh) => {
+  // 7. 3.68M-Dot OLED Viewfinder (EVF Hump)
+  registerPart('cam-viewfinder', [0.22, 1.0, -0.14], [0, 0.82, -0.45], (_g, addMesh) => {
     const evfHump = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.86, 0.42, 0.78)),
+      trackGeo(new THREE.BoxGeometry(0.84, 0.42, 0.78)),
       magBodyMat
     );
     addMesh(evfHump, true);
@@ -211,46 +260,16 @@ export function buildProceduralCamera(
     addMesh(eyecup, true);
   });
 
-  // 7. Flash & Hot Shoe
-  registerPart('cam-flash', [0.22, 1.26, 0.14], [0, 1.15, 0.42], (_g, addMesh) => {
-    const flashHead = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.68, 0.22, 0.34)),
-      magBodyMat
-    );
-    addMesh(flashHead, true);
-
-    const xenonWindow = new THREE.Mesh(
-      trackGeo(new THREE.PlaneGeometry(0.54, 0.14)),
-      trackMat(
-        new THREE.MeshStandardMaterial({
-          color: 0xe0f2fe,
-          emissive: 0xbae6fd,
-          emissiveIntensity: 0.45,
-          roughness: 0.15,
-        })
-      )
-    );
-    xenonWindow.position.z = 0.175;
-    addMesh(xenonWindow);
-
-    const hotShoe = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.42, 0.04, 0.36)),
-      brushedSilverMat
-    );
-    hotShoe.position.set(0, -0.13, -0.12);
-    addMesh(hotShoe);
-  });
-
-  // 8. Display Screen (Rear Vari-Angle LCD)
+  // 8. 3-inch Vari-Angle Touch LCD
   registerPart('cam-display-screen', [0.22, -0.1, -0.5], [0.15, -0.1, -1.35], (_g, addMesh) => {
     const frame = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(1.76, 1.18, 0.08)),
+      trackGeo(new THREE.BoxGeometry(1.72, 1.14, 0.08)),
       magBodyMat
     );
     addMesh(frame, true);
 
     const lcd = new THREE.Mesh(
-      trackGeo(new THREE.PlaneGeometry(1.62, 1.06)),
+      trackGeo(new THREE.PlaneGeometry(1.58, 1.02)),
       trackMat(
         new THREE.MeshStandardMaterial({
           map: lcdTex,
@@ -266,7 +285,7 @@ export function buildProceduralCamera(
     addMesh(lcd);
   });
 
-  // 9. Battery
+  // 9. NP-FZ100 Battery Pack
   registerPart('cam-battery', [-1.05, -0.35, -0.04], [-0.4, -1.08, 0], (_g, addMesh) => {
     const pack = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.44, 0.84, 0.52)),
@@ -277,20 +296,27 @@ export function buildProceduralCamera(
     addMesh(pack, true);
   });
 
-  // 10. Memory Card Slot
-  registerPart('cam-sd-slot', [-1.4, -0.05, -0.12], [-0.95, 0, -0.2], (_g, addMesh) => {
+  // 10. Dual CFexpress Type A / SD Card Slot
+  registerPart('cam-sd-slot', [-1.38, -0.05, -0.12], [-0.95, 0, -0.2], (_g, addMesh) => {
     const door = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.08, 0.72, 0.42)),
       leatherGripMat
     );
     addMesh(door, true);
 
-    const card = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.32, 0.46, 0.045)),
+    const sdCard = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.3, 0.42, 0.045)),
       trackMat(new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3, metalness: 0.2 }))
     );
-    card.position.set(0.14, 0, 0.08);
-    addMesh(card, true);
+    sdCard.position.set(0.14, 0.1, 0.08);
+    addMesh(sdCard, true);
+
+    const cfeCard = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.28, 0.36, 0.045)),
+      trackMat(new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.32, metalness: 0.4 }))
+    );
+    cfeCard.position.set(0.14, -0.16, -0.06);
+    addMesh(cfeCard, true);
   });
 
   return {

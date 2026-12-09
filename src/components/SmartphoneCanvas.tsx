@@ -165,8 +165,8 @@ function getDeviceCameraSetup(deviceId: DeviceId): {
       };
     case 'vision-lamp-one':
       return {
-        pos: new THREE.Vector3(2.45, 0.85, 3.55),
-        target: new THREE.Vector3(0.08, 0.02, 0),
+        pos: new THREE.Vector3(2.35, 0.95, 3.65),
+        target: new THREE.Vector3(0.22, -0.05, 0),
         floorY: -1.25,
         maxDist: 11.0,
       };
@@ -203,7 +203,6 @@ function isOuterShellPart(id: LayerPartId): boolean {
     id === 'view-back-cover' ||
     id === 'cam-body-grip' ||
     id === 'cam-display-screen' ||
-    id === 'cam-lens' ||
     id === 'home-body' ||
     id === 'home-touch-controls' ||
     id === 'buds-left-earbud' ||
@@ -213,7 +212,6 @@ function isOuterShellPart(id: LayerPartId): boolean {
     id === 'air-body' ||
     id === 'keys-case' ||
     id === 'keys-keycaps' ||
-    id === 'keys-wrist-rest' ||
     id === 'mouse-top-shell' ||
     id === 'mouse-left-click' ||
     id === 'mouse-right-click' ||
@@ -225,6 +223,7 @@ function isOuterShellPart(id: LayerPartId): boolean {
     id === 'cycle-frame' ||
     id === 'lamp-base' ||
     id === 'lamp-head' ||
+    id === 'lamp-bulb-glass' ||
     id === 'lamp-shade'
   );
 }
@@ -289,7 +288,7 @@ function buildDeviceAssembly(
     return buildProceduralLamp(maxAnisotropy, isSoftwareGl);
   }
 
-  // Vision One smartphone (adapt existing phoneBuilder output without modifying phoneBuilder.ts)
+  // Samsung Galaxy S25 Ultra smartphone (adapt existing phoneBuilder output without modifying phoneBuilder.ts)
   const phone = buildProceduralSmartphone(maxAnisotropy, isSoftwareGl);
   phone.root.rotation.y = -0.18;
   return {
@@ -444,32 +443,42 @@ export function SmartphoneCanvas({
       partId === 'cam-display-screen' ||
       partId === 'cam-viewfinder' ||
       partId === 'home-power-cable' ||
-      partId === 'buds-battery' ||
+      partId === 'buds-hr-sensor' ||
       partId === 'air-ethernet-ports' ||
-      partId === 'air-power-button' ||
+      partId === 'air-reset-button' ||
+      partId === 'air-wall-mount' ||
       partId === 'air-psu' ||
       partId === 'keys-usbc-cable' ||
       partId === 'keys-bluetooth' ||
+      partId === 'keys-power-switch' ||
       partId === 'mon-back-cover' ||
       partId === 'mon-ports' ||
+      partId === 'mon-displayport' ||
+      partId === 'mon-hdmi-port' ||
       partId === 'mon-controls' ||
       partId === 'mon-vesa-mount' ||
       partId === 'mon-stand' ||
       partId === 'car-charging-port' ||
       partId === 'car-electric-motor' ||
-      partId === 'lamp-power-cable'
+      partId === 'lamp-power-contacts'
     ) {
       cameraAnimRef.current.pos.set(-setup.pos.x * 0.85, setup.pos.y, -setup.pos.z);
       cameraAnimRef.current.target.copy(setup.target);
     } else if (partId === 'mouse-dongle') {
       cameraAnimRef.current.pos.set(2.15, 1.35, 3.25);
       cameraAnimRef.current.target.set(0, 0, 0.5);
-    } else if (partId === 'mouse-optical-sensor') {
+    } else if (partId === 'mouse-optical-sensor' || partId === 'mouse-ptfe-feet') {
       cameraAnimRef.current.pos.set(-2.2, -1.35, -2.55);
       cameraAnimRef.current.target.set(0, -0.3, 0);
     } else if (partId === 'pwr-cable') {
-      cameraAnimRef.current.pos.set(-2.85, 1.25, 3.25);
-      cameraAnimRef.current.target.copy(setup.target);
+      cameraAnimRef.current.pos.set(2.85, 0.95, 3.15);
+      cameraAnimRef.current.target.set(0.65, -0.45, 0.12);
+    } else if (partId === 'drone-remote-controller') {
+      cameraAnimRef.current.pos.set(3.45, 1.15, 3.15);
+      cameraAnimRef.current.target.set(1.85, -0.25, 0.35);
+    } else if (partId === 'lamp-hue-bridge') {
+      cameraAnimRef.current.pos.set(2.55, 0.65, 2.25);
+      cameraAnimRef.current.target.set(1.18, -0.35, 0);
     } else if (partId === 'view-remote') {
       cameraAnimRef.current.pos.set(4.1, 0.4, 3.1);
       cameraAnimRef.current.target.set(2.55, -0.9, 0.85);

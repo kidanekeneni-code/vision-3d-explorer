@@ -17,10 +17,11 @@ export function StudioVisualImage({
   aspectClass = 'aspect-[4/3]',
   objectClass = 'object-cover',
   className = '',
-  eager = false,
+  eager = true,
   FallbackIcon,
 }: StudioVisualImageProps) {
-  const [hasError, setHasError] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const hasError = failedSrc === src;
 
   return (
     <div
@@ -42,7 +43,7 @@ export function StudioVisualImage({
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           referrerPolicy="no-referrer"
-          onError={() => setHasError(true)}
+          onError={() => setFailedSrc(src)}
           className={`h-full w-full ${objectClass} transition-transform duration-300 group-hover:scale-[1.03]`}
         />
       )}

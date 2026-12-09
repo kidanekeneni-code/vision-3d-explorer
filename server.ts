@@ -220,7 +220,7 @@ async function startServer() {
         });
         parts.push({
           text: `Inspect these ${angleImages.length} angle photos of the SAME object for Vision's hardware explorer.
-Available Vision 16-device 3D library:
+Available Vision 19-device 3D library:
 ${DEVICE_CATALOG_TEXT}
 
 Available Vision hardware parts summary:
@@ -246,7 +246,7 @@ Instructions:
         });
         parts.push({
           text: `Inspect this image for Vision's hardware explorer.
-Available Vision 16-device 3D library:
+Available Vision 19-device 3D library:
 ${DEVICE_CATALOG_TEXT}
 
 Instructions:
@@ -503,21 +503,21 @@ Instructions:
       : null;
 
     const systemInstruction = `You are Vision Hardware Assistant, an electronics engineering guide inside a 3D interactive hardware explorer.
-You have complete ground-truth specifications for all 16 Vision devices and all 162 hardware components.
+You have complete ground-truth specifications for all 19 real devices and all 190 hardware components.
 
 CURRENT 3D EXPLORER CONTEXT:
 - Active Device: ${activeDeviceObj ? `${activeDeviceObj.name} (${activeDeviceObj.id}, ${activeDeviceObj.deviceType})` : rawCtxDevice}
 - Selected Part: ${selectedCompObj ? `${selectedCompObj.name} (${selectedCompObj.id})` : 'None'}
 - Explode Level: ${rawCtxExplode}%
 
-VISION 16-DEVICE CATALOG:
+19-DEVICE CATALOG:
 ${DEVICE_CATALOG_TEXT}
 
-VISION 162-COMPONENT CATALOG:
+190-COMPONENT CATALOG:
 ${COMPONENT_CATALOG_TEXT}
 
 RESPONSE RULES:
-1. Answer questions accurately using the Vision hardware catalog above and general electronics engineering knowledge (functions, specs, thermal/power/signal relationships between parts, and common real-world failure modes like battery swelling, solder joint fatigue, flex cable wear, fan bearing dust, or port damage). Keep answers concise (2-5 clear sentences, plain text—no markdown headings or bullet spam).
+1. Answer questions accurately using ONLY the catalog specs above and general verified principles. Do NOT invent unverified numbers (never claim a kWh figure for Tesla Model 3 battery capacity — state it is not published by Tesla; never claim built-in speakers on the Dell UltraSharp U2723QE). Keep answers concise (2-5 clear sentences, plain text—no markdown headings or bullet spam).
 2. Populate relatedPartIds with up to 4 exact component IDs from the catalog above that directly support your answer.
 3. 3D EXPLORER ACTION INTENT:
    When the user asks to view, open, switch to, inspect, separate, explode, or reassemble a device or part (for example: "Separate the battery", "Explode the drone", "Show the camera", "Open the tablet", "Reassemble the laptop", "Inspect the scroll wheel"):
@@ -528,7 +528,7 @@ RESPONSE RULES:
      * 0 if they say reassemble / close / collapse / reset layers
      * 65 to 85 if they say explode / separate / teardown / inspect internal part
      * -1 if keeping default or simply opening a whole device
-   - Set explorerAction.label to a short clear button label like "Open Vision Tab 11 in 3D", "Separate Battery (75%)", "Explode Vision Drone One (80%)", or "Reassemble (0%)".
+   - Set explorerAction.label to a short clear button label like "Open iPad Air 11-inch in 3D", "Separate Battery (75%)", "Explode DJI Mini 4 Pro (80%)", or "Reassemble (0%)".
    If the user is only asking a conceptual question with no clear 3D action command, set explorerAction.hasAction = false, deviceId = "", partId = "", explode = -1, label = "".`;
 
     try {

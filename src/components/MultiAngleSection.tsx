@@ -940,7 +940,7 @@ export function MultiAngleSection({
                 </div>
 
                 <h3 className="font-display text-lg font-bold text-white">
-                  Vision One Flagship (Reference Profile)
+                  Samsung Galaxy S25 Ultra (Reference Profile)
                 </h3>
                 <p className="text-xs text-amber-200/90 leading-relaxed">
                   {multiOutcome.fallbackReason}
@@ -981,7 +981,7 @@ export function MultiAngleSection({
                 <div className="flex flex-col gap-2.5 rounded-lg border border-white/10 bg-[#11151C] p-3.5 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="text-xs font-semibold text-white">
-                      Vision One Flagship · Smartphone
+                      Samsung Galaxy S25 Ultra · Smartphone
                     </p>
                     <p className="text-xs text-slate-400">
                       Offline fallback reference model ready to explore

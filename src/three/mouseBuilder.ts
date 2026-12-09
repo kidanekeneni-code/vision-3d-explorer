@@ -23,7 +23,7 @@ export function buildProceduralMouse(
   };
 
   const pcbTex = trackTex(
-    createGenericBoardTexture(maxAnisotropy, 'VISION MOUSE 4K PCB', 'PAW3395 · OPTICAL · 58G')
+    createGenericBoardTexture(maxAnisotropy, 'G PRO X SUPERLIGHT 2', 'HERO 2 · 60G · LIGHTSPEED')
   );
   const batteryTex = trackTex(createLaptopBatteryTexture(maxAnisotropy));
 
@@ -36,19 +36,19 @@ export function buildProceduralMouse(
 
   const shellMat = trackMat(
     new THREE.MeshPhysicalMaterial({
-      color: 0x1e2430,
-      roughness: 0.44,
-      metalness: 0.16,
+      color: 0x1a1e26,
+      roughness: 0.42,
+      metalness: 0.14,
       clearcoat: 0.25,
       clearcoatRoughness: 0.35,
     })
   );
   const paddleMat = trackMat(
     new THREE.MeshPhysicalMaterial({
-      color: 0x252d3c,
+      color: 0x222833,
       roughness: 0.38,
-      metalness: 0.18,
-      clearcoat: 0.32,
+      metalness: 0.16,
+      clearcoat: 0.3,
       clearcoatRoughness: 0.3,
     })
   );
@@ -78,30 +78,43 @@ export function buildProceduralMouse(
   const ptfeMat = trackMat(
     new THREE.MeshStandardMaterial({
       color: 0xe2e8f0,
-      roughness: 0.2,
+      roughness: 0.18,
       metalness: 0.05,
     })
   );
 
-  // Mouse oriented with front nose toward -Z, palm hump toward +Z, thumb side at -X
-
-  // 1. Sculpted Ultralight Palm Top Shell
-  registerPart('mouse-top-shell', [0, 0.22, 0.32], [0, 1.15, 0.32], (_g, addMesh) => {
-    const humpGeo = trackGeo(new THREE.SphereGeometry(0.84, 32, 22, 0, Math.PI * 2, 0, Math.PI * 0.52));
+  // 1. 60g Ultralight Symmetrical Shell & Internal Main PCB
+  registerPart('mouse-top-shell', [0, 0.18, 0.24], [0, 1.12, 0.24], (_g, addMesh) => {
+    const humpGeo = trackGeo(
+      new THREE.SphereGeometry(0.84, 32, 22, 0, Math.PI * 2, 0, Math.PI * 0.52)
+    );
     humpGeo.scale(0.92, 0.54, 1.24);
     const hump = new THREE.Mesh(humpGeo, shellMat);
     addMesh(hump, true);
 
-    const rearSkirt = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.76, 0.8, 0.14, 32)),
-      shellMat
+    const baseChassis = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.73, 0.76, 0.055, 28)),
+      darkMetalMat
     );
-    rearSkirt.scale.set(0.96, 1, 1.2);
-    rearSkirt.position.set(0, -0.06, 0.04);
-    addMesh(rearSkirt);
+    baseChassis.scale.set(0.95, 1, 1.66);
+    baseChassis.position.set(0, -0.24, -0.24);
+    addMesh(baseChassis, true);
+
+    const pcb = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.9, 0.03, 1.52)),
+      trackMat(
+        new THREE.MeshStandardMaterial({
+          map: pcbTex,
+          roughness: 0.38,
+          metalness: 0.25,
+        })
+      )
+    );
+    pcb.position.set(0, -0.18, -0.24);
+    addMesh(pcb, true);
   });
 
-  // 2. Left Click Paddle & Optical Micro-Switch (-X front)
+  // 2. Left Click Paddle & LIGHTFORCE Switch
   registerPart('mouse-left-click', [-0.38, 0.2, -0.78], [-0.36, 0.96, -0.58], (_g, addMesh) => {
     const paddle = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.56, 0.075, 0.92)),
@@ -119,7 +132,7 @@ export function buildProceduralMouse(
     addMesh(switchBlock);
   });
 
-  // 3. Right Click Paddle & Optical Micro-Switch (+X front)
+  // 3. Right Click Paddle & LIGHTFORCE Switch
   registerPart('mouse-right-click', [0.38, 0.2, -0.78], [0.36, 0.96, -0.58], (_g, addMesh) => {
     const paddle = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.56, 0.075, 0.92)),
@@ -137,7 +150,7 @@ export function buildProceduralMouse(
     addMesh(switchBlock);
   });
 
-  // 4. Skeletonized Scroll Wheel & Optical Encoder
+  // 4. Lightweight Scroll Wheel & Encoder
   registerPart('mouse-scroll-wheel', [0, 0.24, -0.76], [0, 1.3, -0.42], (_g, addMesh) => {
     const wheelCore = new THREE.Mesh(
       trackGeo(new THREE.CylinderGeometry(0.16, 0.16, 0.11, 24)),
@@ -161,7 +174,7 @@ export function buildProceduralMouse(
     addMesh(encoder);
   });
 
-  // 5. Dual Thumb Side Buttons (-X flank)
+  // 5. Dual Side Thumb Buttons
   registerPart('mouse-side-buttons', [-0.74, 0.08, -0.14], [-0.95, 0.22, -0.05], (_g, addMesh) => {
     [-0.22, 0.22].forEach((zOff) => {
       const btn = new THREE.Mesh(
@@ -173,10 +186,10 @@ export function buildProceduralMouse(
     });
   });
 
-  // 6. Lightweight 500mAh Li-Po Battery
+  // 6. Lightweight Rechargeable Battery (Up to 95 hrs)
   registerPart('mouse-battery', [0, 0.12, 0.24], [0, 0.54, 0.18], (_g, addMesh) => {
     const cell = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.56, 0.11, 0.72)),
+      trackGeo(new THREE.BoxGeometry(0.52, 0.1, 0.68)),
       trackMat(
         new THREE.MeshStandardMaterial({
           map: batteryTex,
@@ -188,42 +201,25 @@ export function buildProceduralMouse(
     addMesh(cell, true);
   });
 
-  // 7. Weight-Relieved PCB & Base Skates
-  registerPart('mouse-pcb', [0, -0.06, -0.04], [0, -0.26, 0], (_g, addMesh) => {
-    const baseChassis = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.73, 0.76, 0.055, 28)),
-      darkMetalMat
+  // 7. Zero-Additive PTFE Skates & Powerplay Puck Door
+  registerPart('mouse-ptfe-feet', [0, -0.15, -0.04], [0, -0.62, 0], (_g, addMesh) => {
+    const frontSkate = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.92, 0.022, 0.32)),
+      ptfeMat
     );
-    baseChassis.scale.set(0.95, 1, 1.66);
-    baseChassis.position.y = -0.05;
-    addMesh(baseChassis, true);
+    frontSkate.position.set(0, 0, -0.84);
+    addMesh(frontSkate, true);
 
-    const pcb = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.92, 0.03, 1.56)),
-      trackMat(
-        new THREE.MeshStandardMaterial({
-          map: pcbTex,
-          roughness: 0.38,
-          metalness: 0.25,
-        })
-      )
+    const rearPuckRing = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.46, 0.46, 0.022, 28)),
+      ptfeMat
     );
-    pcb.position.y = 0.01;
-    addMesh(pcb, true);
-
-    // Virgin-grade PTFE glides on underside
-    [-0.9, 0.9].forEach((z) => {
-      const skate = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(0.82, 0.016, 0.24)),
-        ptfeMat
-      );
-      skate.position.set(0, -0.085, z);
-      addMesh(skate);
-    });
+    rearPuckRing.position.set(0, 0, 0.68);
+    addMesh(rearPuckRing, true);
   });
 
-  // 8. 26,000 DPI PAW3395 Optical Sensor
-  registerPart('mouse-optical-sensor', [0, -0.15, -0.06], [0, -0.92, 0], (_g, addMesh) => {
+  // 8. HERO 2 Optical Sensor (44,000 DPI)
+  registerPart('mouse-optical-sensor', [0, -0.15, -0.06], [0, -0.95, 0], (_g, addMesh) => {
     const sensorIc = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.24, 0.045, 0.24)),
       darkMetalMat
@@ -237,7 +233,7 @@ export function buildProceduralMouse(
         new THREE.MeshPhysicalMaterial({
           color: 0x38bdf8,
           roughness: 0.1,
-          transmission: 0.55,
+          transmission: isSoftwareGl ? 0 : 0.55,
           transparent: true,
           opacity: 0.85,
         })
@@ -255,7 +251,7 @@ export function buildProceduralMouse(
     addMesh(glideRing);
   });
 
-  // 9. Angled Front USB-C Charging Port
+  // 9. USB-C Charging Port
   registerPart('mouse-usbc-port', [0, -0.04, -1.24], [0, 0.04, -0.92], (_g, addMesh) => {
     const portSleeve = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.24, 0.095, 0.22)),
@@ -272,7 +268,7 @@ export function buildProceduralMouse(
     addMesh(cavity);
   });
 
-  // 10. 4KHz Low-Latency Wireless Receiver Dongle
+  // 10. 8K Polling LIGHTSPEED Wireless Receiver Dongle
   registerPart('mouse-dongle', [0, -0.07, 1.56], [0.45, -0.14, 0.95], (_g, addMesh) => {
     const body = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.36, 0.14, 0.44)),

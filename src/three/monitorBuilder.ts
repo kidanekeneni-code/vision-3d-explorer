@@ -25,7 +25,7 @@ export function buildProceduralMonitor(
 
   const screenTex = trackTex(createMonitorScreenTexture(maxAnisotropy));
   const scalerTex = trackTex(
-    createGenericBoardTexture(maxAnisotropy, 'VISION 5K SCALER', 'DP 2.1 · HDMI 2.1 · 96W PD')
+    createGenericBoardTexture(maxAnisotropy, 'DELL U2723QE HUB', '4K IPS BLACK · 90W USB-C HUB')
   );
   const psuTex = trackTex(createConsolePsuTexture(maxAnisotropy));
 
@@ -38,8 +38,8 @@ export function buildProceduralMonitor(
 
   const aluminumMat = trackMat(
     new THREE.MeshPhysicalMaterial({
-      color: 0x8a95a6,
-      metalness: 0.9,
+      color: 0x9aa4b2,
+      metalness: 0.88,
       roughness: 0.24,
       anisotropy: 0.6,
     })
@@ -66,7 +66,7 @@ export function buildProceduralMonitor(
     })
   );
 
-  // 1. 27-inch 5K IPS Black Display Panel (+Z front)
+  // 1. 27-inch 4K IPS Black Display Panel (+Z front)
   registerPart('mon-display-panel', [0, 0.42, 0.08], [0, 0.16, 1.38], (_g, addMesh) => {
     const bezelFrame = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(4.56, 2.6, 0.06)),
@@ -91,8 +91,8 @@ export function buildProceduralMonitor(
     addMesh(activePanel);
   });
 
-  // 2. Precision Aluminum Stand Column
-  registerPart('mon-stand', [0, -0.35, -0.44], [0, -0.25, -1.92], (_g, addMesh) => {
+  // 2. Ergonomic Silver Stand Column & Flat Aluminum Base Plate
+  registerPart('mon-stand', [0, -0.35, -0.44], [0, -0.35, -1.78], (_g, addMesh) => {
     const column = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.42, 2.15, 0.12)),
       aluminumMat
@@ -100,7 +100,6 @@ export function buildProceduralMonitor(
     column.rotation.x = -0.06;
     addMesh(column, true);
 
-    // Counterbalanced tilt/height hinge arm
     const hingeArm = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.46, 0.26, 0.34)),
       aluminumMat
@@ -114,25 +113,16 @@ export function buildProceduralMonitor(
     );
     cableSlot.position.set(0, -0.52, 0);
     addMesh(cableSlot);
-  });
 
-  // 3. Machined Aluminum Base Plate
-  registerPart('mon-base', [0, -1.44, -0.14], [0, -0.92, -1.35], (_g, addMesh) => {
     const footPlate = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(1.75, 0.06, 1.05)),
       aluminumMat
     );
+    footPlate.position.set(0, -1.09, 0.3);
     addMesh(footPlate, true);
-
-    const neckCollar = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.48, 0.08, 0.24)),
-      steelMat
-    );
-    neckCollar.position.set(0, 0.06, -0.32);
-    addMesh(neckCollar);
   });
 
-  // 4. Tapered Anodized Back Cover
+  // 3. Dell Platinum Silver Back Cover (No Speakers!)
   registerPart('mon-back-cover', [0, 0.42, -0.14], [0, 0.12, -1.16], (_g, addMesh) => {
     const rearShell = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(4.5, 2.54, 0.1)),
@@ -147,7 +137,6 @@ export function buildProceduralMonitor(
     rearCenterBulge.position.z = -0.06;
     addMesh(rearCenterBulge, true);
 
-    // Top perforated thermal vent slot
     const ventBar = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(2.3, 0.06, 0.04)),
       darkMetalMat
@@ -156,7 +145,7 @@ export function buildProceduralMonitor(
     addMesh(ventBar);
   });
 
-  // 5. 5K Timing Controller / Scaler Board
+  // 4. 4K Scaler & Built-In USB-C / RJ45 Hub Board
   registerPart('mon-scaler-board', [-0.62, 0.38, -0.02], [-0.58, 0.18, -0.44], (_g, addMesh) => {
     const board = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(1.42, 0.92, 0.045)),
@@ -170,7 +159,6 @@ export function buildProceduralMonitor(
     );
     addMesh(board, true);
 
-    // Finned black ASIC heatsink
     for (let i = -3; i <= 3; i++) {
       const fin = new THREE.Mesh(
         trackGeo(new THREE.BoxGeometry(0.035, 0.44, 0.06)),
@@ -181,7 +169,7 @@ export function buildProceduralMonitor(
     }
   });
 
-  // 6. Internal 180W GaN Power Supply
+  // 5. Internal Switching Power Supply
   registerPart('mon-psu', [0.92, 0.38, -0.03], [0.76, 0.18, -0.44], (_g, addMesh) => {
     const psuBoard = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(1.22, 0.88, 0.085)),
@@ -203,43 +191,69 @@ export function buildProceduralMonitor(
     addMesh(transformer);
   });
 
-  // 7. Down-Firing Stereo Studio Speakers
-  registerPart('mon-speakers', [0, -0.82, 0.02], [0, -0.46, 0.64], (_g, addMesh) => {
-    [-1.45, 1.45].forEach((x) => {
-      const enclosure = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(0.86, 0.14, 0.12)),
-        darkMetalMat
-      );
-      enclosure.position.set(x, 0, 0);
-      addMesh(enclosure, true);
+  // 6. USB-C Hub Port Bank (90W PD Upstream + USB-A 10Gbps + RJ45)
+  registerPart('mon-ports', [-0.42, -0.22, -0.18], [-0.48, -0.36, -0.84], (_g, addMesh) => {
+    const hubBlock = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.86, 0.18, 0.16)),
+      darkMetalMat
+    );
+    addMesh(hubBlock, true);
 
-      const driver = new THREE.Mesh(
-        trackGeo(new THREE.CylinderGeometry(0.055, 0.055, 0.04, 18)),
+    const usbcUp = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.16, 0.07, 0.06)),
+      trackMat(new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.25 }))
+    );
+    usbcUp.position.set(-0.26, 0, -0.08);
+    addMesh(usbcUp);
+
+    const rj45 = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.2, 0.12, 0.07)),
+      steelMat
+    );
+    rj45.position.set(0.24, 0, -0.08);
+    addMesh(rj45, true);
+  });
+
+  // 7. DisplayPort 1.4 In + DisplayPort Out (MST Daisy Chain)
+  registerPart('mon-displayport', [0.35, -0.22, -0.18], [0.35, -0.36, -0.84], (_g, addMesh) => {
+    const dpBlock = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.52, 0.18, 0.16)),
+      darkMetalMat
+    );
+    addMesh(dpBlock, true);
+
+    [-0.12, 0.12].forEach((x) => {
+      const dpPort = new THREE.Mesh(
+        trackGeo(new THREE.BoxGeometry(0.16, 0.08, 0.06)),
         steelMat
       );
-      driver.position.set(x, -0.06, 0);
-      addMesh(driver);
+      dpPort.position.set(x, 0, -0.08);
+      addMesh(dpPort);
     });
   });
 
-  // 8. Rear HDMI 2.1 / DisplayPort / USB-C Hub Array
-  registerPart('mon-ports', [0, -0.22, -0.18], [0, -0.34, -0.84], (_g, addMesh) => {
-    const ioBar = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(1.65, 0.18, 0.14)),
+  // 8. HDMI 2.0 Input & Audio Line-Out Jack
+  registerPart('mon-hdmi-port', [0.88, -0.22, -0.18], [0.92, -0.36, -0.84], (_g, addMesh) => {
+    const hdmiBlock = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.42, 0.18, 0.16)),
       darkMetalMat
     );
-    addMesh(ioBar, true);
+    addMesh(hdmiBlock, true);
 
-    [-0.6, -0.32, -0.04, 0.24, 0.52].forEach((x, idx) => {
-      const port = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(0.16, 0.075, 0.06)),
-        idx === 2
-          ? trackMat(new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.25 }))
-          : steelMat
-      );
-      port.position.set(x, 0, -0.08);
-      addMesh(port);
-    });
+    const hdmiPort = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.16, 0.075, 0.06)),
+      steelMat
+    );
+    hdmiPort.position.set(-0.08, 0, -0.08);
+    addMesh(hdmiPort);
+
+    const audioJack = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.035, 0.035, 0.06, 14)),
+      copperMat
+    );
+    audioJack.rotation.x = Math.PI / 2;
+    audioJack.position.set(0.12, 0, -0.08);
+    addMesh(audioJack);
   });
 
   // 9. Rear 5-Way OSD Joystick Control

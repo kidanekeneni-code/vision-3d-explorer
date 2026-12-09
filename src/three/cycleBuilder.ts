@@ -24,11 +24,18 @@ export function buildProceduralCycle(
     trackMat
   );
 
-  const carbonFrameMat = trackMat(
+  const alloyFrameMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0x1e2633,
-      metalness: 0.62,
+      color: 0x262f3e,
+      metalness: 0.72,
       roughness: 0.28,
+    })
+  );
+  const carbonForkMat = trackMat(
+    new THREE.MeshStandardMaterial({
+      color: 0x161a22,
+      metalness: 0.48,
+      roughness: 0.36,
     })
   );
   const accentFrameMat = trackMat(
@@ -66,24 +73,6 @@ export function buildProceduralCycle(
       roughness: 0.72,
     })
   );
-  const frontLightMat = trackMat(
-    new THREE.MeshStandardMaterial({
-      color: 0xe0f2fe,
-      emissive: 0x38bdf8,
-      emissiveIntensity: 0.9,
-      metalness: 0.2,
-      roughness: 0.14,
-    })
-  );
-  const tailLightMat = trackMat(
-    new THREE.MeshStandardMaterial({
-      color: 0xf43f5e,
-      emissive: 0xe11d48,
-      emissiveIntensity: 0.85,
-      metalness: 0.2,
-      roughness: 0.18,
-    })
-  );
 
   const makeTubeBetween = (
     p1: THREE.Vector3,
@@ -110,29 +99,21 @@ export function buildProceduralCycle(
   const headTop = new THREE.Vector3(0.62, 0.56, 0);
   const headBottom = new THREE.Vector3(0.68, 0.34, 0);
 
-  // 1. Frame & Fork
+  // 1. 100 Series Alpha Aluminum Endurance Frame
   registerPart('cycle-frame', [0, 0, 0], [0, 0.58, 0], (_g, addMesh) => {
-    // Top tube, down tube, seat tube, head tube
-    makeTubeBetween(seatCluster, headTop, 0.036, carbonFrameMat, addMesh, true);
-    makeTubeBetween(bottomBracket, headBottom, 0.044, carbonFrameMat, addMesh, true);
-    makeTubeBetween(bottomBracket, seatCluster, 0.038, carbonFrameMat, addMesh);
+    makeTubeBetween(seatCluster, headTop, 0.036, alloyFrameMat, addMesh, true);
+    makeTubeBetween(bottomBracket, headBottom, 0.044, alloyFrameMat, addMesh, true);
+    makeTubeBetween(bottomBracket, seatCluster, 0.038, alloyFrameMat, addMesh);
     makeTubeBetween(headBottom, headTop, 0.044, accentFrameMat, addMesh);
 
-    // Seatstays & chainstays
     [-0.075, 0.075].forEach((zOff) => {
       const rDrop = new THREE.Vector3(rearAxle.x, rearAxle.y, zOff);
       const sTop = new THREE.Vector3(seatCluster.x, seatCluster.y - 0.05, zOff * 0.4);
       const bbSide = new THREE.Vector3(bottomBracket.x, bottomBracket.y, zOff * 0.5);
-      makeTubeBetween(sTop, rDrop, 0.02, carbonFrameMat, addMesh);
-      makeTubeBetween(bbSide, rDrop, 0.024, carbonFrameMat, addMesh);
-
-      // Bladed fork legs
-      const fCrown = new THREE.Vector3(headBottom.x, headBottom.y, zOff * 0.65);
-      const fDrop = new THREE.Vector3(frontAxle.x, frontAxle.y, zOff);
-      makeTubeBetween(fCrown, fDrop, 0.026, carbonFrameMat, addMesh);
+      makeTubeBetween(sTop, rDrop, 0.02, alloyFrameMat, addMesh);
+      makeTubeBetween(bbSide, rDrop, 0.024, alloyFrameMat, addMesh);
     });
 
-    // Bottom bracket shell
     const bbMesh = new THREE.Mesh(
       trackGeo(new THREE.CylinderGeometry(0.055, 0.055, 0.14, 18)),
       darkMetalMat
@@ -140,6 +121,15 @@ export function buildProceduralCycle(
     bbMesh.rotation.x = Math.PI / 2;
     bbMesh.position.copy(bottomBracket);
     addMesh(bbMesh);
+  });
+
+  // 2. Domane AL Carbon Fork
+  registerPart('cycle-carbon-fork', [0, 0, 0], [0.78, 0.15, 0], (_g, addMesh) => {
+    [-0.075, 0.075].forEach((zOff) => {
+      const fCrown = new THREE.Vector3(headBottom.x, headBottom.y, zOff * 0.65);
+      const fDrop = new THREE.Vector3(frontAxle.x, frontAxle.y, zOff);
+      makeTubeBetween(fCrown, fDrop, 0.028, carbonForkMat, addMesh, true);
+    });
   });
 
   const buildWheel = (
@@ -155,7 +145,7 @@ export function buildProceduralCycle(
 
     const rim = new THREE.Mesh(
       trackGeo(new THREE.TorusGeometry(0.555, 0.032, 12, 48)),
-      carbonFrameMat
+      alloyFrameMat
     );
     rim.position.copy(center);
     addMesh(rim, true);
@@ -179,17 +169,17 @@ export function buildProceduralCycle(
     }
   };
 
-  // 2. Front Wheel
+  // 3. Front Wheel (700x32mm)
   registerPart('cycle-front-wheel', [0, 0, 0], [1.05, 0, 0], (_g, addMesh) => {
     buildWheel(frontAxle, addMesh);
   });
 
-  // 3. Rear Wheel
+  // 4. Rear Wheel (700x32mm)
   registerPart('cycle-rear-wheel', [0, 0, 0], [-1.05, 0, 0], (_g, addMesh) => {
     buildWheel(rearAxle, addMesh);
   });
 
-  // 4. Handlebars & Stem
+  // 5. Drop Handlebars & Stem
   registerPart('cycle-handlebars', [0.62, 0.68, 0], [0.75, 0.92, 0], (_g, addMesh) => {
     const steerer = new THREE.Mesh(
       trackGeo(new THREE.CylinderGeometry(0.025, 0.025, 0.14, 12)),
@@ -207,13 +197,12 @@ export function buildProceduralCycle(
 
     const topBar = new THREE.Mesh(
       trackGeo(new THREE.CylinderGeometry(0.022, 0.022, 0.68, 14)),
-      carbonFrameMat
+      alloyFrameMat
     );
     topBar.rotation.x = Math.PI / 2;
     topBar.position.set(0.14, 0.02, 0);
     addMesh(topBar, true);
 
-    // Drop extensions & brake hoods
     [-0.33, 0.33].forEach((zOff) => {
       const drop = new THREE.Mesh(
         trackGeo(new THREE.TorusGeometry(0.09, 0.018, 10, 18, Math.PI * 1.15)),
@@ -232,39 +221,41 @@ export function buildProceduralCycle(
     });
   });
 
-  // 5. Saddle & Seatpost
-  registerPart('cycle-saddle', [-0.42, 0.66, 0], [-0.4, 0.92, 0], (_g, addMesh) => {
-    const post = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.025, 0.025, 0.34, 12)),
-      carbonFrameMat
-    );
-    post.position.set(0.02, -0.1, 0);
-    post.rotation.z = 0.22;
-    addMesh(post);
-
+  // 6. Bontrager Verse Comp Saddle
+  registerPart('cycle-saddle', [-0.44, 0.74, 0], [-0.42, 1.12, 0], (_g, addMesh) => {
     const rail = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.16, 0.016, 0.06)),
       alloyMat
     );
-    rail.position.set(-0.02, 0.06, 0);
+    rail.position.set(0, -0.02, 0);
     addMesh(rail);
 
     const shell = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.38, 0.048, 0.19)),
       leatherMat
     );
-    shell.position.set(-0.02, 0.095, 0);
+    shell.position.set(0, 0.015, 0);
     addMesh(shell, true);
 
     const nose = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.12, 0.042, 0.085)),
       leatherMat
     );
-    nose.position.set(0.18, 0.092, 0);
+    nose.position.set(0.2, 0.012, 0);
     addMesh(nose);
   });
 
-  // 6. Chain / Drivetrain
+  // 7. Alloy 27.2mm Seat Post
+  registerPart('cycle-seat-post', [-0.4, 0.56, 0], [-0.4, 0.85, 0], (_g, addMesh) => {
+    const post = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.025, 0.025, 0.34, 12)),
+      alloyFrameMat
+    );
+    post.rotation.z = 0.22;
+    addMesh(post, true);
+  });
+
+  // 8. Shimano Claris R2000 16-Speed Drivetrain & Derailleurs
   registerPart('cycle-drivetrain', [0, 0, 0], [0, -0.42, 0.88], (_g, addMesh) => {
     const ringOuter = new THREE.Mesh(
       trackGeo(new THREE.CylinderGeometry(0.18, 0.18, 0.014, 28)),
@@ -282,7 +273,6 @@ export function buildProceduralCycle(
     ringInner.position.set(bottomBracket.x, bottomBracket.y, 0.078);
     addMesh(ringInner);
 
-    // Crank arms
     const rCrank = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.04, 0.28, 0.022)),
       darkMetalMat
@@ -297,7 +287,6 @@ export function buildProceduralCycle(
     lCrank.position.set(bottomBracket.x, bottomBracket.y + 0.13, -0.11);
     addMesh(lCrank);
 
-    // Top & bottom chain spans
     makeTubeBetween(
       new THREE.Vector3(rearAxle.x, rearAxle.y + 0.09, 0.085),
       new THREE.Vector3(bottomBracket.x, bottomBracket.y + 0.17, 0.095),
@@ -312,9 +301,29 @@ export function buildProceduralCycle(
       alloyMat,
       addMesh
     );
+
+    // 8-speed rear cassette & rear derailleur cage
+    for (let c = 0; c < 5; c++) {
+      const radius = 0.105 - c * 0.015;
+      const cog = new THREE.Mesh(
+        trackGeo(new THREE.CylinderGeometry(radius, radius, 0.01, 20)),
+        alloyMat
+      );
+      cog.rotation.x = Math.PI / 2;
+      cog.position.set(rearAxle.x, rearAxle.y, 0.08 + c * 0.012);
+      addMesh(cog, c === 0);
+    }
+
+    const cage = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.045, 0.17, 0.032)),
+      darkMetalMat
+    );
+    cage.position.set(rearAxle.x + 0.02, rearAxle.y - 0.13, 0.12);
+    cage.rotation.z = -0.25;
+    addMesh(cage, true);
   });
 
-  // 7. Pedals
+  // 9. Pedals
   registerPart('cycle-pedals', [bottomBracket.x, bottomBracket.y, 0], [0, -0.68, -0.85], (_g, addMesh) => {
     const buildPedal = (yOff: number, zOff: number) => {
       const spindle = new THREE.Mesh(
@@ -337,7 +346,7 @@ export function buildProceduralCycle(
     buildPedal(0.25, -0.14);
   });
 
-  // 8. Brakes (Disc Rotors + Hydraulic Calipers)
+  // 10. Mechanical Disc Brakes (Tektro C550 Dual-Piston)
   registerPart('cycle-brakes', [0, 0, 0], [0, -0.22, -1.05], (_g, addMesh) => {
     [frontAxle, rearAxle].forEach((axle) => {
       const rotor = new THREE.Mesh(
@@ -355,71 +364,6 @@ export function buildProceduralCycle(
       caliper.position.set(axle.x - 0.08, axle.y + 0.11, -0.085);
       addMesh(caliper);
     });
-  });
-
-  // 9. Gears / Derailleur & Cassette
-  registerPart('cycle-derailleur', [rearAxle.x, rearAxle.y, 0.08], [-0.92, -0.45, 0.85], (_g, addMesh) => {
-    for (let c = 0; c < 5; c++) {
-      const radius = 0.105 - c * 0.015;
-      const cog = new THREE.Mesh(
-        trackGeo(new THREE.CylinderGeometry(radius, radius, 0.01, 20)),
-        alloyMat
-      );
-      cog.rotation.x = Math.PI / 2;
-      cog.position.set(0, 0, c * 0.012);
-      addMesh(cog, c === 0);
-    }
-
-    const cage = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.045, 0.17, 0.032)),
-      carbonFrameMat
-    );
-    cage.position.set(0.02, -0.13, 0.04);
-    cage.rotation.z = -0.25;
-    addMesh(cage, true);
-
-    [-0.08, -0.18].forEach((yOff) => {
-      const jockey = new THREE.Mesh(
-        trackGeo(new THREE.CylinderGeometry(0.028, 0.028, 0.014, 14)),
-        accentFrameMat
-      );
-      jockey.rotation.x = Math.PI / 2;
-      jockey.position.set(0.02, yOff, 0.04);
-      addMesh(jockey);
-    });
-  });
-
-  // 10. Lights (Front Headlight + Rear Tail Light)
-  registerPart('cycle-lights', [0, 0, 0], [0.42, 1.15, 0.55], (_g, addMesh) => {
-    const fBody = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.038, 0.038, 0.12, 16)),
-      darkMetalMat
-    );
-    fBody.rotation.z = Math.PI / 2;
-    fBody.position.set(0.76, 0.65, 0);
-    addMesh(fBody, true);
-
-    const fLens = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.033, 0.033, 0.015, 16)),
-      frontLightMat
-    );
-    fLens.rotation.z = Math.PI / 2;
-    fLens.position.set(0.825, 0.65, 0);
-    addMesh(fLens);
-
-    const rBody = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.04, 0.095, 0.042)),
-      darkMetalMat
-    );
-    rBody.position.set(-0.45, 0.52, 0);
-    addMesh(rBody, true);
-
-    const rLens = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.014, 0.075, 0.034)),
-      tailLightMat
-    );
-    rLens.position.set(-0.475, 0.52, 0);
-    addMesh(rLens);
   });
 
   return {

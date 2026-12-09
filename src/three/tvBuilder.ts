@@ -25,7 +25,7 @@ export function buildProceduralTv(
 
   const tvScreenTex = trackTex(createTvScreenTexture(maxAnisotropy));
   const pqBoardTex = trackTex(
-    createGenericBoardTexture(maxAnisotropy, 'VISION PQ1 4K', '144HZ QD-OLED · HDMI 2.1')
+    createGenericBoardTexture(maxAnisotropy, 'LG ALPHA 9 GEN8', '4K 144HZ · WEBOS 25 · HDMI 2.1')
   );
   const psuTex = trackTex(createConsolePsuTexture(maxAnisotropy));
   const remoteTex = trackTex(createTvRemoteTexture(maxAnisotropy));

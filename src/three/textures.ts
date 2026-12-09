@@ -25,16 +25,16 @@ export function createOledScreenTexture(maxAnisotropy: number): THREE.CanvasText
 
   // Deep obsidian OLED gradient
   const bg = ctx.createLinearGradient(0, 0, 512, 1080);
-  bg.addColorStop(0, '#070a10');
-  bg.addColorStop(0.45, '#0c1524');
+  bg.addColorStop(0, '#07090f');
+  bg.addColorStop(0.45, '#121024');
   bg.addColorStop(1, '#06080d');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 512, 1080);
 
   // Subtle radial architectural glow behind center graphic
   const rad = ctx.createRadialGradient(256, 560, 20, 256, 560, 260);
-  rad.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
-  rad.addColorStop(0.55, 'rgba(14, 116, 144, 0.09)');
+  rad.addColorStop(0, 'rgba(139, 92, 246, 0.28)');
+  rad.addColorStop(0.55, 'rgba(109, 40, 217, 0.1)');
   rad.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = rad;
   ctx.fillRect(0, 0, 512, 1080);
@@ -45,11 +45,10 @@ export function createOledScreenTexture(maxAnisotropy: number): THREE.CanvasText
   for (let i = 0; i < 5; i++) {
     ctx.beginPath();
     ctx.arc(0, 0, 56 + i * 32, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(125, 211, 252, ${0.24 - i * 0.04})`;
+    ctx.strokeStyle = `rgba(167, 139, 250, ${0.28 - i * 0.04})`;
     ctx.lineWidth = i === 1 ? 2 : 1;
     ctx.stroke();
   }
-  // Crosshair ticks
   ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
   ctx.lineWidth = 1;
   ctx.beginPath();
@@ -68,7 +67,7 @@ export function createOledScreenTexture(maxAnisotropy: number): THREE.CanvasText
   ctx.fillStyle = 'rgba(241, 245, 249, 0.72)';
   ctx.font = '600 18px sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('VISION OS', 42, 54);
+  ctx.fillText('ONE UI 7', 42, 54);
   ctx.textAlign = 'right';
   ctx.fillText('5G · 94%', 470, 54);
 
@@ -78,20 +77,20 @@ export function createOledScreenTexture(maxAnisotropy: number): THREE.CanvasText
   ctx.textAlign = 'center';
   ctx.fillText('09:41', 256, 215);
 
-  ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
-  ctx.font = '500 22px sans-serif';
-  ctx.fillText('VISION ONE · LTPO 120HZ', 256, 258);
+  ctx.fillStyle = 'rgba(196, 181, 253, 0.9)';
+  ctx.font = '600 26px sans-serif';
+  ctx.fillText('Galaxy S25 Ultra', 256, 260);
 
   // Fingerprint zone indicator near bottom
   ctx.beginPath();
   ctx.arc(256, 890, 28, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+  ctx.strokeStyle = 'rgba(139, 92, 246, 0.55)';
   ctx.lineWidth = 2;
   ctx.stroke();
 
   ctx.beginPath();
   ctx.arc(256, 890, 16, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+  ctx.strokeStyle = 'rgba(167, 139, 250, 0.32)';
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
@@ -107,7 +106,6 @@ export function createOledScreenTexture(maxAnisotropy: number): THREE.CanvasText
 export function createBackGlassTexture(maxAnisotropy: number): THREE.CanvasTexture {
   const [canvas, ctx] = makeCanvas(512, 1080);
 
-  // Matte obsidian micro-etched glass gradient
   const grad = ctx.createLinearGradient(0, 0, 512, 1080);
   grad.addColorStop(0, '#161a22');
   grad.addColorStop(0.5, '#12161d');
@@ -115,7 +113,6 @@ export function createBackGlassTexture(maxAnisotropy: number): THREE.CanvasTextu
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 512, 1080);
 
-  // Subtle fine micro-grain
   ctx.fillStyle = 'rgba(255, 255, 255, 0.015)';
   for (let i = 0; i < 2400; i++) {
     const x = (i * 73) % 512;
@@ -123,7 +120,6 @@ export function createBackGlassTexture(maxAnisotropy: number): THREE.CanvasTextu
     ctx.fillRect(x, y, 2, 2);
   }
 
-  // Subtle etched alignment emblem
   ctx.save();
   ctx.translate(256, 540);
   ctx.strokeStyle = 'rgba(226, 232, 240, 0.14)';
@@ -131,20 +127,14 @@ export function createBackGlassTexture(maxAnisotropy: number): THREE.CanvasTextu
   ctx.beginPath();
   ctx.arc(0, 0, 34, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(-14, -8);
-  ctx.lineTo(0, 12);
-  ctx.lineTo(14, -8);
-  ctx.stroke();
   ctx.restore();
 
-  // Subtle bottom model mark
-  ctx.fillStyle = 'rgba(203, 213, 225, 0.22)';
+  ctx.fillStyle = 'rgba(203, 213, 225, 0.25)';
   ctx.font = '600 18px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('VISION ONE', 256, 940);
+  ctx.fillText('SAMSUNG', 256, 940);
   ctx.font = '400 11px monospace';
-  ctx.fillText('DESIGNED FOR PRECISION · TITANIUM', 256, 965);
+  ctx.fillText('GALAXY S25 ULTRA · TITANIUM', 256, 965);
 
   return finalizeTexture(canvas, maxAnisotropy, true);
 }
@@ -153,13 +143,11 @@ export function createWirelessCoilTexture(maxAnisotropy: number): THREE.CanvasTe
   const [canvas, ctx] = makeCanvas(512, 512);
   ctx.clearRect(0, 0, 512, 512);
 
-  // Dark ferrite backing disc
   ctx.beginPath();
   ctx.arc(256, 256, 210, 0, Math.PI * 2);
   ctx.fillStyle = '#181c24';
   ctx.fill();
 
-  // Concentric wound copper induction turns
   for (let r = 82; r <= 194; r += 7) {
     ctx.beginPath();
     ctx.arc(256, 256, r, 0, Math.PI * 2);
@@ -168,7 +156,6 @@ export function createWirelessCoilTexture(maxAnisotropy: number): THREE.CanvasTe
     ctx.stroke();
   }
 
-  // Magnetic alignment ring segments
   ctx.strokeStyle = '#64748b';
   ctx.lineWidth = 8;
   ctx.setLineDash([28, 12]);
@@ -177,7 +164,6 @@ export function createWirelessCoilTexture(maxAnisotropy: number): THREE.CanvasTe
   ctx.stroke();
   ctx.setLineDash([]);
 
-  // Bottom alignment pill magnet
   ctx.fillStyle = '#64748b';
   ctx.beginPath();
   ctx.roundRect(246, 466, 20, 42, 8);
@@ -189,7 +175,6 @@ export function createWirelessCoilTexture(maxAnisotropy: number): THREE.CanvasTe
 export function createBatteryLabelTexture(maxAnisotropy: number): THREE.CanvasTexture {
   const [canvas, ctx] = makeCanvas(512, 860);
 
-  // Dark anodized metallic foil pouch
   const bg = ctx.createLinearGradient(0, 0, 512, 860);
   bg.addColorStop(0, '#1e242d');
   bg.addColorStop(0.5, '#171c24');
@@ -197,34 +182,30 @@ export function createBatteryLabelTexture(maxAnisotropy: number): THREE.CanvasTe
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 512, 860);
 
-  // Subtle foil border highlight
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
   ctx.lineWidth = 6;
   ctx.strokeRect(12, 12, 488, 836);
 
-  // Header band
-  ctx.fillStyle = '#0ea5e9';
+  ctx.fillStyle = '#8b5cf6';
   ctx.fillRect(42, 68, 84, 8);
 
   ctx.fillStyle = '#f8fafc';
-  ctx.font = '700 32px sans-serif';
+  ctx.font = '700 28px sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('VISION CELL', 42, 118);
+  ctx.fillText('GALAXY S25 ULTRA', 42, 118);
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = '500 18px monospace';
-  ctx.fillText('SI-C LI-ION POLYMER BATTERY', 42, 148);
+  ctx.fillText('RECHARGEABLE BATTERY', 42, 148);
 
-  // Key capacity callout
   ctx.fillStyle = '#e2e8f0';
   ctx.font = '700 58px sans-serif';
   ctx.fillText('5000 mAh', 42, 246);
 
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillStyle = '#a78bfa';
   ctx.font = '600 22px monospace';
-  ctx.fillText('19.35 Wh  ·  3.87 V NOMINAL', 42, 286);
+  ctx.fillText('45W WIRED · 15W WIRELESS', 42, 286);
 
-  // Technical spec block
   ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -233,11 +214,11 @@ export function createBatteryLabelTexture(maxAnisotropy: number): THREE.CanvasTe
   ctx.stroke();
 
   const lines = [
-    'MODEL: V1-B5000SC',
-    'MAX CHARGE: 4.48 V / 65 W PPS',
-    'CELL: DUAL SILICON-CARBON',
-    'TEMP RANGE: 0°C TO 45°C',
-    'BMS PROTECTION: INTEGRATED',
+    'SAMSUNG GALAXY S25 ULTRA',
+    'CAPACITY: 5000 mAh',
+    'WIRED CHARGING: 45W',
+    'WIRELESS CHARGING: 15W',
+    'IP68 SEALED ENCLOSURE',
   ];
   ctx.fillStyle = '#cbd5e1';
   ctx.font = '500 17px monospace';
@@ -245,7 +226,6 @@ export function createBatteryLabelTexture(maxAnisotropy: number): THREE.CanvasTe
     ctx.fillText(line, 42, 376 + idx * 34);
   });
 
-  // Safety & Recycling geometric badges
   ctx.strokeStyle = 'rgba(203, 213, 225, 0.45)';
   ctx.lineWidth = 2;
   ctx.strokeRect(42, 690, 86, 86);
@@ -258,7 +238,6 @@ export function createBatteryLabelTexture(maxAnisotropy: number): THREE.CanvasTe
   ctx.font = '600 20px monospace';
   ctx.fillText('Li-Ion', 191, 740);
 
-  // Mini QR matrix graphic
   ctx.fillStyle = '#e2e8f0';
   const qrX = 368;
   const qrY = 678;
@@ -276,11 +255,9 @@ export function createBatteryLabelTexture(maxAnisotropy: number): THREE.CanvasTe
 export function createLogicBoardTexture(maxAnisotropy: number): THREE.CanvasTexture {
   const [canvas, ctx] = makeCanvas(512, 768);
 
-  // Matte deep emerald-charcoal solder mask
   ctx.fillStyle = '#0c231c';
   ctx.fillRect(0, 0, 512, 768);
 
-  // Subtle fiberglass weave grid
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
   ctx.lineWidth = 1;
   for (let x = 0; x < 512; x += 16) {
@@ -296,7 +273,6 @@ export function createLogicBoardTexture(maxAnisotropy: number): THREE.CanvasText
     ctx.stroke();
   }
 
-  // Copper/gold PCB signal traces
   ctx.strokeStyle = '#b48a3e';
   ctx.lineWidth = 2;
   for (let i = 0; i < 42; i++) {
@@ -310,7 +286,6 @@ export function createLogicBoardTexture(maxAnisotropy: number): THREE.CanvasText
     ctx.stroke();
   }
 
-  // Gold plated ENIG test pads & vias
   ctx.fillStyle = '#d4af37';
   for (let i = 0; i < 90; i++) {
     const px = 20 + ((i * 61) % 472);
@@ -320,13 +295,12 @@ export function createLogicBoardTexture(maxAnisotropy: number): THREE.CanvasText
     ctx.fill();
   }
 
-  // Silkscreen labels
-  ctx.fillStyle = 'rgba(241, 245, 249, 0.75)';
+  ctx.fillStyle = 'rgba(241, 245, 249, 0.8)';
   ctx.font = '600 18px monospace';
-  ctx.fillText('VISION X1 MAINBOARD', 30, 52);
+  ctx.fillText('GALAXY S25 ULTRA', 30, 52);
   ctx.font = '500 13px monospace';
-  ctx.fillText('12L-HDI · REV 1.4', 30, 74);
-  ctx.fillText('UFS 4.0 · LPDDR5X', 30, 732);
+  ctx.fillText('SNAPDRAGON 8 ELITE', 30, 74);
+  ctx.fillText('12GB RAM · ONE UI 7', 30, 732);
 
   return finalizeTexture(canvas, maxAnisotropy, true);
 }
@@ -337,22 +311,22 @@ export function createSoCChipTexture(maxAnisotropy: number): THREE.CanvasTexture
   ctx.fillStyle = '#181b20';
   ctx.fillRect(0, 0, 256, 256);
 
-  ctx.strokeStyle = '#38bdf8';
+  ctx.strokeStyle = '#8b5cf6';
   ctx.lineWidth = 3;
   ctx.strokeRect(14, 14, 228, 228);
 
   ctx.fillStyle = '#e2e8f0';
-  ctx.font = '700 28px sans-serif';
+  ctx.font = '700 24px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('VISION X1', 128, 108);
+  ctx.fillText('SD 8 ELITE', 128, 108);
 
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillStyle = '#a78bfa';
   ctx.font = '600 17px monospace';
-  ctx.fillText('8-CORE · 3NM', 128, 142);
+  ctx.fillText('FOR GALAXY', 128, 142);
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = '500 14px monospace';
-  ctx.fillText('12GB LPDDR5X PoP', 128, 174);
+  ctx.fillText('12GB RAM', 128, 174);
 
   return finalizeTexture(canvas, maxAnisotropy, true);
 }

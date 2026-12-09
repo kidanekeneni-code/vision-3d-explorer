@@ -1,8 +1,9 @@
 import * as THREE from 'three';
+import { createGenericBoardTexture } from './extraTextures';
 import { BuiltDevice, createPartRegistrar } from './laptopBuilder';
 
 export function buildProceduralLamp(
-  _maxAnisotropy: number,
+  maxAnisotropy: number,
   isSoftwareGl: boolean
 ): BuiltDevice {
   const root = new THREE.Group();
@@ -16,6 +17,14 @@ export function buildProceduralLamp(
     disposables.push(m);
     return m;
   };
+  const trackTex = <T extends THREE.Texture>(t: T): T => {
+    disposables.push(t);
+    return t;
+  };
+
+  const driverTex = trackTex(
+    createGenericBoardTexture(maxAnisotropy, 'HUE E27 DRIVER', '230V AC · CONSTANT CURRENT')
+  );
 
   const { layerList, registerPart } = createPartRegistrar(
     root,
@@ -24,288 +33,247 @@ export function buildProceduralLamp(
     trackMat
   );
 
-  const aluminumMat = trackMat(
-    new THREE.MeshStandardMaterial({
-      color: 0x2a3342,
-      metalness: 0.84,
+  const frostedGlassMat = trackMat(
+    new THREE.MeshPhysicalMaterial({
+      color: 0xf8fafc,
+      emissive: 0xa78bfa,
+      emissiveIntensity: 0.25,
+      transparent: true,
+      opacity: 0.56,
       roughness: 0.28,
-    })
-  );
-  const brightSteelMat = trackMat(
-    new THREE.MeshStandardMaterial({
-      color: 0xa6b3c4,
-      metalness: 0.92,
-      roughness: 0.2,
-    })
-  );
-  const darkMatteMat = trackMat(
-    new THREE.MeshStandardMaterial({
-      color: 0x11151d,
-      metalness: 0.25,
-      roughness: 0.72,
-    })
-  );
-  const ledEmissiveMat = trackMat(
-    new THREE.MeshStandardMaterial({
-      color: 0xfff7e6,
-      emissive: 0xfde68a,
-      emissiveIntensity: 1.05,
-      metalness: 0.1,
-      roughness: 0.2,
+      depthWrite: false,
     })
   );
   const diffuserMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0xf8fafc,
-      emissive: 0xfef3c7,
+      color: 0xfef3c7,
+      emissive: 0xfbbf24,
       emissiveIntensity: 0.35,
       transparent: true,
-      opacity: 0.62,
-      roughness: 0.32,
+      opacity: 0.64,
+      roughness: 0.38,
       depthWrite: false,
     })
   );
-  const mcpcbMat = trackMat(
+  const whiteBodyMat = trackMat(
     new THREE.MeshStandardMaterial({
       color: 0xe2e8f0,
-      metalness: 0.35,
-      roughness: 0.4,
+      metalness: 0.12,
+      roughness: 0.32,
     })
   );
-  const cyanAccentMat = trackMat(
+  const aluminumMat = trackMat(
+    new THREE.MeshPhysicalMaterial({
+      color: 0x9aa6b8,
+      metalness: 0.88,
+      roughness: 0.24,
+    })
+  );
+  const nickelThreadMat = trackMat(
+    new THREE.MeshStandardMaterial({
+      color: 0xcbd5e1,
+      metalness: 0.92,
+      roughness: 0.2,
+    })
+  );
+  const brassContactMat = trackMat(
+    new THREE.MeshStandardMaterial({
+      color: 0xeab308,
+      metalness: 0.9,
+      roughness: 0.22,
+    })
+  );
+  const darkInsulatorMat = trackMat(
+    new THREE.MeshStandardMaterial({
+      color: 0x11151d,
+      roughness: 0.65,
+      metalness: 0.1,
+    })
+  );
+  const rgbLedMat = trackMat(
+    new THREE.MeshStandardMaterial({
+      color: 0xfff7e6,
+      emissive: 0xfde047,
+      emissiveIntensity: 1.0,
+      roughness: 0.2,
+    })
+  );
+  const cyanLedMat = trackMat(
     new THREE.MeshStandardMaterial({
       color: 0x38bdf8,
       emissive: 0x0ea5e9,
-      emissiveIntensity: 0.65,
-      metalness: 0.4,
-      roughness: 0.25,
+      emissiveIntensity: 0.85,
+      roughness: 0.2,
     })
   );
 
-  // 1. Lamp Base (Weighted aluminum cylinder + non-slip pad)
-  registerPart('lamp-base', [0, -0.92, 0], [0, -0.58, 0], (_g, addMesh) => {
-    const disc = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.68, 0.72, 0.14, 42)),
-      aluminumMat
-    );
-    addMesh(disc, true);
+  // Philips Hue White and Color Ambiance E27 smart bulb centered at X = -0.35, plus Hue Bridge at X = +1.05
 
-    const rubberFoot = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.71, 0.71, 0.03, 42)),
-      darkMatteMat
+  // 1. Frosted A60 Outer Bulb Dome
+  registerPart('lamp-bulb-glass', [-0.35, 0.52, 0], [-0.35, 1.24, 0], (_g, addMesh) => {
+    const dome = new THREE.Mesh(
+      trackGeo(new THREE.SphereGeometry(0.66, 36, 28, 0, Math.PI * 2, 0, Math.PI * 0.68)),
+      frostedGlassMat
     );
-    rubberFoot.position.y = -0.075;
-    addMesh(rubberFoot);
-
-    const chamferRing = new THREE.Mesh(
-      trackGeo(new THREE.TorusGeometry(0.67, 0.015, 10, 42)),
-      brightSteelMat
-    );
-    chamferRing.rotation.x = Math.PI / 2;
-    chamferRing.position.y = 0.068;
-    addMesh(chamferRing);
+    addMesh(dome, true);
   });
 
-  // 2. Lamp Arm (Dual articulated aluminum struts)
-  registerPart('lamp-arm', [0, 0, 0], [-0.68, 0.28, 0], (_g, addMesh) => {
-    // Lower twin-bar riser
-    [-0.045, 0.045].forEach((zOff) => {
-      const lowerStrut = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(0.065, 1.15, 0.032)),
-        aluminumMat
-      );
-      lowerStrut.position.set(-0.36, -0.28, zOff);
-      lowerStrut.rotation.z = 0.24;
-      addMesh(lowerStrut, true);
-    });
-
-    // Upper forward boom
-    const upperBoom = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(1.12, 0.055, 0.075)),
-      aluminumMat
+  // 2. Internal Optical Mixing Diffuser Dome
+  registerPart('lamp-shade', [-0.35, 0.44, 0], [-0.35, 0.92, 0.45], (_g, addMesh) => {
+    const innerOptic = new THREE.Mesh(
+      trackGeo(new THREE.SphereGeometry(0.46, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.58)),
+      diffuserMat
     );
-    upperBoom.position.set(0.02, 0.62, 0);
-    upperBoom.rotation.z = 0.54;
-    addMesh(upperBoom, true);
+    addMesh(innerOptic, true);
   });
 
-  // 3. Lamp Head (Finned aluminum LED chassis)
-  registerPart('lamp-head', [0.58, 0.92, 0], [0.55, 0.85, 0], (_g, addMesh) => {
-    const body = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.92, 0.075, 0.24)),
-      aluminumMat
-    );
-    addMesh(body, true);
-
-    for (let i = -5; i <= 5; i++) {
-      const fin = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(0.035, 0.025, 0.2)),
-        brightSteelMat
-      );
-      fin.position.set(i * 0.072, 0.046, 0);
-      addMesh(fin);
-    }
-  });
-
-  // 4. LED Bulb / Panel (MCPCB + dual-CCT emitters)
-  registerPart('lamp-led-panel', [0.58, 0.86, 0], [0.78, 0.34, 0], (_g, addMesh) => {
+  // 3. RGB + Dual-CCT LED Array MCPCB
+  registerPart('lamp-led-panel', [-0.35, 0.2, 0], [-0.35, 0.62, 0], (_g, addMesh) => {
     const board = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.84, 0.018, 0.18)),
-      mcpcbMat
+      trackGeo(new THREE.CylinderGeometry(0.44, 0.44, 0.04, 32)),
+      whiteBodyMat
     );
     addMesh(board, true);
 
-    for (let r = -1; r <= 1; r += 2) {
-      for (let c = -5; c <= 5; c++) {
-        const die = new THREE.Mesh(
-          trackGeo(new THREE.BoxGeometry(0.04, 0.012, 0.035)),
-          ledEmissiveMat
-        );
-        die.position.set(c * 0.07, -0.012, r * 0.042);
-        addMesh(die);
-      }
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const emitter = new THREE.Mesh(
+        trackGeo(new THREE.BoxGeometry(0.08, 0.025, 0.08)),
+        i % 2 === 0 ? rgbLedMat : cyanLedMat
+      );
+      emitter.position.set(Math.cos(a) * 0.24, 0.032, Math.sin(a) * 0.24);
+      addMesh(emitter);
     }
   });
 
-  // 5. Power Switch (Illuminated tactile base button)
-  registerPart('lamp-power-switch', [-0.26, -0.83, 0.34], [-0.32, -0.65, 0.82], (_g, addMesh) => {
-    const bezel = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.078, 0.082, 0.03, 24)),
-      brightSteelMat
+  // 4. Precision Color-Mixing Controller Chip
+  registerPart('lamp-color-chip', [-0.35, 0.16, 0], [-0.88, 0.34, 0.32], (_g, addMesh) => {
+    const ic = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.16, 0.045, 0.16)),
+      darkInsulatorMat
     );
-    addMesh(bezel, true);
+    addMesh(ic, true);
 
-    const cap = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.062, 0.062, 0.036, 24)),
-      darkMatteMat
+    const leadFrame = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.2, 0.02, 0.2)),
+      brassContactMat
     );
-    cap.position.y = 0.012;
-    addMesh(cap);
-
-    const ring = new THREE.Mesh(
-      trackGeo(new THREE.TorusGeometry(0.064, 0.008, 8, 24)),
-      cyanAccentMat
-    );
-    ring.rotation.x = Math.PI / 2;
-    ring.position.y = 0.025;
-    addMesh(ring);
+    leadFrame.position.y = -0.01;
+    addMesh(leadFrame);
   });
 
-  // 6. Power Cable (Braided 24V cord)
-  registerPart('lamp-power-cable', [0, -0.94, 0], [-1.05, -0.42, -0.45], (_g, addMesh) => {
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.68, 0, -0.06),
-      new THREE.Vector3(-0.98, -0.03, -0.22),
-      new THREE.Vector3(-1.26, -0.04, 0.08),
-      new THREE.Vector3(-1.52, -0.04, -0.18),
-    ]);
-    const cord = new THREE.Mesh(
-      trackGeo(new THREE.TubeGeometry(curve, 32, 0.024, 10, false)),
-      darkMatteMat
+  // 5. Zigbee & Bluetooth LE Dual Wireless Module
+  registerPart('lamp-wireless-module', [-0.35, -0.04, 0.12], [-0.95, 0.04, 0.48], (_g, addMesh) => {
+    const rfBoard = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.32, 0.28, 0.04)),
+      trackMat(new THREE.MeshStandardMaterial({ color: 0x0f2738, roughness: 0.4 }))
     );
-    addMesh(cord, true);
+    addMesh(rfBoard, true);
 
-    const grommet = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.042, 0.042, 0.08, 12)),
-      brightSteelMat
+    const ant = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.24, 0.06, 0.02)),
+      brassContactMat
     );
-    grommet.rotation.z = Math.PI / 2;
-    grommet.position.set(-0.68, 0, -0.06);
-    addMesh(grommet);
+    ant.position.y = 0.16;
+    addMesh(ant);
   });
 
-  // 7. Shade (Micro-prismatic diffuser + glare baffle cowl)
-  registerPart('lamp-shade', [0.58, 0.8, 0], [0.95, -0.16, 0], (_g, addMesh) => {
-    const diffuser = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.86, 0.025, 0.2)),
-      diffuserMat
+  // 6. Constant-Current AC/DC Power Driver Board
+  registerPart('lamp-driver-board', [-0.35, -0.24, -0.04], [0.22, -0.18, 0.35], (_g, addMesh) => {
+    const pcb = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.38, 0.42, 0.05)),
+      trackMat(new THREE.MeshStandardMaterial({ map: driverTex, roughness: 0.45, metalness: 0.25 }))
     );
-    addMesh(diffuser, true);
+    addMesh(pcb, true);
 
-    [-0.115, 0.115].forEach((zOff) => {
-      const baffle = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(0.9, 0.058, 0.02)),
-        darkMatteMat
-      );
-      baffle.position.set(0, -0.01, zOff);
-      addMesh(baffle);
-    });
+    const capacitor = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.08, 0.08, 0.24, 16)),
+      darkInsulatorMat
+    );
+    capacitor.position.set(-0.08, 0.02, 0.1);
+    addMesh(capacitor, true);
   });
 
-  // 8. Hinge / Joint (3 machined stainless friction clutches)
-  registerPart('lamp-hinge', [0, 0, 0], [-0.25, 0.68, -0.82], (_g, addMesh) => {
-    const buildJoint = (x: number, y: number, w: number) => {
-      const barrel = new THREE.Mesh(
-        trackGeo(new THREE.CylinderGeometry(0.055, 0.055, w, 20)),
-        brightSteelMat
-      );
-      barrel.rotation.x = Math.PI / 2;
-      barrel.position.set(x, y, 0);
-      addMesh(barrel, true);
-
-      [-w / 2 - 0.01, w / 2 + 0.01].forEach((zEnd) => {
-        const cap = new THREE.Mesh(
-          trackGeo(new THREE.CylinderGeometry(0.036, 0.036, 0.018, 14)),
-          aluminumMat
-        );
-        cap.rotation.x = Math.PI / 2;
-        cap.position.set(x, y, zEnd);
-        addMesh(cap);
-      });
-    };
-
-    buildJoint(-0.48, -0.8, 0.16);
-    buildJoint(-0.24, 0.3, 0.14);
-    buildJoint(0.24, 0.88, 0.14);
-  });
-
-  // 9. USB Charging Port
-  registerPart('lamp-usb-port', [0.44, -0.92, 0.5], [0.68, -0.64, 0.72], (_g, addMesh) => {
-    const housing = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.14, 0.065, 0.12)),
-      brightSteelMat
+  // 7. Thermal Aluminum & Polycarbonate Heatsink Collar
+  registerPart('lamp-head', [-0.35, -0.16, 0], [-0.35, -0.16, -0.68], (_g, addMesh) => {
+    const collar = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.56, 0.34, 0.56, 36)),
+      whiteBodyMat
     );
-    housing.rotation.y = 0.75;
-    addMesh(housing, true);
+    addMesh(collar, true);
 
-    const cavity = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.1, 0.03, 0.06)),
-      darkMatteMat
-    );
-    cavity.rotation.y = 0.75;
-    cavity.position.set(0.02, 0, 0.02);
-    addMesh(cavity);
-
-    const tongue = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.08, 0.01, 0.04)),
-      cyanAccentMat
-    );
-    tongue.rotation.y = 0.75;
-    tongue.position.set(0.02, 0, 0.02);
-    addMesh(tongue);
-  });
-
-  // 10. Dimmer Control (Knurled rotary encoder dial)
-  registerPart('lamp-dimmer', [0.22, -0.82, 0.28], [0.32, -0.22, 0.92], (_g, addMesh) => {
-    const knob = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.115, 0.125, 0.09, 32)),
-      brightSteelMat
-    );
-    addMesh(knob, true);
-
-    const topCap = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.105, 0.105, 0.015, 32)),
+    const silverRing = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.58, 0.56, 0.08, 36)),
       aluminumMat
     );
-    topCap.position.y = 0.048;
-    addMesh(topCap);
+    silverRing.position.y = 0.28;
+    addMesh(silverRing, true);
+  });
 
-    const indicator = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.016, 0.016, 0.05)),
-      cyanAccentMat
+  // 8. E27 Edison Screw Threaded Base
+  registerPart('lamp-base', [-0.35, -0.66, 0], [-0.35, -0.82, 0], (_g, addMesh) => {
+    const cylinder = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.28, 0.27, 0.42, 32)),
+      nickelThreadMat
     );
-    indicator.position.set(0, 0.056, 0.055);
-    addMesh(indicator);
+    addMesh(cylinder, true);
+
+    for (let t = -2; t <= 2; t++) {
+      const thread = new THREE.Mesh(
+        trackGeo(new THREE.TorusGeometry(0.285, 0.022, 10, 32)),
+        nickelThreadMat
+      );
+      thread.rotation.x = Math.PI / 2;
+      thread.position.y = t * 0.068;
+      addMesh(thread);
+    }
+  });
+
+  // 9. Bottom AC Power Eyelet Contact & Insulator
+  registerPart('lamp-power-contacts', [-0.35, -0.94, 0], [-0.35, -1.32, 0], (_g, addMesh) => {
+    const insulator = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.25, 0.14, 0.12, 24)),
+      darkInsulatorMat
+    );
+    addMesh(insulator, true);
+
+    const solderEyelet = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.11, 0.09, 0.06, 20)),
+      brassContactMat
+    );
+    solderEyelet.position.y = -0.07;
+    addMesh(solderEyelet, true);
+  });
+
+  // 10. Optional Philips Hue Bridge Accessory (separate white square hub)
+  registerPart('lamp-hue-bridge', [1.18, -0.35, 0], [1.45, -0.35, 0.35], (_g, addMesh) => {
+    const body = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.98, 0.22, 0.98)),
+      whiteBodyMat
+    );
+    addMesh(body, true);
+
+    const centerButton = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.22, 0.22, 0.03, 28)),
+      whiteBodyMat
+    );
+    centerButton.position.y = 0.12;
+    addMesh(centerButton);
+
+    const statusRing = new THREE.Mesh(
+      trackGeo(new THREE.TorusGeometry(0.22, 0.018, 10, 32)),
+      cyanLedMat
+    );
+    statusRing.rotation.x = Math.PI / 2;
+    statusRing.position.y = 0.125;
+    addMesh(statusRing);
+
+    const ethernetPort = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.22, 0.12, 0.08)),
+      darkInsulatorMat
+    );
+    ethernetPort.position.set(0, -0.02, -0.49);
+    addMesh(ethernetPort);
   });
 
   return {

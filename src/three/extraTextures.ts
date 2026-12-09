@@ -24,14 +24,13 @@ export function createLaptopScreenTexture(maxAnisotropy: number): THREE.CanvasTe
   const [canvas, ctx] = makeCanvas(1024, 640);
 
   const bg = ctx.createLinearGradient(0, 0, 1024, 640);
-  bg.addColorStop(0, '#070b12');
-  bg.addColorStop(0.5, '#0e1726');
-  bg.addColorStop(1, '#06090f');
+  bg.addColorStop(0, '#090714');
+  bg.addColorStop(0.5, '#191336');
+  bg.addColorStop(1, '#07090f');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 1024, 640);
 
-  // Subtle architectural grid
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+  ctx.strokeStyle = 'rgba(139, 92, 246, 0.1)';
   ctx.lineWidth = 1;
   for (let x = 0; x <= 1024; x += 64) {
     ctx.beginPath();
@@ -46,36 +45,33 @@ export function createLaptopScreenTexture(maxAnisotropy: number): THREE.CanvasTe
     ctx.stroke();
   }
 
-  // Top bar
   ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
   ctx.fillRect(0, 0, 1024, 34);
   ctx.fillStyle = '#e2e8f0';
   ctx.font = '600 14px sans-serif';
-  ctx.fillText('Vision OS Workstation', 22, 22);
+  ctx.fillText('macOS Sequoia', 22, 22);
   ctx.textAlign = 'right';
   ctx.fillStyle = '#94a3b8';
-  ctx.fillText('M1 12-Core · 120Hz OLED · 98%', 1002, 22);
+  ctx.fillText('Apple M4 · 13.6" Liquid Retina', 1002, 22);
 
-  // Center CAD visualization graphic
   ctx.textAlign = 'center';
   ctx.save();
   ctx.translate(512, 315);
   for (let i = 0; i < 4; i++) {
     ctx.beginPath();
     ctx.arc(0, 0, 68 + i * 38, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(56, 189, 248, ${0.32 - i * 0.06})`;
+    ctx.strokeStyle = `rgba(167, 139, 250, ${0.34 - i * 0.06})`;
     ctx.lineWidth = i === 0 ? 2.5 : 1.2;
     ctx.stroke();
   }
   ctx.fillStyle = '#f8fafc';
   ctx.font = '700 38px sans-serif';
-  ctx.fillText('VISION BOOK 14', 0, -4);
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillText('MacBook Air 13"', 0, -4);
+  ctx.fillStyle = '#a78bfa';
   ctx.font = '500 16px monospace';
-  ctx.fillText('14.2" 3K TANDEM OLED · 2880 × 1800', 0, 28);
+  ctx.fillText('13.6" LIQUID RETINA · 2560 × 1664 · M4', 0, 28);
   ctx.restore();
 
-  // Dock bar
   ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
   ctx.beginPath();
   ctx.roundRect(332, 574, 360, 46, 12);
@@ -84,7 +80,7 @@ export function createLaptopScreenTexture(maxAnisotropy: number): THREE.CanvasTe
   ctx.lineWidth = 1.5;
   ctx.stroke();
   for (let i = 0; i < 6; i++) {
-    ctx.fillStyle = i === 2 ? '#38bdf8' : 'rgba(148, 163, 184, 0.35)';
+    ctx.fillStyle = i === 2 ? '#8b5cf6' : 'rgba(148, 163, 184, 0.35)';
     ctx.beginPath();
     ctx.roundRect(356 + i * 54, 585, 34, 24, 6);
     ctx.fill();
@@ -129,7 +125,6 @@ export function createKeyboardTexture(maxAnisotropy: number): THREE.CanvasTextur
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // Subtle keycap legend glow dot/line
       ctx.fillStyle = 'rgba(226, 232, 240, 0.45)';
       ctx.fillRect(curX + 10, y + 14, Math.min(18, w * 0.35), 3);
 
@@ -145,7 +140,6 @@ export function createLaptopBatteryTexture(maxAnisotropy: number): THREE.CanvasT
   ctx.fillStyle = '#151a22';
   ctx.fillRect(0, 0, 768, 384);
 
-  // 4 segmented pouch ribs
   for (let i = 0; i < 4; i++) {
     const x = 18 + i * 186;
     ctx.fillStyle = '#1b212c';
@@ -156,14 +150,14 @@ export function createLaptopBatteryTexture(maxAnisotropy: number): THREE.CanvasT
   }
 
   ctx.fillStyle = '#f8fafc';
-  ctx.font = '700 34px sans-serif';
-  ctx.fillText('VISION BOOK CELL · 72 Wh', 40, 94);
-  ctx.fillStyle = '#38bdf8';
+  ctx.font = '700 32px sans-serif';
+  ctx.fillText('INTERNAL BATTERY PACK', 40, 94);
+  ctx.fillStyle = '#a78bfa';
   ctx.font = '600 20px monospace';
-  ctx.fillText('4,680 mAh · 15.4 V · 4-CELL SI-CARBON LI-PO', 40, 134);
+  ctx.fillText('RECHARGEABLE LITHIUM-ION CELL', 40, 134);
   ctx.fillStyle = '#94a3b8';
   ctx.font = '500 16px monospace';
-  ctx.fillText('MODEL VB14-72WH · 100W USB-PD FAST CHARGE', 40, 326);
+  ctx.fillText('INTEGRATED POWER MANAGEMENT', 40, 326);
 
   return finalizeTexture(canvas, maxAnisotropy, true);
 }
@@ -217,7 +211,7 @@ export function createGenericBoardTexture(
   ctx.fillStyle = 'rgba(241, 245, 249, 0.82)';
   ctx.font = '700 20px monospace';
   ctx.fillText(title, 28, 44);
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillStyle = '#a78bfa';
   ctx.font = '500 14px monospace';
   ctx.fillText(subtitle, 28, 68);
 
@@ -229,19 +223,19 @@ export function createConsolePsuTexture(maxAnisotropy: number): THREE.CanvasText
   ctx.fillStyle = '#181d26';
   ctx.fillRect(0, 0, 512, 256);
 
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+  ctx.strokeStyle = 'rgba(139, 92, 246, 0.45)';
   ctx.lineWidth = 3;
   ctx.strokeRect(12, 12, 488, 232);
 
   ctx.fillStyle = '#f8fafc';
   ctx.font = '700 28px sans-serif';
-  ctx.fillText('VISION 350W GaN PSU', 32, 72);
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillText('INTERNAL POWER SUPPLY', 32, 72);
+  ctx.fillStyle = '#a78bfa';
   ctx.font = '600 18px monospace';
-  ctx.fillText('INPUT: 100-240V ~ 50/60Hz', 32, 124);
+  ctx.fillText('POWER CONVERSION STAGE', 32, 124);
   ctx.fillStyle = '#cbd5e1';
   ctx.font = '500 18px monospace';
-  ctx.fillText('OUTPUT: +12V 29.2A · 93% EFF', 32, 164);
+  ctx.fillText('REGULATED DC OUTPUT', 32, 164);
 
   return finalizeTexture(canvas, maxAnisotropy, true);
 }

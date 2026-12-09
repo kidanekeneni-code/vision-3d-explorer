@@ -24,7 +24,7 @@ export function buildProceduralRouter(
   };
 
   const moboTex = trackTex(
-    createGenericBoardTexture(maxAnisotropy, 'VISION AIR BE12000', 'QUAD 2.2GHZ · 1GB DDR4')
+    createGenericBoardTexture(maxAnisotropy, 'ARCHER BE550 BE9300', 'TRI-BAND WI-FI 7 · 5X 2.5G')
   );
   const psuTex = trackTex(createConsolePsuTexture(maxAnisotropy));
   const ledBarTex = trackTex(createRouterStatusBarTexture(maxAnisotropy));
@@ -38,14 +38,22 @@ export function buildProceduralRouter(
 
   const shellMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0x1a1f28,
-      roughness: 0.46,
-      metalness: 0.28,
+      color: 0x161a22,
+      roughness: 0.48,
+      metalness: 0.24,
+    })
+  );
+  const glossAccentMat = trackMat(
+    new THREE.MeshPhysicalMaterial({
+      color: 0x0b0e14,
+      roughness: 0.16,
+      metalness: 0.2,
+      clearcoat: 0.85,
     })
   );
   const aluminumMat = trackMat(
     new THREE.MeshPhysicalMaterial({
-      color: 0x6c7687,
+      color: 0x737d8f,
       metalness: 0.9,
       roughness: 0.24,
       anisotropy: 0.6,
@@ -58,162 +66,197 @@ export function buildProceduralRouter(
       metalness: 0.55,
     })
   );
+  const copperMat = trackMat(
+    new THREE.MeshStandardMaterial({
+      color: 0xc87442,
+      metalness: 0.88,
+      roughness: 0.24,
+    })
+  );
 
-  const buildAntennaBlade = (
-    tiltZ: number,
-    addMesh: (mesh: THREE.Mesh, addEdges?: boolean) => void
-  ) => {
-    const knuckle = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.08, 0.08, 0.16, 18)),
-      aluminumMat
-    );
-    knuckle.rotation.z = Math.PI / 2;
-    knuckle.position.y = -0.78;
-    addMesh(knuckle, true);
-
-    const blade = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.18, 1.56, 0.09)),
+  // 1. Archer BE550 Upright Wedge Enclosure
+  registerPart('air-body', [0, 0.12, 0], [0, 0, 1.1], (_g, addMesh) => {
+    const outerWedge = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.92, 2.38, 1.88)),
       shellMat
     );
-    blade.rotation.z = tiltZ;
-    addMesh(blade, true);
-
-    const accentStripe = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.04, 0.95, 0.095)),
-      trackMat(new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.28 }))
-    );
-    accentStripe.rotation.z = tiltZ;
-    accentStripe.position.y = 0.1;
-    addMesh(accentStripe);
-  };
-
-  // 1. Router Body
-  registerPart('air-body', [0, 0, 0], [0, -0.82, 0], (_g, addMesh) => {
-    const topLid = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(3.15, 0.12, 1.85)),
-      shellMat
-    );
-    topLid.position.y = 0.24;
-    addMesh(topLid, true);
-
-    const lowerBase = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(3.15, 0.1, 1.85)),
-      shellMat
-    );
-    lowerBase.position.y = -0.24;
-    addMesh(lowerBase, true);
+    outerWedge.rotation.x = -0.05;
+    addMesh(outerWedge, true);
 
     const frontTrim = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(3.15, 0.38, 0.08)),
-      aluminumMat
+      trackGeo(new THREE.BoxGeometry(0.28, 2.34, 0.08)),
+      glossAccentMat
     );
-    frontTrim.position.set(0, 0, 0.9);
-    addMesh(frontTrim);
+    frontTrim.position.set(0, 0, 0.94);
+    frontTrim.rotation.x = -0.05;
+    addMesh(frontTrim, true);
+
+    const baseFoot = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(1.06, 0.08, 1.98)),
+      darkMetalMat
+    );
+    baseFoot.position.set(0, -1.2, 0.02);
+    addMesh(baseFoot, true);
   });
 
-  // 2–4. Three External Antennas
-  registerPart('air-antenna-1', [-1.14, 0.92, -0.78], [-0.55, 0.95, -0.38], (_g, addMesh) => {
-    buildAntennaBlade(0.22, addMesh);
-  });
-  registerPart('air-antenna-2', [0, 0.96, -0.82], [0, 1.05, -0.38], (_g, addMesh) => {
-    buildAntennaBlade(0, addMesh);
-  });
-  registerPart('air-antenna-3', [1.14, 0.92, -0.78], [0.55, 0.95, -0.38], (_g, addMesh) => {
-    buildAntennaBlade(-0.22, addMesh);
+  // 2. 6 Internal High-Gain Wi-Fi 7 Antenna Blades
+  registerPart('air-antennas', [0, 0.68, 0.1], [0, 1.18, 0.1], (_g, addMesh) => {
+    const offsets: [number, number, number][] = [
+      [-0.28, -0.52, 0.14],
+      [0.28, -0.52, -0.14],
+      [-0.28, 0.02, 0.1],
+      [0.28, 0.02, -0.1],
+      [-0.24, 0.56, 0.08],
+      [0.24, 0.56, -0.08],
+    ];
+    offsets.forEach(([ax, az, tiltZ]) => {
+      const pcbBlade = new THREE.Mesh(
+        trackGeo(new THREE.BoxGeometry(0.05, 0.72, 0.24)),
+        copperMat
+      );
+      pcbBlade.position.set(ax, 0, az);
+      pcbBlade.rotation.z = tiltZ;
+      addMesh(pcbBlade, true);
+    });
   });
 
-  // 5. Motherboard / Processor
-  registerPart('air-motherboard', [0, 0.02, 0.06], [0, 0.45, 0.15], (_g, addMesh) => {
+  // 3. Main Logic Board & Network Processor
+  registerPart('air-motherboard', [0, -0.04, 0.04], [-0.95, 0.02, 0.04], (_g, addMesh) => {
     const pcb = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(2.72, 0.05, 1.48)),
+      trackGeo(new THREE.BoxGeometry(0.06, 1.75, 1.48)),
       trackMat(new THREE.MeshStandardMaterial({ map: moboTex, roughness: 0.48, metalness: 0.3 }))
     );
     addMesh(pcb, true);
 
     const heatsink = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(1.15, 0.14, 0.72)),
-      darkMetalMat
+      trackGeo(new THREE.BoxGeometry(0.14, 0.88, 0.72)),
+      aluminumMat
     );
-    heatsink.position.set(-0.25, 0.09, 0.2);
+    heatsink.position.set(-0.08, -0.1, 0.12);
     addMesh(heatsink, true);
   });
 
-  // 6. Wi-Fi Radio Module
-  registerPart('air-wifi-radio', [0, 0.14, -0.34], [0, 0.95, 0.35], (_g, addMesh) => {
-    [-0.78, 0, 0.78].forEach((rx) => {
+  // 4. Tri-Band Wi-Fi 7 Radio Front-End (2.4 / 5 / 6 GHz)
+  registerPart('air-wifi-radio', [0.16, 0.18, 0.18], [0.92, 0.24, 0.25], (_g, addMesh) => {
+    [-0.45, 0, 0.45].forEach((rz) => {
       const rfCan = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(0.64, 0.1, 0.44)),
+        trackGeo(new THREE.BoxGeometry(0.1, 0.54, 0.36)),
         aluminumMat
       );
-      rfCan.position.x = rx;
+      rfCan.position.z = rz;
       addMesh(rfCan, true);
     });
   });
 
-  // 7. Ethernet Ports (1× 10GbE WAN + 4× 2.5GbE LAN)
-  registerPart('air-ethernet-ports', [-0.28, -0.02, -0.78], [-0.28, -0.15, -1.08], (_g, addMesh) => {
+  // 5. 5× 2.5GbE WAN/LAN + USB 3.0 Port Array
+  registerPart('air-ethernet-ports', [0, -0.45, -0.84], [0, -0.45, -1.32], (_g, addMesh) => {
     for (let i = 0; i < 5; i++) {
       const isWan = i === 0;
       const cage = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(0.26, 0.22, 0.3)),
+        trackGeo(new THREE.BoxGeometry(0.24, 0.22, 0.26)),
         isWan
-          ? trackMat(new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.7, roughness: 0.28 }))
+          ? trackMat(
+              new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.7, roughness: 0.28 })
+            )
           : aluminumMat
       );
-      cage.position.x = -0.68 + i * 0.34;
+      cage.position.set(0, -0.48 + i * 0.26, 0);
       addMesh(cage, true);
     }
+
+    const usbPort = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.12, 0.24, 0.22)),
+      trackMat(new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.3 }))
+    );
+    usbPort.position.set(0, 0.84, 0);
+    addMesh(usbPort, true);
   });
 
-  // 8. Power Supply (48W Low-Ripple DC Stage)
-  registerPart('air-psu', [1.02, -0.02, -0.58], [0.85, -0.15, -0.68], (_g, addMesh) => {
+  // 6. Power Delivery Stage & DC Input
+  registerPart('air-psu', [0, -0.92, -0.42], [0.68, -0.95, -0.78], (_g, addMesh) => {
     const board = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.54, 0.08, 0.54)),
+      trackGeo(new THREE.BoxGeometry(0.38, 0.36, 0.54)),
       trackMat(new THREE.MeshStandardMaterial({ map: psuTex, roughness: 0.46, metalness: 0.25 }))
     );
     addMesh(board, true);
 
     const dcJack = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.08, 0.08, 0.18, 16)),
+      trackGeo(new THREE.CylinderGeometry(0.075, 0.075, 0.18, 16)),
       darkMetalMat
     );
     dcJack.rotation.x = Math.PI / 2;
-    dcJack.position.set(0.14, 0.05, -0.26);
+    dcJack.position.set(0, -0.05, -0.32);
     addMesh(dcJack);
   });
 
-  // 9. LED Indicators
-  registerPart('air-led-indicators', [0, -0.02, 0.96], [0, 0.1, 1.18], (_g, addMesh) => {
+  // 7. Slim Vertical Front LED Status Bar
+  registerPart('air-led-indicators', [0, 0.16, 0.99], [0, 0.16, 1.38], (_g, addMesh) => {
     const lightBar = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(1.85, 0.14, 0.06)),
+      trackGeo(new THREE.BoxGeometry(0.08, 1.48, 0.05)),
       trackMat(
         new THREE.MeshStandardMaterial({
           map: ledBarTex,
           emissive: 0xffffff,
           emissiveMap: ledBarTex,
-          emissiveIntensity: 0.5,
+          emissiveIntensity: 0.55,
           roughness: 0.2,
         })
       )
     );
+    lightBar.rotation.x = -0.05;
     addMesh(lightBar, true);
   });
 
-  // 10. Power Button & WPS Control Tab
-  registerPart('air-power-button', [0.72, 0.04, -0.88], [0.68, 0.16, -1.08], (_g, addMesh) => {
-    const powerRocker = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.18, 0.14, 0.1)),
+  // 8. Top & Side Cooling Louvers
+  registerPart('air-cooling-vents', [0, 1.32, 0], [0, 1.56, 0], (_g, addMesh) => {
+    for (let i = -4; i <= 4; i++) {
+      const fin = new THREE.Mesh(
+        trackGeo(new THREE.BoxGeometry(0.76, 0.06, 0.06)),
+        darkMetalMat
+      );
+      fin.position.set(0, 0, i * 0.16);
+      addMesh(fin, true);
+    }
+  });
+
+  // 9. Rear WPS / Wi-Fi / LED / Reset Buttons
+  registerPart('air-reset-button', [0.22, -0.78, -0.88], [0.48, -0.78, -1.25], (_g, addMesh) => {
+    const plate = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.18, 0.56, 0.08)),
+      darkMetalMat
+    );
+    addMesh(plate, true);
+
+    [0.16, 0, -0.16].forEach((by, idx) => {
+      const btn = new THREE.Mesh(
+        trackGeo(new THREE.CylinderGeometry(0.045, 0.045, 0.09, 14)),
+        idx === 0
+          ? trackMat(new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 }))
+          : aluminumMat
+      );
+      btn.rotation.x = Math.PI / 2;
+      btn.position.set(0, by, -0.04);
+      addMesh(btn);
+    });
+  });
+
+  // 10. Rear Keyhole Wall-Mount Slots
+  registerPart('air-wall-mount', [-0.28, 0.25, -0.96], [-0.48, 0.25, -1.42], (_g, addMesh) => {
+    const mountPlate = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.38, 1.24, 0.05)),
       aluminumMat
     );
-    addMesh(powerRocker, true);
+    addMesh(mountPlate, true);
 
-    const wpsBtn = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.06, 0.06, 0.1, 16)),
-      trackMat(new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 }))
-    );
-    wpsBtn.rotation.x = Math.PI / 2;
-    wpsBtn.position.x = -0.22;
-    addMesh(wpsBtn, true);
+    [-0.36, 0.36].forEach((ky) => {
+      const slot = new THREE.Mesh(
+        trackGeo(new THREE.CylinderGeometry(0.065, 0.065, 0.06, 16)),
+        darkMetalMat
+      );
+      slot.rotation.x = Math.PI / 2;
+      slot.position.set(0, ky, -0.01);
+      addMesh(slot);
+    });
   });
 
   return {

@@ -23,7 +23,7 @@ export function buildProceduralCar(
   };
 
   const inverterTex = trackTex(
-    createGenericBoardTexture(maxAnisotropy, 'VISION EV SiC INVERTER', '800V · 320 kW DRIVE')
+    createGenericBoardTexture(maxAnisotropy, 'MODEL 3 AWD DRIVE', 'DUAL MOTOR · AUTOPILOT')
   );
 
   const { layerList, registerPart } = createPartRegistrar(
@@ -134,8 +134,8 @@ export function buildProceduralCar(
   const dashScreenMat = trackMat(
     new THREE.MeshStandardMaterial({
       color: 0x0f172a,
-      emissive: 0x0284c7,
-      emissiveIntensity: 0.45,
+      emissive: 0x38bdf8,
+      emissiveIntensity: 0.55,
       metalness: 0.2,
       roughness: 0.15,
     })
@@ -148,8 +148,8 @@ export function buildProceduralCar(
     })
   );
 
-  // 1. Body / Chassis (Fastback EV side profile extruded along Z)
-  registerPart('car-body-chassis', [0, 0, 0], [0, 0.78, 0], (_g, addMesh) => {
+  // 1. Body / Chassis (Model 3 Highland profile + lighting + interior seating)
+  registerPart('car-body-chassis', [0, 0, 0], [0, 0.82, 0], (_g, addMesh) => {
     const profile = new THREE.Shape();
     profile.moveTo(-1.95, -0.22);
     profile.lineTo(1.96, -0.22);
@@ -174,22 +174,12 @@ export function buildProceduralCar(
     bodyGeo.translate(0, 0, -0.78);
     addMesh(new THREE.Mesh(bodyGeo, paintMat), true);
 
-    // Lower matte aero skirts & front splitter
-    const underGeo = trackGeo(new THREE.BoxGeometry(4.12, 0.08, 1.64));
-    const under = new THREE.Mesh(underGeo, darkTrimMat);
+    const under = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(4.12, 0.08, 1.64)),
+      darkTrimMat
+    );
     under.position.set(0.02, -0.24, 0);
     addMesh(under);
-
-    // Front splitter lip & rear diffuser
-    const splitterGeo = trackGeo(new THREE.BoxGeometry(0.22, 0.04, 1.58));
-    const splitter = new THREE.Mesh(splitterGeo, darkTrimMat);
-    splitter.position.set(2.05, -0.25, 0);
-    addMesh(splitter);
-
-    const diffuserGeo = trackGeo(new THREE.BoxGeometry(0.2, 0.09, 1.48));
-    const diffuser = new THREE.Mesh(diffuserGeo, darkTrimMat);
-    diffuser.position.set(-1.96, -0.21, 0);
-    addMesh(diffuser);
 
     // Side mirrors
     [-0.86, 0.86].forEach((zPos) => {
@@ -200,6 +190,46 @@ export function buildProceduralCar(
       mirror.position.set(0.68, 0.31, zPos);
       addMesh(mirror);
     });
+
+    // Sleek Matrix LED Headlights & C-shaped Taillights
+    [-0.56, 0.56].forEach((zPos) => {
+      const pod = new THREE.Mesh(
+        trackGeo(new THREE.BoxGeometry(0.14, 0.06, 0.34)),
+        headlightMat
+      );
+      pod.position.set(1.94, 0.06, zPos);
+      pod.rotation.y = zPos > 0 ? -0.22 : 0.22;
+      addMesh(pod);
+
+      const tail = new THREE.Mesh(
+        trackGeo(new THREE.BoxGeometry(0.08, 0.05, 0.34)),
+        taillightMat
+      );
+      tail.position.set(-1.98, 0.12, zPos);
+      addMesh(tail);
+    });
+
+    // Minimalist Cabin Seats & Center Console
+    const buildSeat = (x: number, z: number) => {
+      const cushion = new THREE.Mesh(
+        trackGeo(new THREE.BoxGeometry(0.42, 0.1, 0.42)),
+        seatMat
+      );
+      cushion.position.set(x, -0.02, z);
+      addMesh(cushion);
+
+      const backrest = new THREE.Mesh(
+        trackGeo(new THREE.BoxGeometry(0.12, 0.46, 0.4)),
+        seatMat
+      );
+      backrest.position.set(x - 0.17, 0.22, z);
+      backrest.rotation.z = 0.22;
+      addMesh(backrest);
+    };
+    buildSeat(0.12, -0.36);
+    buildSeat(0.12, 0.36);
+    buildSeat(-0.62, -0.36);
+    buildSeat(-0.62, 0.36);
   });
 
   const buildWheelPair = (
@@ -244,17 +274,8 @@ export function buildProceduralCar(
         spoke.rotation.z = (i * Math.PI) / 5;
         addMesh(spoke);
       }
-
-      const cap = new THREE.Mesh(
-        trackGeo(new THREE.CylinderGeometry(0.055, 0.055, 0.03, 16)),
-        caliperMat
-      );
-      cap.rotation.x = Math.PI / 2;
-      cap.position.set(xPos, -0.26, zSide + sign * 0.125);
-      addMesh(cap);
     });
 
-    // Axle cross shaft
     const axle = new THREE.Mesh(
       trackGeo(new THREE.CylinderGeometry(0.04, 0.04, 1.48, 12)),
       darkAlloyMat
@@ -274,7 +295,7 @@ export function buildProceduralCar(
     buildWheelPair(-1.26, g, addMesh);
   });
 
-  // 4. Battery Pack (Skateboard 82 kWh pack)
+  // 4. Underfloor Structural High-Voltage Battery Pack
   registerPart('car-battery-pack', [0, -0.22, 0], [0, -0.92, 0], (_g, addMesh) => {
     const tray = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(1.86, 0.1, 1.24)),
@@ -299,8 +320,27 @@ export function buildProceduralCar(
     addMesh(busbar);
   });
 
-  // 5. Electric Motor & Inverter
-  registerPart('car-electric-motor', [-1.24, -0.14, 0], [-1.22, 0.16, 0], (_g, addMesh) => {
+  // 5. Front Electric Motor (AWD Induction Unit)
+  registerPart('car-front-motor', [1.24, -0.14, 0], [1.24, 0.16, 0], (_g, addMesh) => {
+    const stator = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.16, 0.16, 0.4, 24)),
+      alloyMat
+    );
+    stator.rotation.x = Math.PI / 2;
+    addMesh(stator, true);
+
+    [-0.21, 0.21].forEach((zOff) => {
+      const coil = new THREE.Mesh(
+        trackGeo(new THREE.TorusGeometry(0.11, 0.025, 10, 20)),
+        copperMat
+      );
+      coil.position.z = zOff;
+      addMesh(coil);
+    });
+  });
+
+  // 6. Rear Electric Motor & Inverter
+  registerPart('car-electric-motor', [-1.24, -0.14, 0], [-1.24, 0.16, 0], (_g, addMesh) => {
     const stator = new THREE.Mesh(
       trackGeo(new THREE.CylinderGeometry(0.18, 0.18, 0.44, 24)),
       alloyMat
@@ -308,7 +348,6 @@ export function buildProceduralCar(
     stator.rotation.x = Math.PI / 2;
     addMesh(stator, true);
 
-    // Copper end windings
     [-0.23, 0.23].forEach((zOff) => {
       const coil = new THREE.Mesh(
         trackGeo(new THREE.TorusGeometry(0.12, 0.03, 10, 20)),
@@ -318,18 +357,6 @@ export function buildProceduralCar(
       addMesh(coil);
     });
 
-    // Cooling fins
-    for (let f = -2; f <= 2; f++) {
-      const fin = new THREE.Mesh(
-        trackGeo(new THREE.CylinderGeometry(0.205, 0.205, 0.02, 24)),
-        darkAlloyMat
-      );
-      fin.rotation.x = Math.PI / 2;
-      fin.position.z = f * 0.075;
-      addMesh(fin);
-    }
-
-    // SiC Inverter on top
     const inverter = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.38, 0.1, 0.34)),
       inverterBoardMat
@@ -338,7 +365,25 @@ export function buildProceduralCar(
     addMesh(inverter, true);
   });
 
-  // 6. Windshield / Glass
+  // 7. 15.4-inch Center Touchscreen Display
+  registerPart('car-touchscreen', [0.64, 0.18, 0], [0.72, 0.72, 0.48], (_g, addMesh) => {
+    const bezel = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.05, 0.24, 0.4)),
+      darkTrimMat
+    );
+    bezel.rotation.z = -0.18;
+    addMesh(bezel, true);
+
+    const screen = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.02, 0.21, 0.36)),
+      dashScreenMat
+    );
+    screen.position.x = -0.022;
+    screen.rotation.z = -0.18;
+    addMesh(screen);
+  });
+
+  // 8. Panoramic All-Glass Roof & Windshield
   registerPart('car-windshield-glass', [0, 0.44, 0], [0.16, 1.32, 0], (_g, addMesh) => {
     const windshield = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.86, 0.04, 1.32)),
@@ -365,81 +410,7 @@ export function buildProceduralCar(
     addMesh(rearGlass);
   });
 
-  // 7. Headlights & Rear Lightbar
-  registerPart('car-headlights', [0, 0.06, 0], [1.35, 0.18, 0], (_g, addMesh) => {
-    [-0.56, 0.56].forEach((zPos) => {
-      const pod = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(0.14, 0.075, 0.32)),
-        headlightMat
-      );
-      pod.position.set(1.94, 0.02, zPos);
-      pod.rotation.y = zPos > 0 ? -0.22 : 0.22;
-      addMesh(pod, true);
-    });
-
-    const frontDrl = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.06, 0.028, 1.38)),
-      headlightMat
-    );
-    frontDrl.position.set(2.02, 0.04, 0);
-    addMesh(frontDrl);
-
-    const rearBar = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.06, 0.045, 1.44)),
-      taillightMat
-    );
-    rearBar.position.set(-2.0, 0.08, 0);
-    addMesh(rearBar);
-  });
-
-  // 8. Interior / Seats
-  registerPart('car-interior-seats', [0, 0.08, 0], [0, 0.42, -1.25], (_g, addMesh) => {
-    const buildSeat = (x: number, z: number) => {
-      const cushion = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(0.42, 0.1, 0.42)),
-        seatMat
-      );
-      cushion.position.set(x, -0.08, z);
-      addMesh(cushion, true);
-
-      const backrest = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(0.12, 0.48, 0.4)),
-        seatMat
-      );
-      backrest.position.set(x - 0.17, 0.16, z);
-      backrest.rotation.z = 0.22;
-      addMesh(backrest);
-
-      const headrest = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(0.09, 0.14, 0.2)),
-        darkTrimMat
-      );
-      headrest.position.set(x - 0.22, 0.42, z);
-      addMesh(headrest);
-    };
-
-    buildSeat(0.12, -0.36);
-    buildSeat(0.12, 0.36);
-    buildSeat(-0.62, -0.36);
-    buildSeat(-0.62, 0.36);
-
-    const consoleMesh = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(1.18, 0.16, 0.2)),
-      darkTrimMat
-    );
-    consoleMesh.position.set(0.06, -0.03, 0);
-    addMesh(consoleMesh);
-
-    const centerDisplay = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.05, 0.2, 0.34)),
-      dashScreenMat
-    );
-    centerDisplay.position.set(0.68, 0.14, 0);
-    centerDisplay.rotation.z = -0.18;
-    addMesh(centerDisplay);
-  });
-
-  // 9. Steering Wheel & Column
+  // 9. Minimalist Steering Wheel (Stalkless Controls)
   registerPart('car-steering-wheel', [0.5, 0.2, -0.36], [0.42, 0.5, 1.18], (_g, addMesh) => {
     const column = new THREE.Mesh(
       trackGeo(new THREE.CylinderGeometry(0.035, 0.04, 0.32, 12)),
@@ -465,16 +436,9 @@ export function buildProceduralCar(
     hub.rotation.z = Math.PI / 2;
     hub.position.set(-0.05, 0.02, 0);
     addMesh(hub);
-
-    const cluster = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.03, 0.1, 0.24)),
-      dashScreenMat
-    );
-    cluster.position.set(0.18, 0.06, 0);
-    addMesh(cluster);
   });
 
-  // 10. Charging Port
+  // 10. Rear Left Charging Port (250 kW Supercharging)
   registerPart('car-charging-port', [-1.52, 0.14, -0.78], [-0.82, 0.42, -1.12], (_g, addMesh) => {
     const housing = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(0.2, 0.16, 0.08)),
@@ -496,14 +460,6 @@ export function buildProceduralCar(
     );
     statusRing.position.set(0, 0, -0.055);
     addMesh(statusRing);
-
-    const flap = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.22, 0.17, 0.02)),
-      paintMat
-    );
-    flap.position.set(-0.12, 0, -0.1);
-    flap.rotation.y = 0.85;
-    addMesh(flap);
   });
 
   return {

@@ -24,14 +24,13 @@ export function createTabletScreenTexture(maxAnisotropy: number): THREE.CanvasTe
   const [canvas, ctx] = makeCanvas(1024, 720);
 
   const bg = ctx.createLinearGradient(0, 0, 1024, 720);
-  bg.addColorStop(0, '#070b14');
-  bg.addColorStop(0.5, '#0e192c');
+  bg.addColorStop(0, '#090714');
+  bg.addColorStop(0.5, '#191336');
   bg.addColorStop(1, '#070b12');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 1024, 720);
 
-  // Studio grid
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+  ctx.strokeStyle = 'rgba(139, 92, 246, 0.1)';
   ctx.lineWidth = 1;
   for (let x = 0; x <= 1024; x += 64) {
     ctx.beginPath();
@@ -46,22 +45,20 @@ export function createTabletScreenTexture(maxAnisotropy: number): THREE.CanvasTe
     ctx.stroke();
   }
 
-  // Status bar
   ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
   ctx.fillRect(0, 0, 1024, 36);
   ctx.fillStyle = '#e2e8f0';
   ctx.font = '600 14px sans-serif';
-  ctx.fillText('Vision Tab OS · 09:41', 26, 23);
+  ctx.fillText('iPadOS · 09:41', 26, 23);
   ctx.textAlign = 'right';
   ctx.fillStyle = '#94a3b8';
-  ctx.fillText('Wi-Fi 7 · 120Hz Tandem OLED · 96%', 998, 23);
+  ctx.fillText('11" Liquid Retina · Apple M3', 998, 23);
 
-  // Glowing abstract graphic
   ctx.save();
   ctx.translate(512, 345);
   const rad = ctx.createRadialGradient(0, 0, 20, 0, 0, 220);
-  rad.addColorStop(0, 'rgba(56, 189, 248, 0.25)');
-  rad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+  rad.addColorStop(0, 'rgba(139, 92, 246, 0.28)');
+  rad.addColorStop(1, 'rgba(139, 92, 246, 0)');
   ctx.fillStyle = rad;
   ctx.beginPath();
   ctx.arc(0, 0, 220, 0, Math.PI * 2);
@@ -70,7 +67,7 @@ export function createTabletScreenTexture(maxAnisotropy: number): THREE.CanvasTe
   for (let i = 0; i < 3; i++) {
     ctx.beginPath();
     ctx.ellipse(0, 0, 190 - i * 42, 110 - i * 24, (i * Math.PI) / 6, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(56, 189, 248, ${0.4 - i * 0.08})`;
+    ctx.strokeStyle = `rgba(167, 139, 250, ${0.4 - i * 0.08})`;
     ctx.lineWidth = 2;
     ctx.stroke();
   }
@@ -78,13 +75,12 @@ export function createTabletScreenTexture(maxAnisotropy: number): THREE.CanvasTe
   ctx.textAlign = 'center';
   ctx.fillStyle = '#f8fafc';
   ctx.font = '700 40px sans-serif';
-  ctx.fillText('VISION TAB 11', 0, -6);
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillText('iPad Air 11"', 0, -6);
+  ctx.fillStyle = '#a78bfa';
   ctx.font = '500 17px monospace';
-  ctx.fillText('11" TANDEM OLED · 2560 × 1600 · M1', 0, 28);
+  ctx.fillText('11" LIQUID RETINA · 2360 × 1640 · M3', 0, 28);
   ctx.restore();
 
-  // Floating Dock
   ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
   ctx.beginPath();
   ctx.roundRect(302, 646, 420, 50, 14);
@@ -94,7 +90,7 @@ export function createTabletScreenTexture(maxAnisotropy: number): THREE.CanvasTe
   ctx.stroke();
 
   for (let i = 0; i < 6; i++) {
-    ctx.fillStyle = i === 1 ? '#38bdf8' : 'rgba(148, 163, 184, 0.35)';
+    ctx.fillStyle = i === 1 ? '#8b5cf6' : 'rgba(148, 163, 184, 0.35)';
     ctx.beginPath();
     ctx.roundRect(328 + i * 64, 657, 38, 28, 8);
     ctx.fill();
@@ -109,7 +105,6 @@ export function createWatchFaceTexture(maxAnisotropy: number): THREE.CanvasTextu
   ctx.fillStyle = '#040609';
   ctx.fillRect(0, 0, 512, 600);
 
-  // Outer dial ticks
   ctx.save();
   ctx.translate(256, 260);
   for (let i = 0; i < 60; i++) {
@@ -125,15 +120,14 @@ export function createWatchFaceTexture(maxAnisotropy: number): THREE.CanvasTextu
     ctx.stroke();
   }
 
-  // Activity Ring arcs
   ctx.lineCap = 'round';
   ctx.lineWidth = 14;
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.2)';
+  ctx.strokeStyle = 'rgba(139, 92, 246, 0.22)';
   ctx.beginPath();
   ctx.arc(0, 0, 138, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.strokeStyle = '#38bdf8';
+  ctx.strokeStyle = '#8b5cf6';
   ctx.beginPath();
   ctx.arc(0, 0, 138, -Math.PI / 2, Math.PI * 1.12);
   ctx.stroke();
@@ -143,23 +137,21 @@ export function createWatchFaceTexture(maxAnisotropy: number): THREE.CanvasTextu
   ctx.arc(0, 0, 114, -Math.PI / 2, Math.PI * 0.85);
   ctx.stroke();
 
-  // Digital time
   ctx.textAlign = 'center';
   ctx.fillStyle = '#f8fafc';
   ctx.font = '700 68px sans-serif';
   ctx.fillText('09:41', 0, 18);
 
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillStyle = '#a78bfa';
   ctx.font = '600 18px monospace';
-  ctx.fillText('VISION WATCH', 0, -48);
+  ctx.fillText('SERIES 10', 0, -48);
   ctx.restore();
 
-  // Heart rate bottom widget
   ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
   ctx.beginPath();
   ctx.roundRect(76, 466, 360, 86, 18);
   ctx.fill();
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.3)';
+  ctx.strokeStyle = 'rgba(139, 92, 246, 0.35)';
   ctx.lineWidth = 2;
   ctx.stroke();
 
@@ -168,7 +160,6 @@ export function createWatchFaceTexture(maxAnisotropy: number): THREE.CanvasTextu
   ctx.font = '700 26px monospace';
   ctx.fillText('72 BPM', 102, 518);
 
-  // Waveform line
   ctx.strokeStyle = '#34d399';
   ctx.lineWidth = 3;
   ctx.beginPath();
@@ -189,13 +180,12 @@ export function createTvScreenTexture(maxAnisotropy: number): THREE.CanvasTextur
 
   const bg = ctx.createLinearGradient(0, 0, 1280, 720);
   bg.addColorStop(0, '#04070d');
-  bg.addColorStop(0.45, '#0b1829');
-  bg.addColorStop(0.75, '#0f2744');
+  bg.addColorStop(0.45, '#130e29');
+  bg.addColorStop(0.75, '#1f1640');
   bg.addColorStop(1, '#05080f');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 1280, 720);
 
-  // Luminous horizon waves
   for (let w = 0; w < 5; w++) {
     ctx.beginPath();
     ctx.moveTo(0, 420 + w * 28);
@@ -203,31 +193,29 @@ export function createTvScreenTexture(maxAnisotropy: number): THREE.CanvasTextur
       const y = 400 + w * 26 + Math.sin(x * 0.006 + w * 0.8) * 58;
       ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = `rgba(56, 189, 248, ${0.42 - w * 0.07})`;
+    ctx.strokeStyle = `rgba(167, 139, 250, ${0.42 - w * 0.07})`;
     ctx.lineWidth = 3 - w * 0.4;
     ctx.stroke();
   }
 
-  // Center calibration glow
   const glow = ctx.createRadialGradient(640, 310, 15, 640, 310, 340);
-  glow.addColorStop(0, 'rgba(56, 189, 248, 0.28)');
-  glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+  glow.addColorStop(0, 'rgba(139, 92, 246, 0.3)');
+  glow.addColorStop(1, 'rgba(139, 92, 246, 0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, 1280, 720);
 
   ctx.textAlign = 'center';
   ctx.fillStyle = '#f8fafc';
-  ctx.font = '700 62px sans-serif';
-  ctx.fillText('VISION VIEW 65', 640, 300);
+  ctx.font = '700 60px sans-serif';
+  ctx.fillText('LG OLED evo C5', 640, 300);
 
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillStyle = '#a78bfa';
   ctx.font = '600 22px monospace';
-  ctx.fillText('65" 4K QD-OLED · 144HZ · DOLBY VISION & HDR10+', 640, 348);
+  ctx.fillText('65" 4K OLED evo · 144HZ · DOLBY VISION & ATMOS', 640, 348);
 
-  // Bottom HUD pill bar
   ctx.fillStyle = 'rgba(15, 23, 42, 0.84)';
   ctx.beginPath();
-  ctx.roundRect(390, 622, 500, 52, 12);
+  ctx.roundRect(350, 622, 580, 52, 12);
   ctx.fill();
   ctx.strokeStyle = 'rgba(255,255,255,0.16)';
   ctx.lineWidth = 1.5;
@@ -235,7 +223,7 @@ export function createTvScreenTexture(maxAnisotropy: number): THREE.CanvasTextur
 
   ctx.fillStyle = '#cbd5e1';
   ctx.font = '500 16px monospace';
-  ctx.fillText('HDMI 2.1 · PQ1 AI UPSCALING · 2200 NITS PEAK', 640, 654);
+  ctx.fillText('webOS 25 · α9 AI PROCESSOR GEN8 · 4× HDMI 2.1', 640, 654);
 
   return finalizeTexture(canvas, maxAnisotropy, true);
 }
@@ -244,13 +232,12 @@ export function createCameraScreenTexture(maxAnisotropy: number): THREE.CanvasTe
   const [canvas, ctx] = makeCanvas(640, 420);
 
   const bg = ctx.createLinearGradient(0, 0, 640, 420);
-  bg.addColorStop(0, '#0c1624');
-  bg.addColorStop(0.55, '#19324d');
+  bg.addColorStop(0, '#0c101d');
+  bg.addColorStop(0.55, '#1e1b3a');
   bg.addColorStop(1, '#09101a');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 640, 420);
 
-  // Rule-of-thirds grid
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
   ctx.lineWidth = 1;
   [213, 426].forEach((x) => {
@@ -266,28 +253,26 @@ export function createCameraScreenTexture(maxAnisotropy: number): THREE.CanvasTe
     ctx.stroke();
   });
 
-  // AF Focus box
-  ctx.strokeStyle = '#38bdf8';
+  ctx.strokeStyle = '#8b5cf6';
   ctx.lineWidth = 2.5;
   ctx.strokeRect(268, 158, 104, 88);
 
-  // Top telemetry bar
   ctx.fillStyle = 'rgba(6, 10, 16, 0.85)';
   ctx.fillRect(0, 0, 640, 42);
   ctx.fillStyle = '#f8fafc';
   ctx.font = '600 15px monospace';
-  ctx.fillText('AF-C · 45MP RAW · IBIS ON', 18, 26);
+  ctx.textAlign = 'left';
+  ctx.fillText('AF-C · 33MP · 5-AXIS IBIS', 18, 26);
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#34d399';
-  ctx.fillText('CFexpress 820', 622, 26);
+  ctx.fillStyle = '#a78bfa';
+  ctx.fillText('BIONZ XR · 4K 60p', 622, 26);
 
-  // Bottom exposure strip
   ctx.fillStyle = 'rgba(6, 10, 16, 0.88)';
   ctx.fillRect(0, 366, 640, 54);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#e2e8f0';
   ctx.font = '700 18px monospace';
-  ctx.fillText('1/250    F1.4    ISO 200    +0.0 EV', 320, 399);
+  ctx.fillText('SONY ALPHA A7 IV · 759-PT AF · 10 FPS', 320, 399);
 
   return finalizeTexture(canvas, maxAnisotropy, true);
 }
@@ -298,20 +283,17 @@ export function createTvRemoteTexture(maxAnisotropy: number): THREE.CanvasTextur
   ctx.fillStyle = '#181d26';
   ctx.fillRect(0, 0, 256, 768);
 
-  // Power button
   ctx.fillStyle = '#ef4444';
   ctx.beginPath();
   ctx.arc(68, 66, 18, 0, Math.PI * 2);
   ctx.fill();
 
-  // Input button
   ctx.fillStyle = '#2d3646';
   ctx.beginPath();
   ctx.arc(188, 66, 18, 0, Math.PI * 2);
   ctx.fill();
 
-  // D-Pad outer ring
-  ctx.strokeStyle = '#38bdf8';
+  ctx.strokeStyle = '#8b5cf6';
   ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.arc(128, 210, 74, 0, Math.PI * 2);
@@ -322,7 +304,6 @@ export function createTvRemoteTexture(maxAnisotropy: number): THREE.CanvasTextur
   ctx.arc(128, 210, 32, 0, Math.PI * 2);
   ctx.fill();
 
-  // Action buttons
   [0, 1, 2].forEach((row) => {
     [0, 1].forEach((col) => {
       ctx.fillStyle = '#262f3e';
@@ -332,16 +313,15 @@ export function createTvRemoteTexture(maxAnisotropy: number): THREE.CanvasTextur
     });
   });
 
-  // Solar strip at bottom
   ctx.fillStyle = '#0f172a';
   ctx.fillRect(36, 590, 184, 130);
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+  ctx.strokeStyle = 'rgba(139, 92, 246, 0.45)';
   ctx.lineWidth = 2;
   ctx.strokeRect(36, 590, 184, 130);
-  ctx.fillStyle = '#64748b';
+  ctx.fillStyle = '#a78bfa';
   ctx.font = '600 14px monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('VISION SOLAR', 128, 660);
+  ctx.fillText('MAGIC REMOTE', 128, 660);
 
   return finalizeTexture(canvas, maxAnisotropy, true);
 }
@@ -351,7 +331,6 @@ export function createAcousticKnitTexture(maxAnisotropy: number): THREE.CanvasTe
   ctx.fillStyle = '#1b2029';
   ctx.fillRect(0, 0, 512, 512);
 
-  // Diagonal micro-knit weave pattern
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
   ctx.lineWidth = 2;
   for (let i = -512; i < 1024; i += 14) {
@@ -384,14 +363,12 @@ export function createSpeakerTouchTopTexture(maxAnisotropy: number): THREE.Canva
   ctx.fillStyle = '#131820';
   ctx.fillRect(0, 0, 512, 512);
 
-  // Subtle concentric ring
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+  ctx.strokeStyle = 'rgba(139, 92, 246, 0.42)';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.arc(256, 256, 175, 0, Math.PI * 2);
   ctx.stroke();
 
-  // Touch '+' and '-' glyphs
   ctx.fillStyle = '#e2e8f0';
   ctx.font = '700 48px sans-serif';
   ctx.textAlign = 'center';
@@ -399,8 +376,7 @@ export function createSpeakerTouchTopTexture(maxAnisotropy: number): THREE.Canva
   ctx.fillText('+', 372, 256);
   ctx.fillText('−', 140, 256);
 
-  // Center play/pause dot cluster
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillStyle = '#8b5cf6';
   ctx.beginPath();
   ctx.arc(256, 256, 18, 0, Math.PI * 2);
   ctx.fill();
@@ -413,10 +389,10 @@ export function createRouterStatusBarTexture(maxAnisotropy: number): THREE.Canva
   ctx.fillStyle = '#090c12';
   ctx.fillRect(0, 0, 512, 64);
 
-  const labels = ['PWR', 'WAN', '5GHz', '6GHz', 'MESH'];
+  const labels = ['PWR', '2.4G', '5GHz', '6GHz', 'MLO'];
   labels.forEach((lbl, idx) => {
     const x = 62 + idx * 96;
-    ctx.fillStyle = idx === 1 ? '#34d399' : '#38bdf8';
+    ctx.fillStyle = idx === 0 ? '#34d399' : '#8b5cf6';
     ctx.beginPath();
     ctx.roundRect(x - 16, 16, 32, 8, 4);
     ctx.fill();
@@ -434,14 +410,13 @@ export function createMonitorScreenTexture(maxAnisotropy: number): THREE.CanvasT
   const [canvas, ctx] = makeCanvas(1024, 576);
 
   const bg = ctx.createLinearGradient(0, 0, 1024, 576);
-  bg.addColorStop(0, '#05080f');
-  bg.addColorStop(0.55, '#0c1524');
+  bg.addColorStop(0, '#07060f');
+  bg.addColorStop(0.55, '#17112b');
   bg.addColorStop(1, '#060a12');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 1024, 576);
 
-  // Studio reference color gamut grid
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+  ctx.strokeStyle = 'rgba(139, 92, 246, 0.1)';
   ctx.lineWidth = 1;
   for (let x = 0; x <= 1024; x += 64) {
     ctx.beginPath();
@@ -456,38 +431,36 @@ export function createMonitorScreenTexture(maxAnisotropy: number): THREE.CanvasT
     ctx.stroke();
   }
 
-  // Top studio HUD bar
   ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
   ctx.fillRect(0, 0, 1024, 34);
   ctx.fillStyle = '#e2e8f0';
   ctx.font = '600 13px sans-serif';
-  ctx.fillText('VISION STUDIO REFERENCE · 5K', 20, 22);
+  ctx.textAlign = 'left';
+  ctx.fillText('DELL ULTRASHARP 27 · U2723QE', 20, 22);
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillStyle = '#a78bfa';
   ctx.font = '500 13px monospace';
-  ctx.fillText('5120 × 2880 · 99% DCI-P3 · ΔE < 1', 1004, 22);
+  ctx.fillText('3840 × 2160 · 98% DCI-P3 · 90W USB-C', 1004, 22);
 
-  // Center concentric optical calibration rings
   ctx.textAlign = 'center';
   ctx.save();
   ctx.translate(512, 276);
   for (let i = 0; i < 4; i++) {
     ctx.beginPath();
     ctx.arc(0, 0, 74 + i * 36, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(56, 189, 248, ${0.32 - i * 0.06})`;
+    ctx.strokeStyle = `rgba(167, 139, 250, ${0.34 - i * 0.06})`;
     ctx.lineWidth = i === 0 ? 2 : 1.2;
     ctx.stroke();
   }
   ctx.fillStyle = '#f8fafc';
   ctx.font = '700 42px sans-serif';
-  ctx.fillText('VISION DISPLAY 27', 0, -6);
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillText('Dell UltraSharp U2723QE', 0, -6);
+  ctx.fillStyle = '#a78bfa';
   ctx.font = '500 16px monospace';
-  ctx.fillText('IPS BLACK 2000:1 · 600 NITS · 96W USB-C', 0, 28);
+  ctx.fillText('27" 4K IPS BLACK · 98% DCI-P3 · 90W USB-C HUB', 0, 28);
   ctx.restore();
 
-  // Reference color calibration swatches along bottom
-  const swatches = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#a855f7', '#f8fafc'];
+  const swatches = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6', '#f8fafc'];
   const swW = 54;
   const startX = 512 - (swatches.length * swW + (swatches.length - 1) * 10) / 2;
   swatches.forEach((col, i) => {
@@ -505,36 +478,30 @@ export function createPowerBankDisplayTexture(maxAnisotropy: number): THREE.Canv
   ctx.fillStyle = '#070a10';
   ctx.fillRect(0, 0, 512, 256);
 
-  // Thin crisp border
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+  ctx.strokeStyle = 'rgba(139, 92, 246, 0.45)';
   ctx.lineWidth = 3;
   ctx.strokeRect(10, 10, 492, 236);
 
-  // Main percentage
   ctx.fillStyle = '#f8fafc';
-  ctx.font = '700 92px monospace';
+  ctx.font = '700 88px monospace';
   ctx.textAlign = 'left';
-  ctx.fillText('98%', 34, 128);
+  ctx.fillText('98%', 34, 126);
 
-  // PD wattage telemetry
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillStyle = '#a78bfa';
   ctx.font = '700 36px monospace';
   ctx.textAlign = 'right';
   ctx.fillText('140W', 474, 84);
   ctx.fillStyle = '#34d399';
   ctx.font = '600 22px monospace';
-  ctx.fillText('PD 3.1 OUT', 474, 122);
+  ctx.fillText('MAX OUTPUT', 474, 122);
 
-  // Bottom bar telemetry
   ctx.textAlign = 'left';
   ctx.fillStyle = '#94a3b8';
   ctx.font = '600 20px monospace';
-  ctx.fillText('C1: 28V 5.0A', 34, 206);
+  ctx.fillText('24,000 mAh', 34, 206);
   ctx.textAlign = 'right';
   ctx.fillStyle = '#e2e8f0';
-  ctx.fillText('34°C · 1h 42m', 474, 206);
+  ctx.fillText('ANKER 737', 474, 206);
 
   return finalizeTexture(canvas, maxAnisotropy, true);
 }
-
-

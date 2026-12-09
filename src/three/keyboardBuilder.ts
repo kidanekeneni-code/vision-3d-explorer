@@ -23,7 +23,7 @@ export function buildProceduralKeyboard(
   };
 
   const pcbTex = trackTex(
-    createGenericBoardTexture(maxAnisotropy, 'VISION KEYS QMK PCB', 'HOT-SWAP · 1000HZ · ARM M4')
+    createGenericBoardTexture(maxAnisotropy, 'LOGITECH MX KEYS S', 'SCISSOR DECK · LOGI BOLT')
   );
   const batteryTex = trackTex(createLaptopBatteryTexture(maxAnisotropy));
 
@@ -36,69 +36,46 @@ export function buildProceduralKeyboard(
 
   const anodizedCaseMat = trackMat(
     new THREE.MeshPhysicalMaterial({
-      color: 0x222936,
-      metalness: 0.85,
-      roughness: 0.3,
+      color: 0x3b424f,
+      metalness: 0.78,
+      roughness: 0.32,
       anisotropy: 0.55,
-    })
-  );
-  const brassWeightMat = trackMat(
-    new THREE.MeshStandardMaterial({
-      color: 0xc29346,
-      metalness: 0.9,
-      roughness: 0.26,
     })
   );
   const keycapDarkMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0x1b212c,
-      roughness: 0.62,
+      color: 0x1a1f28,
+      roughness: 0.58,
       metalness: 0.08,
     })
   );
-  const keycapAlphaMat = trackMat(
+  const keycapGraphiteMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0x2a3342,
-      roughness: 0.6,
+      color: 0x262d3a,
+      roughness: 0.56,
       metalness: 0.08,
-    })
-  );
-  const keycapAccentMat = trackMat(
-    new THREE.MeshStandardMaterial({
-      color: 0x0ea5e9,
-      roughness: 0.45,
-      metalness: 0.12,
     })
   );
   const switchPlateMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0x64748b,
-      metalness: 0.82,
+      color: 0x737d8e,
+      metalness: 0.84,
       roughness: 0.28,
     })
   );
-  const switchBodyMat = trackMat(
+  const scissorPlasticMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0xdbeafe,
-      roughness: 0.32,
+      color: 0xe2e8f0,
+      roughness: 0.42,
       metalness: 0.05,
-      transparent: true,
-      opacity: 0.88,
     })
   );
-  const switchStemMat = trackMat(
+  const whiteBacklightMat = trackMat(
     new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      roughness: 0.35,
-      metalness: 0.1,
-    })
-  );
-  const rgbMat = trackMat(
-    new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      emissive: 0x38bdf8,
-      emissiveIntensity: 0.85,
-      roughness: 0.22,
+      color: 0xf8fafc,
+      emissive: 0xe2e8f0,
+      emissiveIntensity: 0.75,
+      roughness: 0.2,
     })
   );
   const darkMetalMat = trackMat(
@@ -109,315 +86,209 @@ export function buildProceduralKeyboard(
     })
   );
 
-  // Subtle ergonomic 5.5-degree typing tilt wrapper? Keep parts cleanly aligned horizontally
-  // with subtle angled bezel & wrist rest for crisp axial explosion clarity.
-
-  // 1. CNC Aluminum Keyboard Case / Frame
-  registerPart('keys-case', [0, 0, 0], [0, -0.82, 0], (_g, addMesh) => {
+  // 1. Slim Anodized Graphite Top Case & Internal Logic Frame
+  registerPart('keys-case', [0, 0, 0], [0, -0.78, 0], (_g, addMesh) => {
     const baseTray = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(3.46, 0.16, 1.46)),
+      trackGeo(new THREE.BoxGeometry(3.72, 0.09, 1.38)),
       anodizedCaseMat
     );
-    baseTray.position.y = -0.06;
+    baseTray.position.y = -0.05;
     addMesh(baseTray, true);
 
-    // Bezel frame walls
-    const backWall = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(3.46, 0.26, 0.1)),
+    // Top raised battery/logic bar along rear edge
+    const rearSpine = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(3.72, 0.18, 0.24)),
       anodizedCaseMat
     );
-    backWall.position.set(0, 0.08, -0.68);
-    addMesh(backWall, true);
+    rearSpine.position.set(0, 0.02, -0.57);
+    addMesh(rearSpine, true);
 
-    const frontWall = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(3.46, 0.18, 0.1)),
-      anodizedCaseMat
+    // Main control PCB seated inside spine/tray
+    const pcb = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(2.6, 0.025, 0.92)),
+      trackMat(
+        new THREE.MeshStandardMaterial({
+          map: pcbTex,
+          roughness: 0.42,
+          metalness: 0.25,
+        })
+      )
     );
-    frontWall.position.set(0, 0.04, 0.68);
-    addMesh(frontWall, true);
-
-    [-1.68, 1.68].forEach((x) => {
-      const sideWall = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(0.1, 0.22, 1.26)),
-        anodizedCaseMat
-      );
-      sideWall.position.set(x, 0.06, 0);
-      addMesh(sideWall, true);
-    });
-
-    // Machined brass bottom acoustic weight
-    const brassWeight = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(1.75, 0.03, 0.56)),
-      brassWeightMat
-    );
-    brassWeight.position.set(0, -0.15, 0.02);
-    addMesh(brassWeight);
+    pcb.position.set(0, -0.01, -0.02);
+    addMesh(pcb, true);
   });
 
-  // 2. Sculpted 75% PBT Keycap Set
-  registerPart('keys-keycaps', [0, 0.24, 0], [0, 1.32, 0], (_g, addMesh) => {
-    const unitStep = 0.21;
-    const keyH = 0.1;
-    const keyDepth = 0.175;
+  // 2. Concave Scissor Keycap Set (Full Size with Numpad)
+  registerPart('keys-keycaps', [0, 0.14, 0.04], [0, 1.24, 0], (_g, addMesh) => {
+    const unitStep = 0.195;
+    const keyH = 0.042;
+    const keyDepth = 0.165;
     const rows: number[][] = [
-      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], // Function + Del
-      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2], // Number + Backspace
-      [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5], // Tab + QWERTY
-      [1.75, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.25], // Caps + Enter
-      [2.25, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.75, 1, 1], // Shifts + Up
-      [1.25, 1.25, 1.25, 6.25, 1, 1, 1, 1, 1], // Spacebar + Arrows
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.8, 1, 1, 1],
+      [1.4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.4, 1, 1, 1],
+      [1.7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.1, 1, 1, 1],
+      [2.1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.5, 1, 1, 1],
+      [1.2, 1.2, 1.2, 5.6, 1.2, 1.2, 1, 1, 1, 1.8, 1],
     ];
 
     const geoCache = new Map<number, THREE.BoxGeometry>();
     const getKeyGeo = (u: number) => {
       let geo = geoCache.get(u);
       if (!geo) {
-        geo = trackGeo(new THREE.BoxGeometry(u * unitStep - 0.022, keyH, keyDepth));
+        geo = trackGeo(new THREE.BoxGeometry(u * unitStep - 0.024, keyH, keyDepth));
         geoCache.set(u, geo);
       }
       return geo;
     };
 
-    const startZ = -0.5;
+    const startZ = -0.44;
     rows.forEach((row, rIdx) => {
-      const z = startZ + rIdx * 0.2;
+      const z = startZ + rIdx * 0.185;
       let curU = 0;
       const totalU = row.reduce((a, b) => a + b, 0);
       const startX = -(totalU * unitStep) / 2;
 
-      row.forEach((u, kIdx) => {
+      row.forEach((u) => {
         const cx = startX + (curU + u / 2) * unitStep;
         curU += u;
-
-        const isEsc = rIdx === 0 && kIdx === 0;
-        const isEnter = rIdx === 3 && kIdx === row.length - 1;
-        const isMod = u > 1.05 && !(rIdx === 5 && kIdx === 3);
-        const mat =
-          isEsc || isEnter ? keycapAccentMat : isMod ? keycapDarkMat : keycapAlphaMat;
-
-        const cap = new THREE.Mesh(getKeyGeo(u), mat);
-        cap.position.set(cx, (5 - rIdx) * 0.008, z);
+        const isMod = u > 1.05;
+        const cap = new THREE.Mesh(getKeyGeo(u), isMod ? keycapDarkMat : keycapGraphiteMat);
+        cap.position.set(cx, 0, z);
         addMesh(cap);
       });
     });
-
-    // CNC rotary volume knob at top-right corner
-    const knob = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.085, 0.09, 0.14, 24)),
-      brassWeightMat
-    );
-    knob.position.set(1.46, 0.05, -0.5);
-    addMesh(knob, true);
   });
 
-  // 3. Hot-Swap Mechanical Switches & Brushed Plate
-  registerPart('keys-switches', [0, 0.14, 0], [0, 0.78, 0], (_g, addMesh) => {
+  // 3. Low-Profile Perfect-Stroke Scissor Switches & Steel Backplate
+  registerPart('keys-switches', [0, 0.07, 0.04], [0, 0.72, 0], (_g, addMesh) => {
     const plate = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(3.2, 0.022, 1.2)),
+      trackGeo(new THREE.BoxGeometry(3.48, 0.018, 1.12)),
       switchPlateMat
     );
     addMesh(plate, true);
 
-    const housingGeo = trackGeo(new THREE.BoxGeometry(0.11, 0.075, 0.11));
-    const stemGeo = trackGeo(new THREE.BoxGeometry(0.045, 0.055, 0.045));
-
+    const scissorGeo = trackGeo(new THREE.BoxGeometry(0.11, 0.028, 0.11));
     for (let r = 0; r < 6; r++) {
-      const z = -0.5 + r * 0.2;
-      for (let c = 0; c < 14; c++) {
+      const z = -0.44 + r * 0.185;
+      for (let c = 0; c < 17; c++) {
         if (r === 5 && c >= 4 && c <= 8 && c !== 6) continue;
-        const x = -1.36 + c * 0.21;
-        const housing = new THREE.Mesh(housingGeo, switchBodyMat);
-        housing.position.set(x, 0.032, z);
-        addMesh(housing);
-
-        const stem = new THREE.Mesh(stemGeo, switchStemMat);
-        stem.position.set(x, 0.082, z);
-        addMesh(stem);
+        const x = -1.56 + c * 0.195;
+        const mech = new THREE.Mesh(scissorGeo, scissorPlasticMat);
+        mech.position.set(x, 0.022, z);
+        addMesh(mech);
       }
     }
   });
 
-  // 4. Gold-Plated Screw-In Stabilisers
-  registerPart('keys-stabilisers', [0, 0.1, 0.2], [0, 0.45, 0.48], (_g, addMesh) => {
-    const wireGeoShort = trackGeo(new THREE.CylinderGeometry(0.01, 0.01, 0.36, 10));
-    const wireGeoLong = trackGeo(new THREE.CylinderGeometry(0.011, 0.011, 1.05, 10));
-    const stabHousingGeo = trackGeo(new THREE.BoxGeometry(0.06, 0.08, 0.12));
-
-    // Spacebar stabiliser
-    const spaceWire = new THREE.Mesh(wireGeoLong, brassWeightMat);
-    spaceWire.rotation.z = Math.PI / 2;
-    spaceWire.position.set(-0.2, 0.02, 0.3);
-    addMesh(spaceWire);
-
-    [-0.72, 0.32].forEach((x) => {
-      const h = new THREE.Mesh(stabHousingGeo, darkMetalMat);
-      h.position.set(x, 0.03, 0.3);
-      addMesh(h, true);
-    });
-
-    // Enter & Left Shift stabiliser bars
-    [
-      { x: 1.24, z: -0.1 },
-      { x: -1.32, z: 0.1 },
-      { x: 1.32, z: -0.5 },
-    ].forEach((pos) => {
-      const w = new THREE.Mesh(wireGeoShort, brassWeightMat);
-      w.rotation.z = Math.PI / 2;
-      w.position.set(pos.x, 0.02, pos.z);
-      addMesh(w);
-
-      [-0.17, 0.17].forEach((dx) => {
-        const h = new THREE.Mesh(stabHousingGeo, darkMetalMat);
-        h.position.set(pos.x + dx, 0.03, pos.z);
-        addMesh(h);
-      });
-    });
+  // 4. Smart White Backlighting Layer (Proximity-Activated)
+  registerPart('keys-rgb-strip', [0, 0.03, 0.04], [0, 0.36, 0.18], (_g, addMesh) => {
+    const diffuserSheet = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(3.44, 0.015, 1.08)),
+      whiteBacklightMat
+    );
+    addMesh(diffuserSheet, true);
   });
 
-  // 5. QMK/VIA Hot-Swap PCB / Motherboard
-  registerPart('keys-pcb', [0, 0.03, 0], [0, 0.15, 0], (_g, addMesh) => {
-    const pcb = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(3.18, 0.03, 1.18)),
-      trackMat(
-        new THREE.MeshStandardMaterial({
-          map: pcbTex,
-          roughness: 0.38,
-          metalness: 0.25,
-        })
-      )
-    );
-    addMesh(pcb, true);
-
-    const mcu = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.24, 0.035, 0.24)),
-      darkMetalMat
-    );
-    mcu.position.set(-0.55, 0.025, -0.35);
-    addMesh(mcu);
-  });
-
-  // 6. Underglow / Per-Key RGB LED Strip
-  registerPart('keys-rgb-strip', [0, 0.02, 0], [0, -0.3, 0.42], (_g, addMesh) => {
-    const frontStrip = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(3.26, 0.04, 0.055)),
-      rgbMat
-    );
-    frontStrip.position.set(0, 0, 0.62);
-    addMesh(frontStrip);
-
-    [-1.62, 1.62].forEach((x) => {
-      const sideStrip = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(0.055, 0.04, 1.24)),
-        rgbMat
-      );
-      sideStrip.position.set(x, 0, 0);
-      addMesh(sideStrip);
-    });
-  });
-
-  // 7. Coiled Braided USB-C Cable & Port
-  registerPart('keys-usbc-cable', [-1.05, 0.08, -0.78], [-0.3, 0.32, -0.82], (_g, addMesh) => {
-    const portHousing = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.18, 0.075, 0.16)),
+  // 5. Integrated Front Bezel Chin
+  registerPart('keys-palm-rest-area', [0, -0.02, 0.66], [0, -0.25, 0.98], (_g, addMesh) => {
+    const frontChin = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(3.72, 0.075, 0.16)),
       anodizedCaseMat
     );
-    portHousing.position.set(0, 0, 0.04);
+    frontChin.rotation.x = 0.08;
+    addMesh(frontChin, true);
+  });
+
+  // 6. USB-C Charging Port & Included USB-C Cable
+  registerPart('keys-usbc-cable', [-1.25, 0.04, -0.72], [-0.45, 0.28, -1.05], (_g, addMesh) => {
+    const portHousing = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.18, 0.07, 0.16)),
+      switchPlateMat
+    );
+    portHousing.position.z = 0.06;
     addMesh(portHousing, true);
 
     const plug = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.13, 0.06, 0.18)),
+      trackGeo(new THREE.BoxGeometry(0.13, 0.055, 0.2)),
       darkMetalMat
     );
-    plug.position.set(0, 0, -0.14);
+    plug.position.z = -0.14;
     addMesh(plug, true);
 
-    // Coiled aviator section
-    const coilPts: THREE.Vector3[] = [];
-    const turns = 7;
-    const samples = 90;
-    for (let i = 0; i <= samples; i++) {
-      const t = i / samples;
-      const angle = t * Math.PI * 2 * turns;
-      const cx = t * 0.95;
-      const cy = Math.sin(angle) * 0.085;
-      const cz = -0.36 + Math.cos(angle) * 0.085;
-      coilPts.push(new THREE.Vector3(cx, cy, cz));
-    }
-    const curve = new THREE.CatmullRomCurve3(coilPts);
-    const coil = new THREE.Mesh(
-      trackGeo(new THREE.TubeGeometry(curve, 96, 0.024, 10, false)),
-      trackMat(new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.72 }))
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 0, -0.24),
+      new THREE.Vector3(0.05, 0, -0.58),
+      new THREE.Vector3(0.42, -0.02, -0.82),
+    ]);
+    const cable = new THREE.Mesh(
+      trackGeo(new THREE.TubeGeometry(curve, 18, 0.024, 10, false)),
+      trackMat(new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.72 }))
     );
-    addMesh(coil);
-
-    // Metal GX16 aviator barrel
-    const aviator = new THREE.Mesh(
-      trackGeo(new THREE.CylinderGeometry(0.052, 0.052, 0.24, 18)),
-      switchPlateMat
-    );
-    aviator.rotation.z = Math.PI / 2;
-    aviator.position.set(1.12, 0, -0.36);
-    addMesh(aviator, true);
+    addMesh(cable);
   });
 
-  // 8. Magnetic Ergonomic Wrist Rest
-  registerPart('keys-wrist-rest', [0, -0.05, 1.12], [0, -0.16, 0.88], (_g, addMesh) => {
-    const restBody = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(3.44, 0.14, 0.62)),
-      trackMat(new THREE.MeshStandardMaterial({ color: 0x161b23, roughness: 0.78 }))
+  // 7. Rechargeable Li-Po Battery (1500 mAh)
+  registerPart('keys-battery', [0, 0.02, -0.56], [0, -0.46, -0.62], (_g, addMesh) => {
+    const cell = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(1.56, 0.09, 0.18)),
+      trackMat(
+        new THREE.MeshStandardMaterial({
+          map: batteryTex,
+          roughness: 0.42,
+          metalness: 0.18,
+        })
+      )
     );
-    restBody.rotation.x = 0.09;
-    addMesh(restBody, true);
-
-    // Rear magnetic alignment bar
-    const magStrip = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(2.6, 0.05, 0.04)),
-      anodizedCaseMat
-    );
-    magStrip.position.set(0, 0.02, -0.32);
-    addMesh(magStrip);
+    addMesh(cell, true);
   });
 
-  // 9. Twin 4000mAh Li-Po Wireless Batteries
-  registerPart('keys-battery', [0, -0.04, 0.16], [0, -0.46, 0.05], (_g, addMesh) => {
-    const cellMat = trackMat(
-      new THREE.MeshStandardMaterial({
-        map: batteryTex,
-        roughness: 0.42,
-        metalness: 0.18,
-      })
-    );
-    [-0.78, 0.78].forEach((x) => {
-      const cell = new THREE.Mesh(
-        trackGeo(new THREE.BoxGeometry(1.18, 0.05, 0.42)),
-        cellMat
-      );
-      cell.position.set(x, 0, 0);
-      addMesh(cell, true);
-    });
-  });
-
-  // 10. Tri-Mode Bluetooth 5.3 & 2.4GHz RF Module
-  registerPart('keys-bluetooth', [1.15, 0.05, -0.44], [0.65, 0.25, -0.52], (_g, addMesh) => {
+  // 8. Bluetooth Low Energy + Logi Bolt USB Receiver
+  registerPart('keys-bluetooth', [1.22, 0.03, -0.56], [0.85, 0.22, -0.85], (_g, addMesh) => {
     const rfBoard = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.42, 0.035, 0.24)),
+      trackGeo(new THREE.BoxGeometry(0.38, 0.03, 0.16)),
       trackMat(new THREE.MeshStandardMaterial({ color: 0x0f2738, roughness: 0.4 }))
     );
     addMesh(rfBoard, true);
 
-    const shield = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.2, 0.045, 0.16)),
+    const dongle = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.18, 0.075, 0.22)),
+      darkMetalMat
+    );
+    dongle.position.set(0.38, 0, -0.22);
+    addMesh(dongle, true);
+
+    const usbTip = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.14, 0.055, 0.14)),
       switchPlateMat
     );
-    shield.position.set(-0.06, 0.03, 0);
-    addMesh(shield);
+    usbTip.position.set(0.38, 0, -0.38);
+    addMesh(usbTip);
+  });
 
-    const ceramicAnt = new THREE.Mesh(
-      trackGeo(new THREE.BoxGeometry(0.08, 0.035, 0.04)),
-      keycapAccentMat
+  // 9. Hand-Proximity & Ambient Light Sensor Array
+  registerPart('keys-backlight-sensor', [0, 0.06, -0.48], [0, 0.48, -0.52], (_g, addMesh) => {
+    const sensorStrip = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.46, 0.035, 0.07)),
+      trackMat(new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.2 }))
     );
-    ceramicAnt.position.set(0.14, 0.028, 0.06);
-    addMesh(ceramicAnt);
+    addMesh(sensorStrip, true);
+  });
+
+  // 10. Rear Power Toggle Switch
+  registerPart('keys-power-switch', [1.56, 0.05, -0.71], [1.22, 0.2, -0.92], (_g, addMesh) => {
+    const bezel = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.18, 0.06, 0.06)),
+      darkMetalMat
+    );
+    addMesh(bezel, true);
+
+    const slider = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.07, 0.045, 0.08)),
+      trackMat(new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.3 }))
+    );
+    slider.position.set(0.03, 0, -0.02);
+    addMesh(slider, true);
   });
 
   return {
