@@ -1,6 +1,8 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { ArrowRight, Cpu, Send } from 'lucide-react';
 import {
+  ALL_DEVICES,
+  DeviceId,
   HARDWARE_COMPONENTS,
   HardwareComponentId,
   queryHardwareAssistant,
@@ -16,16 +18,16 @@ export interface ChatMessage {
 interface AssistantViewProps {
   pendingQuestion: string | null;
   onConsumePendingQuestion: () => void;
-  onViewIn3D: (id: HardwareComponentId) => void;
+  onViewIn3D: (deviceId: DeviceId, partId: HardwareComponentId) => void;
 }
 
 const QUICK_QUESTIONS = [
-  'How does the 5000 mAh battery work?',
+  'How does the Vision One 5000 mAh battery work?',
   'Tell me about the 50MP triple camera',
-  'What is on the Vision X1 logic board?',
-  'Explain the 6.7-inch LTPO OLED display',
-  'What order do layers separate in?',
-  'How does the USB-C charging port prevent water damage?',
+  'How does Vision Book 14 cooling fan and CPU work?',
+  'What drivers and ANC are in Vision Sound Pro?',
+  'Explain the Vision Play One GPU and Hall-effect joysticks',
+  'How do layers explode across the four devices?',
 ];
 
 export function AssistantView({
@@ -37,8 +39,8 @@ export function AssistantView({
     {
       id: 'welcome',
       role: 'assistant',
-      text: 'Ask anything about the Vision One hardware architecture—from the 5000 mAh silicon-carbon battery and 50MP triple camera to the 12-layer logic board. Answers come directly from the built-in engineering knowledge base.',
-      relatedPartIds: ['battery', 'camera-module', 'logic-board'],
+      text: 'Ask anything about Vision One (smartphone), Vision Book 14 (laptop), Vision Sound Pro (wireless headphones), or Vision Play One (games console & controller). Answers come directly from the built-in engineering knowledge base.',
+      relatedPartIds: ['battery', 'book-motherboard', 'sound-driver', 'play-motherboard'],
     },
   ]);
   const [input, setInput] = useState('');
@@ -85,6 +87,8 @@ export function AssistantView({
       <div className="space-y-1.5">
         <div className="flex items-center gap-2 text-xs text-slate-400">
           <span>Offline Hardware Knowledge Base</span>
+          <span aria-hidden="true">·</span>
+          <span>All 4 Vision Devices</span>
           <span aria-hidden="true">·</span>
           <span>Zero API Key Required</span>
         </div>
@@ -140,14 +144,17 @@ export function AssistantView({
                       {msg.relatedPartIds.map((partId) => {
                         const part = HARDWARE_COMPONENTS.find((c) => c.id === partId);
                         if (!part) return null;
+                        const dev = ALL_DEVICES.find((d) => d.id === part.deviceId);
                         return (
                           <button
                             key={partId}
                             type="button"
-                            onClick={() => onViewIn3D(partId)}
+                            onClick={() => onViewIn3D(part.deviceId, partId)}
                             className="inline-flex items-center gap-1 rounded-lg bg-sky-500/15 px-2.5 py-1 text-xs font-medium text-sky-300 hover:bg-sky-500/25 whitespace-nowrap"
                           >
-                            <span>Inspect {part.name} in 3D</span>
+                            <span>
+                              {dev?.name}: {part.name}
+                            </span>
                             <ArrowRight className="h-3 w-3" />
                           </button>
                         );
@@ -173,7 +180,7 @@ export function AssistantView({
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask about battery chemistry, camera OIS, logic board, or display..."
+            placeholder="Ask about Vision One, Book 14, Sound Pro, or Play One..."
             className="flex-1 bg-transparent px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none"
           />
           <button

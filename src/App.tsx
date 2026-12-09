@@ -7,6 +7,7 @@ import { LibraryView } from './components/LibraryView';
 import { TopNav } from './components/TopNav';
 import {
   AppTab,
+  DeviceId,
   HARDWARE_COMPONENTS,
   HardwareComponentId,
   LayerPartId,
@@ -15,6 +16,7 @@ import { loadCollection, saveCollection, SavedCollection } from './utils/storage
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('discover');
+  const [activeDeviceId, setActiveDeviceId] = useState<DeviceId>('vision-one');
   const [explodePercent, setExplodePercent] = useState<number>(0);
   const [selectedComponentId, setSelectedComponentId] =
     useState<HardwareComponentId | null>(null);
@@ -35,13 +37,18 @@ export default function App() {
   }, [collection]);
 
   const totalCollectionCount =
-    (collection.phoneSaved ? 1 : 0) + collection.componentIds.length;
+    collection.deviceIds.length + collection.componentIds.length;
 
-  const toggleSavePhone = useCallback(() => {
-    setCollection((prev) => ({
-      ...prev,
-      phoneSaved: !prev.phoneSaved,
-    }));
+  const toggleSaveDevice = useCallback((deviceId: DeviceId) => {
+    setCollection((prev) => {
+      const exists = prev.deviceIds.includes(deviceId);
+      return {
+        ...prev,
+        deviceIds: exists
+          ? prev.deviceIds.filter((id) => id !== deviceId)
+          : [...prev.deviceIds, deviceId],
+      };
+    });
   }, []);
 
   const toggleSaveComponent = useCallback((id: HardwareComponentId) => {
@@ -56,6 +63,13 @@ export default function App() {
     });
   }, []);
 
+  const removeDevice = useCallback((id: DeviceId) => {
+    setCollection((prev) => ({
+      ...prev,
+      deviceIds: prev.deviceIds.filter((item) => item !== id),
+    }));
+  }, []);
+
   const removeComponent = useCallback((id: HardwareComponentId) => {
     setCollection((prev) => ({
       ...prev,
@@ -64,24 +78,35 @@ export default function App() {
   }, []);
 
   const clearCollection = useCallback(() => {
-    setCollection({ phoneSaved: false, componentIds: [] });
+    setCollection({ deviceIds: [], componentIds: [] });
+  }, []);
+
+  const handleSelectDeviceInExplorer = useCallback((deviceId: DeviceId) => {
+    setActiveDeviceId(deviceId);
+    setSelectedComponentId(null);
+    setExplodePercent(0);
   }, []);
 
   const openExplorer = useCallback(
-    (options?: { partId?: HardwareComponentId; explode?: number }) => {
-      if (options?.explode !== undefined) {
-        setExplodePercent(options.explode);
-      }
+    (options?: {
+      deviceId?: DeviceId;
+      partId?: HardwareComponentId;
+      explode?: number;
+    }) => {
+      let resolvedDeviceId = options?.deviceId;
+
       if (options?.partId) {
-        setSelectedComponentId(options.partId);
         const comp = HARDWARE_COMPONENTS.find((c) => c.id === options.partId);
         if (comp) {
+          resolvedDeviceId = comp.deviceId;
+          setSelectedComponentId(comp.id);
           setFocusPartTrigger((prev) => ({
             partId: comp.linked3DPartId,
             seq: (prev?.seq ?? 0) + 1,
           }));
-          if (
-            options.explode === undefined &&
+          if (options.explode !== undefined) {
+            setExplodePercent(options.explode);
+          } else if (
             comp.linked3DPartId !== 'front-display' &&
             comp.linked3DPartId !== 'back-glass' &&
             comp.linked3DPartId !== 'frame'
@@ -89,6 +114,17 @@ export default function App() {
             setExplodePercent((curr) => (curr < 55 ? 65 : curr));
           }
         }
+      } else {
+        setSelectedComponentId(null);
+        if (options?.explode !== undefined) {
+          setExplodePercent(options.explode);
+        } else {
+          setExplodePercent(0);
+        }
+      }
+
+      if (resolvedDeviceId) {
+        setActiveDeviceId(resolvedDeviceId);
       }
       setActiveTab('explorer');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -122,8 +158,8 @@ export default function App() {
       <main>
         {activeTab === 'discover' && (
           <DiscoverView
-            phoneSaved={collection.phoneSaved}
-            onToggleSavePhone={toggleSavePhone}
+            savedDeviceIds={collection.deviceIds}
+            onToggleSaveDevice={toggleSaveDevice}
             onOpenExplorer={openExplorer}
             onOpenLibraryComponent={openLibraryComponent}
           />
@@ -131,12 +167,16 @@ export default function App() {
 
         {activeTab === 'explorer' && (
           <ExplorerView
+            activeDeviceId={activeDeviceId}
             explodePercent={explodePercent}
             selectedComponentId={selectedComponentId}
+            savedDeviceIds={collection.deviceIds}
             savedComponentIds={collection.componentIds}
             focusPartTrigger={focusPartTrigger}
+            onSelectDevice={handleSelectDeviceInExplorer}
             onChangeExplode={setExplodePercent}
             onSelectComponent={setSelectedComponentId}
+            onToggleSaveDevice={toggleSaveDevice}
             onToggleSaveComponent={toggleSaveComponent}
             onAskAssistant={askAssistant}
           />
@@ -144,11 +184,13 @@ export default function App() {
 
         {activeTab === 'library' && (
           <LibraryView
+            savedDeviceIds={collection.deviceIds}
             savedComponentIds={collection.componentIds}
             initialDetailId={libraryDetailId}
             onClearInitialDetail={() => setLibraryDetailId(null)}
+            onToggleSaveDevice={toggleSaveDevice}
             onToggleSaveComponent={toggleSaveComponent}
-            onViewIn3D={(id) => openExplorer({ partId: id })}
+            onViewIn3D={(deviceId, partId) => openExplorer({ deviceId, partId })}
           />
         )}
 
@@ -156,21 +198,21 @@ export default function App() {
           <AssistantView
             pendingQuestion={pendingQuestion}
             onConsumePendingQuestion={() => setPendingQuestion(null)}
-            onViewIn3D={(id) => openExplorer({ partId: id })}
+            onViewIn3D={(deviceId, partId) => openExplorer({ deviceId, partId })}
           />
         )}
 
         {activeTab === 'collection' && (
           <CollectionView
-            phoneSaved={collection.phoneSaved}
+            savedDeviceIds={collection.deviceIds}
             savedComponentIds={collection.componentIds}
-            onRemovePhone={() =>
-              setCollection((prev) => ({ ...prev, phoneSaved: false }))
-            }
+            onRemoveDevice={removeDevice}
             onRemoveComponent={removeComponent}
             onClearAll={clearCollection}
-            onOpenPhoneIn3D={() => openExplorer({ explode: 0 })}
-            onOpenComponentIn3D={(id) => openExplorer({ partId: id })}
+            onOpenDeviceIn3D={(id) => openExplorer({ deviceId: id, explode: 0 })}
+            onOpenComponentIn3D={(deviceId, id) =>
+              openExplorer({ deviceId, partId: id })
+            }
             onOpenLibrary={() => setActiveTab('library')}
             onOpenDiscover={() => setActiveTab('discover')}
           />

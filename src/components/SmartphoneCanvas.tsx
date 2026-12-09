@@ -3,11 +3,15 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
-import { LayerPartId } from '../data/hardwareData';
-import { buildProceduralSmartphone, BuiltPhone } from '../three/phoneBuilder';
+import { DeviceId, LayerPartId } from '../data/hardwareData';
+import { buildProceduralConsole } from '../three/consoleBuilder';
+import { buildProceduralHeadphones } from '../three/headphonesBuilder';
+import { buildProceduralLaptop, BuiltDevice } from '../three/laptopBuilder';
+import { buildProceduralSmartphone } from '../three/phoneBuilder';
 import { createContactShadowTexture } from '../three/textures';
 
 interface SmartphoneCanvasProps {
+  deviceId: DeviceId;
   explodePercent: number;
   selectedPartId: LayerPartId | null;
   autoRotate: boolean;
@@ -17,8 +21,94 @@ interface SmartphoneCanvasProps {
   onSelectPart: (partId: LayerPartId | null) => void;
 }
 
-const DEFAULT_CAM_POS = new THREE.Vector3(3.15, 0.85, 4.45);
-const DEFAULT_TARGET = new THREE.Vector3(0, 0, 0);
+function getDeviceCameraSetup(deviceId: DeviceId): {
+  pos: THREE.Vector3;
+  target: THREE.Vector3;
+  floorY: number;
+  maxDist: number;
+} {
+  switch (deviceId) {
+    case 'vision-book-14':
+      return {
+        pos: new THREE.Vector3(3.35, 2.05, 4.55),
+        target: new THREE.Vector3(0, -0.05, -0.2),
+        floorY: -1.75,
+        maxDist: 12.5,
+      };
+    case 'vision-sound-pro':
+      return {
+        pos: new THREE.Vector3(2.45, 0.9, 4.35),
+        target: new THREE.Vector3(0, -0.1, 0),
+        floorY: -1.85,
+        maxDist: 11.5,
+      };
+    case 'vision-play-one':
+      return {
+        pos: new THREE.Vector3(2.65, 2.25, 5.25),
+        target: new THREE.Vector3(0.25, -0.05, 0.15),
+        floorY: -1.55,
+        maxDist: 13.0,
+      };
+    case 'vision-one':
+    default:
+      return {
+        pos: new THREE.Vector3(3.15, 0.85, 4.45),
+        target: new THREE.Vector3(0, 0, 0),
+        floorY: -2.35,
+        maxDist: 10.5,
+      };
+  }
+}
+
+function isOuterShellPart(id: LayerPartId): boolean {
+  return (
+    id === 'back-glass' ||
+    id === 'frame' ||
+    id === 'front-display' ||
+    id === 'book-display-panel' ||
+    id === 'book-bottom-case' ||
+    id === 'book-keyboard' ||
+    id === 'sound-headband' ||
+    id === 'sound-left-cup' ||
+    id === 'sound-right-cup' ||
+    id === 'sound-left-cushion' ||
+    id === 'sound-right-cushion' ||
+    id === 'play-console-body' ||
+    id === 'play-controller-body'
+  );
+}
+
+function buildDeviceAssembly(
+  deviceId: DeviceId,
+  maxAnisotropy: number,
+  isSoftwareGl: boolean
+): BuiltDevice {
+  if (deviceId === 'vision-book-14') {
+    return buildProceduralLaptop(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'vision-sound-pro') {
+    return buildProceduralHeadphones(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'vision-play-one') {
+    return buildProceduralConsole(maxAnisotropy, isSoftwareGl);
+  }
+
+  // Vision One smartphone (adapt existing phoneBuilder output without modifying phoneBuilder.ts)
+  const phone = buildProceduralSmartphone(maxAnisotropy, isSoftwareGl);
+  phone.root.rotation.y = -0.18;
+  return {
+    root: phone.root,
+    layerList: phone.layerList.map((layer) => ({
+      id: layer.id,
+      group: layer.group,
+      basePos: new THREE.Vector3(0, 0, layer.baseZ),
+      explodeOffset: new THREE.Vector3(0, 0, layer.explodeZ - layer.baseZ),
+      meshes: layer.meshes,
+      wireframes: layer.wireframes,
+    })),
+    dispose: phone.dispose,
+  };
+}
 
 // Reusable scratch math objects (zero GC in render loop)
 const _camGoal = new THREE.Vector3();
@@ -27,6 +117,7 @@ const _pointerNdc = new THREE.Vector2();
 const _emissiveHighlight = new THREE.Color(0x1b75a8);
 
 export function SmartphoneCanvas({
+  deviceId,
   explodePercent,
   selectedPartId,
   autoRotate,
@@ -38,7 +129,7 @@ export function SmartphoneCanvas({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [contextLost, setContextLost] = useState(false);
 
-  // Live reactive refs read by the WebGL loop without remounting
+  const deviceIdRef = useRef<DeviceId>(deviceId);
   const explodeTargetRef = useRef(explodePercent / 100);
   const selectedPartRef = useRef<LayerPartId | null>(selectedPartId);
   const hoveredPartRef = useRef<LayerPartId | null>(null);
@@ -46,22 +137,32 @@ export function SmartphoneCanvas({
   const xrayRef = useRef(xrayMode);
   const onSelectPartRef = useRef(onSelectPart);
 
+  const initialSetup = getDeviceCameraSetup(deviceId);
   const cameraAnimRef = useRef<{
     active: boolean;
     pos: THREE.Vector3;
     target: THREE.Vector3;
   }>({
     active: false,
-    pos: DEFAULT_CAM_POS.clone(),
-    target: DEFAULT_TARGET.clone(),
+    pos: initialSetup.pos.clone(),
+    target: initialSetup.target.clone(),
   });
 
   const requestRenderRef = useRef<(() => void) | null>(null);
   const applyVisualStatesRef = useRef<(() => void) | null>(null);
+  const swapDeviceRef = useRef<((nextDeviceId: DeviceId) => void) | null>(null);
 
   useEffect(() => {
     onSelectPartRef.current = onSelectPart;
   }, [onSelectPart]);
+
+  useEffect(() => {
+    if (deviceId !== deviceIdRef.current) {
+      deviceIdRef.current = deviceId;
+      hoveredPartRef.current = null;
+      swapDeviceRef.current?.(deviceId);
+    }
+  }, [deviceId]);
 
   useEffect(() => {
     explodeTargetRef.current = explodePercent / 100;
@@ -87,8 +188,9 @@ export function SmartphoneCanvas({
 
   useEffect(() => {
     if (cameraResetTrigger > 0) {
-      cameraAnimRef.current.pos.copy(DEFAULT_CAM_POS);
-      cameraAnimRef.current.target.copy(DEFAULT_TARGET);
+      const setup = getDeviceCameraSetup(deviceIdRef.current);
+      cameraAnimRef.current.pos.copy(setup.pos);
+      cameraAnimRef.current.target.copy(setup.target);
       cameraAnimRef.current.active = true;
       requestRenderRef.current?.();
     }
@@ -97,15 +199,35 @@ export function SmartphoneCanvas({
   useEffect(() => {
     if (!focusPartTrigger) return;
     const { partId } = focusPartTrigger;
-    // Pick an ideal camera angle for inspecting the focused part
-    if (partId === 'back-glass' || partId === 'camera-module') {
-      cameraAnimRef.current.pos.set(2.4, 0.9, -4.2);
-    } else if (partId === 'frame') {
-      cameraAnimRef.current.pos.set(-3.6, 0.3, 2.8);
+    const currentDevice = deviceIdRef.current;
+    const setup = getDeviceCameraSetup(currentDevice);
+
+    if (currentDevice === 'vision-one') {
+      if (partId === 'back-glass' || partId === 'camera-module') {
+        cameraAnimRef.current.pos.set(2.4, 0.9, -4.2);
+      } else if (partId === 'frame') {
+        cameraAnimRef.current.pos.set(-3.6, 0.3, 2.8);
+      } else {
+        cameraAnimRef.current.pos.set(2.9, 0.75, 4.1);
+      }
+      cameraAnimRef.current.target.set(0, 0, 0);
+    } else if (currentDevice === 'vision-play-one') {
+      if (
+        partId === 'play-controller-body' ||
+        partId === 'play-joysticks' ||
+        partId === 'play-buttons' ||
+        partId === 'play-triggers'
+      ) {
+        cameraAnimRef.current.pos.set(3.2, 1.5, 3.6);
+        cameraAnimRef.current.target.set(1.5, -0.15, 0.5);
+      } else {
+        cameraAnimRef.current.pos.copy(setup.pos);
+        cameraAnimRef.current.target.copy(setup.target);
+      }
     } else {
-      cameraAnimRef.current.pos.set(2.9, 0.75, 4.1);
+      cameraAnimRef.current.pos.copy(setup.pos);
+      cameraAnimRef.current.target.copy(setup.target);
     }
-    cameraAnimRef.current.target.set(0, 0, 0);
     cameraAnimRef.current.active = true;
     requestRenderRef.current?.();
   }, [focusPartTrigger]);
@@ -114,7 +236,6 @@ export function SmartphoneCanvas({
     const container = containerRef.current;
     if (!container) return;
 
-    // Detect software WebGL cleanly via renderer string
     const isSoftwareGl = (() => {
       const probe = document.createElement('canvas').getContext('webgl2');
       if (!probe) return true;
@@ -156,40 +277,41 @@ export function SmartphoneCanvas({
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0b0e14);
-    scene.fog = new THREE.FogExp2(0x0b0e14, 0.032);
+    scene.fog = new THREE.FogExp2(0x0b0e14, 0.028);
 
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const envTex = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
     pmremGenerator.dispose();
 
-    const camera = new THREE.PerspectiveCamera(38, initW / initH, 0.1, 60);
-    camera.position.copy(DEFAULT_CAM_POS);
+    const startSetup = getDeviceCameraSetup(deviceIdRef.current);
+    const camera = new THREE.PerspectiveCamera(38, initW / initH, 0.1, 65);
+    camera.position.copy(startSetup.pos);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.07;
-    controls.minDistance = 2.4;
-    controls.maxDistance = 10.5;
+    controls.minDistance = 2.2;
+    controls.maxDistance = startSetup.maxDist;
     controls.enablePan = false;
     controls.autoRotateSpeed = 1.35;
-    controls.target.copy(DEFAULT_TARGET);
+    controls.target.copy(startSetup.target);
 
     // 3-Point Studio Lighting Rig + Softboxes
     const hemiLight = new THREE.HemisphereLight(0xbcd7ff, 0x10141d, 0.65);
     scene.add(hemiLight);
 
     const keyLight = new THREE.DirectionalLight(0xfff1e0, 2.2);
-    keyLight.position.set(4.5, 6.2, 5.5);
+    keyLight.position.set(4.8, 6.5, 5.5);
     if (!isSoftwareGl) {
       keyLight.castShadow = true;
       keyLight.shadow.mapSize.set(1024, 1024);
-      keyLight.shadow.camera.left = -3.5;
-      keyLight.shadow.camera.right = 3.5;
-      keyLight.shadow.camera.top = 3.5;
-      keyLight.shadow.camera.bottom = -3.5;
+      keyLight.shadow.camera.left = -4.2;
+      keyLight.shadow.camera.right = 4.2;
+      keyLight.shadow.camera.top = 4.2;
+      keyLight.shadow.camera.bottom = -4.2;
       keyLight.shadow.camera.near = 1;
-      keyLight.shadow.camera.far = 16;
+      keyLight.shadow.camera.far = 18;
       keyLight.shadow.bias = -0.0005;
       keyLight.shadow.normalBias = 0.02;
     }
@@ -207,7 +329,7 @@ export function SmartphoneCanvas({
       scene.add(softboxLeft);
     }
 
-    // Ground Contact Shadow & Subtle Studio Stage Disc
+    // Ground Contact Shadow & Studio Ring
     const shadowTex = createContactShadowTexture();
     const shadowPlaneMat = new THREE.MeshBasicMaterial({
       map: shadowTex,
@@ -215,14 +337,13 @@ export function SmartphoneCanvas({
       opacity: 0.55,
       depthWrite: false,
     });
-    const shadowPlaneGeo = new THREE.PlaneGeometry(5.6, 5.6);
+    const shadowPlaneGeo = new THREE.PlaneGeometry(6.4, 6.4);
     const shadowPlane = new THREE.Mesh(shadowPlaneGeo, shadowPlaneMat);
     shadowPlane.rotation.x = -Math.PI / 2;
-    shadowPlane.position.y = -2.35;
+    shadowPlane.position.y = startSetup.floorY;
     scene.add(shadowPlane);
 
-    // Subtle concentric studio floor ring for spatial grounding
-    const ringGeo = new THREE.RingGeometry(2.05, 2.08, 64);
+    const ringGeo = new THREE.RingGeometry(2.3, 2.34, 64);
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0x38bdf8,
       transparent: true,
@@ -232,33 +353,30 @@ export function SmartphoneCanvas({
     });
     const stageRing = new THREE.Mesh(ringGeo, ringMat);
     stageRing.rotation.x = -Math.PI / 2;
-    stageRing.position.y = -2.33;
+    stageRing.position.y = startSetup.floorY + 0.02;
     scene.add(stageRing);
 
-    // Build Procedural 3D Smartphone
-    const phone: BuiltPhone = buildProceduralSmartphone(
-      renderer.capabilities.getMaxAnisotropy(),
+    const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+    let activeDevice: BuiltDevice = buildDeviceAssembly(
+      deviceIdRef.current,
+      maxAnisotropy,
       isSoftwareGl
     );
-    // Slight architectural tilt so initial angle looks dynamic
-    phone.root.rotation.y = -0.18;
-    scene.add(phone.root);
+    scene.add(activeDevice.root);
 
     if (!isSoftwareGl) {
       renderer.compile(scene, camera);
     }
 
-    // Apply X-ray, Selection, and Hover states to materials & wireframes
     const applyVisualStates = () => {
       const selected = selectedPartRef.current;
       const hovered = hoveredPartRef.current;
       const isXray = xrayRef.current;
 
-      phone.layerList.forEach((layer) => {
+      activeDevice.layerList.forEach((layer) => {
         const isSelected = layer.id === selected;
         const isHovered = layer.id === hovered;
-        const isOuterShell =
-          layer.id === 'back-glass' || layer.id === 'frame' || layer.id === 'front-display';
+        const isOuterShell = isOuterShellPart(layer.id);
 
         layer.meshes.forEach((mesh) => {
           const mat = mesh.material as THREE.MeshStandardMaterial;
@@ -270,7 +388,7 @@ export function SmartphoneCanvas({
 
           if (isXray && !isSelected) {
             mat.transparent = true;
-            mat.opacity = isOuterShell ? Math.min(origOpacity, 0.18) : Math.min(origOpacity, 0.55);
+            mat.opacity = isOuterShell ? Math.min(origOpacity, 0.2) : Math.min(origOpacity, 0.6);
             mat.depthWrite = false;
           } else {
             mat.transparent = origTransparent;
@@ -281,10 +399,10 @@ export function SmartphoneCanvas({
           if (mat.emissive) {
             if (isSelected) {
               mat.emissive.copy(_emissiveHighlight);
-              mat.emissiveIntensity = 0.42;
+              mat.emissiveIntensity = 0.45;
             } else if (isHovered) {
               mat.emissive.copy(_emissiveHighlight);
-              mat.emissiveIntensity = 0.18;
+              mat.emissiveIntensity = 0.2;
             } else {
               mat.emissive.setHex(origEmissive);
               mat.emissiveIntensity = origEmissiveIntensity;
@@ -298,15 +416,15 @@ export function SmartphoneCanvas({
           if (isSelected) {
             wf.visible = true;
             lineMat.color.setHex(0x38bdf8);
-            lineMat.opacity = 0.85;
+            lineMat.opacity = 0.88;
           } else if (isXray) {
             wf.visible = true;
             lineMat.color.setHex(0x7dd3fc);
-            lineMat.opacity = 0.32;
+            lineMat.opacity = 0.34;
           } else if (isHovered) {
             wf.visible = true;
             lineMat.color.setHex(0xbae6fd);
-            lineMat.opacity = 0.4;
+            lineMat.opacity = 0.42;
           } else {
             wf.visible = false;
             lineMat.opacity = 0;
@@ -318,7 +436,6 @@ export function SmartphoneCanvas({
     applyVisualStatesRef.current = applyVisualStates;
     applyVisualStates();
 
-    // Render scheduling (on-demand + smooth damping + software WebGL pacing)
     let frameId = 0;
     let renderBusy = false;
     let renderDirty = false;
@@ -358,7 +475,6 @@ export function SmartphoneCanvas({
         const dt = Math.min((now - lastTime) / 1000, 0.1);
         lastTime = now;
 
-        // Smoothly damp exploded view positions
         const targetExplode = explodeTargetRef.current;
         const explodeDelta = Math.abs(targetExplode - currentExplode);
         if (explodeDelta > 0.0008) {
@@ -372,12 +488,14 @@ export function SmartphoneCanvas({
           currentExplode = targetExplode;
         }
 
-        phone.layerList.forEach((layer) => {
-          layer.group.position.z =
-            layer.baseZ + (layer.explodeZ - layer.baseZ) * currentExplode;
+        activeDevice.layerList.forEach((layer) => {
+          layer.group.position.set(
+            layer.basePos.x + layer.explodeOffset.x * currentExplode,
+            layer.basePos.y + layer.explodeOffset.y * currentExplode,
+            layer.basePos.z + layer.explodeOffset.z * currentExplode
+          );
         });
 
-        // Smooth camera preset transitions
         let camMoving = false;
         if (cameraAnimRef.current.active) {
           _camGoal.copy(cameraAnimRef.current.pos);
@@ -403,7 +521,6 @@ export function SmartphoneCanvas({
           }
         }
 
-        // Auto-rotate (disabled on software WebGL)
         controls.autoRotate = !isSoftwareGl && autoRotateRef.current;
         const controlsMoved = controls.update();
 
@@ -431,9 +548,42 @@ export function SmartphoneCanvas({
     };
 
     requestRenderRef.current = requestRender;
+
+    // Device switcher handler (keeps renderer & RoomEnvironment intact)
+    swapDeviceRef.current = (nextId: DeviceId) => {
+      scene.remove(activeDevice.root);
+      activeDevice.dispose();
+
+      activeDevice = buildDeviceAssembly(nextId, maxAnisotropy, isSoftwareGl);
+      scene.add(activeDevice.root);
+
+      const nextSetup = getDeviceCameraSetup(nextId);
+      shadowPlane.position.y = nextSetup.floorY;
+      stageRing.position.y = nextSetup.floorY + 0.02;
+      controls.maxDistance = nextSetup.maxDist;
+
+      camera.position.copy(nextSetup.pos);
+      controls.target.copy(nextSetup.target);
+      cameraAnimRef.current.active = false;
+
+      currentExplode = explodeTargetRef.current;
+      activeDevice.layerList.forEach((layer) => {
+        layer.group.position.set(
+          layer.basePos.x + layer.explodeOffset.x * currentExplode,
+          layer.basePos.y + layer.explodeOffset.y * currentExplode,
+          layer.basePos.z + layer.explodeOffset.z * currentExplode
+        );
+      });
+
+      if (!isSoftwareGl) {
+        renderer.compile(scene, camera);
+      }
+      applyVisualStates();
+      requestRender();
+    };
+
     requestRender();
 
-    // OrbitControls events
     const onControlStart = () => {
       cameraAnimRef.current.active = false;
     };
@@ -443,7 +593,6 @@ export function SmartphoneCanvas({
     controls.addEventListener('start', onControlStart);
     controls.addEventListener('change', onControlChange);
 
-    // Raycasting for Click Selection & Hover
     const raycaster = new THREE.Raycaster();
     raycaster.layers.set(1);
 
@@ -460,7 +609,7 @@ export function SmartphoneCanvas({
     const pickPart = (clientX: number, clientY: number): LayerPartId | null => {
       updatePointer(clientX, clientY);
       raycaster.setFromCamera(_pointerNdc, camera);
-      const hits = raycaster.intersectObjects(phone.root.children, true);
+      const hits = raycaster.intersectObjects(activeDevice.root.children, true);
       for (const hit of hits) {
         const partId = hit.object.userData?.partId as LayerPartId | undefined;
         if (partId) return partId;
@@ -475,7 +624,7 @@ export function SmartphoneCanvas({
 
     const onPointerUp = (e: PointerEvent) => {
       const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
-      if (dist > 6) return; // Ignore orbit drags
+      if (dist > 6) return;
       const hitPart = pickPart(e.clientX, e.clientY);
       onSelectPartRef.current(hitPart);
     };
@@ -508,7 +657,6 @@ export function SmartphoneCanvas({
     renderer.domElement.addEventListener('pointermove', onPointerMove);
     renderer.domElement.addEventListener('pointerleave', onPointerLeave);
 
-    // WebGL context loss safety
     const onContextLost = (e: Event) => {
       e.preventDefault();
       setContextLost(true);
@@ -520,7 +668,6 @@ export function SmartphoneCanvas({
     renderer.domElement.addEventListener('webglcontextlost', onContextLost);
     renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
 
-    // ResizeObserver for crisp responsive sizing
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const w = Math.max(entry.contentRect.width, 280);
@@ -548,7 +695,7 @@ export function SmartphoneCanvas({
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
       renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
 
-      phone.dispose();
+      activeDevice.dispose();
       shadowTex.dispose();
       shadowPlaneGeo.dispose();
       shadowPlaneMat.dispose();
@@ -571,7 +718,7 @@ export function SmartphoneCanvas({
             3D Viewport paused due to graphics context reset
           </p>
           <p className="mt-1 text-sm text-slate-400">
-            Refresh the page or select a part below to continue inspecting Vision One specs.
+            Refresh the page or select a part below to continue inspecting device specs.
           </p>
         </div>
       )}

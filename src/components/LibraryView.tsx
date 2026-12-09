@@ -6,6 +6,10 @@ import {
   Camera,
   Check,
   Cpu,
+  Gamepad2,
+  HardDrive,
+  Headphones,
+  Laptop,
   Layers,
   Monitor,
   Plug,
@@ -13,22 +17,28 @@ import {
   Search,
   Shield,
   Sliders,
+  Smartphone,
   Speaker,
   X,
 } from 'lucide-react';
 import {
+  ALL_DEVICES,
   ComponentCategory,
+  DeviceId,
   HARDWARE_COMPONENTS,
   HardwareComponent,
   HardwareComponentId,
+  PhoneModel,
 } from '../data/hardwareData';
 
 interface LibraryViewProps {
+  savedDeviceIds: DeviceId[];
   savedComponentIds: HardwareComponentId[];
   initialDetailId: HardwareComponentId | null;
   onClearInitialDetail: () => void;
+  onToggleSaveDevice: (id: DeviceId) => void;
   onToggleSaveComponent: (id: HardwareComponentId) => void;
-  onViewIn3D: (id: HardwareComponentId) => void;
+  onViewIn3D: (deviceId: DeviceId, partId?: HardwareComponentId) => void;
 }
 
 const CATEGORIES: ('All' | ComponentCategory)[] = [
@@ -38,17 +48,47 @@ const CATEGORIES: ('All' | ComponentCategory)[] = [
   'Camera',
   'Board',
   'Body',
+  'Audio',
+  'Storage',
+  'Controls',
 ];
 
-function getComponentIcon(id: HardwareComponentId) {
+function getDeviceIcon(id: DeviceId) {
   switch (id) {
+    case 'vision-book-14':
+      return Laptop;
+    case 'vision-sound-pro':
+      return Headphones;
+    case 'vision-play-one':
+      return Gamepad2;
+    case 'vision-one':
+    default:
+      return Smartphone;
+  }
+}
+
+function getComponentIcon(comp: HardwareComponent) {
+  if (comp.category === 'Storage') return HardDrive;
+  if (comp.category === 'Audio') return Speaker;
+  if (comp.category === 'Controls') return Sliders;
+  switch (comp.id) {
     case 'front-display':
+    case 'book-display-panel':
       return Monitor;
     case 'battery':
+    case 'book-battery':
+    case 'sound-battery':
+    case 'play-psu':
       return BatteryCharging;
     case 'camera-module':
+    case 'book-webcam':
       return Camera;
     case 'logic-board':
+    case 'book-motherboard':
+    case 'book-cooling-fan':
+    case 'sound-bluetooth':
+    case 'play-motherboard':
+    case 'play-cooling-fan':
       return Cpu;
     case 'speaker':
       return Speaker;
@@ -66,37 +106,55 @@ function getComponentIcon(id: HardwareComponentId) {
 }
 
 export function LibraryView({
+  savedDeviceIds,
   savedComponentIds,
   initialDetailId,
   onClearInitialDetail,
+  onToggleSaveDevice,
   onToggleSaveComponent,
   onViewIn3D,
 }: LibraryViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedDevice, setSelectedDevice] = useState<'All' | DeviceId>('All');
   const [selectedCategory, setSelectedCategory] = useState<'All' | ComponentCategory>('All');
   const [activeDetailId, setActiveDetailId] = useState<HardwareComponentId | null>(
     initialDetailId
   );
+  const [activeDeviceModal, setActiveDeviceModal] = useState<PhoneModel | null>(null);
 
-  // Sync if navigated from Discover search
   const resolvedDetailId = initialDetailId ?? activeDetailId;
   const detailComponent: HardwareComponent | null =
     HARDWARE_COMPONENTS.find((c) => c.id === resolvedDetailId) ?? null;
 
+  const filteredDevices = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return ALL_DEVICES.filter((dev) => {
+      const matchesDev = selectedDevice === 'All' || dev.id === selectedDevice;
+      const matchesQuery =
+        !q ||
+        dev.name.toLowerCase().includes(q) ||
+        dev.deviceType.toLowerCase().includes(q) ||
+        dev.summary.toLowerCase().includes(q);
+      return matchesDev && matchesQuery;
+    });
+  }, [searchQuery, selectedDevice]);
+
   const filteredComponents = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return HARDWARE_COMPONENTS.filter((comp) => {
-      const matchesCat =
-        selectedCategory === 'All' || comp.category === selectedCategory;
+      const matchesDevice = selectedDevice === 'All' || comp.deviceId === selectedDevice;
+      const matchesCat = selectedCategory === 'All' || comp.category === selectedCategory;
+      const dev = ALL_DEVICES.find((d) => d.id === comp.deviceId);
       const matchesQuery =
         !q ||
         comp.name.toLowerCase().includes(q) ||
         comp.shortRole.toLowerCase().includes(q) ||
         comp.category.toLowerCase().includes(q) ||
+        (dev && dev.name.toLowerCase().includes(q)) ||
         comp.specs.some((s) => s.value.toLowerCase().includes(q));
-      return matchesCat && matchesQuery;
+      return matchesDevice && matchesCat && matchesQuery;
     });
-  }, [searchQuery, selectedCategory]);
+  }, [searchQuery, selectedDevice, selectedCategory]);
 
   const closeDetail = () => {
     setActiveDetailId(null);
@@ -105,22 +163,21 @@ export function LibraryView({
 
   return (
     <div className="mx-auto max-w-[1360px] px-4 py-8 pb-24 sm:px-6 md:py-10 md:pb-16 space-y-8">
-      {/* Header & Controls */}
+      {/* Header & Search */}
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="space-y-2">
           <h1 className="font-display text-2xl font-bold text-white sm:text-3xl">
             Object Library
           </h1>
           <p className="text-sm text-slate-400">
-            Browse all 11 smartphone hardware modules across Vision One, inspect specifications, or
-            jump directly into 3D.
+            Browse all 4 complete Vision devices and {HARDWARE_COMPONENTS.length} internal
+            hardware components, inspect detail sheets, or jump straight into 3D.
           </p>
         </div>
 
-        {/* Search Input */}
         <div className="relative w-full lg:w-80">
           <label htmlFor="library-search" className="sr-only">
-            Search hardware components
+            Search devices and components
           </label>
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -128,7 +185,7 @@ export function LibraryView({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Filter by component or spec..."
+            placeholder="Filter by device, part, or spec..."
             className="w-full rounded-xl border border-white/12 bg-[#11151C] py-2.5 pl-10 pr-9 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
           />
           {searchQuery && (
@@ -144,132 +201,337 @@ export function LibraryView({
         </div>
       </div>
 
-      {/* Category Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
-        <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-[#11151C] p-1 border border-white/8">
-          {CATEGORIES.map((category) => {
-            const active = selectedCategory === category;
+      {/* Device Filter Bar */}
+      <div className="space-y-3 border-b border-white/10 pb-5">
+        <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-[#11151C] p-1 border border-white/8 w-fit">
+          <button
+            type="button"
+            onClick={() => setSelectedDevice('All')}
+            className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+              selectedDevice === 'All'
+                ? 'bg-sky-500 text-slate-950 font-semibold'
+                : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            All Devices
+          </button>
+          {ALL_DEVICES.map((dev) => {
+            const active = selectedDevice === dev.id;
             return (
               <button
-                key={category}
+                key={dev.id}
                 type="button"
-                onClick={() => setSelectedCategory(category)}
+                onClick={() => setSelectedDevice(dev.id)}
                 className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   active
                     ? 'bg-sky-500 text-slate-950 font-semibold'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                {category}
+                {dev.name}
               </button>
             );
           })}
         </div>
 
-        <p className="font-mono-tech text-xs text-slate-400">
-          {filteredComponents.length} of {HARDWARE_COMPONENTS.length} components
-        </p>
+        {/* Category Filters */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-[#11151C] p-1 border border-white/8">
+            {CATEGORIES.map((category) => {
+              const active = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setSelectedCategory(category)}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                    active
+                      ? 'bg-white/12 text-white font-semibold'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="font-mono-tech text-xs text-slate-400">
+            {filteredComponents.length} of {HARDWARE_COMPONENTS.length} parts
+          </p>
+        </div>
       </div>
 
-      {/* Component Grid */}
-      {filteredComponents.length === 0 ? (
-        <div className="rounded-2xl border border-white/10 bg-[#11151C] p-12 text-center space-y-3">
-          <p className="text-base font-medium text-white">No matching components found</p>
-          <p className="text-sm text-slate-400">
-            Clear your search or switch back to All categories to view all 11 components.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setSearchQuery('');
-              setSelectedCategory('All');
-            }}
-            className="mt-2 rounded-xl border border-white/15 px-4 py-2 text-xs font-medium text-slate-200 hover:border-white/30"
-          >
-            Reset Filters
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredComponents.map((comp) => {
-            const Icon = getComponentIcon(comp.id);
-            const saved = savedComponentIds.includes(comp.id);
-            const primarySpec = comp.specs[0];
-
-            return (
-              <div
-                key={comp.id}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#11151C] p-6 transition-colors hover:border-white/25"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#090B0F] text-sky-400">
-                      <Icon className="h-5 w-5" />
+      {/* Complete Devices Shelf */}
+      {selectedCategory === 'All' && filteredDevices.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="font-display text-lg font-semibold text-white">Complete Devices</h2>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {filteredDevices.map((dev) => {
+              const Icon = getDeviceIcon(dev.id);
+              const saved = savedDeviceIds.includes(dev.id);
+              return (
+                <div
+                  key={dev.id}
+                  className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#11151C] p-5 transition-colors hover:border-white/25"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#090B0F] text-sky-400">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onToggleSaveDevice(dev.id)}
+                        className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                          saved
+                            ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
+                            : 'border-white/10 bg-[#090B0F] text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        {saved ? <Check className="h-3.5 w-3.5" /> : <Bookmark className="h-3.5 w-3.5" />}
+                        <span>{saved ? 'Saved' : 'Save'}</span>
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => onToggleSaveComponent(comp.id)}
-                      aria-label={saved ? `Remove ${comp.name} from collection` : `Save ${comp.name}`}
-                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                        saved
-                          ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
-                          : 'border-white/10 bg-[#090B0F] text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      {saved ? (
-                        <Check className="h-3.5 w-3.5" />
-                      ) : (
-                        <Bookmark className="h-3.5 w-3.5" />
-                      )}
-                      <span>{saved ? 'Saved' : 'Save'}</span>
-                    </button>
+                    <p className="mt-3 text-xs text-slate-400">
+                      {dev.deviceType} · {dev.releaseYear}
+                    </p>
+                    <h3 className="mt-1 font-display text-lg font-semibold text-white">
+                      {dev.name}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-400 line-clamp-2">
+                      {dev.summary}
+                    </p>
                   </div>
 
-                  <div className="mt-4 flex items-center gap-2 text-xs text-slate-400">
-                    <span>{comp.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{comp.is3DLayer ? '3D Teardown Layer' : 'Sub-Assembly'}</span>
-                  </div>
-
-                  <h2 className="mt-1 font-display text-lg font-semibold text-white">
-                    {comp.name}
-                  </h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
-                    {comp.shortRole}
-                  </p>
-                </div>
-
-                <div className="mt-6 space-y-4 border-t border-white/8 pt-4">
-                  {primarySpec && (
-                    <div className="flex items-baseline justify-between gap-3 text-xs">
-                      <span className="text-slate-400">{primarySpec.label}</span>
-                      <span className="font-mono-tech text-slate-200 text-right truncate">
-                        {primarySpec.value}
-                      </span>
-                    </div>
-                  )}
-
-                  <div className="flex items-center gap-2">
+                  <div className="mt-5 flex items-center gap-2 border-t border-white/8 pt-4">
                     <button
                       type="button"
-                      onClick={() => setActiveDetailId(comp.id)}
+                      onClick={() => setActiveDeviceModal(dev)}
                       className="flex-1 rounded-xl border border-white/12 bg-[#090B0F] px-3 py-2 text-xs font-medium text-slate-200 hover:border-white/25 hover:text-white whitespace-nowrap"
                     >
-                      Inspect Details
+                      Specs
                     </button>
                     <button
                       type="button"
-                      onClick={() => onViewIn3D(comp.id)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-sky-500/15 px-3 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/25 whitespace-nowrap"
+                      onClick={() => onViewIn3D(dev.id)}
+                      className="inline-flex items-center gap-1 rounded-xl bg-sky-500/15 px-3 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/25 whitespace-nowrap"
                     >
                       <span>View in 3D</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Hardware Parts Grid */}
+      <section className="space-y-4">
+        <h2 className="font-display text-lg font-semibold text-white">
+          Hardware Parts &amp; Modules
+        </h2>
+
+        {filteredComponents.length === 0 ? (
+          <div className="rounded-2xl border border-white/10 bg-[#11151C] p-12 text-center space-y-3">
+            <p className="text-base font-medium text-white">No matching components found</p>
+            <p className="text-sm text-slate-400">
+              Reset your search or filters to browse all {HARDWARE_COMPONENTS.length} parts.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setSelectedDevice('All');
+                setSelectedCategory('All');
+              }}
+              className="mt-2 rounded-xl border border-white/15 px-4 py-2 text-xs font-medium text-slate-200 hover:border-white/30"
+            >
+              Reset Filters
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredComponents.map((comp) => {
+              const Icon = getComponentIcon(comp);
+              const saved = savedComponentIds.includes(comp.id);
+              const primarySpec = comp.specs[0];
+              const dev = ALL_DEVICES.find((d) => d.id === comp.deviceId);
+
+              return (
+                <div
+                  key={comp.id}
+                  className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#11151C] p-6 transition-colors hover:border-white/25"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#090B0F] text-sky-400">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onToggleSaveComponent(comp.id)}
+                        aria-label={
+                          saved ? `Remove ${comp.name} from collection` : `Save ${comp.name}`
+                        }
+                        className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                          saved
+                            ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
+                            : 'border-white/10 bg-[#090B0F] text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        {saved ? (
+                          <Check className="h-3.5 w-3.5" />
+                        ) : (
+                          <Bookmark className="h-3.5 w-3.5" />
+                        )}
+                        <span>{saved ? 'Saved' : 'Save'}</span>
+                      </button>
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                      <span>{dev?.name}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{comp.category}</span>
+                    </div>
+
+                    <h3 className="mt-1 font-display text-lg font-semibold text-white">
+                      {comp.name}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+                      {comp.shortRole}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 space-y-4 border-t border-white/8 pt-4">
+                    {primarySpec && (
+                      <div className="flex items-baseline justify-between gap-3 text-xs">
+                        <span className="text-slate-400">{primarySpec.label}</span>
+                        <span className="font-mono-tech text-slate-200 text-right truncate">
+                          {primarySpec.value}
+                        </span>
+                      </div>
+                    )}
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setActiveDetailId(comp.id)}
+                        className="flex-1 rounded-xl border border-white/12 bg-[#090B0F] px-3 py-2 text-xs font-medium text-slate-200 hover:border-white/25 hover:text-white whitespace-nowrap"
+                      >
+                        Inspect Details
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onViewIn3D(comp.deviceId, comp.id)}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-sky-500/15 px-3 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/25 whitespace-nowrap"
+                      >
+                        <span>View in 3D</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* Complete Device Detail Modal */}
+      {activeDeviceModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="device-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          onClick={() => setActiveDeviceModal(null)}
+        >
+          <div
+            className="max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/15 bg-[#11151C] p-6 sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+              <div className="space-y-1">
+                <p className="text-xs text-slate-400">
+                  {activeDeviceModal.deviceType} · {activeDeviceModal.releaseYear} ·{' '}
+                  {activeDeviceModal.subtitle}
+                </p>
+                <h2
+                  id="device-modal-title"
+                  className="font-display text-2xl font-bold text-white"
+                >
+                  {activeDeviceModal.name}
+                </h2>
+                <p className="text-sm text-slate-300 pt-1">{activeDeviceModal.summary}</p>
               </div>
-            );
-          })}
+              <button
+                type="button"
+                onClick={() => setActiveDeviceModal(null)}
+                aria-label="Close device details"
+                className="rounded-lg border border-white/10 p-2 text-slate-400 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+              {activeDeviceModal.fullSpecs.map((group) => (
+                <div key={group.group} className="space-y-2.5">
+                  <h3 className="font-display text-sm font-semibold text-white border-b border-white/10 pb-1.5">
+                    {group.group}
+                  </h3>
+                  <dl className="space-y-2">
+                    {group.items.map((item) => (
+                      <div key={item.label} className="flex items-baseline justify-between gap-4">
+                        <dt className="text-xs text-slate-400 shrink-0">{item.label}</dt>
+                        <dd className="font-mono-tech text-xs text-slate-200 text-right">
+                          {item.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-white/10 pt-5">
+              <button
+                type="button"
+                onClick={() => onToggleSaveDevice(activeDeviceModal.id)}
+                className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors ${
+                  savedDeviceIds.includes(activeDeviceModal.id)
+                    ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
+                    : 'border-white/15 bg-[#090B0F] text-slate-200 hover:border-white/30'
+                }`}
+              >
+                {savedDeviceIds.includes(activeDeviceModal.id) ? (
+                  <Check className="h-4 w-4" />
+                ) : (
+                  <Bookmark className="h-4 w-4" />
+                )}
+                <span>
+                  {savedDeviceIds.includes(activeDeviceModal.id)
+                    ? 'Saved in Collection'
+                    : 'Save to Collection'}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const id = activeDeviceModal.id;
+                  setActiveDeviceModal(null);
+                  onViewIn3D(id);
+                }}
+                className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-2.5 text-xs font-semibold text-slate-950 hover:bg-sky-400"
+              >
+                <span>View {activeDeviceModal.name} in 3D</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
@@ -289,8 +551,9 @@ export function LibraryView({
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
               <div className="space-y-1">
                 <p className="text-xs text-slate-400">
+                  {ALL_DEVICES.find((d) => d.id === detailComponent.deviceId)?.name} ·{' '}
                   {detailComponent.category} ·{' '}
-                  {detailComponent.is3DLayer ? 'Core 3D Layer' : 'Integrated Hardware Module'}
+                  {detailComponent.is3DLayer ? 'Core 3D Part' : 'Integrated Module'}
                 </p>
                 <h2
                   id="component-detail-title"
@@ -373,9 +636,9 @@ export function LibraryView({
               <button
                 type="button"
                 onClick={() => {
-                  const id = detailComponent.id;
+                  const { deviceId, id } = detailComponent;
                   closeDetail();
-                  onViewIn3D(id);
+                  onViewIn3D(deviceId, id);
                 }}
                 className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-2.5 text-xs font-semibold text-slate-950 hover:bg-sky-400"
               >

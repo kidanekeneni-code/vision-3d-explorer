@@ -5,41 +5,64 @@ import {
   ChevronDown,
   ChevronUp,
   Eye,
+  Gamepad2,
+  Headphones,
+  Laptop,
   Layers,
   MessageSquare,
   RotateCcw,
   RotateCw,
+  Smartphone,
 } from 'lucide-react';
 import {
+  ALL_DEVICES,
+  DeviceId,
   HARDWARE_COMPONENTS,
   HardwareComponentId,
   LayerPartId,
-  VISION_ONE_PHONE,
 } from '../data/hardwareData';
 import { SmartphoneCanvas } from './SmartphoneCanvas';
 
 interface ExplorerViewProps {
+  activeDeviceId: DeviceId;
   explodePercent: number;
   selectedComponentId: HardwareComponentId | null;
+  savedDeviceIds: DeviceId[];
   savedComponentIds: HardwareComponentId[];
   focusPartTrigger: { partId: LayerPartId; seq: number } | null;
+  onSelectDevice: (deviceId: DeviceId) => void;
   onChangeExplode: (val: number) => void;
   onSelectComponent: (id: HardwareComponentId | null) => void;
+  onToggleSaveDevice: (deviceId: DeviceId) => void;
   onToggleSaveComponent: (id: HardwareComponentId) => void;
   onAskAssistant: (question: string) => void;
 }
 
-const LAYER_PARTS = HARDWARE_COMPONENTS.filter((c) => c.is3DLayer).sort(
-  (a, b) => (a.layerOrder ?? 0) - (b.layerOrder ?? 0)
-);
+function getDeviceIcon(id: DeviceId) {
+  switch (id) {
+    case 'vision-book-14':
+      return Laptop;
+    case 'vision-sound-pro':
+      return Headphones;
+    case 'vision-play-one':
+      return Gamepad2;
+    case 'vision-one':
+    default:
+      return Smartphone;
+  }
+}
 
 export function ExplorerView({
+  activeDeviceId,
   explodePercent,
   selectedComponentId,
+  savedDeviceIds,
   savedComponentIds,
   focusPartTrigger,
+  onSelectDevice,
   onChangeExplode,
   onSelectComponent,
+  onToggleSaveDevice,
   onToggleSaveComponent,
   onAskAssistant,
 }: ExplorerViewProps) {
@@ -48,14 +71,26 @@ export function ExplorerView({
   const [resetSeq, setResetSeq] = useState(0);
   const [dockCollapsed, setDockCollapsed] = useState(false);
 
+  const activeDevice =
+    ALL_DEVICES.find((d) => d.id === activeDeviceId) ?? ALL_DEVICES[0];
+
+  const deviceLayers = HARDWARE_COMPONENTS.filter(
+    (c) => c.deviceId === activeDeviceId && c.is3DLayer
+  ).sort((a, b) => (a.layerOrder ?? 0) - (b.layerOrder ?? 0));
+
   const selectedComponent =
-    HARDWARE_COMPONENTS.find((c) => c.id === selectedComponentId) ?? null;
+    HARDWARE_COMPONENTS.find(
+      (c) => c.id === selectedComponentId && c.deviceId === activeDeviceId
+    ) ?? null;
 
   const active3DPartId: LayerPartId | null = selectedComponent
     ? selectedComponent.linked3DPartId
     : null;
 
-  const isSaved = selectedComponent ? savedComponentIds.includes(selectedComponent.id) : false;
+  const isComponentSaved = selectedComponent
+    ? savedComponentIds.includes(selectedComponent.id)
+    : false;
+  const isDeviceSaved = savedDeviceIds.includes(activeDeviceId);
 
   const handleReassemble = () => {
     onChangeExplode(0);
@@ -67,9 +102,54 @@ export function ExplorerView({
 
   return (
     <div className="mx-auto max-w-[1360px] px-4 py-5 pb-24 sm:px-6 md:py-6 md:pb-12 space-y-5">
+      {/* Device Switcher & Save Device Bar */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          role="tablist"
+          aria-label="Select 3D device"
+          className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-[#11151C] p-1"
+        >
+          {ALL_DEVICES.map((device) => {
+            const Icon = getDeviceIcon(device.id);
+            const active = device.id === activeDeviceId;
+            return (
+              <button
+                key={device.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => onSelectDevice(device.id)}
+                className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  active
+                    ? 'bg-sky-500 text-slate-950 font-semibold'
+                    : 'text-slate-300 hover:bg-white/[0.04] hover:text-white'
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span>{device.name}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onToggleSaveDevice(activeDeviceId)}
+          className={`inline-flex items-center gap-2 self-start rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 sm:self-auto ${
+            isDeviceSaved
+              ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
+              : 'border-white/12 bg-[#11151C] text-slate-200 hover:border-white/25'
+          }`}
+        >
+          {isDeviceSaved ? <Check className="h-3.5 w-3.5" /> : <Bookmark className="h-3.5 w-3.5" />}
+          <span>{isDeviceSaved ? `${activeDevice.name} Saved` : `Save ${activeDevice.name}`}</span>
+        </button>
+      </div>
+
       {/* Unobstructed 3D Stage */}
       <div className="relative h-[50vh] min-h-[360px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0B0E14] lg:h-[58vh]">
         <SmartphoneCanvas
+          deviceId={activeDeviceId}
           explodePercent={explodePercent}
           selectedPartId={active3DPartId}
           autoRotate={autoRotate}
@@ -82,10 +162,10 @@ export function ExplorerView({
         {/* Minimal Top-Left Model Badge */}
         <div className="pointer-events-none absolute left-4 top-4 rounded-lg border border-white/10 bg-[#090B0F]/90 px-3 py-1.5">
           <p className="font-display text-xs font-semibold text-white">
-            {VISION_ONE_PHONE.name}
+            {activeDevice.name} · {activeDevice.deviceType}
           </p>
           <p className="text-[11px] text-slate-400">
-            Drag to rotate · Scroll to zoom · Click layer to inspect
+            Drag to rotate · Scroll to zoom · Click part to inspect
           </p>
         </div>
 
@@ -188,11 +268,11 @@ export function ExplorerView({
         </div>
       </div>
 
-      {/* Parts listed as buttons directly below the 3D view (back to front) */}
+      {/* Parts listed as buttons directly below the 3D view */}
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-xs font-medium text-slate-400">
-            Layers (Back to Front)
+            {activeDevice.name} Parts ({deviceLayers.length})
           </h2>
           {selectedComponent && (
             <button
@@ -206,7 +286,7 @@ export function ExplorerView({
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {LAYER_PARTS.map((part, index) => {
+          {deviceLayers.map((part, index) => {
             const isSelected = active3DPartId === part.id;
             return (
               <button
@@ -222,7 +302,7 @@ export function ExplorerView({
                 }`}
               >
                 <span className="font-mono-tech text-[11px] text-slate-400">
-                  0{index + 1}
+                  {String(index + 1).padStart(2, '0')}
                 </span>
                 <span>{part.name}</span>
               </button>
@@ -240,11 +320,13 @@ export function ExplorerView({
           <div className="flex flex-col gap-4 border-b border-white/10 pb-5 sm:flex-row sm:items-start sm:justify-between">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                <span>{activeDevice.name}</span>
+                <span aria-hidden="true">·</span>
                 <span>{selectedComponent.category}</span>
                 <span aria-hidden="true">·</span>
                 <span>
                   {selectedComponent.is3DLayer
-                    ? `Layer ${(selectedComponent.layerOrder ?? 0) + 1} of 7`
+                    ? `Part ${(selectedComponent.layerOrder ?? 0) + 1} of ${deviceLayers.length}`
                     : `Integrated inside ${
                         HARDWARE_COMPONENTS.find(
                           (c) => c.id === selectedComponent.linked3DPartId
@@ -263,19 +345,25 @@ export function ExplorerView({
                 type="button"
                 onClick={() => onToggleSaveComponent(selectedComponent.id)}
                 className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
-                  isSaved
+                  isComponentSaved
                     ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
                     : 'border-white/15 bg-[#090B0F] text-slate-200 hover:border-white/30'
                 }`}
               >
-                {isSaved ? <Check className="h-3.5 w-3.5" /> : <Bookmark className="h-3.5 w-3.5" />}
-                <span>{isSaved ? 'Saved' : 'Save Component'}</span>
+                {isComponentSaved ? (
+                  <Check className="h-3.5 w-3.5" />
+                ) : (
+                  <Bookmark className="h-3.5 w-3.5" />
+                )}
+                <span>{isComponentSaved ? 'Saved' : 'Save Component'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() =>
-                  onAskAssistant(`Tell me more about the ${selectedComponent.name}`)
+                  onAskAssistant(
+                    `Tell me about the ${selectedComponent.name} in ${activeDevice.name}`
+                  )
                 }
                 className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#090B0F] px-4 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-white/30 whitespace-nowrap"
               >
@@ -332,11 +420,11 @@ export function ExplorerView({
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <h3 className="font-display text-base font-semibold text-white">
-                Select any 3D layer to inspect its hardware details
+                Select any 3D part of {activeDevice.name} to inspect its hardware details
               </h3>
               <p className="text-sm text-slate-400">
-                Slide Explode above to separate all 7 layers or toggle X-Ray to see inside the
-                titanium chassis.
+                Slide Explode above to separate all {deviceLayers.length} parts or toggle X-Ray to
+                inspect internal architecture.
               </p>
             </div>
             <button
