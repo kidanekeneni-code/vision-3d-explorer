@@ -625,7 +625,7 @@ export function DiscoverView({
               <span aria-hidden="true">·</span>
               <span>Interactive Hardware Explorer</span>
               <span aria-hidden="true">·</span>
-              <span>16 Procedural 3D Devices</span>
+              <span>19 Procedural 3D Devices</span>
             </div>
 
             <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12] [text-wrap:balance]">
@@ -635,7 +635,8 @@ export function DiscoverView({
             <p className="max-w-2xl text-base leading-relaxed text-slate-300">
               Rotate, explode, and X-ray smartphones, laptops, headphones, consoles, tablets,
               smartwatches, 4K TVs, cameras, smart speakers, earbuds, drones, routers, mechanical
-              keyboards, wireless mice, 5K monitors, and GaN power banks in real-time 3D.
+              keyboards, wireless mice, 5K monitors, GaN power banks, electric cars, bicycles, and
+              precision desk lamps in real-time 3D.
             </p>
 
             {/* Search Box */}
@@ -649,7 +650,7 @@ export function DiscoverView({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search components across all 16 devices, e.g. Keycaps, PAW3395, Scaler, 21700..."
+                placeholder="Search components across all 19 devices, e.g. Keycaps, Skateboard Battery, Derailleur, LED Array..."
                 className="w-full rounded-xl border border-white/12 bg-[#090B0F] py-3 pl-10 pr-10 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
               />
               {searchQuery && (
@@ -1353,7 +1354,7 @@ export function DiscoverView({
           </h2>
           <span className="text-xs text-slate-400">
             Laptop, Headphones, Console, Tablet, Watch, TV, Camera, Speaker, Earbuds, Drone, Router,
-            Keyboard, Mouse, Monitor &amp; Power Bank
+            Keyboard, Mouse, Monitor, Power Bank, Electric Car, Bicycle &amp; Desk Lamp
           </span>
         </div>
 

@@ -39,10 +39,10 @@ interface AssistantViewProps {
 const QUICK_QUESTIONS = [
   'Separate the battery',
   'Explode the drone',
+  'Open the electric car and show the battery pack',
+  'How do Vision Cycle One hydraulic disc brakes and derailleur work?',
+  'Explain Vision Lamp One LED array, dimmer, and friction hinges',
   'Open the tablet and show the rear camera',
-  'How do Vision Keys One hot-swap switches and stabilisers work?',
-  'What fails if a laptop cooling fan clogs or power bank overheats?',
-  'Explain Vision Display 27 5K scaler board and 96W USB-C',
 ];
 
 export function AssistantView({
@@ -59,13 +59,13 @@ export function AssistantView({
       id: 'welcome',
       role: 'assistant',
       source: 'system',
-      text: 'Ask anything about all 16 Vision devices and 162 hardware components—specs, part relationships, failure modes, or plain 3D commands like "Separate the battery", "Explode the drone", or "Open the tablet".',
+      text: 'Ask anything about all 19 Vision devices and 192 hardware components—electronics, EV systems, bicycles, desk lighting, specs, failure modes, or plain 3D commands like "Separate the battery", "Explode the car", or "Open the bicycle".',
       relatedPartIds: [
         'battery',
+        'car-battery-pack',
+        'cycle-drivetrain',
+        'lamp-led-panel',
         'keys-switches',
-        'mouse-optical-sensor',
-        'mon-scaler-board',
-        'pwr-battery-cells',
       ],
     },
   ]);
@@ -177,7 +177,7 @@ export function AssistantView({
           <span aria-hidden="true">·</span>
           <span>Offline Fallback Ready</span>
           <span aria-hidden="true">·</span>
-          <span>All 16 Vision Devices</span>
+          <span>All 19 Vision Devices</span>
         </div>
         <h1 className="font-display text-2xl font-bold text-white sm:text-3xl">
           AI Hardware Assistant

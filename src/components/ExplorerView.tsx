@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   BatteryCharging,
+  Bike,
   Bookmark,
   Camera,
+  Car,
   Check,
   ChevronDown,
   ChevronUp,
@@ -11,6 +13,7 @@ import {
   Gamepad2,
   Headphones,
   Keyboard,
+  LampDesk,
   Laptop,
   Layers,
   MessageSquare,
@@ -20,11 +23,14 @@ import {
   RotateCcw,
   RotateCw,
   Router,
+  Scan,
   Smartphone,
   Speaker,
+  SwitchCamera,
   Tablet,
   Tv,
   Watch,
+  X,
 } from 'lucide-react';
 import {
   ALL_DEVICES,
@@ -82,6 +88,12 @@ function getDeviceIcon(id: DeviceId) {
       return Monitor;
     case 'vision-power-20k':
       return BatteryCharging;
+    case 'vision-car-one':
+      return Car;
+    case 'vision-cycle-one':
+      return Bike;
+    case 'vision-lamp-one':
+      return LampDesk;
     case 'vision-one':
     default:
       return Smartphone;
@@ -106,6 +118,112 @@ export function ExplorerView({
   const [xrayMode, setXrayMode] = useState(false);
   const [resetSeq, setResetSeq] = useState(0);
   const [dockCollapsed, setDockCollapsed] = useState(false);
+
+  // Camera-overlay AR state
+  const [arActive, setArActive] = useState(false);
+  const [arStarting, setArStarting] = useState(false);
+  const [arError, setArError] = useState<string | null>(null);
+  const [arFacingMode, setArFacingMode] = useState<'environment' | 'user'>('environment');
+  const [arHasMultiCam, setArHasMultiCam] = useState(false);
+  const arVideoRef = useRef<HTMLVideoElement | null>(null);
+  const arStreamRef = useRef<MediaStream | null>(null);
+  const isMountedRef = useRef(true);
+
+  const stopArTracks = useCallback(() => {
+    if (arStreamRef.current) {
+      arStreamRef.current.getTracks().forEach((track) => track.stop());
+      arStreamRef.current = null;
+    }
+    if (arVideoRef.current) {
+      arVideoRef.current.srcObject = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      stopArTracks();
+    };
+  }, [stopArTracks]);
+
+  useEffect(() => {
+    if (arActive && arVideoRef.current && arStreamRef.current) {
+      arVideoRef.current.srcObject = arStreamRef.current;
+      void arVideoRef.current.play().catch(() => {});
+    }
+  }, [arActive]);
+
+  const startArMode = useCallback(
+    async (requestedFacing: 'environment' | 'user' = arFacingMode) => {
+      if (
+        typeof navigator === 'undefined' ||
+        !navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia
+      ) {
+        setArActive(false);
+        setArError('AR needs camera access — allow the camera, or keep exploring in 3D.');
+        return;
+      }
+
+      stopArTracks();
+      setArStarting(true);
+      setArError(null);
+
+      try {
+        let stream: MediaStream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { ideal: requestedFacing },
+              width: { ideal: 1280 },
+              height: { ideal: 720 },
+            },
+            audio: false,
+          });
+        } catch {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false,
+          });
+        }
+
+        if (!isMountedRef.current) {
+          stream.getTracks().forEach((t) => t.stop());
+          return;
+        }
+
+        arStreamRef.current = stream;
+        setArFacingMode(requestedFacing);
+        setArActive(true);
+        setArStarting(false);
+
+        if (navigator.mediaDevices.enumerateDevices) {
+          void navigator.mediaDevices
+            .enumerateDevices()
+            .then((devices) => {
+              if (!isMountedRef.current) return;
+              const cams = devices.filter((d) => d.kind === 'videoinput');
+              setArHasMultiCam(cams.length > 1);
+            })
+            .catch(() => {});
+        }
+      } catch {
+        stopArTracks();
+        if (!isMountedRef.current) return;
+        setArActive(false);
+        setArStarting(false);
+        setArError('AR needs camera access — allow the camera, or keep exploring in 3D.');
+      }
+    },
+    [arFacingMode, stopArTracks]
+  );
+
+  const exitArMode = useCallback(() => {
+    stopArTracks();
+    setArActive(false);
+    setArStarting(false);
+  }, [stopArTracks]);
 
   const activeDevice =
     ALL_DEVICES.find((d) => d.id === activeDeviceId) ?? ALL_DEVICES[0];
@@ -168,42 +286,123 @@ export function ExplorerView({
           })}
         </div>
 
-        <button
-          type="button"
-          onClick={() => onToggleSaveDevice(activeDeviceId)}
-          className={`inline-flex items-center gap-2 self-start rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 sm:self-auto ${
-            isDeviceSaved
-              ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
-              : 'border-white/12 bg-[#11151C] text-slate-200 hover:border-white/25'
-          }`}
-        >
-          {isDeviceSaved ? <Check className="h-3.5 w-3.5" /> : <Bookmark className="h-3.5 w-3.5" />}
-          <span>{isDeviceSaved ? `${activeDevice.name} Saved` : `Save ${activeDevice.name}`}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 self-start shrink-0 sm:self-auto">
+          <button
+            type="button"
+            disabled={arStarting}
+            onClick={() => (arActive ? exitArMode() : void startArMode(arFacingMode))}
+            className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 disabled:opacity-60 ${
+              arActive
+                ? 'border-rose-400/50 bg-rose-500/15 text-rose-200 hover:border-rose-400'
+                : 'border-sky-400/50 bg-sky-500/15 text-sky-300 hover:bg-sky-500/25'
+            }`}
+          >
+            {arActive ? <X className="h-3.5 w-3.5" /> : <Scan className="h-3.5 w-3.5" />}
+            <span>
+              {arStarting ? 'Opening Camera…' : arActive ? 'Exit AR' : 'View in AR'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onToggleSaveDevice(activeDeviceId)}
+            className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+              isDeviceSaved
+                ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
+                : 'border-white/12 bg-[#11151C] text-slate-200 hover:border-white/25'
+            }`}
+          >
+            {isDeviceSaved ? <Check className="h-3.5 w-3.5" /> : <Bookmark className="h-3.5 w-3.5" />}
+            <span>{isDeviceSaved ? `${activeDevice.name} Saved` : `Save ${activeDevice.name}`}</span>
+          </button>
+        </div>
       </div>
 
-      {/* Unobstructed 3D Stage */}
-      <div className="relative h-[50vh] min-h-[360px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0B0E14] lg:h-[58vh]">
+      {/* AR Fallback Notice (camera blocked/unavailable) */}
+      {arError && (
+        <div
+          role="alert"
+          className="flex items-center justify-between gap-3 rounded-xl border border-amber-400/35 bg-amber-500/10 px-4 py-3 text-xs text-amber-200"
+        >
+          <span>{arError}</span>
+          <button
+            type="button"
+            onClick={() => setArError(null)}
+            aria-label="Dismiss AR camera notice"
+            className="rounded-lg border border-amber-300/30 px-2.5 py-1 text-[11px] font-medium text-amber-100 hover:bg-amber-500/20 whitespace-nowrap"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {/* Unobstructed 3D / AR Camera-Overlay Stage */}
+      <div
+        className={`relative h-[50vh] min-h-[360px] w-full overflow-hidden rounded-2xl border lg:h-[58vh] ${
+          arActive ? 'border-sky-400/60 bg-black' : 'border-white/10 bg-[#0B0E14]'
+        }`}
+      >
+        {arActive && (
+          <video
+            ref={arVideoRef}
+            playsInline
+            muted
+            autoPlay
+            aria-label="Live camera feed for AR overlay"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+
         <SmartphoneCanvas
           deviceId={activeDeviceId}
           explodePercent={explodePercent}
           selectedPartId={active3DPartId}
           autoRotate={autoRotate}
           xrayMode={xrayMode}
+          arMode={arActive}
           cameraResetTrigger={resetSeq}
           focusPartTrigger={focusPartTrigger}
           onSelectPart={(partId) => onSelectComponent(partId)}
         />
 
         {/* Minimal Top-Left Model Badge */}
-        <div className="pointer-events-none absolute left-4 top-4 rounded-lg border border-white/10 bg-[#090B0F]/90 px-3 py-1.5">
+        <div className="pointer-events-none absolute left-4 top-4 max-w-[calc(100%-9.5rem)] rounded-lg border border-white/10 bg-[#090B0F]/90 px-3 py-1.5">
           <p className="font-display text-xs font-semibold text-white">
-            {activeDevice.name} · {activeDevice.deviceType}
+            {activeDevice.name} · {arActive ? 'Camera-Overlay AR' : activeDevice.deviceType}
           </p>
-          <p className="text-[11px] text-slate-400">
-            Drag to rotate · Scroll to zoom · Click part to inspect
+          <p className="text-[11px] text-slate-300">
+            {arActive
+              ? 'Live camera overlay (no room tracking or WebXR spatial anchoring) · Drag, zoom & tap parts'
+              : 'Drag to rotate · Scroll to zoom · Click part to inspect'}
           </p>
         </div>
+
+        {/* Top-Right AR Controls when active */}
+        {arActive && (
+          <div className="absolute right-4 top-4 flex items-center gap-2">
+            {arHasMultiCam && (
+              <button
+                type="button"
+                onClick={() =>
+                  void startArMode(arFacingMode === 'environment' ? 'user' : 'environment')
+                }
+                aria-label="Switch AR camera"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#090B0F]/90 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-400/50 hover:text-white whitespace-nowrap"
+              >
+                <SwitchCamera className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Flip Camera</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={exitArMode}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-400/50 bg-[#090B0F]/95 px-3 py-1.5 text-xs font-semibold text-rose-200 hover:border-rose-400 hover:text-white whitespace-nowrap"
+            >
+              <X className="h-3.5 w-3.5" />
+              <span>Exit AR</span>
+            </button>
+          </div>
+        )}
 
         {/* Collapsible Bottom Control Dock (solid dark rgba, zero backdrop-blur over WebGL) */}
         <div className="pointer-events-none absolute inset-x-0 bottom-3 flex flex-col items-center px-3">

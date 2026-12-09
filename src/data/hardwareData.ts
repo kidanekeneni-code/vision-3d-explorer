@@ -21,7 +21,10 @@ export type DeviceId =
   | 'vision-keys-one'
   | 'vision-mouse-one'
   | 'vision-display-27'
-  | 'vision-power-20k';
+  | 'vision-power-20k'
+  | 'vision-car-one'
+  | 'vision-cycle-one'
+  | 'vision-lamp-one';
 
 export type ComponentCategory =
   | 'Display'
@@ -207,7 +210,40 @@ export type LayerPartId =
   | 'pwr-power-button'
   | 'pwr-wireless-coil'
   | 'pwr-cable'
-  | 'pwr-heat-shield';
+  | 'pwr-heat-shield'
+  // Vision Car One (Phase 6)
+  | 'car-body-chassis'
+  | 'car-front-wheels'
+  | 'car-rear-wheels'
+  | 'car-battery-pack'
+  | 'car-electric-motor'
+  | 'car-windshield-glass'
+  | 'car-headlights'
+  | 'car-interior-seats'
+  | 'car-steering-wheel'
+  | 'car-charging-port'
+  // Vision Cycle One (Phase 6)
+  | 'cycle-frame'
+  | 'cycle-front-wheel'
+  | 'cycle-rear-wheel'
+  | 'cycle-handlebars'
+  | 'cycle-saddle'
+  | 'cycle-drivetrain'
+  | 'cycle-pedals'
+  | 'cycle-brakes'
+  | 'cycle-derailleur'
+  | 'cycle-lights'
+  // Vision Lamp One (Phase 6)
+  | 'lamp-base'
+  | 'lamp-arm'
+  | 'lamp-head'
+  | 'lamp-led-panel'
+  | 'lamp-power-switch'
+  | 'lamp-power-cable'
+  | 'lamp-shade'
+  | 'lamp-hinge'
+  | 'lamp-usb-port'
+  | 'lamp-dimmer';
 
 export type HardwareComponentId =
   | LayerPartId
@@ -908,6 +944,120 @@ export const VISION_POWER_20K: PhoneModel = {
   ],
 };
 
+export const VISION_CAR_ONE: PhoneModel = {
+  id: 'vision-car-one',
+  name: 'Vision Car One',
+  deviceType: 'Electric Car',
+  subtitle: '800V Dual-Motor Performance EV Architecture',
+  releaseYear: '2026',
+  summary:
+    'Sleek fastback electric coupe built around a structural 92 kWh LFP skateboard battery pack, rear permanent-magnet drive motor, panoramic acoustic glass cabin, adaptive matrix LED headlights, and 350 kW CCS2/NACS fast charging.',
+  highlights: [
+    { label: 'Battery Pack', value: '92 kWh Structural 800V Skateboard' },
+    { label: 'Drivetrain', value: '320 kW Permanent-Magnet Rear Motor' },
+    { label: 'Range (WLTP)', value: '610 km · 0.21 Cd Aero Fastback' },
+    { label: 'DC Fast Charge', value: '350 kW (10–80% in 18 mins)' },
+    { label: 'Chassis', value: 'Mega-Cast Aluminum Front & Rear' },
+    { label: 'Cabin & Controls', value: 'Panoramic Glass + Haptic Yoke Wheel' },
+  ],
+  fullSpecs: [
+    {
+      group: 'Powertrain & Energy',
+      items: [
+        { label: 'Battery Architecture', value: '92 kWh Cell-to-Chassis 800V Pack' },
+        { label: 'Drive Unit', value: '320 kW Hairpin PMSM + SiC Inverter' },
+        { label: 'Charging Port', value: '350 kW DC / 22 kW AC Motorized Flap' },
+        { label: 'Wheels & Tires', value: '20" Forged Aero Alloys · Low-Roll EV' },
+      ],
+    },
+    {
+      group: 'Body & Cabin',
+      items: [
+        { label: 'Body / Chassis', value: '6000-Series Aluminum & Boron Steel' },
+        { label: 'Windshield / Glass', value: 'IR-Coated Laminated Acoustic Canopy' },
+        { label: 'Headlights', value: 'Matrix Pixel LED + DRL Lightbar' },
+        { label: 'Interior & Wheel', value: '4-Seat Lounge + Capacitive Steering' },
+      ],
+    },
+  ],
+};
+
+export const VISION_CYCLE_ONE: PhoneModel = {
+  id: 'vision-cycle-one',
+  name: 'Vision Cycle One',
+  deviceType: 'Bicycle',
+  subtitle: 'Monocoque Carbon Endurance Road & Gravel Bike',
+  releaseYear: '2026',
+  summary:
+    'Lightweight 7.8 kg carbon-frame endurance bicycle equipped with 45mm deep-section wheels, integrated drop handlebars, 12-speed drivetrain and rear derailleur, hydraulic disc brakes, ergonomic saddle, and USB-C integrated safety lights.',
+  highlights: [
+    { label: 'Frame Geometry', value: '7.8 kg Toray T800 Carbon Diamond' },
+    { label: 'Wheelset', value: '700c × 32mm · 45mm Carbon Rim' },
+    { label: 'Drivetrain', value: '50/34T Hollow Crank + 12-Speed Chain' },
+    { label: 'Shifting', value: 'Electronic Clutch Rear Derailleur' },
+    { label: 'Braking', value: '160mm Hydraulic Disc Rotors' },
+    { label: 'Lighting', value: '600-Lumen Front + Brake-Sense Rear LED' },
+  ],
+  fullSpecs: [
+    {
+      group: 'Frame & Rolling Stock',
+      items: [
+        { label: 'Frame & Fork', value: 'Monocoque Carbon + Thru-Axle Carbon Fork' },
+        { label: 'Front / Rear Wheels', value: '24-Spoke Sealed-Bearing Carbon Aero' },
+        { label: 'Handlebars', value: 'Internal-Routed Flared Carbon Drops' },
+        { label: 'Saddle', value: 'Pressure-Relief 3D-Printed Carbon Rail' },
+      ],
+    },
+    {
+      group: 'Drivetrain & Braking',
+      items: [
+        { label: 'Chain / Drivetrain', value: 'Hollowtech Crankset + 12s X-Bridge Chain' },
+        { label: 'Gears / Derailleur', value: '10–36T Cassette + Carbon Cage Mech' },
+        { label: 'Pedals', value: 'CNC Alloy Clipless Platform Dual-Bearing' },
+        { label: 'Brakes & Lights', value: 'Flat-Mount Calipers + 600 lm LED Pair' },
+      ],
+    },
+  ],
+};
+
+export const VISION_LAMP_ONE: PhoneModel = {
+  id: 'vision-lamp-one',
+  name: 'Vision Lamp One',
+  deviceType: 'Desk Lamp',
+  subtitle: 'CNC Articulated CRI 98 Task Lamp + USB-C Hub',
+  releaseYear: '2026',
+  summary:
+    'Precision-balanced desktop task lamp pairing a weighted cast-iron base, dual-axis aluminum arm, friction hinge joint, glare-free anodized shade, CRI 98 tunable LED panel, stepless rotary dimmer, tactile switch, braided cord, and 20W USB-C charging port.',
+  highlights: [
+    { label: 'LED Panel', value: '14W CRI 98+ Full-Spectrum Array' },
+    { label: 'Color Tuning', value: '2700K Warm to 6500K Daylight' },
+    { label: 'Dimmer Control', value: 'CNC Knurled Rotary 1–100% Dial' },
+    { label: 'Articulation', value: 'Dual-Axis Machined Friction Hinges' },
+    { label: 'Desk Charging', value: '20W USB-C PD Built Into Base' },
+    { label: 'Base & Arm', value: '1.8 kg Weighted Base + Anodized Tube' },
+  ],
+  fullSpecs: [
+    {
+      group: 'Optics & Illumination',
+      items: [
+        { label: 'LED Bulb / Panel', value: '48 Dual-Tone Flicker-Free SMD LEDs' },
+        { label: 'Lamp Shade', value: 'Micro-Prismatic Diffuser + Baffle Hood' },
+        { label: 'Lamp Head', value: 'Finned Cast-Aluminum Passive Heatsink' },
+        { label: 'Output', value: '950 Lumens · >1,400 Lux at 40 cm' },
+      ],
+    },
+    {
+      group: 'Mechanics & Power',
+      items: [
+        { label: 'Base & Arm', value: 'Weighted Zinc-Iron Base + Twin-Strut Arm' },
+        { label: 'Hinge / Joint', value: 'Stainless Torsion Clutch (20,000 Cycles)' },
+        { label: 'Controls', value: 'Rotary Brass Dimmer + Rocker Switch' },
+        { label: 'Power & USB', value: '24V Braided Cord + 20W USB-C Output' },
+      ],
+    },
+  ],
+};
+
 export const ALL_DEVICES: PhoneModel[] = [
   VISION_ONE_PHONE,
   VISION_BOOK_14,
@@ -925,6 +1075,9 @@ export const ALL_DEVICES: PhoneModel[] = [
   VISION_MOUSE_ONE,
   VISION_DISPLAY_27,
   VISION_POWER_20K,
+  VISION_CAR_ONE,
+  VISION_CYCLE_ONE,
+  VISION_LAMP_ONE,
 ];
 
 export const HARDWARE_COMPONENTS: HardwareComponent[] = [
@@ -4389,6 +4542,648 @@ export const HARDWARE_COMPONENTS: HardwareComponent[] = [
       'By spreading localized 140W inductor heat over the entire casing with synthetic graphene film, no single spot feels hot in your hand or pocket.',
     materials: 'Synthetic graphene thermal film, stamped aluminum spreader, mica sheet',
   },
+
+  // =========================================================================
+  // VISION CAR ONE (Electric Car — 10 3D Parts)
+  // =========================================================================
+  {
+    id: 'car-body-chassis',
+    deviceId: 'vision-car-one',
+    name: 'Body / Chassis',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 0,
+    linked3DPartId: 'car-body-chassis',
+    shortRole: 'Aerodynamic fastback shell and mega-cast aluminum unibody frame',
+    functionDesc:
+      'Forms a rigid 0.21 Cd aerodynamic silhouette around the passenger safety cage while integrating front and rear single-piece aluminum mega-castings that carry suspension, crash-absorption rails, and the structural floor pan.',
+    specs: [
+      { label: 'Drag Coefficient', value: '0.21 Cd Wind-Tunnel Tuned' },
+      { label: 'Structure', value: 'Mega-Cast Aluminum + UHSS Cage' },
+      { label: 'Wheelbase', value: '2,920 mm Long-Platform Footprint' },
+      { label: 'Finish', value: 'Multi-Coat Metallic Obsidian Pearl' },
+    ],
+    funFact:
+      'Replacing 70 stamped steel rear underbody pieces with one high-pressure aluminum mega-casting cuts chassis weld joints by over 1,400.',
+    materials: '6000-series aluminum castings, hot-stamped boron steel, clearcoated alloy skin',
+  },
+  {
+    id: 'car-front-wheels',
+    deviceId: 'vision-car-one',
+    name: 'Front Wheels',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'car-front-wheels',
+    shortRole: 'Steerable 20-inch forged aero wheels, disc brakes, and low-drag tires',
+    functionDesc:
+      'Steers and supports the front axle via double-wishbone geometry while housing ventilated 355 mm brake discs and directional flush alloy spokes designed to reduce wheel-well turbulence.',
+    specs: [
+      { label: 'Wheel Size', value: '20 × 8.5J Forged Aero Alloy' },
+      { label: 'Tire Profile', value: '245/40R20 Low Rolling Resistance' },
+      { label: 'Brakes', value: '355 mm Ventilated Iron Rotors' },
+      { label: 'Noise Control', value: 'Acoustic Foam Tire Liner' },
+    ],
+    funFact:
+      'Flush aero wheel covers and narrow spoke channels can add up to 4% real-world highway driving range simply by smoothing air off the spinning rim.',
+    materials: 'Forged 6061 aluminum rim, silica-compound rubber tire, cast iron rotor',
+  },
+  {
+    id: 'car-rear-wheels',
+    deviceId: 'vision-car-one',
+    name: 'Rear Wheels',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'car-rear-wheels',
+    shortRole: 'Driven 20-inch wide rear traction wheels with regenerative braking hubs',
+    functionDesc:
+      'Transfers up to 540 Nm of instant electric motor torque to the road through staggered 275 mm contact patches while channeling regenerative deceleration torque back into the rear drive unit.',
+    specs: [
+      { label: 'Wheel Size', value: '20 × 9.5J Staggered Forged Alloy' },
+      { label: 'Tire Profile', value: '275/35R20 High-Grip EV Compound' },
+      { label: 'Suspension', value: '5-Link Independent Rear Subframe' },
+      { label: 'Regen Coupling', value: 'Up to 220 kW Braking Recovery' },
+    ],
+    funFact:
+      'Because the electric motor handles most everyday braking through regeneration, the rear mechanical brake pads often last well over 120,000 km.',
+    materials: 'Forged aluminum hub, steel half-shaft spline, high-silica EV rubber',
+  },
+  {
+    id: 'car-battery-pack',
+    deviceId: 'vision-car-one',
+    name: 'Battery Pack',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'car-battery-pack',
+    shortRole: '92 kWh 800V cell-to-chassis skateboard energy floor',
+    functionDesc:
+      'Bolts directly into the underfloor chassis rails to lower the center of gravity while storing 92 kWh across liquid-cooled prismatic cells managed by a 16-zone high-voltage Battery Management System.',
+    specs: [
+      { label: 'Capacity', value: '92 kWh Usable · 800V Architecture' },
+      { label: 'Chemistry', value: 'Cell-to-Chassis Prismatic Modules' },
+      { label: 'Thermal Loop', value: 'Dual-Plate Glycol Serpentines' },
+      { label: 'Protection', value: 'Titanium Ballistic Underbody Shield' },
+    ],
+    funFact:
+      'Mounting the heavy 480 kg battery pack flat between the axles drops the car’s center of gravity below a mid-engine sports coupe, almost eliminating body roll.',
+    materials: 'Extruded aluminum tray, prismatic lithium cells, ceramic thermal barriers',
+  },
+  {
+    id: 'car-electric-motor',
+    deviceId: 'vision-car-one',
+    name: 'Electric Motor',
+    category: 'Board',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'car-electric-motor',
+    shortRole: '320 kW permanent-magnet rear drive unit with silicon-carbide inverter',
+    functionDesc:
+      'Converts 800V DC battery power into three-phase AC inside a compact silicon-carbide inverter mounted atop a hairpin-wound rotor, single-speed helical gearbox, and open differential.',
+    specs: [
+      { label: 'Peak Output', value: '320 kW (429 hp) · 540 Nm Torque' },
+      { label: 'Inverter', value: '800V Silicon-Carbide MOSFET Bridge' },
+      { label: 'Max Speed', value: '18,500 RPM Oil-Cooled Rotor' },
+      { label: 'Efficiency', value: '97.2% Peak Electromechanical' },
+    ],
+    funFact:
+      'Unlike a piston engine with hundreds of reciprocating parts, a permanent-magnet EV drive unit has only one main spinning shaft and delivers 100% torque from 0 RPM.',
+    materials: 'Die-cast aluminum housing, copper hairpin stator windings, NdFeB magnets',
+  },
+  {
+    id: 'car-windshield-glass',
+    deviceId: 'vision-car-one',
+    name: 'Windshield / Glass',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'car-windshield-glass',
+    shortRole: 'Continuous acoustic laminated windshield and panoramic glass roof',
+    functionDesc:
+      'Sweeps seamlessly from the front cowl up over both seating rows with an embedded PVB acoustic damping interlayer and metallic infrared-reflective coating to keep cabin noise and solar heat low.',
+    specs: [
+      { label: 'Construction', value: '5.2 mm Acoustic Laminated Glass' },
+      { label: 'Solar Rejection', value: '99% UV + 82% Infrared Coating' },
+      { label: 'Curvature', value: '27° Aerodynamic Rake Angle' },
+      { label: 'Camera Cutout', value: 'Heated ADAS Stereo Housing' },
+    ],
+    funFact:
+      'An invisible silver-oxide coating sandwiched inside the glass reflects summer infrared heat before it warms the seats, trimming air-conditioning power draw by up to 15%.',
+    materials: 'Tempered low-iron soda-lime glass, acoustic PVB interlayer, frit ceramic border',
+  },
+  {
+    id: 'car-headlights',
+    deviceId: 'vision-car-one',
+    name: 'Headlights',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'car-headlights',
+    shortRole: 'Adaptive matrix LED projector pods and full-width daytime lightbar',
+    functionDesc:
+      'Projects high-intensity 6000K road illumination using independently dimmable 64-pixel matrix LEDs that carve shadows around oncoming vehicles while sweeping a sharp LED daytime running signature across the nose.',
+    specs: [
+      { label: 'Optics', value: '64-Pixel Adaptive Matrix LED' },
+      { label: 'Color Temp', value: '6000K High-Contrast Daylight' },
+      { label: 'Lightbar', value: 'Homogeneous Polycarbonate Lightguide' },
+      { label: 'Cooling', value: 'Rear Finned Die-Cast Heatsink' },
+    ],
+    funFact:
+      'Each headlamp houses a tiny aluminum heatsink and silent stepper leveling actuator so the beam stays level even when the trunk is loaded with luggage.',
+    materials: 'Hard-coated polycarbonate lens, optical acrylic lightguide, LED array PCB',
+  },
+  {
+    id: 'car-interior-seats',
+    deviceId: 'vision-car-one',
+    name: 'Interior / Seats',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'car-interior-seats',
+    shortRole: 'Flat-floor 4-seat cabin tub, center console, and bolstered sport seats',
+    functionDesc:
+      'Utilizes the flat skateboard EV floor to maximize legroom with sculpted high-bolster front seats, a dual-zone center console, and a rear bench contoured around integrated steel seat frames.',
+    specs: [
+      { label: 'Layout', value: 'Flat-Floor 4-Seat Lounge Cabin' },
+      { label: 'Upholstery', value: 'Perforated Vegan Microsuede Trim' },
+      { label: 'Climate', value: 'Tri-Zone Heated & Ventilated Cores' },
+      { label: 'Airbags', value: 'Side-Thorax & Far-Side Bolsters' },
+    ],
+    funFact:
+      'Removing the traditional transmission tunnel lets the center console float cleanly above the carpet, creating extra storage space for bags underneath.',
+    materials: 'Stamped tubular steel seat frames, dual-density foam, soft-touch polyurethane trim',
+  },
+  {
+    id: 'car-steering-wheel',
+    deviceId: 'vision-car-one',
+    name: 'Steering Wheel',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'car-steering-wheel',
+    shortRole: 'Flat-bottom ergonomic steering wheel, column, and haptic thumb pads',
+    functionDesc:
+      'Connects driver input to a variable-ratio electric power steering rack while integrating capacitive thumb scrollers, regen-paddle rockers, driver-monitoring indicator LEDs, and a dual-stage front airbag hub.',
+    specs: [
+      { label: 'Diameter', value: '355 mm Flat-Bottom Sport Rim' },
+      { label: 'Ratio', value: 'Progressive 10.5:1 Steer-by-Wire' },
+      { label: 'Inputs', value: 'Dual Haptic Thumbwheels + Paddles' },
+      { label: 'Heating', value: '360° Rim NTC Heating Element' },
+    ],
+    funFact:
+      'Two magnesium paddles behind the spokes let the driver dial regenerative braking strength up or down on the fly without touching the brake pedal.',
+    materials: 'Cast magnesium armature, wrapped micro-leather rim, anodized alloy paddles',
+  },
+  {
+    id: 'car-charging-port',
+    deviceId: 'vision-car-one',
+    name: 'Charging Port',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'car-charging-port',
+    shortRole: 'Motorized 800V DC fast-charge inlet, pin lock, and status LED ring',
+    functionDesc:
+      'Mounts in the rear-quarter fender behind a flush motorized door, routing high-current DC fast-charging pins and Pilot/Proximity communication wires directly into the rear high-voltage junction box.',
+    specs: [
+      { label: 'Peak DC Input', value: '350 kW @ 800V (500A Liquid-Cooled)' },
+      { label: 'AC Onboard', value: '22 kW 3-Phase Bi-Directional V2L' },
+      { label: 'Thermal Safety', value: 'PT1000 Temp Sensors on Both Pins' },
+      { label: 'Telemetry', value: 'Multi-Color Charge State Halo' },
+    ],
+    funFact:
+      'Tiny platinum temperature sensors sit millimeters behind the thick copper DC pins to detect any worn public charger plug and throttle current safely in milliseconds.',
+    materials: 'Glass-filled PA66 insulator, silver-plated copper pins, anodized fender flap',
+  },
+
+  // =========================================================================
+  // VISION CYCLE ONE (Bicycle — 10 3D Parts)
+  // =========================================================================
+  {
+    id: 'cycle-frame',
+    deviceId: 'vision-cycle-one',
+    name: 'Frame',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 0,
+    linked3DPartId: 'cycle-frame',
+    shortRole: 'Monocoque Toray T800 carbon diamond frame and bladed front fork',
+    functionDesc:
+      'Forms the structural triangle (head tube, top tube, down tube, seat tube, and asymmetric chainstays) alongside an aero carbon front fork engineered for high pedaling stiffness and vertical road-buzz compliance.',
+    specs: [
+      { label: 'Layup', value: 'Toray T800 / T1000 Carbon Composite' },
+      { label: 'Frame Weight', value: '890 g (Size M) · Fork 365 g' },
+      { label: 'Bottom Bracket', value: 'T47 Threaded Alloy Insert' },
+      { label: 'Axles', value: '12 × 100 Front / 12 × 142 Rear' },
+    ],
+    funFact:
+      'Modern carbon frames vary wall thickness from 0.7 mm in low-stress mid-tubes to over 3.5 mm around the bottom bracket to turn every pedal watt into forward motion.',
+    materials: 'Unidirectional carbon fiber prepreg, epoxy resin matrix, titanium dropouts',
+  },
+  {
+    id: 'cycle-front-wheel',
+    deviceId: 'vision-cycle-one',
+    name: 'Front Wheel',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'cycle-front-wheel',
+    shortRole: '700c 45mm carbon aero rim, 24 radial/crossed spokes, and tubeless tire',
+    functionDesc:
+      'Guides steering and absorbs bumps through a toroidal carbon rim laced with bladed stainless spokes to a ceramic-bearing straight-pull hub wrapped in a 32 mm tubeless tire.',
+    specs: [
+      { label: 'Rim Depth', value: '45 mm Aero Carbon Hookless' },
+      { label: 'Tire', value: '700 × 32c Tubeless Endurance' },
+      { label: 'Spokes', value: '24 Straight-Pull Aero Stainless' },
+      { label: 'Hub Bearings', value: 'Sealed Low-Friction Cartridge' },
+    ],
+    funFact:
+      'Spokes work purely in tension—hanging the hub from the top of the rim arch while the air cushion inside the tire spreads road impacts.',
+    materials: 'Carbon-epoxy rim, stainless steel bladed spokes, vulcanized natural/butyl rubber',
+  },
+  {
+    id: 'cycle-rear-wheel',
+    deviceId: 'vision-cycle-one',
+    name: 'Rear Wheel',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'cycle-rear-wheel',
+    shortRole: 'Driven 700c rear carbon wheel with 36-tooth ratchet freehub body',
+    functionDesc:
+      'Converts chain torque into forward thrust via a 10° quick-engagement ratchet freehub and 2-cross asymmetric spoke lacing built to resist pedaling twist and rear disc braking loads.',
+    specs: [
+      { label: 'Freehub', value: '36T Star-Ratchet (10° Engagement)' },
+      { label: 'Rim Width', value: '23 mm Internal / 30 mm External' },
+      { label: 'Cassette Mount', value: '12-Speed Splined Driver Body' },
+      { label: 'Lacing', value: '24-Spoke 2-Cross Drive / Radial' },
+    ],
+    funFact:
+      'That crisp clicking sound when you coast comes from spring-loaded hardened steel ratchet teeth skipping smoothly until you pedal again.',
+    materials: 'Carbon composite rim, 7075 aluminum hub shell, hardened steel ratchet rings',
+  },
+  {
+    id: 'cycle-handlebars',
+    deviceId: 'vision-cycle-one',
+    name: 'Handlebars',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'cycle-handlebars',
+    shortRole: 'Integrated aero stem, flared drop bars, and brake/shift control hoods',
+    functionDesc:
+      'Routes hydraulic hoses and shift wires cleanly inside a flattened aero top wing that tapers into flared ergonomic drops with dual-control brake levers and anti-slip bar tape.',
+    specs: [
+      { label: 'Width / Flare', value: '420 mm Tops · 12° Gravel Flare' },
+      { label: 'Stem Length', value: '100 mm One-Piece Carbon Cockpit' },
+      { label: 'Tape', value: '3.0 mm Shock-Damping Silicone EVA' },
+      { label: 'Routing', value: 'Full Internal Hose Channels' },
+    ],
+    funFact:
+      'Flattening the top bar profile both lowers aerodynamic drag by ~4 watts at 35 km/h and lets carbon fibers flex slightly to soak up wrist vibration.',
+    materials: 'Molded carbon composite cockpit, textured EVA grip tape, alloy steerer wedge',
+  },
+  {
+    id: 'cycle-saddle',
+    deviceId: 'vision-cycle-one',
+    name: 'Saddle',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'cycle-saddle',
+    shortRole: 'Pressure-relief ergonomic seat, carbon rails, and aero seatpost',
+    functionDesc:
+      'Supports sit-bone weight cleanly through an open central relief channel and tuned lattice cushioning mounted atop an oval carbon rails clamp and D-shaped compliance seatpost.',
+    specs: [
+      { label: 'Width', value: '143 mm Sit-Bone Anatomical Profile' },
+      { label: 'Rails', value: '7 × 9 mm Braided Carbon Oval' },
+      { label: 'Post Clamp', value: 'Micro-Adjust Twin-Bolt Alloy Head' },
+      { label: 'Weight', value: '175 g Saddle + 165 g Seatpost' },
+    ],
+    funFact:
+      'A D-shaped seatpost is round in front and flat on the back so it bends backward gently over potholes without needing heavy mechanical suspension.',
+    materials: 'Carbon nylon base shell, multi-density lattice foam, braided carbon rails',
+  },
+  {
+    id: 'cycle-drivetrain',
+    deviceId: 'vision-cycle-one',
+    name: 'Chain / Drivetrain',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'cycle-drivetrain',
+    shortRole: 'Forged hollow crankset, 50/34T chainrings, and 12-speed roller chain',
+    functionDesc:
+      'Multiplies rider leg torque via stiff forged aluminum crankarms and CNC-machined 50/34T chainrings feeding a hardened nickel-plated 12-speed roller chain to the rear cassette.',
+    specs: [
+      { label: 'Crankset', value: '50/34T Compact · 172.5 mm Arms' },
+      { label: 'Spindle', value: '24 mm Chromoly Hollow Axle' },
+      { label: 'Chain Spec', value: '12-Speed 116-Link Hard-Chrome' },
+      { label: 'Efficiency', value: '~98% Mechanical Power Transfer' },
+    ],
+    funFact:
+      'A clean lubricated bicycle roller chain transmits mechanical power at roughly 98% efficiency—surpassing almost every automotive gearbox ever built.',
+    materials: 'Forged 7075-T6 aluminum chainrings, chromoly spindle, hard-chrome steel links',
+  },
+  {
+    id: 'cycle-pedals',
+    deviceId: 'vision-cycle-one',
+    name: 'Pedals',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'cycle-pedals',
+    shortRole: 'CNC dual-bearing alloy pedals with stainless traction pins',
+    functionDesc:
+      'Transforms vertical and circular foot force into crank rotation around sealed needle and cartridge bearings spinning on hardened chromoly axles with adjustable cleat/grip tension.',
+    specs: [
+      { label: 'Body', value: 'CNC 6061 Aluminum Concave Platform' },
+      { label: 'Axle', value: '9/16" Heat-Treated Chromoly Spindle' },
+      { label: 'Bearings', value: 'Triple Sealed Cartridge + Bushings' },
+      { label: 'Grip Pins', value: 'Replaceable Stainless Traction Studs' },
+    ],
+    funFact:
+      'Look closely at the axle threads: the left pedal is reverse-threaded (left-hand thread) so pedaling forward naturally tightens both pedals instead of unscrewing the left one.',
+    materials: 'Anodized CNC aluminum cage, hardened chromoly steel spindle, stainless studs',
+  },
+  {
+    id: 'cycle-brakes',
+    deviceId: 'vision-cycle-one',
+    name: 'Brakes',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'cycle-brakes',
+    shortRole: 'Front and rear 160 mm floating disc rotors and hydraulic twin-piston calipers',
+    functionDesc:
+      'Delivers modulated one-finger stopping power in rain or descents by forcing mineral hydraulic fluid into dual-piston flat-mount calipers that clamp ceramic-backed pads onto vented stainless rotors.',
+    specs: [
+      { label: 'Rotor Size', value: '160 mm Front & Rear Centerlock' },
+      { label: 'Actuation', value: 'Hydraulic Mineral-Oil Twin-Piston' },
+      { label: 'Pad Compound', value: 'Resin-Ceramic Finned Cooling' },
+      { label: 'Mount Standard', value: 'Flat-Mount Aero Forged Alloy' },
+    ],
+    funFact:
+      'Moving braking force from the wheel rim down to a central steel disc keeps carbon rims from overheating on long mountain descents and stays crisp in heavy mud.',
+    materials: 'SUS410 martensitic stainless rotor, forged aluminum spider & caliper body',
+  },
+  {
+    id: 'cycle-derailleur',
+    deviceId: 'vision-cycle-one',
+    name: 'Gears / Derailleur',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'cycle-derailleur',
+    shortRole: '12-speed 10–36T wide cassette and clutch-stabilized rear derailleur',
+    functionDesc:
+      'Guides the chain smoothly across twelve rear sprockets using an upper guide pulley and spring-clutch carbon lower cage that prevents chain slap over rough pavement and gravel.',
+    specs: [
+      { label: 'Cassette', value: '12-Speed 10–36T Wide Range' },
+      { label: 'Cage Material', value: 'Carbon-Composite + Ceramic Pulleys' },
+      { label: 'Damping', value: 'One-Way Roller Chain-Slap Clutch' },
+      { label: 'Gear Ratios', value: '360% Total Climb-to-Sprint Span' },
+    ],
+    funFact:
+      'The upper jockey pulley spins slightly offset from the cage pivot so it automatically tracks the growing diameter of each bigger cassette cog as you shift.',
+    materials: 'CNC steel & aluminum cassette cogs, carbon parallelogram, sealed pulley bearings',
+  },
+  {
+    id: 'cycle-lights',
+    deviceId: 'vision-cycle-one',
+    name: 'Lights',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'cycle-lights',
+    shortRole: '600-lumen anti-glare front headlight and accelerometer rear taillight',
+    functionDesc:
+      'Pairs an out-front CNC aluminum 600-lumen cutoff headlight that illuminates the road without dazzling oncoming traffic with a seatpost-mounted 120-lumen rear LED beacon featuring automatic braking brightness boost.',
+    specs: [
+      { label: 'Front Output', value: '600 Lumens · StVZO Cutoff Optics' },
+      { label: 'Rear Output', value: '120 Lumens · 270° Side Visibility' },
+      { label: 'Smart Mode', value: 'Built-In Deceleration Brake Flash' },
+      { label: 'Charging', value: 'USB-C Rechargeable IPX6 Sealed' },
+    ],
+    funFact:
+      'An embedded MEMS accelerometer inside the tiny tail lamp senses rapid bike deceleration and triples LED brightness automatically just like a car brake light.',
+    materials: 'CNC anodized aluminum barrel, TIR optical polycarbonate lens, silicone straps',
+  },
+
+  // =========================================================================
+  // VISION LAMP ONE (Desk Lamp — 10 3D Parts)
+  // =========================================================================
+  {
+    id: 'lamp-base',
+    deviceId: 'vision-lamp-one',
+    name: 'Lamp Base',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 0,
+    linked3DPartId: 'lamp-base',
+    shortRole: '1.8 kg weighted anchor base with anti-slip silicone desk pad',
+    functionDesc:
+      'Houses a CNC-machined cast-iron ballast core inside a brushed anodized aluminum shell with a full-coverage micro-suction silicone pad underneath so the lamp never tips even when the arm extends fully forward.',
+    specs: [
+      { label: 'Footprint', value: '180 mm Diameter · 24 mm Low Profile' },
+      { label: 'Total Mass', value: '1.82 kg Counterbalanced Core' },
+      { label: 'Underside', value: 'Non-Marring Silicone Desk Pad' },
+      { label: 'Finish', value: 'Bead-Blasted Anodized Obsidian' },
+    ],
+    funFact:
+      'The internal iron ballast sits offset slightly toward the rear of the base so its center of mass resists the forward pull of the cantilevered lamp head.',
+    materials: 'CNC 6061 aluminum outer shell, cast-iron ballast core, molded silicone foot',
+  },
+  {
+    id: 'lamp-arm',
+    deviceId: 'vision-lamp-one',
+    name: 'Lamp Arm',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 1,
+    linked3DPartId: 'lamp-arm',
+    shortRole: 'Twin-strut extruded aluminum arm with concealed low-voltage wiring',
+    functionDesc:
+      'Supports vertical reach and forward projection using hollow precision-extruded aluminum struts that conceal the internal 24V DC silicone conductors cleanly without exposed wires.',
+    specs: [
+      { label: 'Reach', value: '440 mm Lower + 360 mm Upper Span' },
+      { label: 'Channel', value: 'Concealed Internal 24V Conduit' },
+      { label: 'Cross-Section', value: '16 × 10 mm Chamfered Alloy Beam' },
+      { label: 'Finish', value: 'Hard-Anodized Matte Graphite' },
+    ],
+    funFact:
+      'Running low-voltage 24V DC up the hollow aluminum arm instead of mains AC keeps the slender frame ultra-slim and cool to the touch.',
+    materials: 'Extruded 6063-T5 aluminum alloy, silicone-insulated 24V twin wire',
+  },
+  {
+    id: 'lamp-head',
+    deviceId: 'vision-lamp-one',
+    name: 'Lamp Head',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 2,
+    linked3DPartId: 'lamp-head',
+    shortRole: 'Finned die-cast aluminum optical housing and passive thermal sink',
+    functionDesc:
+      'Draws waste heat rapidly off the high-CRI LED MCPCB across rear micro-convection fins so the light engine runs silently with zero cooling fan and lasts over 50,000 hours.',
+    specs: [
+      { label: 'Dimensions', value: '320 × 62 × 18 mm Linear Bar' },
+      { label: 'Cooling', value: '100% Passive Finned Aluminum Sink' },
+      { label: 'Articulation', value: '180° Pitch / ±45° Swivel Ball' },
+      { label: 'Max Temp', value: '< 44°C Steady Desk Operation' },
+    ],
+    funFact:
+      'High-CRI LEDs lose color accuracy and lifespan if they run hot; bonding the circuit board directly to the cast-aluminum lamp head cuts junction temperature by nearly 25°C.',
+    materials: 'Die-cast ADC12 aluminum alloy, thermal interface pad, anodized bevel rim',
+  },
+  {
+    id: 'lamp-led-panel',
+    deviceId: 'vision-lamp-one',
+    name: 'LED Bulb / Panel',
+    category: 'Display',
+    is3DLayer: true,
+    layerOrder: 3,
+    linked3DPartId: 'lamp-led-panel',
+    shortRole: '14W CRI 98+ dual-spectrum flicker-free SMD LED array',
+    functionDesc:
+      'Alternates 24 warm 2700K and 24 cool 6500K high-CRI SMD emitter chips on an aluminum-core PCB driven by constant-current DC regulation for zero camera flicker and true-to-life color rendering.',
+    specs: [
+      { label: 'Color Accuracy', value: 'CRI Ra 98+ · R9 > 94' },
+      { label: 'Color Tuning', value: '2700K Warm – 6500K Daylight' },
+      { label: 'Luminous Flux', value: '950 Lumens · > 1,400 Lux Desk' },
+      { label: 'Driver', value: 'Constant-Current Zero-PWM (No Flicker)' },
+    ],
+    funFact:
+      'Cheap LED lamps dim by flashing hundreds of times per second (PWM), which tires your eyes; constant-current analog dimming lowers LED current smoothly with zero flicker.',
+    materials: 'Aluminum-clad MCPCB, 48 dual-phosphor SMD emitters, gold wire bonds',
+  },
+  {
+    id: 'lamp-power-switch',
+    deviceId: 'vision-lamp-one',
+    name: 'Power Switch',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 4,
+    linked3DPartId: 'lamp-power-switch',
+    shortRole: 'Tactile anodized power rocker and preset color-temperature button',
+    functionDesc:
+      'Toggles main illumination cleanly with a soft-click tactile dome and cycles color temperature presets (2700K Relax, 4000K Focus, 6500K Studio) while remembering the last brightness level.',
+    specs: [
+      { label: 'Functions', value: 'Power Toggle + Color Temp Cycle' },
+      { label: 'Switch Life', value: '100,000-Cycle Tactile Dome' },
+      { label: 'Memory', value: 'EEPROM Last-State Brightness Recall' },
+      { label: 'Indicator', value: 'Subtle Pinpoint Amber/White Dot' },
+    ],
+    funFact:
+      'A tiny non-volatile memory chip inside the switch board saves your exact dimmer and warmth setting even if you unplug the desk lamp.',
+    materials: 'CNC anodized aluminum cap, brass tactile dome, base control daughterboard',
+  },
+  {
+    id: 'lamp-power-cable',
+    deviceId: 'vision-lamp-one',
+    name: 'Power Cable',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 5,
+    linked3DPartId: 'lamp-power-cable',
+    shortRole: '2-meter nylon-braided 24V DC cord with molded strain-relief grommet',
+    functionDesc:
+      'Delivers clean 24V / 1.5A DC power from a compact wall adapter into the rear base jack via a supple woven-nylon cord reinforced against sharp desk-edge bending.',
+    specs: [
+      { label: 'Input Supply', value: '24V DC / 1.5A (36W Total System)' },
+      { label: 'Jacket', value: 'Tangle-Free Braided Nylon Sheath' },
+      { label: 'Length', value: '2.0 Meters with Silicone Tie' },
+      { label: 'Connector', value: 'Recessed Right-Angle Coaxial Barrel' },
+    ],
+    funFact:
+      'Putting the AC-to-DC transformer in the wall plug keeps dangerous high voltage off your desk and eliminates transformer hum near your microphone.',
+    materials: 'Woven charcoal nylon braid, 18AWG copper conductors, TPU strain relief',
+  },
+  {
+    id: 'lamp-shade',
+    deviceId: 'vision-lamp-one',
+    name: 'Shade',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 6,
+    linked3DPartId: 'lamp-shade',
+    shortRole: 'Glare-control optical diffuser plate and asymmetric aluminum baffle hood',
+    functionDesc:
+      'Softens raw LED die hotspots through a multi-layer frosted acrylic micro-prism diffuser while an angled perimeter aluminum shroud blocks direct glare from hitting your eyes or glossy monitors.',
+    specs: [
+      { label: 'Optics', value: 'Micro-Prismatic Acrylic + Louver Lip' },
+      { label: 'Beam Angle', value: 'Asymmetric 110° Desk Spread' },
+      { label: 'Glare Shield', value: 'UGR < 13 Screen-Friendly Cutoff' },
+      { label: 'Attachment', value: 'Magnetic Quick-Clean Snap Frame' },
+    ],
+    funFact:
+      'Thousands of microscopic etched honeycomb facets inside the diffuser bend light sideways across your entire keyboard instead of glaring off monitor glass.',
+    materials: 'Optical-grade PMMA micro-prism sheet, matte powder-coated aluminum hood',
+  },
+  {
+    id: 'lamp-hinge',
+    deviceId: 'vision-lamp-one',
+    name: 'Hinge / Joint',
+    category: 'Body',
+    is3DLayer: true,
+    layerOrder: 7,
+    linked3DPartId: 'lamp-hinge',
+    shortRole: 'Precision stainless friction clutch joints at base, elbow, and head',
+    functionDesc:
+      'Uses concentric hardened stainless-steel disc springs calibrated to hold the lamp head effortlessly at any angle with one-hand adjustment and zero exposed loose thumbscrews.',
+    specs: [
+      { label: 'Joints', value: '3 Calibrated Friction Axes' },
+      { label: 'Endurance', value: '20,000 Articulation Cycles < 5% Drift' },
+      { label: 'Hardware', value: 'Belleville Spring Washers + Bronze Sleeve' },
+      { label: 'Wire Pass', value: 'Hollow Center Pivot Pin' },
+    ],
+    funFact:
+      'Hollow stainless pivot pins let the power cable pass straight through the center of the hinge so rotating the joint never twists or pinches the wire.',
+    materials: '304 stainless steel shaft, phosphor-bronze friction bushings, anodized knuckles',
+  },
+  {
+    id: 'lamp-usb-port',
+    deviceId: 'vision-lamp-one',
+    name: 'USB Charging Port',
+    category: 'Power',
+    is3DLayer: true,
+    layerOrder: 8,
+    linked3DPartId: 'lamp-usb-port',
+    shortRole: '20W USB-C Power Delivery desk convenience port built into the base',
+    functionDesc:
+      'Shares the 36W 24V base supply through an isolated buck converter to output up to 20W USB-C PD fast charging for phones, earbuds, or mice even when the lamp LEDs are turned off.',
+    specs: [
+      { label: 'Output', value: '20W USB-C PD (5V/3A, 9V/2.22A)' },
+      { label: 'Standby Ready', value: 'Active Even When Lamp Is Off' },
+      { label: 'Isolation', value: 'Dedicated Step-Down Buck Stage' },
+      { label: 'Housing', value: 'Stainless Front-Edge Bezel Slot' },
+    ],
+    funFact:
+      'Because the 24V supply has 22W of headroom above the 14W LED panel, charging your smartphone at 20W never dims the desk light.',
+    materials: 'Stainless USB-C receptacle, synchronous buck converter PCB, EMI shield',
+  },
+  {
+    id: 'lamp-dimmer',
+    deviceId: 'vision-lamp-one',
+    name: 'Dimmer Control',
+    category: 'Controls',
+    is3DLayer: true,
+    layerOrder: 9,
+    linked3DPartId: 'lamp-dimmer',
+    shortRole: 'Weighted knurled rotary dial for smooth 1%–100% stepless dimming',
+    functionDesc:
+      'Uses a magnetic Hall-effect rotary encoder beneath a diamond-knurled aluminum dial to adjust brightness logarithmically from 1% nightlight glow to 100% studio output with crisp physical inertia.',
+    specs: [
+      { label: 'Range', value: '1% – 100% Logarithmic Dimming' },
+      { label: 'Sensing', value: 'Contactless 256-Step Magnetic Encoder' },
+      { label: 'Press Action', value: 'Click Dial to Toggle Warm/Cool Shift' },
+      { label: 'Feel', value: 'Weighted Dual-Bearing Knurled Cap' },
+    ],
+    funFact:
+      'Human eyes perceive light logarithmically, so the dimmer ramps electrical current gently at low brightness and faster near full power for an even visual curve.',
+    materials: 'Diamond-knurled CNC aluminum knob, brass inertia collar, Hall encoder IC',
+  },
 ];
 
 export interface AssistantReply {
@@ -4398,6 +5193,80 @@ export interface AssistantReply {
 
 export function queryHardwareAssistant(query: string): AssistantReply {
   const q = query.toLowerCase().trim();
+
+  // Electric Car / Vision Car One queries
+  if (
+    q.includes('car one') ||
+    q.includes('electric car') ||
+    q.includes('windshield') ||
+    q.includes('headlight') ||
+    q.includes('steering wheel') ||
+    q.includes('electric motor') ||
+    q.includes('battery pack') ||
+    (q.includes('car') && !q.includes('card') && !q.includes('silicon-carbon'))
+  ) {
+    if (q.includes('battery') || q.includes('motor') || q.includes('charg')) {
+      return {
+        answer:
+          'Vision Car One pairs a structural 92 kWh 800V skateboard Battery Pack bolted into the floor pan with a 320 kW permanent-magnet rear Electric Motor and a 350 kW motorized Charging Port.',
+        relatedPartIds: ['car-battery-pack', 'car-electric-motor', 'car-charging-port'],
+      };
+    }
+    return {
+      answer:
+        'Vision Car One is an 800V electric fastback built around a mega-cast Body / Chassis, 20-inch Front & Rear Wheels, 92 kWh Battery Pack, 320 kW Electric Motor, acoustic Windshield / Glass, Matrix LED Headlights, 4-seat Interior, Steering Wheel, and 350 kW Charging Port.',
+      relatedPartIds: ['car-body-chassis', 'car-battery-pack', 'car-electric-motor', 'car-steering-wheel'],
+    };
+  }
+
+  // Bicycle / Vision Cycle One queries
+  if (
+    q.includes('cycle') ||
+    q.includes('bicycle') ||
+    q.includes('bike') ||
+    q.includes('handlebar') ||
+    q.includes('saddle') ||
+    q.includes('drivetrain') ||
+    q.includes('pedal') ||
+    q.includes('derailleur') ||
+    q.includes('brake')
+  ) {
+    if (q.includes('chain') || q.includes('gear') || q.includes('derailleur') || q.includes('pedal')) {
+      return {
+        answer:
+          'Vision Cycle One pairs alloy Pedals and a 50/34T Chain / Drivetrain crankset with a 12-speed 10–36T cassette and clutch-stabilized carbon Gears / Derailleur transmitting power at ~98% efficiency.',
+        relatedPartIds: ['cycle-drivetrain', 'cycle-derailleur', 'cycle-pedals', 'cycle-rear-wheel'],
+      };
+    }
+    return {
+      answer:
+        'Vision Cycle One is a 7.8 kg carbon bicycle featuring a monocoque Frame, 45mm Front & Rear Wheels, aero drop Handlebars, ergonomic Saddle, 12-speed Chain / Drivetrain, Pedals, 160 mm hydraulic disc Brakes, clutch Derailleur, and USB-C Lights.',
+      relatedPartIds: ['cycle-frame', 'cycle-drivetrain', 'cycle-brakes', 'cycle-handlebars'],
+    };
+  }
+
+  // Desk Lamp / Vision Lamp One queries
+  if (
+    q.includes('lamp') ||
+    q.includes('dimmer') ||
+    q.includes('led bulb') ||
+    q.includes('led panel') ||
+    q.includes('shade') ||
+    q.includes('cri 98')
+  ) {
+    if (q.includes('led') || q.includes('dimmer') || q.includes('shade') || q.includes('usb')) {
+      return {
+        answer:
+          'Vision Lamp One combines a 14W CRI 98+ flicker-free LED Panel behind a micro-prismatic glare Shade, controlled by a stepless rotary Dimmer Control and powered alongside a 20W USB Charging Port inside the weighted base.',
+        relatedPartIds: ['lamp-led-panel', 'lamp-shade', 'lamp-dimmer', 'lamp-usb-port'],
+      };
+    }
+    return {
+      answer:
+        'Vision Lamp One pairs a 1.8 kg weighted Lamp Base, concealed-wire Lamp Arm, stainless friction Hinge / Joint, finned Lamp Head, CRI 98+ LED Panel, anti-glare Shade, rotary Dimmer Control, tactile Power Switch, 24V braided Power Cable, and 20W USB Charging Port.',
+      relatedPartIds: ['lamp-base', 'lamp-head', 'lamp-led-panel', 'lamp-hinge'],
+    };
+  }
 
   // Mechanical Keyboard / Vision Keys One queries
   if (
@@ -4845,7 +5714,7 @@ export function queryHardwareAssistant(query: string): AssistantReply {
 
   return {
     answer:
-      'Vision Version 1 now features the complete 16-device electronics lineup: Vision One, Book 14, Sound Pro, Play One, Tab 11, Watch One, View 65, Cam One, Home One, Buds One, Drone One, Air One, Vision Keys One (Keyboard), Vision Mouse One (Mouse), Vision Display 27 (Monitor), and Vision Power 20K (Power Bank). Ask about any device or part!',
-    relatedPartIds: ['logic-board', 'keys-switches', 'mouse-optical-sensor', 'mon-display-panel', 'pwr-battery-cells'],
+      'Vision now features 19 interactive 3D assemblies—16 electronics devices (Vision One, Book 14, Sound Pro, Play One, Tab 11, Watch One, View 65, Cam One, Home One, Buds One, Drone One, Air One, Keys One, Mouse One, Display 27, Power 20K) plus 3 expanded mechanical & lighting assemblies (Vision Car One, Vision Cycle One, and Vision Lamp One). Ask about any device or part!',
+    relatedPartIds: ['logic-board', 'car-battery-pack', 'cycle-frame', 'lamp-led-panel', 'pwr-battery-cells'],
   };
 }

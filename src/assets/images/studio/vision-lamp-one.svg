@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg-vision-lamp-one" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#162235"/>
+      <stop offset="45%" stop-color="#0d121b"/>
+      <stop offset="100%" stop-color="#07090d"/>
+    </radialGradient>
+    <linearGradient id="floor-vision-lamp-one" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c1118" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#05070a"/>
+    </linearGradient>
+    <radialGradient id="glow-vision-lamp-one" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam-vision-lamp-one" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="metal-vision-lamp-one" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#556275"/>
+      <stop offset="45%" stop-color="#273142"/>
+      <stop offset="100%" stop-color="#1a202c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-vision-lamp-one)"/>
+  <rect x="0" y="425" width="800" height="175" fill="url(#floor-vision-lamp-one)"/>
+  <ellipse cx="430" cy="445" rx="250" ry="52" fill="url(#glow-vision-lamp-one)"/>
+  <ellipse cx="350" cy="452" rx="145" ry="18" fill="#000000" fill-opacity="0.68"/>
+
+  <!-- Soft Light Cone -->
+  <polygon points="365,168 585,168 655,445 305,445" fill="url(#beam-vision-lamp-one)"/>
+
+  <g transform="translate(185,95)">
+    <!-- Weighted Base -->
+    <rect x="55" y="318" width="215" height="34" rx="12" fill="url(#metal-vision-lamp-one)" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="2"/>
+    <!-- Rotary Dimmer & Switch -->
+    <rect x="195" y="298" width="44" height="20" rx="6" fill="#94a3b8"/>
+    <circle cx="118" cy="316" r="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <!-- Articulated Arm -->
+    <line x1="92" y1="318" x2="140" y2="165" stroke="#334155" stroke-width="18" stroke-linecap="round"/>
+    <line x1="140" y1="165" x2="256" y2="62" stroke="#2b3749" stroke-width="15" stroke-linecap="round"/>
+    <!-- Stainless Clutches -->
+    <circle cx="92" cy="318" r="13" fill="#cbd5e1"/>
+    <circle cx="140" cy="165" r="12" fill="#cbd5e1"/>
+    <circle cx="256" cy="62" r="11" fill="#cbd5e1"/>
+    <!-- Finned Lamp Head + Diffuser -->
+    <rect x="176" y="46" width="225" height="24" rx="8" fill="url(#metal-vision-lamp-one)" stroke="#94a3b8" stroke-opacity="0.5" stroke-width="1.5"/>
+    <rect x="184" y="68" width="209" height="8" rx="3" fill="#fef3c7"/>
+  </g>
+</svg>

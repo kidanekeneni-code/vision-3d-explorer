@@ -1,12 +1,15 @@
 import {
   ArrowRight,
   BatteryCharging,
+  Bike,
   Bookmark,
   Camera,
+  Car,
   Ear,
   Gamepad2,
   Headphones,
   Keyboard,
+  LampDesk,
   Laptop,
   Monitor,
   Mouse,
@@ -70,6 +73,12 @@ function getDeviceIcon(id: DeviceId) {
       return Monitor;
     case 'vision-power-20k':
       return BatteryCharging;
+    case 'vision-car-one':
+      return Car;
+    case 'vision-cycle-one':
+      return Bike;
+    case 'vision-lamp-one':
+      return LampDesk;
     case 'vision-one':
     default:
       return Smartphone;
@@ -132,7 +141,7 @@ export function CollectionView({
               Your collection is empty
             </h2>
             <p className="mx-auto max-w-md text-sm text-slate-400">
-              Save any of the 16 Vision devices or individual hardware components from the 3D
+              Save any of the 19 Vision devices or individual hardware components from the 3D
               Explorer and Object Library.
             </p>
           </div>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg-vision-car-one" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#162235"/>
+      <stop offset="45%" stop-color="#0d121b"/>
+      <stop offset="100%" stop-color="#07090d"/>
+    </radialGradient>
+    <linearGradient id="floor-vision-car-one" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c1118" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#05070a"/>
+    </linearGradient>
+    <radialGradient id="glow-vision-car-one" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal-vision-car-one" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4e5d73"/>
+      <stop offset="35%" stop-color="#253042"/>
+      <stop offset="75%" stop-color="#171e2b"/>
+      <stop offset="100%" stop-color="#38475c"/>
+    </linearGradient>
+    <linearGradient id="glass-vision-car-one" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16324f"/>
+      <stop offset="60%" stop-color="#0a1626"/>
+      <stop offset="100%" stop-color="#0f2942"/>
+    </linearGradient>
+    <linearGradient id="rim-vision-car-one" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#e2e8f0" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.75"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-vision-car-one)"/>
+  <rect x="0" y="425" width="800" height="175" fill="url(#floor-vision-car-one)"/>
+  <ellipse cx="400" cy="445" rx="280" ry="52" fill="url(#glow-vision-car-one)"/>
+  <ellipse cx="400" cy="435" rx="235" ry="20" fill="#000000" fill-opacity="0.72"/>
+
+  <g transform="translate(80,175)">
+    <!-- Fastback coupe silhouette -->
+    <path d="M 48 188 L 605 188 Q 635 185 636 155 Q 628 120 555 106 L 442 94 Q 352 34 252 36 Q 148 40 72 96 L 42 108 Q 28 145 48 188 Z" fill="url(#metal-vision-car-one)" stroke="url(#rim-vision-car-one)" stroke-width="2"/>
+    <!-- Panoramic glass canopy -->
+    <path d="M 118 96 Q 178 52 258 48 Q 340 48 416 96 Z" fill="url(#glass-vision-car-one)" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="1.5"/>
+    <!-- Underbody skateboard battery hint -->
+    <rect x="165" y="182" width="310" height="12" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <!-- Front DRL & Rear LED bar -->
+    <path d="M 594 128 L 630 134 L 622 146 L 584 140 Z" fill="#38bdf8"/>
+    <path d="M 38 118 L 68 122 L 62 134 L 36 130 Z" fill="#f43f5e"/>
+    <!-- Rear Wheel -->
+    <circle cx="152" cy="186" r="54" fill="#0d1117" stroke="#283548" stroke-width="4"/>
+    <circle cx="152" cy="186" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+    <circle cx="152" cy="186" r="14" fill="#0ea5e9" fill-opacity="0.4" stroke="#7dd3fc" stroke-width="1.5"/>
+    <!-- Front Wheel -->
+    <circle cx="512" cy="186" r="54" fill="#0d1117" stroke="#283548" stroke-width="4"/>
+    <circle cx="512" cy="186" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+    <circle cx="512" cy="186" r="14" fill="#0ea5e9" fill-opacity="0.4" stroke="#7dd3fc" stroke-width="1.5"/>
+  </g>
+</svg>

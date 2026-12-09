@@ -112,6 +112,24 @@ export const DEVICE_STUDIO_VISUALS: Record<DeviceId, DeviceStudioVisual> = {
     sourceKind: 'studio-vector',
     caption: '20,000 mAh · 140W GaN PD 3.1 + OLED',
   },
+  'vision-car-one': {
+    url: '/src/assets/images/studio/vision-car-one.svg',
+    alt: 'Vision Car One electric coupe dark-studio product visual',
+    sourceKind: 'studio-vector',
+    caption: '82 kWh Skateboard Pack · 320 kW EV Drive',
+  },
+  'vision-cycle-one': {
+    url: '/src/assets/images/studio/vision-cycle-one.svg',
+    alt: 'Vision Cycle One road bicycle dark-studio product visual',
+    sourceKind: 'studio-vector',
+    caption: 'Toray Carbon Frame · Hydraulic Disc Drivetrain',
+  },
+  'vision-lamp-one': {
+    url: '/src/assets/images/studio/vision-lamp-one.svg',
+    alt: 'Vision Lamp One precision desk lamp dark-studio product visual',
+    sourceKind: 'studio-vector',
+    caption: 'CRI 98+ LED Array · CNC Articulated Arm',
+  },
 };
 
 export const EXPLODED_ILLUSTRATIONS: Partial<Record<DeviceId, ExplodedIllustration>> = {

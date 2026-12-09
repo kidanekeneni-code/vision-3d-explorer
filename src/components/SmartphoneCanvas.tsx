@@ -6,10 +6,13 @@ import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUnifo
 import { DeviceId, LayerPartId } from '../data/hardwareData';
 import { buildProceduralBuds } from '../three/budsBuilder';
 import { buildProceduralCamera } from '../three/cameraBuilder';
+import { buildProceduralCar } from '../three/carBuilder';
 import { buildProceduralConsole } from '../three/consoleBuilder';
+import { buildProceduralCycle } from '../three/cycleBuilder';
 import { buildProceduralDrone } from '../three/droneBuilder';
 import { buildProceduralHeadphones } from '../three/headphonesBuilder';
 import { buildProceduralKeyboard } from '../three/keyboardBuilder';
+import { buildProceduralLamp } from '../three/lampBuilder';
 import { buildProceduralLaptop, BuiltDevice } from '../three/laptopBuilder';
 import { buildProceduralMonitor } from '../three/monitorBuilder';
 import { buildProceduralMouse } from '../three/mouseBuilder';
@@ -28,6 +31,7 @@ interface SmartphoneCanvasProps {
   selectedPartId: LayerPartId | null;
   autoRotate: boolean;
   xrayMode: boolean;
+  arMode?: boolean;
   cameraResetTrigger: number;
   focusPartTrigger: { partId: LayerPartId; seq: number } | null;
   onSelectPart: (partId: LayerPartId | null) => void;
@@ -145,6 +149,27 @@ function getDeviceCameraSetup(deviceId: DeviceId): {
         floorY: -1.45,
         maxDist: 11.0,
       };
+    case 'vision-car-one':
+      return {
+        pos: new THREE.Vector3(3.6, 1.55, 4.65),
+        target: new THREE.Vector3(0, 0.05, 0),
+        floorY: -1.15,
+        maxDist: 14.5,
+      };
+    case 'vision-cycle-one':
+      return {
+        pos: new THREE.Vector3(2.15, 0.85, 3.85),
+        target: new THREE.Vector3(0, 0.1, 0),
+        floorY: -1.15,
+        maxDist: 12.0,
+      };
+    case 'vision-lamp-one':
+      return {
+        pos: new THREE.Vector3(2.45, 0.85, 3.55),
+        target: new THREE.Vector3(0.08, 0.02, 0),
+        floorY: -1.25,
+        maxDist: 11.0,
+      };
     case 'vision-one':
     default:
       return {
@@ -198,7 +223,13 @@ function isOuterShellPart(id: LayerPartId): boolean {
     id === 'mouse-right-click' ||
     id === 'mon-display-panel' ||
     id === 'mon-back-cover' ||
-    id === 'pwr-outer-case'
+    id === 'pwr-outer-case' ||
+    id === 'car-body-chassis' ||
+    id === 'car-windshield-glass' ||
+    id === 'cycle-frame' ||
+    id === 'lamp-base' ||
+    id === 'lamp-head' ||
+    id === 'lamp-shade'
   );
 }
 
@@ -252,6 +283,15 @@ function buildDeviceAssembly(
   if (deviceId === 'vision-power-20k') {
     return buildProceduralPowerBank(maxAnisotropy, isSoftwareGl);
   }
+  if (deviceId === 'vision-car-one') {
+    return buildProceduralCar(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'vision-cycle-one') {
+    return buildProceduralCycle(maxAnisotropy, isSoftwareGl);
+  }
+  if (deviceId === 'vision-lamp-one') {
+    return buildProceduralLamp(maxAnisotropy, isSoftwareGl);
+  }
 
   // Vision One smartphone (adapt existing phoneBuilder output without modifying phoneBuilder.ts)
   const phone = buildProceduralSmartphone(maxAnisotropy, isSoftwareGl);
@@ -282,6 +322,7 @@ export function SmartphoneCanvas({
   selectedPartId,
   autoRotate,
   xrayMode,
+  arMode = false,
   cameraResetTrigger,
   focusPartTrigger,
   onSelectPart,
@@ -295,6 +336,7 @@ export function SmartphoneCanvas({
   const hoveredPartRef = useRef<LayerPartId | null>(null);
   const autoRotateRef = useRef(autoRotate);
   const xrayRef = useRef(xrayMode);
+  const arModeRef = useRef(arMode);
   const onSelectPartRef = useRef(onSelectPart);
 
   const initialSetup = getDeviceCameraSetup(deviceId);
@@ -310,6 +352,7 @@ export function SmartphoneCanvas({
 
   const requestRenderRef = useRef<(() => void) | null>(null);
   const applyVisualStatesRef = useRef<(() => void) | null>(null);
+  const applyArModeRef = useRef<(() => void) | null>(null);
   const swapDeviceRef = useRef<((nextDeviceId: DeviceId) => void) | null>(null);
 
   useEffect(() => {
@@ -345,6 +388,12 @@ export function SmartphoneCanvas({
     applyVisualStatesRef.current?.();
     requestRenderRef.current?.();
   }, [xrayMode]);
+
+  useEffect(() => {
+    arModeRef.current = arMode;
+    applyArModeRef.current?.();
+    requestRenderRef.current?.();
+  }, [arMode]);
 
   useEffect(() => {
     if (cameraResetTrigger > 0) {
@@ -404,7 +453,10 @@ export function SmartphoneCanvas({
       partId === 'mon-ports' ||
       partId === 'mon-controls' ||
       partId === 'mon-vesa-mount' ||
-      partId === 'mon-stand'
+      partId === 'mon-stand' ||
+      partId === 'car-charging-port' ||
+      partId === 'car-electric-motor' ||
+      partId === 'lamp-power-cable'
     ) {
       cameraAnimRef.current.pos.set(-setup.pos.x * 0.85, setup.pos.y, -setup.pos.z);
       cameraAnimRef.current.target.copy(setup.target);
@@ -447,7 +499,7 @@ export function SmartphoneCanvas({
       renderer = new THREE.WebGLRenderer({
         antialias: !isSoftwareGl,
         powerPreference: 'high-performance',
-        alpha: false,
+        alpha: true,
       });
     } catch {
       setContextLost(true);
@@ -460,7 +512,7 @@ export function SmartphoneCanvas({
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.setClearColor(0x0b0e14, 1);
+    renderer.setClearColor(arModeRef.current ? 0x000000 : 0x0b0e14, arModeRef.current ? 0 : 1);
 
     const initW = Math.max(container.clientWidth, 300);
     const initH = Math.max(container.clientHeight, 300);
@@ -471,9 +523,11 @@ export function SmartphoneCanvas({
     renderer.domElement.style.touchAction = 'none';
     container.appendChild(renderer.domElement);
 
+    const bgColor = new THREE.Color(0x0b0e14);
+    const bgFog = new THREE.FogExp2(0x0b0e14, 0.028);
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b0e14);
-    scene.fog = new THREE.FogExp2(0x0b0e14, 0.028);
+    scene.background = arModeRef.current ? null : bgColor;
+    scene.fog = arModeRef.current ? null : bgFog;
 
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const envTex = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -551,6 +605,25 @@ export function SmartphoneCanvas({
     stageRing.rotation.x = -Math.PI / 2;
     stageRing.position.y = startSetup.floorY + 0.02;
     scene.add(stageRing);
+
+    const applyArMode = () => {
+      const ar = arModeRef.current;
+      if (ar) {
+        scene.background = null;
+        scene.fog = null;
+        renderer.setClearColor(0x000000, 0);
+        shadowPlane.visible = false;
+        stageRing.visible = false;
+      } else {
+        scene.background = bgColor;
+        scene.fog = bgFog;
+        renderer.setClearColor(0x0b0e14, 1);
+        shadowPlane.visible = true;
+        stageRing.visible = true;
+      }
+    };
+    applyArModeRef.current = applyArMode;
+    applyArMode();
 
     const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
     let activeDevice: BuiltDevice = buildDeviceAssembly(
@@ -906,7 +979,11 @@ export function SmartphoneCanvas({
   }, []);
 
   return (
-    <div className="relative w-full h-full bg-[#0B0E14] overflow-hidden select-none">
+    <div
+      className={`relative w-full h-full overflow-hidden select-none ${
+        arMode ? 'bg-transparent' : 'bg-[#0B0E14]'
+      }`}
+    >
       <div ref={containerRef} className="w-full h-full" />
       {contextLost && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0B0E14] p-6 text-center">

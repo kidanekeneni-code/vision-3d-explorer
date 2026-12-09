@@ -2,8 +2,10 @@ import { useMemo, useState } from 'react';
 import {
   ArrowRight,
   BatteryCharging,
+  Bike,
   Bookmark,
   Camera,
+  Car,
   Check,
   Cpu,
   Ear,
@@ -11,6 +13,7 @@ import {
   HardDrive,
   Headphones,
   Keyboard,
+  LampDesk,
   Laptop,
   Layers,
   Monitor,
@@ -98,6 +101,12 @@ function getDeviceIcon(id: DeviceId) {
       return Monitor;
     case 'vision-power-20k':
       return BatteryCharging;
+    case 'vision-car-one':
+      return Car;
+    case 'vision-cycle-one':
+      return Bike;
+    case 'vision-lamp-one':
+      return LampDesk;
     case 'vision-one':
     default:
       return Smartphone;
@@ -120,6 +129,9 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'keys-rgb-strip':
     case 'mon-display-panel':
     case 'pwr-led-display':
+    case 'car-headlights':
+    case 'cycle-lights':
+    case 'lamp-led-panel':
       return Monitor;
     case 'battery':
     case 'book-battery':
@@ -142,6 +154,7 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'pwr-battery-cells':
     case 'pwr-wireless-coil':
     case 'pwr-heat-shield':
+    case 'car-battery-pack':
       return BatteryCharging;
     case 'camera-module':
     case 'book-webcam':
@@ -176,6 +189,9 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'mouse-dongle':
     case 'mon-scaler-board':
     case 'pwr-pcb':
+    case 'car-electric-motor':
+    case 'cycle-drivetrain':
+    case 'cycle-derailleur':
       return Cpu;
     case 'speaker':
       return Speaker;
@@ -190,6 +206,9 @@ function getComponentIcon(comp: HardwareComponent) {
     case 'pwr-usbc-port':
     case 'pwr-usba-port':
     case 'pwr-cable':
+    case 'car-charging-port':
+    case 'lamp-power-cable':
+    case 'lamp-usb-port':
       return Plug;
     case 'buttons':
       return Sliders;
