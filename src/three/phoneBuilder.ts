@@ -589,20 +589,6 @@ export function buildProceduralSmartphone(
   // 5. REAR CAMERA MODULE (200MP Quad-Lens Optical Array)
   // =========================================================================
   registerLayer('camera-module', -0.03, 0.92, (_group, addMesh) => {
-    const housingMat = trackMat(
-      new THREE.MeshStandardMaterial({
-        color: 0x1b2028,
-        metalness: 0.75,
-        roughness: 0.32,
-      })
-    );
-    const bracket = new THREE.Mesh(
-      trackGeo(createExtrudedPanel(0.76, 0.96, 0.12, 0.095, 0.01, 0.01)),
-      housingMat
-    );
-    bracket.position.set(0.42, 1.32, 0);
-    addMesh(bracket, true);
-
     const barrelMat = trackMat(
       new THREE.MeshStandardMaterial({
         color: 0x64748b,
@@ -641,7 +627,7 @@ export function buildProceduralSmartphone(
       ringGeo.rotateX(Math.PI / 2);
       const barrel = new THREE.Mesh(ringGeo, barrelMat);
       barrel.position.set(lx, ly, -0.015);
-      addMesh(barrel);
+      addMesh(barrel, true);
 
       const coreGeo = trackGeo(new THREE.CylinderGeometry(r * 0.72, r * 0.72, 0.128, 28));
       coreGeo.rotateX(Math.PI / 2);

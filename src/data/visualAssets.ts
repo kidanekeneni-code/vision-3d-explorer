@@ -17,7 +17,7 @@ export interface ExplodedIllustration {
 
 export const DEVICE_STUDIO_VISUALS: Record<DeviceId, DeviceStudioVisual> = {
   'vision-one': {
-    url: '/src/assets/images/nano_vision_one_studio_1796824568006.jpg',
+    url: '/src/assets/images/galaxy_s25_ultra_studio_1796890493600.jpg',
     alt: 'Samsung Galaxy S25 Ultra studio product visual',
     sourceKind: 'nano-banana-render',
     caption: '6.9" Dynamic AMOLED 2X · Snapdragon 8 Elite',

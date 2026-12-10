@@ -84,14 +84,20 @@ export function TopNav({ activeTab, collectionCount, onSelectTab }: TopNavProps)
               key={item.id}
               type="button"
               onClick={() => onSelectTab(item.id)}
-              className={`flex min-h-[54px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`flex min-h-[54px] flex-col items-center justify-center gap-1 px-0.5 py-1.5 text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                 isActive ? 'text-violet-400' : 'text-slate-400 hover:text-white'
               }`}
             >
-              <Icon className="h-5 w-5 shrink-0" />
-              <span className="truncate max-w-full">
+              <span className="relative inline-flex items-center justify-center">
+                <Icon className="h-5 w-5 shrink-0" />
+                {item.id === 'collection' && collectionCount > 0 && (
+                  <span className="absolute -top-1.5 -right-2.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-violet-500 px-1 text-[10px] font-semibold leading-none text-white">
+                    {collectionCount > 99 ? '99+' : collectionCount}
+                  </span>
+                )}
+              </span>
+              <span className="max-w-full leading-tight">
                 {item.label}
-                {item.id === 'collection' && collectionCount > 0 ? ` (${collectionCount})` : ''}
               </span>
             </button>
           );
